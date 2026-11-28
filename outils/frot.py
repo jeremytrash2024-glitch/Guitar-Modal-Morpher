@@ -16,7 +16,7 @@ for line in [l for l in blk.split('\n') if re.match(r'\s*(chords:\[)?\{name:',l)
     vm=[O[i]+int(f) for i,f in enumerate(v.split('-')) if f!='x']
     se=json.loads(re.search(r'soloEcrit:(\[\[.*?\]\]|\[\])',body)[1]) if 'soloEcrit:' in body else []; se2=json.loads(re.search(r'soloEcrit2:(\[\[.*?\]\]|\[\])\}',body)[1]) if 'soloEcrit2:' in body else []
     chs.append((m[1],acc,int(m[2]),vm,se,se2)); acc+=int(m[2])
-ph=json.loads(re.search(r'phrase:(\[\[.*?\]\]),\n',blk)[1]); ph2=json.loads(re.search(r'phrase2:(\[\[.*?\]\]),\n',blk)[1])
+ph=json.loads(re.search(r'[{\s]phrase:(\[\[.*?\]\])',blk)[1]); _m2=re.search(r'phrase2:(\[\[.*?\]\])',blk); ph2=json.loads(_m2[1]) if _m2 else ph
 def check(tour,solo,phr):
     ev=[('Solo',a+b,midi(n),d) for (nmc,a,L,vm,se,se2) in chs for b,n,d,*_ in (se if tour==1 else se2)]+[('Synth',t,midi(n),d) for n,t,d,*_ in phr]
     for lab,t,m,d in ev:
