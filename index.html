@@ -5860,16 +5860,6 @@ chords:[{name:"D",beats:4,basseLigne:[[0,12,2],[2,12,1],[3,11,1]],voicing:"x-5-7
                 {name:"Gm(maj7)",beats:8,voicing:"3-x-4-3-3-x",scale:"A:harmonicMajor:4"},
                 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMajor:4"},
                 {name:"Em7b5",beats:8,voicing:"x-7-8-7-8-x",scale:"A:harmonicMajor:4"}]},
-      // v1033 — Échelle hongroise 4/7 : La double harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"rock-echhong-double-harm", soloSon:"saturee", rythmeDb:5.5, soloDb:-10, phraseDb:5, guitare:"electric", intro:1, phraseSon:"rudess", phraseAuto:true, soloAuto:true, soloGuitare:"electric", echo:true,   /* v1498 — sur le modèle « Un seul doigt bouge » (Jérémy) : rythmique claire, Solo saturé, synthé qui dialogue et garde le fil du Sib */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:4", voix:"guitar",
-        name:"Échelle hongroise 4/7 · La double harmonique — Sib, la seconde mineure avec la septième majeure", tempo:96, groove:"rock",
-        desc:"Échelle hongroise 4/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le majeur harmonique (Échelle majeure harmonique 3/7), dont la seconde Si descend à Sib. Basse La, Sol#, Fa, Mi. L'Amaj7 et le Fmaj7#5 ne bougent pas ; le G#dim7 devient Bb7/G# (corde de Sol, case 4 → 3) ; le E7 devient E7b5 (corde de Ré, case 9 → 8). À écouter : la gamme « arabe » du surf rock et des musiques du Moyen-Orient : deux tons et demi symétriques (Sib–Do# et Fa–Sol#) autour de la quinte. Pour improviser : Sib → La puis Sol# → La, le mode s'enroule autour de la fondamentale.",
-        phrase:[["G#4",8,0.5],["A4",8.5,0.5],["Bb4",9,2.5,"vib"],["D5",12,0.5],["C#5",12.5,0.5],["Bb4",13,2,"vib"],["G#4",24,0.25],["A4",24.25,0.25],["Bb4",24.5,0.25],["D5",24.75,0.25],["E5",25,0.5],["D5",25.5,0.5],["Bb4",26,2,"vib"],["G#4",28.5,0.5],["E4",29,2,"vib"]],
-        phrase2:[["E5",0,0.5,"glissé"],["G#5",0.5,0.5],["A5",1,2,"vib"],["C#6",4,0.5],["Bb5",4.5,0.5],["A5",5,2,"vib"],["A5",16,0.5],["G#5",16.5,0.5],["F5",17,0.5],["E5",17.5,0.5],["C#5",18,2,"vib"],["F5",21,0.5],["E5",21.5,1.5,"vib"]],
-        chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"E5",0.5,"glissé"],[0.5,"G#5",0.5],[1,"A5",2,"vib"],[4,"C#5",0.5],[4.5,"E5",0.5],[5,"G#4",2,"vib"]],soloEcrit2:[]},
-                {name:"Bb7/G#",beats:8,voicing:"4-x-3-3-3-x",scale:"A:hungarianMinor:4",soloEcrit:[],soloEcrit2:[[0,"D5",0.5],[0.5,"F5",0.5],[1,"G#5",0.5],[1.5,"Bb5",1.5,"tiré½ vib"],[4,"D6",0.5],[4.5,"C#6",0.5],[5,"Bb5",2,"vib"]]},
-                {name:"Fmaj7#5",beats:8,voicing:"1-x-2-2-2-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"A4",0.5],[0.5,"C#5",0.5],[1,"E5",1.5,"vib"],[3,"F5",0.5],[3.5,"E5",0.5],[4,"C#5",0.25],[4.25,"Bb4",0.25],[4.5,"A4",0.25],[4.75,"G#4",0.25],[5,"A4",2,"vib"]],soloEcrit2:[]},
-                {name:"E7b5",beats:8,voicing:"x-7-8-7-9-x",scale:"A:hungarianMinor:4",soloEcrit:[],soloEcrit2:[[0,"E5",0.25],[0.25,"G#5",0.25],[0.5,"Bb5",0.25],[0.75,"D6",0.25],[1,"C#6",0.25],[1.25,"Bb5",0.25],[1.5,"A5",0.25],[1.75,"G#5",0.25],[2,"Bb5",1,"tiré½ vib"],[3,"G#5",0.5],[3.5,"E5",0.5],[4,"D5",0.25],[4.25,"Bb4",0.25],[4.5,"G#4",0.25],[4.75,"Bb4",0.25],[5,"E5",2,"glissé vib"]]}]},
       // v1316 — Sous le nuage : la sœur posée du « Nuage » (v1315). Mi kumoijoshi, le vrai accord de koto (1 b2 4 5 b6 : Mi Fa La Si Do),
 //         « sur des accords mineurs et des basses tenues, dans un arrangement clairsemé ». Nylon en arpège, basse fretless tenue, Solo clair tiré au demi-ton
       {id:"rock-friedman-sous-nuage", nappe:"sho",   // v1335 : nappe allumée, au shō
@@ -20348,7 +20338,6 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
-["rock-echhong-double-harm","remix v1498 (électrique + synthé)"],   // v1498 — lot 4 sur le modèle « Un seul doigt bouge »
 ["rock-carlton-ii-v-devie","remix v1498 (saturé léger + synthé)"],
 ["rock-tierce-hesite-la","remix v1498 (électrique + voix tenue)"],
 ["rock-cinq-boites-la","remix v1498 (électrique + voix tenue)"],
@@ -20479,7 +20468,6 @@ const NOUVEAUTES=[
 ["cin-echhong-lydien-2-6","v1033"],
 ["prog-echhong-ionien-5-2","v1033"],
 ["cla-echhong-hongrois","v1033"],
-["rock-echhong-double-harm","v1033"],
 ["fus-echhong-oriental","v1033"],
 ["metal-echhong-ultraphrygien","v1033"],
 ["cin-echhong-locrien-bb3-bb7","v1033"],
