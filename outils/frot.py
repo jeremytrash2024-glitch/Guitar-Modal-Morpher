@@ -4,17 +4,17 @@ i0=src.index('{id:"%s"'%gid)
 _L=[]
 for l in src[i0:].split('\n'):
     _L.append(l)
-    if re.search(r'\]\}\]\},?',l) and l.lstrip().startswith('{name'): break
+    if re.search(r'\}\]\},?\s*(//.*)?$',l) and l.lstrip().startswith('{name'): break
 blk='\n'.join(_L)
-PC={'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11}
-def midi(n): m=re.match(r'([A-G]#?)(-?\d)',n); return 12*(int(m[2])+1)+PC[m[1]]
+PC={'Db':1,'Eb':3,'Gb':6,'Ab':8,'Bb':10,'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11}
+def midi(n): m=re.match(r'([A-G][#b]?)(-?\d)',n); return 12*(int(m[2])+1)+PC[m[1]]
 O=[40,45,50,55,59,64]; N=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"]
 nm=lambda m:N[m%12]+str(m//12-1)
 chs=[]; acc=0
-for line in [l for l in blk.split('\n') if re.match(r'(chords:\[)?\{name:',l)]:
+for line in [l for l in blk.split('\n') if re.match(r'\s*(chords:\[)?\{name:',l)]:
     m=re.search(r'\{name:"([^"]+)",beats:(\d+)(.*)',line); body=m.group(3); v=re.search(r'voicing:"([^"]+)"',body)[1]
     vm=[O[i]+int(f) for i,f in enumerate(v.split('-')) if f!='x']
-    se=json.loads(re.search(r'soloEcrit:(\[\[.*?\]\]|\[\])',body)[1]); se2=json.loads(re.search(r'soloEcrit2:(\[\[.*?\]\]|\[\])\}',body)[1])
+    se=json.loads(re.search(r'soloEcrit:(\[\[.*?\]\]|\[\])',body)[1]) if 'soloEcrit:' in body else []; se2=json.loads(re.search(r'soloEcrit2:(\[\[.*?\]\]|\[\])\}',body)[1]) if 'soloEcrit2:' in body else []
     chs.append((m[1],acc,int(m[2]),vm,se,se2)); acc+=int(m[2])
 ph=json.loads(re.search(r'phrase:(\[\[.*?\]\]),\n',blk)[1]); ph2=json.loads(re.search(r'phrase2:(\[\[.*?\]\]),\n',blk)[1])
 def check(tour,solo,phr):

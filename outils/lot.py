@@ -15,13 +15,16 @@ def build(H,gid,spec,head_add,desc_old=None,desc_new=None,endmark='\n'):
     lines=H[a:].split('\n'); blk=[]
     for l in lines:
         blk.append(l)
-        if re.search(r'\]\}\]\},?',l) and l.lstrip().startswith('{name'): break
+        if re.search(r'\}\]\},?\s*(//.*)?$',l) and l.lstrip().startswith('{name'): break
     old='\n'.join(blk); new=old
     # en-tête
     first=blk[0]; new=new.replace(first, first.replace('{id:"%s",'%gid,'{id:"%s", %s'%(gid,head_add),1),1)
     if desc_old: assert desc_old in new; new=new.replace(desc_old,desc_new)
     acc=0; ph=[];ph2=[]; out=[]
-    chl=[l for l in new.split('\n') if re.match(r'(chords:\[)?\{name:',l)]
+    # anciennes Phrases (même en ligne) et anciens soloEcrit2 retirés
+    new=re.sub(r'phrase2?:\[\[.*?\]\],[ ]?\n?','',new,flags=re.S)
+    new=re.sub(r',soloEcrit2:(\[\]|\[\[.*?\]\])(?=[,}])','',new)
+    chl=[l for l in new.split('\n') if re.match(r'\s*(chords:\[)?\{name:',l)]
     assert len(chl)==len(spec),(len(chl),len(spec))
     for l,(nm,sp) in zip(chl,spec):
         m=re.search(r'\{name:"([^"]+)",beats:(\d+)',l); assert m[1]==nm,(m[1],nm); b=int(m[2])
@@ -31,10 +34,13 @@ def build(H,gid,spec,head_add,desc_old=None,desc_new=None,endmark='\n'):
         for e in s1+s2: assert e[0]+e[2]<=b+1e-6,(nm,e)
         nl=re.sub(r',soloEcrit:\[.*\]\}',',soloEcrit:'+J(s1)+',soloEcrit2:'+J(s2)+'}',l.split(']}]}')[0]+('}' if l.rstrip().endswith('},') or ']}]}' in l else '')) if False else None
         # remplace soloEcrit (dernier champ de l'accord)
+        if ',soloEcrit:' not in l:   # accord sans Solo écrit : on ajoute le champ avant l'accolade fermante
+            k=l.rindex('}]},') if l.rstrip().endswith('}]},') or '}]},' in l else l.rindex('},')
+            l2=l[:k]+',soloEcrit:[]'+l[k:]; new=new.replace(l,l2,1); l=l2
         i=l.index(',soloEcrit:'); tail=l[i:]; close='}' 
         rest=re.match(r',soloEcrit:\[\[.*?\]\](\}.*)$',tail) or re.match(r',soloEcrit:\[\](\}.*)$',tail)
         nl=l[:i]+',soloEcrit:'+J(s1)+',soloEcrit2:'+J(s2)+rest.group(1)
         new=new.replace(l,nl,1); acc+=b
-    new=re.sub(r'\nphrase:\[\[.*?\]\],\n',lambda m:'\nphrase:'+J(ph)+',\nphrase2:'+J(ph2)+',\n',new,count=1,flags=re.S)
+    k=new.index('\nchords:['); new=new[:k]+'\nphrase:'+J(ph)+',\nphrase2:'+J(ph2)+','+new[k:]
     assert 'phrase2:' in new
     return old,new
