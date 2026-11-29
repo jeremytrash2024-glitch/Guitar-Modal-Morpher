@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1530
+# Guitar Modal Morpher : passation v1481 → v1531
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1530** (voir `list_files`), v1529 `1795983389-b304` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1531** (voir `list_files`), v1530 `1795984559-615b` |
 | GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1530.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1531.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -66,6 +66,8 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 - pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
 - au plus 3 cases ;
 - au plus 4 doigts.
+
+**v1531** — « A7/G trop acrobatique, garde vraiment si tu n'as pas le choix » : il préfère la forme facile **3-x-2-2-2-x** à la suppression du passage (phrygien dominant). Règle : un accord de passage ne doit jamais demander plus d'effort que l'accord principal.
 
 **v1530** — « Ebaug ça va pas non plus » : x-6-9-8-8-x → **x-6-5-4-4-x** (son choix, parmi trois), dans le locrien #2 (passage x-0-5-4-4-x) et dans `jz-echhmaj-dorien-b5`.
 
