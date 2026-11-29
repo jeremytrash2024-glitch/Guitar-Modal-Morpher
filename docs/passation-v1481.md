@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1531
+# Guitar Modal Morpher : passation v1481 → v1532
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1531** (voir `list_files`), v1530 `1795984559-615b` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1532** (voir `list_files`), v1531 `1795984979-d35e` |
 | GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1531.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1532.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -66,6 +66,13 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 - pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
 - au plus 3 cases ;
 - au plus 4 doigts.
+
+**v1532** — Jérémy : « j'aime bien toutes sauf le hongrois, qui sonne faux » (`metal-echhong-ultraphrygien`).
+- **Cause 1** : la note du mode (Fa#) en haut de Fa maj7, et en haut de Solb maj7 au-dessus de son Fa, fait une neuvième mineure. Corrigé :
+  - Solb maj7 revient à 2-x-3-3-2-x ;
+  - Fa maj7 devient x-x-3-5-5-5, Fa maj7/Mi 0-x-3-5-5-5.
+- **Cause 2** : la « même phrase » joue Réb contre le Do de Fa maj7, et Fa ou Do contre Fa#7. Les Solos sont réécrits pour cette grille sur Fa maj7/Mi, Fa#7/Mi et Fa#7/La, en notes de l'accord.
+- **Règle à retenir** : le solveur de note tenue (`voix-tenue.py`) ne vérifie pas les neuvièmes mineures. Avant de publier, toujours lancer `verif-justesse` et refuser une note du mode à un demi-ton au-dessus d'une note de l'accord.
 
 **v1531** — « A7/G trop acrobatique, garde vraiment si tu n'as pas le choix » : il préfère la forme facile **3-x-2-2-2-x** à la suppression du passage (phrygien dominant). Règle : un accord de passage ne doit jamais demander plus d'effort que l'accord principal.
 
