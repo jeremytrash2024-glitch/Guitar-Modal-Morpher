@@ -225,6 +225,24 @@ Emplacements : 🎬 Cinéma 1/7 et 7/7 ; 🌀 Progressif 2/7 ; 🎻 Classique 3/
 Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese-hindou` supprimée.
 
 ## Reste à faire
+- **En attente : barrés en case 1** (48 occurrences, Jérémy « on y reviendra »). Proposition faite :
+  - Fa 1-3-3-2-1-1 → x-x-3-5-6-5
+  - Fam7 1-x-1-1-1-x → x-x-3-5-4-4
+  - Fam9 1-x-1-1-1-3 et x-x-1-1-1-3 → x-8-6-8-8-x
+  - Fam → x-x-3-5-6-4
+  - Fam(maj7) → x-x-3-5-5-4
+  - Fam(maj9) → x-8-6-9-8-x
+  - Fam6 → x-8-x-7-9-8
+  - Fa7sus4 → x-x-3-5-4-6
+  - Sib7 x-1-3-1-3-1 → x-x-3-3-3-4
+  - Sib9 → x-x-8-7-9-8
+  - Lab7 → 4-x-4-5-4-x
+  - Rébmaj7 → x-4-6-5-6-x
+  - Mi7(b9,b13) → 0-x-6-7-6-8
+  - Fa#6/9 → x-9-8-8-9-9
+  - Rém7/Fa → x-8-7-7-6-x
+
+  Jérémy ne peut pas copier-coller depuis l'appli : lui proposer un choix par boutons (AskUserQuestion), peu de lignes à la fois.
 - Avis en attente : rythmique à −23,5 dB sur les 41 grilles shuffle, Jazz en nylon et en contrebasse.
 - Retours de Jérémy en attente :
   - le trémolo v1513 ;
