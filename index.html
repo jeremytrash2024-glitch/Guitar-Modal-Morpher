@@ -5860,6 +5860,14 @@ chords:[{name:"D",beats:4,basseLigne:[[0,12,2],[2,12,1],[3,11,1]],voicing:"x-5-7
                 {name:"Gm(maj7)",beats:8,voicing:"3-x-4-3-3-x",scale:"A:harmonicMajor:4"},
                 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMajor:4"},
                 {name:"Em7b5",beats:8,voicing:"x-7-8-7-8-x",scale:"A:harmonicMajor:4"}]},
+      // v1033 — Échelle hongroise 4/7 : La double harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
+      {id:"rock-echhong-double-harm", nappeAccord:true, lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:4", voix:"guitar",
+        name:"Échelle hongroise 4/7 · La double harmonique — Sib, la seconde mineure avec la septième majeure", tempo:96, groove:"rock",
+        desc:"Échelle hongroise 4/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le majeur harmonique (Échelle majeure harmonique 3/7), dont la seconde Si descend à Sib. Basse La, Sol#, Fa, Mi. L'Amaj7 et le Fmaj7#5 ne bougent pas ; le G#dim7 devient Bb7/G# (corde de Sol, case 4 → 3) ; le E7 devient E7b5 (corde de Ré, case 9 → 8). À écouter : la gamme « arabe » du surf rock et des musiques du Moyen-Orient : deux tons et demi symétriques (Sib–Do# et Fa–Sol#) autour de la quinte. Pour improviser : Sib → La puis Sol# → La, le mode s'enroule autour de la fondamentale.",
+        chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:hungarianMinor:4"},
+                {name:"Bb7/G#",beats:8,voicing:"4-x-3-3-3-x",scale:"A:hungarianMinor:4"},
+                {name:"Fmaj7#5",beats:8,voicing:"1-x-2-2-2-x",scale:"A:hungarianMinor:4"},
+                {name:"E7b5",beats:8,voicing:"x-7-8-7-9-x",scale:"A:hungarianMinor:4"}]},
       // v1316 — Sous le nuage : la sœur posée du « Nuage » (v1315). Mi kumoijoshi, le vrai accord de koto (1 b2 4 5 b6 : Mi Fa La Si Do),
 //         « sur des accords mineurs et des basses tenues, dans un arrangement clairsemé ». Nylon en arpège, basse fretless tenue, Solo clair tiré au demi-ton
       {id:"rock-friedman-sous-nuage", nappe:"sho",   // v1335 : nappe allumée, au shō
@@ -20338,6 +20346,13 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["cin-echhong-lydien-2-6","v1502 (nappe corrigée)"],   // v1502 — Échelle hongroise : la nappe joue les notes du doigté (nappeAccord) ; la 4/7 est revenue
+["prog-echhong-ionien-5-2","v1502 (nappe corrigée)"],
+["cla-echhong-hongrois","v1502 (nappe corrigée)"],
+["rock-echhong-double-harm","v1502 (nappe corrigée)"],
+["fus-echhong-oriental","v1502 (nappe corrigée)"],
+["metal-echhong-ultraphrygien","v1502 (nappe corrigée)"],
+["cin-echhong-locrien-bb3-bb7","v1502 (nappe corrigée)"],
 ["rock-carlton-ii-v-devie","remix v1498 (saturé léger + synthé)"],
 ["rock-tierce-hesite-la","remix v1498 (électrique + voix tenue)"],
 ["rock-cinq-boites-la","remix v1498 (électrique + voix tenue)"],
@@ -20468,6 +20483,7 @@ const NOUVEAUTES=[
 ["cin-echhong-lydien-2-6","v1033"],
 ["prog-echhong-ionien-5-2","v1033"],
 ["cla-echhong-hongrois","v1033"],
+["rock-echhong-double-harm","v1033"],
 ["fus-echhong-oriental","v1033"],
 ["metal-echhong-ultraphrygien","v1033"],
 ["cin-echhong-locrien-bb3-bb7","v1033"],
