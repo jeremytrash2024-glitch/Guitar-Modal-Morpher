@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1524
+# Guitar Modal Morpher : passation v1481 → v1525
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1524** = `1795970376-e0f4`, SHA-256 `3dd92e5e…` (v1523 `1795967335-365a`, v1522 `1795963645-46cb`) |
-| GitHub | branche `Guitar`, **à jour en v1524** (commit `7994c82`). v1523 = `83d8e1e`, v1522 = `41feb31` |
-| Copie locale | `/home/claude/w/art1524.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1525** = `1795976102-f7f0`, SHA-256 `e333653d…` (v1524 `1795970376-e0f4`, v1523 `1795967335-365a`) |
+| GitHub | branche `Guitar`, **à jour en v1525** (commit `4429db2`). v1524 = `7994c82` |
+| Copie locale | `/home/claude/w/art1525.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -49,6 +49,23 @@ Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
   - la guitare court en triolets et altérations, et finit sur la #11.
 - Niveaux : `phraseDb:1.5` (sax −25,4 dB), `rythmeDb:10` (−25,1 dB), basse −23,0 dB en contrebasse (v1520).
 - **v1521** (Jérémy, sur écouteurs) : `basseDb` −3 → 0, `soloDb` 5 → 2, `intro:1` (un tour de rythmique seule avant le Solo et le sax). Il écoute donc aussi parfois aux écouteurs.
+
+## Metal, questions grille par grille (v1525)
+Jérémy, après v1524 : « super travail, elles ont pris vie, je pensais à les supprimer et c'est plus le cas ». Il a demandé des questions grille par grille. Ses réponses :
+- **Doom, Blast, Croche volée** : ne pas toucher.
+- **Plus d'accords, toujours avec une note tenue en haut** : Phrygienne, Locrien, Grieg.
+- **Polymétrie** : 5 accords, guitare folk en arpèges, étouffés saturés sur les syncopes, sur la basse de chaque accord.
+
+`outils/patch1525.py` (à relancer sur art1524) :
+- **Moteur, riff à deux guitares.** Une frappe s'écrit `[temps, type, durée, rang]`, avec deux types nouveaux :
+  - `f` : la folk (`_guitEchJouer("acier")`) joue une note de l'accord, comptée depuis la plus grave ;
+  - `c` : l'étouffé saturé (`"saturee"`, 110 ms) sur la note la plus grave.
+  Le niveau est `_rythmeVol*_arpGainRythme(g)` : c'est là qu'est `rythmeDb`, piège corrigé. L'étouffé est en plus multiplié par `gr.chugGain`. Les échantillons sont préchargés dans `_gb` si le riff contient `f` ou `c`.
+- **Polymétrie** : la folk arpège en croches, les étouffés tombent toutes les 3 doubles croches. Plus de `son:"crunch"`. Niveaux : `rythmeDb:15.5`, `chugGain:0.12`, `soloDb:5`, ce qui donne folk −25,5, étouffés −28,8, Solo −21,7. Accords Em9 / Cmaj7#11 x-3-4-4-3-x / Gmaj7 / D6/A x-0-4-4-3-x / Bm/F#, tous avec la forme 4-4-3 en haut. Solos réécrits.
+- **Phrygienne** : Em(4) Dsus2(2) Cmaj7(2) Fmaj7(4) Em(4), le Mi tenu sur la corde de Si case 5 ; tour 2 harmonisé.
+- **Locrien** : Em7b5(4) Bb(2) Gm7(2) C9(2) Dm/F(2) Em7b5(4), le Ré tenu sur la corde de Si case 3.
+- **Grieg** : Bm(12) D(4) Gmaj7(4) Em9(4) F#7b9(8), deux fois (la 2e en `tempoX:1.5`, harmonisée), le Fa# tenu sur la Mi aiguë case 2.
+- Les descriptions (`desc`) des 7 grilles Metal parlent maintenant des vrais accords.
 
 ## Metal refait sur le modèle de Haendel (v1524)
 Jérémy, après v1523 : « la plupart des grilles sont moyennes : chug limite, accords de puissance merci au revoir… Haendel c'est la mieux ». Ses choix :
@@ -151,4 +168,4 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 - Retours de Jérémy en attente :
   - le trémolo v1513 ;
   - les craquements après v1511.
-- Retour de Jérémy sur le Metal refait (v1524), puis le lot 2 : les 7 « Échelles » Metal (phrygien, locrien, dorien b2, locrien #2, phrygien dominant, phrygien b4, ultraphrygien). Poser les questions avant de coder.
+- Retour de Jérémy sur v1525 (Polymétrie folk + saturée, Phrygienne, Locrien, Grieg), puis le lot 2 : les 7 « Échelles » Metal (phrygien, locrien, dorien b2, locrien #2, phrygien dominant, phrygien b4, ultraphrygien). Poser les questions avant de coder.
