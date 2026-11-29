@@ -6,8 +6,8 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1524** = `1795967335-365a` remplacée par la publication v1524 (voir `list_files`), v1523 `1795967335-365a` |
-| GitHub | branche `Guitar`, **à jour en v1523** (commit `83d8e1e`). v1522 = `41feb31` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1524** = `1795970376-e0f4`, SHA-256 `3dd92e5e…` (v1523 `1795967335-365a`, v1522 `1795963645-46cb`) |
+| GitHub | branche `Guitar`, **à jour en v1524** (commit `7994c82`). v1523 = `83d8e1e`, v1522 = `41feb31` |
 | Copie locale | `/home/claude/w/art1524.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
