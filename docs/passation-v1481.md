@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1521
+# Guitar Modal Morpher : passation v1481 → v1522
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1520** = `1795961137-020f`, SHA-256 `7549424d…` (v1519 `1795960315-a367`, v1518 `1795955866-0db8`, v1517 `1795955071-95a1`, v1516 `1795953612-9247`) |
-| GitHub | branche `Guitar`, **à jour en v1520** (commit `5c21315`). v1519 = `3bee7f5`, v1518 = `2d839e4`, v1517 = `e64d8ed` |
-| Copie locale | `/home/claude/w/art1520.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1522** = `1795963645-46cb`, SHA-256 `17a5949e…` (v1521 `1795961680-569a`, v1520 `1795961137-020f`, v1519 `1795960315-a367`) |
+| GitHub | branche `Guitar`, **à jour en v1522** (commit `41feb31`). v1521 = `e649dd7`, v1520 = `5c21315`, v1519 = `3bee7f5` |
+| Copie locale | `/home/claude/w/art1522.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -20,7 +20,7 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 **Attention, la mesure ne suffit pas pour la basse** : la Höfner de famille Jazz mesurait −21,7 dB en bande tél. sur Cycle par tierces, et Jérémy « n'entendait pas la basse ». Un son sans aigus (Höfner, synthé grave) peut mesurer fort et rester inaudible sur un haut-parleur de téléphone. Pour une basse grave, préférer un son enregistré avec `basseHarmoniques` (copie saturée 220-1800 Hz, v1286).
 
-**Repères de niveau pour les grilles Jazz** (en bande tél.) : rythmique ≈ −25 dB, sax au niveau du Solo, basse ≈ −23 dB.
+**Repères de niveau** (en bande tél.) : rythmique ≈ **−23,5 dB** depuis v1522 (Jérémy, HP et écouteurs : « vraiment trop faible » à −25 / −30 / −35), sax au niveau du Solo, basse ≈ −23 dB. Jérémy écoute aussi aux écouteurs ; il précisera « (HP) » ou « (écouteurs) », sans mention = haut-parleur.
 
 **Vérifier une ligne de basse écrite** : journaliser `_playGridBass` en notes absolues. `rel` est compté depuis la basse grave de **chaque** accord : une approche chromatique écrite en `rel` peut tomber à une octave du but. Les sons de basse enregistrés jouent en plus une octave sous l'écrit (v1241), sauf avec `basseHauteurReelle`.
 
@@ -34,20 +34,10 @@ Copie exacte, mêmes éditions en local, SHA-256 contre `list_files`, `outils/re
 
 Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
 
-## Shuffle : tri en cours
-- `SHUFFLE_ESSAI` (v1388) pose `feel:"shuffle"` ou un groove shuffle sur les grilles de la liste, au chargement. Groupe `_groupeShuffle()`, **placé AVANT les Nouveautés depuis v1515** (« 🎷 Passées en shuffle — à trier »).
-- Jérémy écoute dans l'ordre de la liste.
-  - **Gardées et figées** (`feel:"shuffle"` écrit dans la grille, ligne retirée de l'essai) :
-    - v1516 : `jz-tritone-chain`, `jz-ii-v-altere`, `jz-wes-solmineur` ;
-    - v1518 : `jz-blues-mineur-do`, avec `rythmeDb` 5 → 9.5 ;
-    - v1519 : `jz-cycle-tierces`, voir ci-dessous.
-  - **`jz-bird-blues`** : comping Charleston (v1516), puis sax à `phraseDb:2` (v1517). Toujours dans l'essai, en attente de son avis.
-  - Le reste n'a pas encore été écouté. Suivante : `jz-m7b5-tiroirs-la`.
-- À la fin du tri :
-  - figer les gardées ;
-  - retirer les grilles à remettre droit ;
-  - vider `SHUFFLE_ESSAI` (le groupe disparaît) ;
-  - remettre l'ordre `[nv, sh]`.
+## Shuffle : tri terminé (v1522)
+- Jérémy a tout écouté : « on les garde toutes ». Les 36 entrées restantes de `SHUFFLE_ESSAI` sont figées dans leurs grilles (`feel:"shuffle"`, ou `groove:"shuffleBlues"` / `"shuffleHalf"` en remplaçant la valeur existante, plus `guitare:"electric"` sur Henderson). La liste est vide, le groupe a disparu, et l'ordre est revenu à `[nv, sh]`.
+- Rythmique de ces 41 grilles mise à ≈ −23,5 dB : `rythmeDb` = valeur actuelle + (−23,5 − mesure), arrondi au demi-dB. `rock-tierce-hesite-la` (−20,6) n'a pas bougé. Manouche, Carlton, Deux Ré, Sixte et Cartoon étaient vers −34 / −35 (+10 à +12 dB). Mesures de contrôle : Minor swing −23,7, m7b5 −23,4, Deux Ré −24,1 → 11, Cartoon −25,3 → 12.
+- **Publier une modification sur des dizaines de grilles** : `publish_files` avec le fichier local (`files:[{as:"index.html", path:…}]`, `base_version`, `shared_live:"public"`, `artifact_title`), au lieu de 40 éditions de 44 ko. Vérifier ensuite le SHA avec `list_files`.
 
 **Cycle de tierces (v1519-v1520)**. Retours de Jérémy : « trop sages », basse « trop statique », puis « on n'entend pas la basse ».
 - **Basse qui marche** : fondamentale, puis approche chromatique de l'accord suivant.
@@ -102,8 +92,7 @@ Emplacements : 🎬 Cinéma 1/7 et 7/7 ; 🌀 Progressif 2/7 ; 🎻 Classique 3/
 Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese-hindou` supprimée.
 
 ## Reste à faire
-- Suite du tri du shuffle, à partir de `jz-m7b5-tiroirs-la`.
-- Avis en attente : Bird blues, Cycle de tierces v1520, Jazz en nylon et en contrebasse.
+- Avis en attente : rythmique à −23,5 dB sur les 41 grilles shuffle, Jazz en nylon et en contrebasse.
 - Retours de Jérémy en attente :
   - le trémolo v1513 ;
   - les craquements après v1511.
