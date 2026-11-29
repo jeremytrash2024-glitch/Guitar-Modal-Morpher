@@ -69,7 +69,12 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 
 **v1529** — Jérémy : « le F7 aussi il faut le changer ». Il a refusé x-x-1-2-1-1, puis choisi **x-x-3-5-4-5** (Fa, Do, Mib, La, sans barré) parmi quatre propositions, et voulu le changement **partout**. Les 17 F7 en 1-x-1-2-1-x de l'appli, plus le F7 1-x-1-2-4-x du locrien, sont passés en x-x-3-5-4-5. F7sus4 (1-x-1-3-1-x) et F7b5 n'ont pas été touchés.
 
-**Préférence de doigtés qui se dessine** : Jérémy n'aime pas les formes où la corde de La est étouffée sous un barré (3-x-3-3-3-x, 1-x-1-2-1-x). Il préfère les formes sur les 4 cordes aiguës, sans barré. Pour les prochains accords, proposer ces formes d'emblée.
+**Préférence de doigtés (Jérémy l'a précisé ensuite)** : « ça dépend des fois. Les positions barrées case 1, j'aime pas. La corde étouffée ne me dérange pas. » Donc :
+- éviter les barrés en case 1 ;
+- les formes drop 3 avec la corde de La étouffée sont acceptées ;
+- le Gm7 en case 3 était jouable « avec du mal ».
+
+Ne pas en tirer de règle plus large.
 
 **v1528** — Jérémy : « le Gm7, je peux y arriver mais avec du mal ». En cause, les formes en case 3 avec la corde de La muette sous un barré (3-x-3-3-3-x). Tous les accords de Sol des Échelles passent sur les 4 cordes aiguës, sans corde muette au milieu :
 
