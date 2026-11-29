@@ -1,30 +1,38 @@
-"""Doigtés jouables avec la NOTE DU MODE en haut : basse sur la Mi grave ou la La, trois cordes aiguës (Ré, Sol, Si, Mi aiguë).
-Utilisé par patch1526 (Échelles Metal). La basse de l'accord de passage (la basse suivante, jouée en avance) doit tenir dans la même main."""
-import itertools
-OPEN = {1:40, 2:45, 3:50, 4:55, 5:59, 6:64}
-def basses(pc):
-    return [(1, (pc-4) % 12), (2, (pc-9) % 12)]          # Mi grave ou La
-def cherche(pc_basse, pc_suiv, tons, mode_pc):
-    best = None
-    for top in (5, 6):
-        cordes = [c for c in (3, 4, 5, 6) if c <= top][-3:]
-        for frets in itertools.product(range(1, 13), repeat=3):
-            if max(frets) - min(frets) > 3: continue
-            notes = [OPEN[c] + f for c, f in zip(cordes, frets)]
-            if notes != sorted(notes) or notes[-1] % 12 != mode_pc: continue
-            pcs = [n % 12 for n in notes]
-            if any(p not in tons and p != mode_pc for p in pcs[:-1]): continue
-            for (sb, fb) in basses(pc_basse):
-                if sb == 2 and cordes[0] <= 2: continue
-                if not (fb == 0 or max(frets+(fb,)) - min(frets+(fb,)) <= 5): continue
-                opts = [(s2, f2) for (s2, f2) in basses(pc_suiv) if not (s2 == 2 and cordes[0] <= 2) and (f2 == 0 or max(frets+(f2,)) - min(frets+(f2,)) <= 5)]
-                if not opts: continue
-                sc = len(set(pcs))*10 - abs(sum(frets)/3 - 5) - (2 if sb == 2 else 0)
-                if best is None or sc > best[0]: best = (sc, cordes, frets, (sb, fb), opts[0])
-    if not best: return None
-    _, cordes, frets, b1, b2 = best
-    def v(b):
-        w = ["x"]*6
-        for c, f in zip(cordes, frets): w[c-1] = str(f)
-        w[b[0]-1] = str(b[1]); return "-".join(w)
-    return v(b1), v(b2)
+"""v1527 — après « c'est pour quelqu'un qui a trois mains ? » : on part des formes d'origine (de vraies formes de guitariste)
+et on n'ajoute la note du mode en haut que si la main suit : au plus 3 cases d'écart et 4 doigts (un barré compte pour un doigt).
+Sinon la note du mode va à la folk (folkPlus). L'accord de passage garde la forme et ne change que la basse, sur la même corde, si la main suit."""
+OPEN = [40, 45, 50, 55, 59, 64]
+def parse(v): return [None if x == "x" else int(x) for x in v.split("-")]
+def txt(fr): return "-".join("x" if f is None else str(f) for f in fr)
+def jouable(fr):
+    f = [x for x in fr if x]                       # cases appuyées (0 = corde à vide)
+    if not f: return True
+    if max(f) - min(f) > 3: return False
+    doigts = len(f); mn = min(f); k = f.count(mn)
+    if k >= 2: doigts -= k - 1                     # barré de l'index
+    return doigts <= 4
+def avec_note_du_mode(v, mode_pc):
+    fr = parse(v); haut = max(i for i, x in enumerate(fr) if x is not None)
+    if (OPEN[haut] + fr[haut]) % 12 == mode_pc: return v, True
+    cands = []
+    if haut < 5:                                    # sur la corde suivante, au-dessus
+        for f in range(0, 15):
+            if (OPEN[haut+1] + f) % 12 == mode_pc and f > 0 and f >= min(x for x in fr if x) - 1:
+                g = fr[:]; g[haut+1] = f
+                if jouable(g): cands.append(g)
+    for f in range(1, 15):                          # ou à la place de la note du haut
+        if (OPEN[haut] + f) % 12 == mode_pc:
+            g = fr[:]; g[haut] = f
+            autres = [x for i, x in enumerate(fr) if x and i != haut]
+            if jouable(g) and f >= min(autres) and OPEN[haut] + f > max(OPEN[i] + fr[i] for i in range(haut) if fr[i] is not None): cands.append(g)   # pas de note du haut plus basse que le reste de la main
+    if cands:
+        cands.sort(key=lambda g: max(x for x in g if x) - min(x for x in g if x))
+        return txt(cands[0]), True
+    return v, False
+def passage(v, pc_basse):
+    fr = parse(v); b = min(i for i, x in enumerate(fr) if x is not None)
+    for f in range(0, 15):
+        if (OPEN[b] + f) % 12 == pc_basse:
+            g = fr[:]; g[b] = f
+            if jouable(g) and (f == 0 or True): return txt(g)
+    return None

@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1526
+# Guitar Modal Morpher : passation v1481 → v1527
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -49,6 +49,23 @@ Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
   - la guitare court en triolets et altérations, et finit sur la #11.
 - Niveaux : `phraseDb:1.5` (sax −25,4 dB), `rythmeDb:10` (−25,1 dB), basse −23,0 dB en contrebasse (v1520).
 - **v1521** (Jérémy, sur écouteurs) : `basseDb` −3 → 0, `soloDb` 5 → 2, `intro:1` (un tour de rythmique seule avant le Solo et le sax). Il écoute donc aussi parfois aux écouteurs.
+
+## Échelles Metal : doigtés refaits (v1527)
+Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour quelqu'un qui a trois mains ? » Le solveur de v1526 donnait des cordes muettes au milieu (5-x-x-5-5-6, x-8-x-7-6-6) et une basse loin du reste. Jérémy a choisi : « formes simples, note tenue si possible ».
+
+`outils/patch1527.py art1525.html art1526.html art1527.html`. `voix-tenue.py` est réécrit :
+- **on repart des formes d'origine** de la grille, de vraies formes de guitariste en drop 3, comme 5-x-5-5-5-x ;
+- **la note du mode n'est ajoutée en haut que si la main suit.** Deux façons : sur la corde suivante, ou à la place de la note du haut. Conditions :
+  - au plus 3 cases d'écart ;
+  - au plus 4 doigts, un barré à la plus petite case comptant pour un ;
+  - la note ajoutée pas plus basse que le reste de la main ;
+- **sinon `folkPlus`** (le midi de la note du mode, au-dessus de l'accord). La folk la joue aux rangs 4 de son arpège, aux temps 1,5 et 3. Moteur : `idx>=4 && gridChord.folkPlus` ;
+- **accord de passage** : même forme, seule la basse change sur la même corde, à vide si possible. Si la main ne suit pas, pas de passage, et l'accord dure 8 temps (Solo : les deux bouts de phrase mis à la suite).
+
+**Règle pour la suite : ne jamais publier un doigté sans vérifier** :
+- pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
+- au plus 3 cases ;
+- au plus 4 doigts.
 
 ## Échelles Metal (v1526)
 Choix de Jérémy :
