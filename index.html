@@ -13937,7 +13937,11 @@ const _GRID_LEAD=0.12;
 const _BASS_RENDER_SEC=2.0;
 const _bassCache=new Map();
 let _bassTimbre="upright";
-const FAMILLE_BASSE_DEFAUT={fusion:"hofner", jazz:"hofner",   // v958+ : Höfner par défaut pour ces familles (Jérémy)
+/* v1520 : la contrebasse enregistrée descend sous ce qu'un haut-parleur de téléphone rend (−38 dB en bande tél. sur Cycle par tierces).
+   Quand elle vient de la famille Jazz (pas imposée par la grille, pas choisie au menu) : harmoniques à 0 dB (la copie saturée 220-1800 Hz
+   de v1286, l'oreille reconstitue la note) et +6 dB, pour qu'elle passe devant la guitare comme Jérémy l'aime. */
+function _basseFamJazz(){ try{ return !_bassTimbreManuel && _bassTimbre==="uprightReel" && typeof _activeGrid!=="undefined" && _activeGrid && !_activeGrid.basseSon && _famReelleId(_activeGrid)==="jazz"; }catch(e){ return false; } }
+const FAMILLE_BASSE_DEFAUT={fusion:"hofner", jazz:"uprightReel",   /* v1520 : contrebasse enregistrée en Jazz (Jérémy : « on n'entend pas la basse ») ; la Höfner n'a presque pas d'aigus, le haut-parleur du téléphone ne la rend pas */   // v958+ : Höfner par défaut pour ces familles (Jérémy)
   // v1026 — chaque style a sa basse : Höfner pour les Beatles, médiator pour le rock et le prog, basse metal, doigts pour le funk
   // et le cinéma, contrebasse pour la manouche, la bossa, le rockabilly et le classique
   beatles:"hofner", rock:"pickReel", prog:"pickReel",   /* v1240 : médiator enregistré par défaut ; l'ancien reste au menu */ metal:"metal", funk:"fingerReel", cinema:"fingerReel",   /* v1253 : slap en Funk ; v1254 : retour aux doigts enregistrés (Jérémy : le slap prenait trop de place) ; Jaco garde sa Höfner */ voyage:"fingerReel",   /* v1242 : sons enregistrés par défaut ; les anciens restent au menu ; v1243 : doigts dans les Voyages (Jérémy) */   /* v1077 : fretless par défaut dans les Voyages (Jérémy) */
@@ -14388,12 +14392,12 @@ function _playBassEch(id, midi, durSec, relStart, vel){
   const ctx=audioCtx, b=st.bufs[best], t=ctx.currentTime+Math.max(0.02,relStart);
   const src=ctx.createBufferSource(); src.buffer=b; src.playbackRate.value=Math.pow(2,(midi-best)/12);
   const dispo=(b.duration-(st.debut[best]||0))/src.playbackRate.value, rel=0.09, tenue=Math.max(0.05, Math.min(durSec, dispo-rel));
-  const g=ctx.createGain(), lvl=bassVolLevel*_gainKit(id)*Math.max(0.1,vel||1)*((typeof _activeGrid!=="undefined" && _activeGrid && typeof _activeGrid.basseDb==="number") ? Math.pow(10,_activeGrid.basseDb/20) : 1);   // v1270 : basseDb par grille
+  const _bfj=_basseFamJazz(), g=ctx.createGain(), lvl=(_bfj?2:1)*bassVolLevel*_gainKit(id)*Math.max(0.1,vel||1)*((typeof _activeGrid!=="undefined" && _activeGrid && typeof _activeGrid.basseDb==="number") ? Math.pow(10,_activeGrid.basseDb/20) : 1);   /* v1520 : ×2 (+6 dB) pour la contrebasse de famille Jazz */   // v1270 : basseDb par grille
   g.gain.setValueAtTime(lvl,t); g.gain.setValueAtTime(lvl,t+tenue); g.gain.linearRampToValueAtTime(0.0001,t+tenue+rel);
   const pt=_basseTelFiltre(ctx,id); if(pt){ src.connect(pt); pt.connect(g); } else src.connect(g);
   // v1286 — HARMONIQUES (grille marquée basseHarmoniques, en dB) : une copie saturée et filtrée 220-1800 Hz, mêlée à la note.
   // Le haut-parleur d'un téléphone ne rend pas un Mi1 ; il rend ses harmoniques, et l'oreille reconstitue la note grave.
-  let hx=null; const HB=(typeof _activeGrid!=="undefined" && _activeGrid && typeof _activeGrid.basseHarmoniques==="number") ? _activeGrid.basseHarmoniques : null;
+  let hx=null; const HB=(typeof _activeGrid!=="undefined" && _activeGrid && typeof _activeGrid.basseHarmoniques==="number") ? _activeGrid.basseHarmoniques : (_bfj ? 0 : null);   // v1520 : harmoniques d'office pour la contrebasse Jazz
   if(HB!==null){ try{ const sh=ctx.createWaveShaper(); sh.curve=_courbeHarmBasse(); const hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=220; hp.Q.value=0.7;
     const lpf=ctx.createBiquadFilter(); lpf.type="lowpass"; lpf.frequency.value=1800; lpf.Q.value=0.7; const hg=ctx.createGain(); hg.gain.value=Math.pow(10,HB/20);
     src.connect(sh); sh.connect(hp); hp.connect(lpf); lpf.connect(hg); hg.connect(g); hx=[sh,hp,lpf,hg]; }catch(e){ hx=null; } }
@@ -20368,7 +20372,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
-["jz-cycle-tierces","v1519 (shuffle gardé, basse qui marche, Solo et sax réécrits)"],   // v1519
+["jz-cycle-tierces","v1520 (contrebasse qu'on entend)"],   // v1520 — basse Jazz : contrebasse enregistrée + harmoniques
 ["jz-blues-mineur-do","v1518 (shuffle gardé, guitare rythmique plus forte)"],   // v1518
 ["jz-bird-blues","v1517 (Charleston, nylon, sax plus fort)"],   // v1517 — Jazz en nylon ; v1516 — tri du shuffle : 3 premières gardées et figées, Bird blues : comping Charleston
 ["prog-echhong-ionien-5-2","v1514 (nappe et chœur ne s'effacent plus)"],   // v1514 — Échelle hongroise 2 à 5 : plus d'effacement (nappe et chœur restaient baissés 92 à 98 % du temps)
