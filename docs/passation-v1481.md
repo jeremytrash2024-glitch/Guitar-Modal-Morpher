@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1525
+# Guitar Modal Morpher : passation v1481 → v1526
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -49,6 +49,28 @@ Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
   - la guitare court en triolets et altérations, et finit sur la #11.
 - Niveaux : `phraseDb:1.5` (sax −25,4 dB), `rythmeDb:10` (−25,1 dB), basse −23,0 dB en contrebasse (v1520).
 - **v1521** (Jérémy, sur écouteurs) : `basseDb` −3 → 0, `soloDb` 5 → 2, `intro:1` (un tour de rythmique seule avant le Solo et le sax). Il écoute donc aussi parfois aux écouteurs.
+
+## Échelles Metal (v1526)
+Choix de Jérémy :
+- garder la descente commune La–Sol–Fa–Mi pour pouvoir comparer, mais l'animer ;
+- folk + saturée ;
+- la même phrase pour toutes, seul le mode change ;
+- la note du mode tenue en haut des accords.
+
+`outils/patch1526.py art1525.html art1526.html <chugGain> <rythmeDb> <soloDb>` (lancé avec `0.12 9 8.5`). Les doigtés viennent de `outils/voix-tenue.py`, qui cherche :
+- la basse sur la Mi grave ou sur la La ;
+- trois cordes aiguës, avec un écart d'au plus 3 cases entre elles et d'au plus 5 cases avec la basse ;
+- la note la plus haute = la note du mode ;
+- les autres notes prises parmi celles de l'accord ;
+- la basse suivante jouable sous les mêmes doigts.
+
+Chaque accord dure 6 temps, puis vient un accord de passage de 2 temps : la même main, avec la basse suivante en avance (« X/basse »).
+
+Le Solo (`PH`) est une même phrase écrite en degrés, réalisée dans chaque mode. Chaque bloc tient un degré différent : la 2de, la 3ce, la 5te, puis la 7e. Le tour 2 est à la tierce.
+
+Mêmes riffs que Polymétrie : folk en croches et étouffés aux temps 0, 0,75, 2 et 2,75. Mesuré : guitare −24,5, folk seule −25,3, Solo −21,4. `metal-echhong-ultraphrygien` perd son `rythmeDb:9.5` mais garde ses champs hongrois.
+
+`verif-justesse` montre des pics de basse décalés (−33 à +50 cents) sur toutes les grilles Metal, y compris Haendel que Jérémy a validée : c'est le timbre de la basse, pas une fausse note.
 
 ## Metal, questions grille par grille (v1525)
 Jérémy, après v1524 : « super travail, elles ont pris vie, je pensais à les supprimer et c'est plus le cas ». Il a demandé des questions grille par grille. Ses réponses :
@@ -168,4 +190,4 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 - Retours de Jérémy en attente :
   - le trémolo v1513 ;
   - les craquements après v1511.
-- Retour de Jérémy sur v1525 (Polymétrie folk + saturée, Phrygienne, Locrien, Grieg), puis le lot 2 : les 7 « Échelles » Metal (phrygien, locrien, dorien b2, locrien #2, phrygien dominant, phrygien b4, ultraphrygien). Poser les questions avant de coder.
+- Retour de Jérémy sur v1525 et v1526 (Échelles Metal). Poser les questions avant de coder.
