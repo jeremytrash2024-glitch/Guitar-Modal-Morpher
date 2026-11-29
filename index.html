@@ -4174,13 +4174,13 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
   g.gain.setValueAtTime(lvl,t+tenue); g.gain.linearRampToValueAtTime(0.0001,t+tenue+rel);
   if(_geste && _geste.trem && tenue>0.2){ try{
     /* v1510 : comme le Sweep, chaque coup est une vraie note, rejouée depuis le début de l'échantillon avec sa propre attaque.
-       Triples croches (8 coups par temps, ≈ 13/s à 96 BPM ; v1511, Jérémy : sextolets « pas assez rapide »). Aller plus fort, retour plus doux, un rien d'imprécision de main.
+       Triples croches (8 coups par temps, ≈ 13/s à 96 BPM ; v1511, Jérémy : sextolets « pas assez rapide »). Aller plus fort, retour plus doux. v1513 (Jérémy : « irrégulier ») : coups pile sur la grille, niveau à ±2 % seulement, le dernier coup ne déborde plus sur la note suivante.
        Chaque coup sonne 60 % de l'intervalle puis s'éteint en 14 ms : un petit blanc avant le coup suivant, le son est découpé (v1512, Jérémy : « moins découpé » en triples croches). */
     g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0,t);   // la note tenue d'origine se tait, les coups la remplacent
     const rate=src.playbackRate.value, bs=60/((typeof backingBpm==="number" && backingBpm>0)?backingBpm:96), p=bs/8, n=Math.max(1,Math.round(tenue/p)), L=lvl*1.35, entree=_guitEchEntree(id,dest);
-    for(let k=0;k<n;k++){ const aller=(k%2===0), tk=t+k*p+(k?(Math.random()-0.5)*0.008:0), v=L*(aller?1:0.7)*(0.94+Math.random()*0.12), dern=(k===n-1), fin=dern?tk+p+0.18:tk+p*0.6;
+    for(let k=0;k<n;k++){ const aller=(k%2===0), tk=t+k*p, v=L*(aller?1:0.78)*(0.98+Math.random()*0.04), dern=(k===n-1), fin=tk+p*0.6;
       const s2=audioCtx.createBufferSource(), g2=audioCtx.createGain(); s2.buffer=b; s2.playbackRate.value=rate;
-      g2.gain.setValueAtTime(0,tk); g2.gain.linearRampToValueAtTime(v,tk+0.0015); g2.gain.setValueAtTime(v,fin); g2.gain.exponentialRampToValueAtTime(0.0001,fin+(dern?0.03:0.014));
+      g2.gain.setValueAtTime(0,tk); g2.gain.linearRampToValueAtTime(v,tk+0.0015); g2.gain.setValueAtTime(v,fin); g2.gain.exponentialRampToValueAtTime(0.0001,fin+0.014);
       s2.connect(g2); g2.connect(entree); s2.start(tk,deb); s2.stop(fin+0.036); s2.onended=()=>{ try{ g2.disconnect(); s2.disconnect(); }catch(e){} }; }
   }catch(e){} }
   src.connect(g); g.connect(_guitEchEntree(id,dest)); src.start(t,deb); src.stop(t+tenue+rel+0.02);
@@ -20368,7 +20368,7 @@ return grids.length ? {label:"🎷 Passées en shuffle", nouveautes:true, id:nul
 const NOUVEAUTES=[
 ["prog-echhong-ionien-5-2","remix v1506 (basse, synthé, Solo)"],   // v1506 — Échelle hongroise 2 à 5 sur le modèle « Cinq boîtes »
 ["cla-echhong-hongrois","remix v1506 (basse, shakuhachi, Solo)"],
-["rock-echhong-double-harm","trémolo surf v1512 (aller-retour rapide et découpé)"],
+["rock-echhong-double-harm","trémolo surf v1513 (coups réguliers)"],
 ["fus-echhong-oriental","remix v1506 (basse, sax, Solo)"],
 ["cin-echhong-lydien-2-6","v1502 (nappe corrigée)"],   // v1502 — Échelle hongroise : la nappe joue les notes du doigté (nappeAccord) ; la 4/7 est revenue
 ["prog-echhong-ionien-5-2","v1502 (nappe corrigée)"],
