@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1527
+# Guitar Modal Morpher : passation v1481 → v1528
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1527** = `1795982582-121c`, SHA-256 `75bedec1…` (v1526 `1795978426-8a4c`, v1525 `1795976102-f7f0`) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1528** (voir `list_files`), v1527 `1795982582-121c` |
 | GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1527.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1528.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -66,6 +66,19 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 - pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
 - au plus 3 cases ;
 - au plus 4 doigts.
+
+**v1528** — Jérémy : « le Gm7, je peux y arriver mais avec du mal ». En cause, les formes en case 3 avec la corde de La muette sous un barré (3-x-3-3-3-x). Tous les accords de Sol des Échelles passent sur les 4 cordes aiguës, sans corde muette au milieu :
+
+| Échelle | Accord | Passage |
+|---|---|---|
+| phrygien | Gm7 x-x-5-7-6-6 (Sib en haut) | — |
+| locrien | Gm7 x-x-5-3-4-x | x-x-3-3-4-x |
+| phrygien dominant | Gm7 x-x-5-7-6-6 | x-x-3-3-3-x |
+| phrygien b4 | Gm7b5 x-x-5-6-6-6 | x-x-3-3-2-x |
+| locrien #2 | G7 x-x-5-7-6-7 (Si en haut, plus de folkPlus) | x-x-3-4-3-x |
+| dorien b2 | Gm(maj7) x-x-5-7-7-6 (Fa# dans l'accord) | x-x-4-7-7-6 |
+
+Les autres formes drop 3 (5-x-5-5-5-x…) restent tant que Jérémy ne s'en plaint pas.
 
 ## Échelles Metal (v1526)
 Choix de Jérémy :
