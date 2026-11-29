@@ -3508,7 +3508,7 @@ return masterLimiter;
 function initAudio(){
     if(!audioCtx){
         const _AC=window.AudioContext||window.webkitAudioContext;
-        try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e){ audioCtx=new _AC(); }
+        try{ audioCtx=new _AC({latencyHint:0.15}); }catch(e){ try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e2){ audioCtx=new _AC(); } }   // v1511 : réserve de son de 150 ms (Jérémy : « toutes craquent quand on navigue dans l'interface ») ; le téléphone tient pendant qu'il dessine l'écran
                 setTimeout(_audioPrechauffe, 0);
         _installerHorlogeFigeable(audioCtx);   // v857
     }
@@ -4174,10 +4174,10 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
   g.gain.setValueAtTime(lvl,t+tenue); g.gain.linearRampToValueAtTime(0.0001,t+tenue+rel);
   if(_geste && _geste.trem && tenue>0.2){ try{
     /* v1510 : comme le Sweep, chaque coup est une vraie note, rejouée depuis le début de l'échantillon avec sa propre attaque.
-       Sextolets (6 coups par temps, ≈ 10/s à 96 BPM, choix de Jérémy). Aller plus fort, retour plus doux, un rien d'imprécision de main.
+       Triples croches (8 coups par temps, ≈ 13/s à 96 BPM ; v1511, Jérémy : sextolets « pas assez rapide »). Aller plus fort, retour plus doux, un rien d'imprécision de main.
        Chaque coup sonne jusqu'au suivant, puis s'éteint en 30 ms : la corde refrappée étouffe la précédente, sans trou ni empilement. */
     g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0,t);   // la note tenue d'origine se tait, les coups la remplacent
-    const rate=src.playbackRate.value, bs=60/((typeof backingBpm==="number" && backingBpm>0)?backingBpm:96), p=bs/6, n=Math.max(1,Math.round(tenue/p)), L=lvl*1.1, entree=_guitEchEntree(id,dest);
+    const rate=src.playbackRate.value, bs=60/((typeof backingBpm==="number" && backingBpm>0)?backingBpm:96), p=bs/8, n=Math.max(1,Math.round(tenue/p)), L=lvl*1.1, entree=_guitEchEntree(id,dest);
     for(let k=0;k<n;k++){ const aller=(k%2===0), tk=t+k*p+(k?(Math.random()-0.5)*0.008:0), v=L*(aller?1:0.7)*(0.94+Math.random()*0.12), dern=(k===n-1), fin=dern?tk+p+0.18:tk+p;
       const s2=audioCtx.createBufferSource(), g2=audioCtx.createGain(); s2.buffer=b; s2.playbackRate.value=rate;
       g2.gain.setValueAtTime(0,tk); g2.gain.linearRampToValueAtTime(v,tk+0.0015); g2.gain.setValueAtTime(v,fin); g2.gain.exponentialRampToValueAtTime(0.0001,fin+0.03);
@@ -4210,7 +4210,7 @@ g.gain.linearRampToValueAtTime(0.0001,t+playSec);
 let outNode=g;
 if(drive){
 const pre=audioCtx.createGain(); pre.gain.value=_gridCrunch?3:7;        // plus de gain / grain (v910 : crunch plus léger)
-const shaper=audioCtx.createWaveShaper(); shaper.curve=_driveCurve; shaper.oversample="4x";
+const shaper=audioCtx.createWaveShaper(); shaper.curve=_driveCurve; shaper.oversample="2x";   // v1511 : 2x au lieu de 4x, moitié moins de calcul
 const post=audioCtx.createBiquadFilter(); post.type="lowpass"; post.frequency.value=3200;
 const outG=audioCtx.createGain(); outG.gain.value=_gridCrunch?0.5:0.36;   // volume final maîtrisé
 g.connect(pre); pre.connect(shaper); shaper.connect(post); post.connect(outG);
@@ -8906,7 +8906,7 @@ function _driveEntree(dest){
   let ch=m.get(cle); if(ch) return ch.entree;
   const ctx=audioCtx, entree=ctx.createGain(), hp=ctx.createBiquadFilter(), bosse=ctx.createBiquadFilter(), sh=ctx.createWaveShaper(), lp=ctx.createBiquadFilter(), post=ctx.createGain();
   hp.type="highpass"; hp.frequency.value=140; bosse.type="peaking"; bosse.frequency.value=750; bosse.Q.value=0.8; bosse.gain.value=4;
-  sh.oversample="4x"; lp.type="lowpass"; lp.frequency.value=3700;
+  sh.oversample="2x"; lp.type="lowpass"; lp.frequency.value=3700;   // v1511 : 2x (le passe-bas à 3,7 kHz derrière couvre le repliement)
   entree.gain.value=DRIVE_PRE.solo; entree.connect(hp); hp.connect(bosse); bosse.connect(sh); sh.connect(lp); lp.connect(post); post.connect(dest);
   ch={entree, sh, lp, post, cle}; m.set(cle, ch); _driveRegler(ch); return entree;
 }
@@ -8969,7 +8969,7 @@ function _plancheRegler(P, net){
   const w=WAH_NIV[_wahNiv]||WAH_NIV[2]; P.wf.Q.value=w.q; P.wf.gain.value=w.g; P.wPost.gain.value=Math.pow(10,w.post/20);
   mettre(P.wBy.gain, A.wah?0:1); mettre(P.wWet.gain, A.wah?1:0);
   const niv=(_driveNiv>=1 && _driveNiv<=4) ? _driveNiv : 2, d=DRIVE_AMP[P.src][niv], post=(P.src==="rythme" ? DRIVE_POST.rythme : (P.ton==="A" ? DRIVE_POST.soloA : DRIVE_POST.soloE))[niv];
-  if(A.drive){ const k=d.k1+"/"+d.k2; if(P.kCourbe!==k){ P.sh.curve=_driveCourbe(d.k1); P.sh2.curve=_driveCourbe(d.k2); P.kCourbe=k; } P.sh.oversample="4x"; P.sh2.oversample="2x"; }
+  if(A.drive){ const k=d.k1+"/"+d.k2; if(P.kCourbe!==k){ P.sh.curve=_driveCourbe(d.k1); P.sh2.curve=_driveCourbe(d.k2); P.kCourbe=k; } P.sh.oversample="2x"; P.sh2.oversample="2x"; }   /* v1511 : 2x, le téléphone respire */
   else { P.sh.oversample="none"; P.sh2.oversample="none"; }   /* coupé : pas de suréchantillonnage, le téléphone respire */
   P.dPre.gain.value=d.pre; P.dPost.gain.value=Math.pow(10,post/20);
   mettre(P.dBy.gain, A.drive?0:1); mettre(P.dWet.gain, A.drive?1:0);
@@ -14039,7 +14039,7 @@ c[i]= a<=k ? x : s*(k+(1-k)*Math.tanh((a-k)/(1-k)));
 window._bassLimiterCurve2=c;
 }
 const _limIn=ctx.createGain(); _limIn.gain.value=1/_BASS_LIM_PLAGE;
-_lim.curve=window._bassLimiterCurve2; _lim.oversample='4x';
+_lim.curve=window._bassLimiterCurve2; _lim.oversample='2x';   // v1511 : 2x, il tourne en permanence
 mk.connect(_limIn); _limIn.connect(_lim);
 _lim.connect(_amBus().bass);
 }
@@ -20368,7 +20368,7 @@ return grids.length ? {label:"🎷 Passées en shuffle", nouveautes:true, id:nul
 const NOUVEAUTES=[
 ["prog-echhong-ionien-5-2","remix v1506 (basse, synthé, Solo)"],   // v1506 — Échelle hongroise 2 à 5 sur le modèle « Cinq boîtes »
 ["cla-echhong-hongrois","remix v1506 (basse, shakuhachi, Solo)"],
-["rock-echhong-double-harm","trémolo surf v1510 (aller-retour comme le Sweep)"],
+["rock-echhong-double-harm","trémolo surf v1511 (aller-retour plus rapide)"],
 ["fus-echhong-oriental","remix v1506 (basse, sax, Solo)"],
 ["cin-echhong-lydien-2-6","v1502 (nappe corrigée)"],   // v1502 — Échelle hongroise : la nappe joue les notes du doigté (nappeAccord) ; la 4/7 est revenue
 ["prog-echhong-ionien-5-2","v1502 (nappe corrigée)"],
