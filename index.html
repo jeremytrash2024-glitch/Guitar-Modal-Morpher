@@ -20363,7 +20363,7 @@ function _groupeShuffle(){
 const famDe={}, versions={}, grids=[];
 SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||versions[id]) return;
   grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=({"jz-tritone-chain":"remix v1419 (sax écrit)","jz-ii-v-altere":"remix v1415 (sax écrit)","jz-wes-solmineur":"remix v1412 (sax écrit)","jz-bird-blues":"remix v1412 (sax écrit)","jz-blues-mineur-do":"remix v1411 (sax écrit)","jz-cycle-tierces":"remix v1410 (motif transposé)","jz-m7b5-tiroirs-la":"remix v1408 (sax écrit)","jz-pivot-do-sol":"remix v1407 (sax écrit)","jz-basse-descend":"remix v1404 (sax écrit)","jz-deux-noms-un-accord":"remix v1404 (sax écrit)","jz-harris-sixte-min":"remix v1403 (sax écrit)","jz-harris-sixte-dim":"remix v1403 (sax écrit)","jz-so-what-deplace":"remix v1402 (sax écrit)","jz-ballade-double-time":"remix v1401 (sax écrit)","jz-notes-qui-frottent":"remix v1400 (sax écrit)","jz-blues-gamme-mineure":"remix v1398 (sax écrit)","jz-ballade-mib":"remix v1397 (sax écrit)","jz-autumn":"remix v1396 (sax écrit)","jz-bobby-timmons-soul-fam":"remix v1391 (sax écrit)","jz-blues-fa":"remix v1389 (sax écrit)","rock-tierce-hesite-la":"remix v1386 (shuffle)"})[id]||"remix v1388 (shuffle)"; });
-return grids.length ? {label:"🎷 Passées en shuffle", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
+return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
 ["prog-echhong-ionien-5-2","v1514 (nappe et chœur ne s'effacent plus)"],   // v1514 — Échelle hongroise 2 à 5 : plus d'effacement (nappe et chœur restaient baissés 92 à 98 % du temps)
@@ -20704,8 +20704,8 @@ grids:toutes.filter(g=>g.lecons && g.lecons[l.id])
 .sort((a,b)=>(a.lecons[l.id]-b.lecons[l.id]))
 })).filter(g=>g.grids.length>0);
 }
-const nv=_groupeNouveautes(), sh=_groupeShuffle();   // v1388 : la liste éphémère juste après les Nouveautés
-return [nv, sh].filter(Boolean).concat(base);
+const nv=_groupeNouveautes(), sh=_groupeShuffle();   // v1388 : la liste éphémère ; v1515 : AVANT les Nouveautés, le temps que Jérémy trie (garder / remettre droit)
+return [sh, nv].filter(Boolean).concat(base);
 }
 function _nonClassees(){
 const toutes=STYLE_FAMILIES.flatMap(f=>f.grids);
