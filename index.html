@@ -13185,7 +13185,7 @@ if(id==="sho"){
 const voice=voiceFn(id);
 const kv=(gr && gr.nappeAccord) ? null : ((typeof _keysVoicingForChord==="function") ? _keysVoicingForChord(gridChord, true) : null);   // v1501 : nappeAccord:true = la nappe joue les notes du doigté, sans tensions ajoutées (Jérémy : les grilles hongroises « sonnent faux »)
 const notes=(kv ? kv.gauche.concat(kv.droite) : [...voicingMidi].sort((a,b)=>a-b)).slice(0,4);
-const t=barStart, dur=barBeats*beatSec*1.1;
+const t=barStart, dur=barBeats*beatSec*((gr && gr.nappeAccord)?0.97:1.1);   // v1503 : grilles à accords qui glissent par demi-tons : la nappe ne déborde plus sur l'accord suivant
 _routeNappe=true;
 try{ notes.forEach((m,i)=>voice(m, t+i*0.02, dur));
   _routeNappeVoile=true; notes.slice(-2).forEach((m,i)=>voice(m+12, t+0.03+i*0.02, dur)); }   // v1153 : le voile — les deux notes du haut, à l'octave
@@ -13260,7 +13260,7 @@ function _scheduleChoeurBar(barStart, gridChord, voicingMidi, barBeats, beatSec,
     if(!suite){ if(v && !v.mort) _choeurArret(v, Math.max(t, v.fin)+1.2);
       v=_choeurVoix(m, t, y, fondu?11:5, dest); v.mode=_choeurMode; v.accent=false; v.env.gain.setTargetAtTime(pk, t, atk/3); _choeurEtat.voix[i]=v; }
     else { v.accent=false; v.env.gain.cancelScheduledValues(t-0.09); v.env.gain.setTargetAtTime(pk, t-0.09, 0.05);
-      if(m!==v.midi){ v.oscs.forEach(o=>o.frequency.setTargetAtTime(midiToFreq(m), t, glide));
+      if(m!==v.midi){ v.oscs.forEach(o=>{ if(gr && gr.nappeAccord){ o.frequency.cancelScheduledValues(t); o.frequency.setValueAtTime(midiToFreq(m), t); } else o.frequency.setTargetAtTime(midiToFreq(m), t, glide); });   /* v1503 : sur les grilles hongroises (nappeAccord), le chœur change de note sans glisser : quatre voix qui glissent ensemble d'un demi-ton sonnaient faux (Jérémy) */
         if(!fondu && i>0 && Math.abs(m-v.midi)<=2 && _choeurEtat.prevPcs && !_choeurEtat.prevPcs.includes(m%12)){ v.accent=true; v.env.gain.setTargetAtTime(pk*1.7, t, 0.04); v.env.gain.setTargetAtTime(pk, t+Math.min(0.8,dur*0.5), 0.3); } } }
     v.midi=m; v.fin=t+dur; v.env.gain.setTargetAtTime(0, v.fin, 0.25); });
   _choeurEtat.prev=V; _choeurEtat.prevPcs=A.pcs; _choeurMenageLancer(); }
