@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1522
+# Guitar Modal Morpher : passation v1481 → v1523
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1522** = `1795963645-46cb`, SHA-256 `17a5949e…` (v1521 `1795961680-569a`, v1520 `1795961137-020f`, v1519 `1795960315-a367`) |
-| GitHub | branche `Guitar`, **à jour en v1522** (commit `41feb31`). v1521 = `e649dd7`, v1520 = `5c21315`, v1519 = `3bee7f5` |
-| Copie locale | `/home/claude/w/art1522.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1523** = `1795967335-365a`, SHA-256 `9d693020…` (v1522 `1795963645-46cb`, v1521 `1795961680-569a`) |
+| GitHub | branche `Guitar`, **à jour en v1523** (commit `83d8e1e`). v1522 = `41feb31` |
+| Copie locale | `/home/claude/w/art1523.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -49,6 +49,34 @@ Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
   - la guitare court en triolets et altérations, et finit sur la #11.
 - Niveaux : `phraseDb:1.5` (sax −25,4 dB), `rythmeDb:10` (−25,1 dB), basse −23,0 dB en contrebasse (v1520).
 - **v1521** (Jérémy, sur écouteurs) : `basseDb` −3 → 0, `soloDb` 5 → 2, `intro:1` (un tour de rythmique seule avant le Solo et le sax). Il écoute donc aussi parfois aux écouteurs.
+
+## Solos Metal, lot 1 (v1523)
+Choix de Jérémy :
+- les 8 grilles de style d'abord, puis les 7 « Échelles » ;
+- quatre caractères : néoclassique, bends et vibrato lents, legato/tapping, trémolo picking ;
+- harmonie à deux guitares ;
+- un tour d'intro.
+
+Généré par `outils/patch1523.py` (à relancer sur art1522 pour reconstruire). Dans toutes ces grilles :
+- `soloAuto:true, intro:1, soloSon:"saturee"` ;
+- le tour 1 (`soloEcrit`) est à une guitare, le tour 2 (`soloEcrit2`) à deux guitares. La deuxième guitare joue une tierce diatonique au-dessus, calculée par `harmonise()`. Si elle passerait au-delà de Mi6 (midi 88, case 24), elle joue la tierce en dessous.
+
+| Grille | Caractère |
+|---|---|
+| Descente phrygienne | jumelles façon Maiden au galop |
+| Doom | bends lents ; au tour 2, les deux guitares tirent ensemble, Sol# sensible à la fin |
+| Djent poly | legato en groupes de 3 (3 contre 4) ; tour 2 en tapping (sextolets), atterrissages à deux voix |
+| Djent locrien | legato autour du triton Mi–Sib |
+| Blast | trémolo sur mélodie lente, deuxième guitare une tierce dessous |
+| Croche volée | lead au galop, 7/8 compris |
+| Haendel | 1re moitié chantée avec bends, 2e moitié en arpèges sextolets et mineur harmonique sur Mi |
+| Grieg | mineur harmonique (La#), la reprise accélérée à deux guitares |
+
+**Niveaux** (bande tél.) : rythmique ≈ −25, Solo ≈ −23 (`rythmeDb`/`soloDb` par grille). **Piège** : sur les grilles `chug`, `rythmeDb` ne touchait pas le chug. Désormais `playChug` applique `rythmeDb` si la grille porte **`rythmeChug:true`** (les 8 seulement). Le drapeau est explicite pour ne pas changer `metal-echhong-ultraphrygien`, qui a `rythmeDb:9.5` réglé pour la guitare (vérifié : −25,3 avant, −25,1 après).
+
+**Trémolo** : `p=Math.max(bs/8,0.075)`, soit au plus ≈ 13 coups/s ; à 172 BPM, 8 coups par temps faisaient 23/s.
+
+**Remarque à faire à Jérémy un jour** : Blast utilise Em/C/Am avec les trois cordes aiguës à vide sous chaque accord, ce qui va contre sa règle « pas de cordes à vide partagées ».
 
 ## Moteur (v1481 → v1520)
 Geste « glissé » (`glissé`, `glissé½`, `glissé↓`), Phrase avec geste, `phraseSon:"rudess"|"sax"|"shakuhachi"`, `echo:true`, `intro:N`, `soloSon:"saturee"|"claire"|"legere"`, `effacer:true`, `nappeAccord:true` (7 hongroises), `accordsSecs:true` (6 hongroises, pas la 1/7), `basseLigne` (rel = demi-tons au-dessus de la basse grave, 12 = fondamentale). `rythmeDb`/`basseDb` d'une grille remplacent la valeur de la famille. Pas de `nappeDb` par grille.
@@ -96,4 +124,4 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 - Retours de Jérémy en attente :
   - le trémolo v1513 ;
   - les craquements après v1511.
-- Ensuite : Solos pour les grilles Metal. Poser les questions avant de coder.
+- Retour de Jérémy sur les Solos Metal lot 1, puis le lot 2 : les 7 « Échelles » Metal (phrygien, locrien, dorien b2, locrien #2, phrygien dominant, phrygien b4, ultraphrygien). Poser les questions avant de coder.
