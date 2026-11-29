@@ -2,7 +2,7 @@ import asyncio,json,sys,base64,numpy as np
 from playwright.async_api import async_playwright
 JS=r'''async ([id,sec])=>{
  let gr=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id===id){gr=x; _currentFamily=f;} }));
- _nappeLock=true; _gridNappeOn=true; _gridChoeurOn=true; gr.intro=0;
+ _nappeLock=true; _gridNappeOn=(window.__N!==0); _gridChoeurOn=(window.__C!==0); gr.intro=0;
  _loadGridOntoBoard(gr); initAudio(); const B=_amBus(); const ctx=audioCtx;
  const bufs={}; const taps={guitar:B.guitar, piano:B.piano, bass:B.bass, master:B.master};
  const sp={};

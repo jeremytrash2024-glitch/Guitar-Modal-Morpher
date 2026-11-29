@@ -4176,15 +4176,17 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
   src.onended=()=>{ try{ g.disconnect(); src.disconnect(); }catch(e){} };
   return true;
 }
+/* v1505 : sur les grilles accordsSecs (accords qui glissent par demi-tons), la note de guitare s'arrête avec sa durée au lieu de sonner 1,8 fois plus longtemps : elle ne déborde plus sur l'accord suivant */
+function _tenueGuitare(){ return (typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.accordsSecs) ? 1.0 : 1.8; }
 function playGuitarMidi(midi,duration,startTime,vel){
   initAudio();
   if(_horsFenetre(startTime)) return;   // v862
 const t=audioCtx.currentTime+Math.max(0.08,startTime||0);
 const elec=(_gridGuitarTone==="electric");
-if(_guitareEnregistree){ try{ if(!elec && _driveOn && _driveCible==='rythme' && _pedSource==='rythme' && _guitEchJouer('claire', midi, t, Math.min((duration||0.4)*1.8,_KS_RENDER_SEC), (vel||1)*Math.pow(10,DRIVE_RYTHME_CLAIRE_DB/20), _pedChaine(_amBus().guitar, t, vel))) return;   /* v1313 : drive sur une rythmique folk = la guitare claire branchée dans l'ampli */
-  if(_guitEchJouer(_guitEchPour(elec), midi, t, Math.min((duration||0.4)*1.8,_KS_RENDER_SEC), vel, _pedChaine((elec && !_gridCrunch && !_gridSansEcho)?_slapbackIn():_amBus().guitar, t, vel))) return; }catch(e){} }   // v1244
+if(_guitareEnregistree){ try{ if(!elec && _driveOn && _driveCible==='rythme' && _pedSource==='rythme' && _guitEchJouer('claire', midi, t, Math.min((duration||0.4)*_tenueGuitare(),_KS_RENDER_SEC), (vel||1)*Math.pow(10,DRIVE_RYTHME_CLAIRE_DB/20), _pedChaine(_amBus().guitar, t, vel))) return;   /* v1313 : drive sur une rythmique folk = la guitare claire branchée dans l'ampli */
+  if(_guitEchJouer(_guitEchPour(elec), midi, t, Math.min((duration||0.4)*_tenueGuitare(),_KS_RENDER_SEC), vel, _pedChaine((elec && !_gridCrunch && !_gridSansEcho)?_slapbackIn():_amBus().guitar, t, vel))) return; }catch(e){} }   // v1244
 const audioBuf=_ksRender(Math.round(midi), _gridGuitarTone);
-const playSec=Math.min((duration||0.4)*1.8,_KS_RENDER_SEC);
+const playSec=Math.min((duration||0.4)*_tenueGuitare(),_KS_RENDER_SEC);
 const src=audioCtx.createBufferSource();src.buffer=audioBuf;
 const g=audioCtx.createGain();
 const drive=(elec && _gridDrive);
@@ -5216,7 +5218,7 @@ chords:[{name:"F",beats:4,voicing:"1-3-3-2-1-1",scale:"D#:melodicMinor:2"},
                 {name:"A7/G",beats:8,voicing:"3-x-2-2-2-x",scale:"A:hungarianMinor:5"},
                 {name:"Eaug",beats:8,voicing:"x-7-10-9-9-x",scale:"A:hungarianMinor:5"}]},
       // v1033 — Échelle hongroise 7/7 : La locrien bb3 bb7. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"cin-echhong-locrien-bb3-bb7", nappeAccord:true, rythmeDb:11.5, basseDb:-10,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:3", voix:"guitar",
+      {id:"cin-echhong-locrien-bb3-bb7", nappeAccord:true, accordsSecs:true, rythmeDb:11.5, basseDb:-10,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:3", voix:"guitar",
         name:"Échelle hongroise 7/7 · La locrien bb3 bb7 — Si, la tierce diminuée, qui sonne comme une seconde", tempo:60, groove:"atmos",
         desc:"Échelle hongroise 7/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le locrien bb7 (Échelle majeure harmonique 7/7), dont la tierce Do descend à Si. Basse La, Solb, Fa, Mib. L'Adim7 devient B7/A (corde de Sol, case 5 → 4) ; le Gbmaj7#5 et l'Ebm(maj7) ne bougent pas ; le F7 devient F7b5 (corde de Si, case 1 → 0, la corde de Si à vide). À écouter : le mode le plus sombre de toutes les Échelles, il n'a même plus de tierce, l'accord de La n'est qu'un Si majeur posé sur un La. Rien ne se pose, c'est le son de l'inquiétude. Pour improviser : La, Sib, Si, trois demi-tons serrés au-dessus de la basse.",
         chords:[{name:"B7/A",beats:8,voicing:"5-x-4-4-4-x",scale:"A:hungarianMinor:3"},
@@ -5861,7 +5863,7 @@ chords:[{name:"D",beats:4,basseLigne:[[0,12,2],[2,12,1],[3,11,1]],voicing:"x-5-7
                 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMajor:4"},
                 {name:"Em7b5",beats:8,voicing:"x-7-8-7-8-x",scale:"A:harmonicMajor:4"}]},
       // v1033 — Échelle hongroise 4/7 : La double harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"rock-echhong-double-harm", nappeAccord:true, rythmeDb:12.5, basseDb:-13,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:4", voix:"guitar",
+      {id:"rock-echhong-double-harm", nappeAccord:true, accordsSecs:true, rythmeDb:12.5, basseDb:-13,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:4", voix:"guitar",
         name:"Échelle hongroise 4/7 · La double harmonique — Sib, la seconde mineure avec la septième majeure", tempo:96, groove:"rock",
         desc:"Échelle hongroise 4/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le majeur harmonique (Échelle majeure harmonique 3/7), dont la seconde Si descend à Sib. Basse La, Sol#, Fa, Mi. L'Amaj7 et le Fmaj7#5 ne bougent pas ; le G#dim7 devient Bb7/G# (corde de Sol, case 4 → 3) ; le E7 devient E7b5 (corde de Ré, case 9 → 8). À écouter : la gamme « arabe » du surf rock et des musiques du Moyen-Orient : deux tons et demi symétriques (Sib–Do# et Fa–Sol#) autour de la quinte. Pour improviser : Sib → La puis Sol# → La, le mode s'enroule autour de la fondamentale.",
         chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:hungarianMinor:4"},
@@ -6019,7 +6021,7 @@ chords:[{name:"Bm",beats:12,voicing:"x-2-4-4-3-2",scale:"B:5",basseLigne:[[0,0],
                 {name:"Fmaj7",beats:8,voicing:"1-x-2-2-1-x",scale:"A:harmonicMajor:2"},
                 {name:"Edim7",beats:8,voicing:"x-7-8-6-8-x",scale:"A:harmonicMajor:2"}]},
       // v1033 — Échelle hongroise 6/7 : La ultraphrygien. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"metal-echhong-ultraphrygien", nappeAccord:true, rythmeDb:9.5, basseDb:-14,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:6", voix:"guitar",
+      {id:"metal-echhong-ultraphrygien", nappeAccord:true, accordsSecs:true, rythmeDb:9.5, basseDb:-14,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:6", voix:"guitar",
         name:"Échelle hongroise 6/7 · La ultraphrygien — Solb, la sixte majeure sur un mode phrygien", tempo:72, groove:"ballad",
         desc:"Échelle hongroise 6/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le phrygien b4 (Échelle majeure harmonique 6/7), dont la septième Sol descend à Solb. Basse La, Solb, Fa, Mi. L'Am7 devient Am6 (corde de Ré, case 5 → 4) ; le Gm7b5 devient Gbmaj7 en ne bougeant QUE la basse (case 3 → 2) ; le Fmaj7 ne bouge pas ; l'Edim7 devient F#7/E (corde de Si, case 8 → 7). À écouter : la basse descend par demi-tons La, Solb, Fa, Mi, la cadence phrygienne étirée. Le Fa# au-dessus de l'accord de La éclaire le sombre. Pour improviser : Fa → Fa# sur l'Am6, la sixte mineure puis la sixte majeure.",
         chords:[{name:"Am6",beats:8,voicing:"5-x-4-5-5-x",scale:"A:hungarianMinor:6"},
@@ -6484,7 +6486,7 @@ chords:[{name:"Bm7(b9)",beats:8,nuance:"p",basseLigne:[[0,0,3],[3,7,1],[4,12,2],
                 {name:"F7",beats:8,voicing:"1-x-1-2-1-x",scale:"A:harmonicMajor:6"},
                 {name:"Ebm(maj7)",beats:8,voicing:"x-6-8-7-7-x",scale:"A:harmonicMajor:6"}]},
       // v1033 — Échelle hongroise 2/7 : La ionien #5 #2. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"prog-echhong-ionien-5-2", nappeAccord:true, rythmeDb:12.5, basseDb:-12.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:2", voix:"guitar",
+      {id:"prog-echhong-ionien-5-2", nappeAccord:true, accordsSecs:true, rythmeDb:12.5, basseDb:-12.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:2", voix:"guitar",
         name:"Échelle hongroise 2/7 · La ionien #5 #2 — Do, la seconde augmentée sur un accord augmenté", tempo:92, groove:"rock",
         desc:"Échelle hongroise 2/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : l'ionien #5 (Échelle harmonique 2/7), dont la seconde Si monte à Si#, qu'on joue comme un Do. Basse La, Sol#, Fa#, Fa. L'Amaj7#5 et le F#m(maj7) ne bougent pas ; le G#m7b5 devient G#7b5 (corde de Sol, case 4 → 5) ; et le dernier accord devient Fm6 (1-x-0-1-1-x), la corde de Ré à vide sonne sous la main. À écouter : la basse descend toute la grille sur la corde de Mi grave (cases 5, 4, 2, 1). Le Do qui remplace le Si donne au majeur augmenté un coin d'ombre. Pour improviser : Do → Do# sur l'Amaj7#5, les deux tierces collées.",
         chords:[{name:"Amaj7#5",beats:8,voicing:"5-x-6-6-6-x",scale:"A:hungarianMinor:2"},
@@ -8184,7 +8186,7 @@ chords:[{name:"Amaj7",beats:4,voicing:"5-x-6-6-5-x",scale:"A:0",basseLigne:[[0,0
                 {name:"F#m7b5",beats:8,voicing:"2-x-2-2-1-x",scale:"A:harmonicMajor:3"},
                 {name:"Emaj7",beats:8,voicing:"x-7-9-8-9-x",scale:"A:harmonicMajor:3"}]},
       // v1033 — Échelle hongroise 5/7 : La oriental. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"fus-echhong-oriental", nappeAccord:true, rythmeDb:11.5, basseDb:-11.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:1", voix:"guitar",
+      {id:"fus-echhong-oriental", nappeAccord:true, accordsSecs:true, rythmeDb:11.5, basseDb:-11.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:1", voix:"guitar",
         name:"Échelle hongroise 5/7 · La oriental — Mib, la quinte diminuée sur un accord de septième", tempo:92, groove:"fusionDroit",
         desc:"Échelle hongroise 5/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le mixolydien b2 (Échelle majeure harmonique 4/7), dont la quinte Mi descend à Mib. Basse La, Sol, Fa#, Mib. Le A7 devient A7b5 (corde de Si, case 5 → 4) ; le Gm(maj7) ne bouge pas ; le F#m7 devient F#m6 (corde de Ré, case 2 → 1) ; et l'Em7b5 devient Ebmaj7 en ne bougeant QUE la basse (corde de La, case 7 → 6). À écouter : l'accord de La et l'accord de Mib sont à un triton, et partagent leur triton (Sol et Do#) : le passage de l'un à l'autre est presque immobile. Pour improviser : Sib, Do#, Mib sur l'A7b5, puis laisse tomber sur Ré.",
         chords:[{name:"A7b5",beats:8,voicing:"5-x-5-6-4-x",scale:"A:hungarianMinor:1"},
@@ -8585,7 +8587,7 @@ chords:[{name:"Eaug",beats:2,voicing:"x-7-6-5-5-x",scale:"C:symmetric:2",basseLi
                 {name:"Fmaj7",beats:8,voicing:"1-x-2-2-1-x",scale:"A:harmonicMinor:0"},
                 {name:"E7",beats:8,voicing:"x-7-9-7-9-0",scale:"A:harmonicMinor:0"}]},
       // v1033 — Échelle hongroise 3/7 : La mineur hongrois. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"cla-echhong-hongrois", nappeAccord:true, rythmeDb:14, basseDb:-6,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:0", voix:"guitar",
+      {id:"cla-echhong-hongrois", nappeAccord:true, accordsSecs:true, rythmeDb:14, basseDb:-6,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:0", voix:"guitar",
         name:"Échelle hongroise 3/7 · La mineur hongrois — Ré#, la quarte augmentée dans le mineur harmonique", tempo:64, groove:"classique",
         desc:"Échelle hongroise 3/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le mineur harmonique (Échelle harmonique 4/7), dont la quarte Ré monte à Ré#. Basse La, Sol#, Fa, Mi. L'Am(maj7) ne bouge pas ; le G#dim7 devient G#m6 (corde de Si, case 3 → 4) ; le Fmaj7 devient Fm(maj7) (corde de Sol, case 2 → 1) ; le E7 devient Emaj7 (corde de Sol, case 7 → 8), la chanterelle à vide sonne toujours. À écouter : deux tons et demi dans la même gamme (Do–Ré# et Fa–Sol#), le mineur de Liszt et des tziganes. Le Ré# tire vers le Mi comme une deuxième sensible. Pour improviser : Do → Ré# → Mi sur l'Am(maj7).",
         chords:[{name:"Am(maj7)",beats:8,voicing:"5-x-6-5-5-x",scale:"A:hungarianMinor:0"},
@@ -13193,7 +13195,9 @@ finally{ _routeNappe=false; _routeNappeVoile=false; }   // finally : une voix qu
 }
 // ═══ v988 — 🎤 Chœur : voix synthétisées (formants « aah » / « ooh »), 4 voix qui avancent au plus court ou nappe fondue ═══
 const CHOEUR_FORMANTS={aah:[[800,80,1.0],[1150,90,0.5],[2900,120,0.25]], ooh:[[350,40,1.0],[600,60,0.3],[2400,100,0.1]]};
-const CHOEUR_GAIN={aah:1.3, ooh:2.1};   // mesuré : à niveau égal, « ooh » sort ~1,7× moins fort que « aah » ; calé sur le Pad synth
+const CHOEUR_GAIN={aah:1.3, ooh:2.1};
+// v1505 : voyelles « larges » pour les grilles accordsSecs : formants trois fois plus larges ; avec les formants étroits, une seule harmonique ressortait (ex. le Sol, 3e harmonique du Do, contre le Sol# de La m(maj7)) et le chœur sonnait faux ; ces grilles chantent sur « ooh », dont le formant tombe sur les notes chantées et non sur leurs harmoniques
+CHOEUR_FORMANTS.aahLarge=CHOEUR_FORMANTS.aah.map(([f,b,g])=>[f,b*3,g]); CHOEUR_FORMANTS.oohLarge=CHOEUR_FORMANTS.ooh.map(([f,b,g])=>[f,b*3,g]); CHOEUR_GAIN.aahLarge=CHOEUR_GAIN.aah*0.6; CHOEUR_GAIN.oohLarge=CHOEUR_GAIN.ooh*0.24;   // mesuré : à niveau égal, « ooh » sort ~1,7× moins fort que « aah » ; calé sur le Pad synth
 const CHOEUR_NIVEAUX=[["discrete",0.32,"Discret"],["douce",0.50,"Doux"],["moyenne",0.70,"Moyen"],["forte",0.95,"Fort"]];   // v989 : +10 dB (trop faible en v988)
 const CHOEUR_NAPPE_GAIN=1.7;   // v989 : relevés d'autant ; v995 : −3 dB (le diagnostic montrait +0,3 dB de crête avec « Chœur ooh » + drone)
 const CHOEUR_TESSITURES=[[40,57],[48,67],[55,72],[60,79]];   // basse, ténor, alto, soprano
@@ -13252,7 +13256,7 @@ function _choeurCouper(){ const now=(typeof audioCtx!=="undefined"&&audioCtx)?au
   _choeurEtat={voix:[], prev:null, prevPcs:null}; }
 function _scheduleChoeurBar(barStart, gridChord, voicingMidi, barBeats, beatSec, gr){
   if(!_gridChoeurOn) return; const A=_choeurAccord(gridChord); if(!A) return;
-  const V=_choeurConduite(A, _choeurEtat.prev, _choeurEtat.prevPcs), dur=barBeats*beatSec, t=barStart, fondu=_choeurMode==="fondu", y=_choeurVoyelle;
+  const V=_choeurConduite(A, _choeurEtat.prev, _choeurEtat.prevPcs), dur=barBeats*beatSec, t=barStart, fondu=_choeurMode==="fondu", y=(gr && gr.accordsSecs) ? "oohLarge" : _choeurVoyelle;
   const glide=fondu?0.16:0.05, atk=fondu?0.45:0.18, dest=_choeurBus();
   V.forEach((m,i)=>{ if(!Number.isFinite(m)) return;   // v1116 : filet — une voix sans note se tait, elle ne casse pas la lecture
     let v=_choeurEtat.voix[i]; const pk=CHOEUR_GAIN[y]*0.3*(i===0?0.8:1);
