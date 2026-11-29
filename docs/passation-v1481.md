@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1520
+# Guitar Modal Morpher : passation v1481 → v1521
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -58,6 +58,7 @@ Copie de cette passation dans le dépôt : `docs/passation-v1481.md`.
   - le sax tient les notes-guides (7e → 3ce) ;
   - la guitare court en triolets et altérations, et finit sur la #11.
 - Niveaux : `phraseDb:1.5` (sax −25,4 dB), `rythmeDb:10` (−25,1 dB), basse −23,0 dB en contrebasse (v1520).
+- **v1521** (Jérémy, sur écouteurs) : `basseDb` −3 → 0, `soloDb` 5 → 2, `intro:1` (un tour de rythmique seule avant le Solo et le sax). Il écoute donc aussi parfois aux écouteurs.
 
 ## Moteur (v1481 → v1520)
 Geste « glissé » (`glissé`, `glissé½`, `glissé↓`), Phrase avec geste, `phraseSon:"rudess"|"sax"|"shakuhachi"`, `echo:true`, `intro:N`, `soloSon:"saturee"|"claire"|"legere"`, `effacer:true`, `nappeAccord:true` (7 hongroises), `accordsSecs:true` (6 hongroises, pas la 1/7), `basseLigne` (rel = demi-tons au-dessus de la basse grave, 12 = fondamentale). `rythmeDb`/`basseDb` d'une grille remplacent la valeur de la famille. Pas de `nappeDb` par grille.
