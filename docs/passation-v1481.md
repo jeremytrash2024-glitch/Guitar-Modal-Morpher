@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1525** = `1795976102-f7f0`, SHA-256 `e333653d…` (v1524 `1795970376-e0f4`, v1523 `1795967335-365a`) |
-| GitHub | branche `Guitar`, **à jour en v1525** (commit `4429db2`). v1524 = `7994c82` |
-| Copie locale | `/home/claude/w/art1525.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1526** = `1795978426-8a4c`, SHA-256 `c21b6e83…` (v1525 `1795976102-f7f0`, v1524 `1795970376-e0f4`) |
+| GitHub | branche `Guitar`, **à jour en v1526** (commit `057ca97`). v1525 = `4429db2` |
+| Copie locale | `/home/claude/w/art1526.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
