@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1529
+# Guitar Modal Morpher : passation v1481 → v1530
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1529** (voir `list_files`), v1528 `1795982884-580f` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1530** (voir `list_files`), v1529 `1795983389-b304` |
 | GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1529.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1530.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -66,6 +66,8 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 - pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
 - au plus 3 cases ;
 - au plus 4 doigts.
+
+**v1530** — « Ebaug ça va pas non plus » : x-6-9-8-8-x → **x-6-5-4-4-x** (son choix, parmi trois), dans le locrien #2 (passage x-0-5-4-4-x) et dans `jz-echhmaj-dorien-b5`.
 
 **v1529** — Jérémy : « le F7 aussi il faut le changer ». Il a refusé x-x-1-2-1-1, puis choisi **x-x-3-5-4-5** (Fa, Do, Mib, La, sans barré) parmi quatre propositions, et voulu le changement **partout**. Les 17 F7 en 1-x-1-2-1-x de l'appli, plus le F7 1-x-1-2-4-x du locrien, sont passés en x-x-3-5-4-5. F7sus4 (1-x-1-3-1-x) et F7b5 n'ont pas été touchés.
 
