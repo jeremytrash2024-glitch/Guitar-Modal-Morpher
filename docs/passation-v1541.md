@@ -64,3 +64,7 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - `jz-une-position` (v1551) : le Solo joue l'arpège de chaque accord dans la position (Am7 en montée sur deux octaves, Dm7 descente-montée, Sol 7 et Do maj7 montée-descente).
 - `jz-arpege-tierce` (v1552, demande de Jérémy : « une leçon qui me fait utiliser 3, 5, 7 et 9 ») : le Solo joue l'arpège qui part de la tierce (Do maj7 sur La m7, Fa maj7 sur Ré m7, Si m7b5 sur Sol 7, Mi m7 sur Do maj7) ; finit sur la 9 de Do maj7 (Ré) tenue.
 - Toutes les notes vérifiées : dans la position cases 4 à 8, dans l'arpège voulu. Niveaux : rythmique −23,8/−23,5, Solo −22,3, basse −21,8. Artifact `1796050071-00c4`.
+
+## v1553 (30/11) — « l'arpège ne joue pas toujours comme c'est affiché »
+- Cause 1 : leçon 3, le Solo joue Fa maj7 sur Ré m7 mais le manche montrait Ré m7. Nouveau champ d'accord `arpJoue:"Fmaj7"` lu par `_fbArpDepuisAccord` : le manche montre l'arpège joué, degrés comptés depuis la fondamentale de l'accord (la 2 s'affiche « 9 »), nom « Arpège de Fmaj7 sur Dm7 : Fa · La · Do · Mi » (ordre depuis la fondamentale de l'arpège).
+- Cause 2 (toutes les grilles) : la note jouée s'allumait sur une case choisie à part. `_soloPosAffichee` la pose d'abord sur une pastille dessinée (la plus proche de la précédente), sinon l'ancien choix ; allumage décalé de 40 ms pour que le manche ait changé d'accord. Mesuré en lecture : 32/32 notes sur une pastille (leçons 2 et 3, gamme et arpège). Artifact `1796051323-00f9`.
