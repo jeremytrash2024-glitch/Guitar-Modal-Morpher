@@ -21,7 +21,7 @@ def real(ph, mode, tierce=False, dec=0):
         if tierce:
             d2 = (d+2) % 7; o2 = o + (1 if d+2 >= 7 else 0); out.append([e[0]+dec, nom(69 + mode[d2] + 12*o2)] + e[2:])
     return out
-def js(l): return json.dumps(l, ensure_ascii=False).replace(" ", "")
+def js(l): return json.dumps(l, ensure_ascii=False, separators=(",", ":"))   # sans toucher aux espaces dans « tiré vib » (bug v1523-v1533)
 NB = {"A":"A","G":"G","F":"F","E":"E","F#":"F#","D#":"Eb","C#":"C#"}
 def pc_basse(n):
     b = n.split("/")[1] if "/" in n else re.match(r"[A-G][#b]?", n).group(0)

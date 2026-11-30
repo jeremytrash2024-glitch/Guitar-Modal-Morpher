@@ -30,7 +30,7 @@ def real(ph, mode, tierce=False):
         if tierce:
             d2 = (d+2) % 7; o2 = o + (1 if d+2 >= 7 else 0); out.append([e[0], nom(69 + mode[d2] + 12*o2)] + e[2:])
     return out
-def js(l): return json.dumps(l, ensure_ascii=False).replace(" ", "")
+def js(l): return json.dumps(l, ensure_ascii=False, separators=(",", ":"))   # sans toucher aux espaces dans « tiré vib » (bug v1523-v1533)
 RIFF = '[[0,"f",2,0],[.5,"f",2,1],[1,"f",2,2],[1.5,"f",2,3],[2,"f",2,1],[2.5,"f",2,2],[3,"f",2,3],[3.5,"f",2,2],[0,"c"],[.75,"c"],[2,"c"],[2.75,"c"]]'
 rapport = []
 for gid, (mnote, mode, chs) in G.items():

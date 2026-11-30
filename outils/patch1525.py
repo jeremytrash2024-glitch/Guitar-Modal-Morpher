@@ -21,7 +21,7 @@ def harmonise(l, g):
     return out
 def pcs(*x): return [N.index(v) for v in x]
 PHRYG_E = pcs("E","F","G","A","B","C","D"); LOCR_E = pcs("E","F","G","A","A#","C","D"); HARM_B = pcs("B","C#","D","E","F#","G","A#")
-def js(l): return json.dumps(l, ensure_ascii=False).replace(" ", "")
+def js(l): return json.dumps(l, ensure_ascii=False, separators=(",", ":"))   # sans toucher aux espaces dans « tiré vib » (bug v1523-v1533)
 def arpege(notes, temps):
     out = []; seq = [notes[0], notes[1], notes[2], notes[3], notes[2], notes[1]]
     for b in range(temps):

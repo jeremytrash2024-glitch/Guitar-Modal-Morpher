@@ -270,3 +270,8 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
   - le trémolo v1513 ;
   - les craquements après v1511.
 - Retour de Jérémy sur v1525 et v1526 (Échelles Metal). Poser les questions avant de coder.
+
+## v1535 (30 nov. 2026) — Malmsteen et Megadeth, gestes réparés
+- Bug : le `js()` des patchs 1523→1527 collait les gestes (« tirévib », « tiré½vib ») → bends et vibrato muets dans les Solos Metal v1523→v1533. 66 gestes réparés, `js()` corrigé (`separators=(",",":")`).
+- 4 grilles Metal neuves (après Haendel, en tête des Nouveautés) : `metal-malmsteen-sensible` (diminué 0-x-3-4-3-4 qui monte de 3 cases sur le Mi à vide), `metal-malmsteen-bach` (basse La-Sol-Fa#-Fa-Mi sous le La tenu, Solo en sextolets), `metal-megadeth-mi` (galop étouffé sur Mi, Em/F/G/Bb), `metal-megadeth-kiko` (Fa# tenu sur Em9, Cmaj7#11, Am13, B7).
+- Niveaux bande tél. : guitare ≈ −24, Solo ≈ −21,7, basse −21 à −22,8. Justesse : seuls des harmoniques signalés.
