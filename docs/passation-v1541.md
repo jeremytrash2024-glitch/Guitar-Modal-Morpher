@@ -74,3 +74,9 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - Doigtés choisis par lui. III : Am7 x-0-2-2-1-3, Dm7 x-x-3-5-3-5, G7 3-x-3-4-3-x, Cmaj7 x-3-2-0-0-0. V : ceux des leçons 2-3. VIII : Am7 x-x-7-9-8-8, Dm7 x-x-10-10-10-10, G7 x-x-9-10-8-10, Cmaj7 x-x-10-9-8-7.
 - Solo écrit à la main : arpège de la tierce dans la boîte de la position (III = cases 2-6, V = 4-8, VIII = 7-11), vérifié note par note ; chaque position finit sur la 9 (Ré) tenue, la dernière en Ré5.
 - Nouveau champ d'accord `position` : `_soloPosAffichee` allume la note dans cette position (95/95 en lecture, gamme et arpège). Niveaux : rythmique −23,5, Solo −22,4, basse −21,6. Artifact `1796058525-218c`.
+
+## v1555 (30/11) — `jz-saut-quarte` « Le saut à la quarte » (Jazz, 76, 8 mesures)
+- Ré m7 x-5-7-5-6-x, Sol 7 x-x-5-7-6-7, Do maj7 x-3-5-4-5-x (×2), puis Sol m7 x-10-12-10-11-x, Do 7 8-x-8-9-8-x, Fa maj7 x-8-10-9-10-x (×2) — doigtés choisis par Jérémy.
+- Solo : arpège de la tierce, cases 4 à 7 ; la seconde moitié = la première + une quarte (même dessin, mêmes cordes, cases 9 à 12). Vérifié note par note ; `arpJoue` et `position` (5 puis 10) sur chaque accord : 57/57 notes allumées dans la bonne zone.
+- Niveaux : rythmique −23,6, Solo −22,4, basse −21,9. Artifact `1796061395-d819`.
+- Reste l'idée 3 : « La couleur mineure » (Si m7b5, Mi 7, La m7 en La mineur, deux positions ; sur Mi 7 l'arpège de la tierce = Sol# Si Ré Fa, la 9 mineure). Demander les doigtés avant.
