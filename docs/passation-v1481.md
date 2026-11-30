@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1536
+# Guitar Modal Morpher : passation v1481 → v1537
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1536** `1796027400-6618` (SHA `4ee3f0a8…`), v1535 `1796026037-352b`, v1533 `1796025196-e5d5` |
-| GitHub | branche `Guitar`, **à jour en v1535** (commit `11f64ce`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1536.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1537** `1796028590-f4a2` (SHA `d609c0d4…`), v1536 `1796027400-6618`, v1535 `1796026037-352b`, v1533 `1796025196-e5d5` |
+| GitHub | branche `Guitar`, **à jour en v1537**. v1526 = `057ca97` |
+| Copie locale | `/home/claude/w/art1537.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -283,3 +283,6 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 - « Jouer les accords sur folk en arpèges (pour les quatre) » + « folk + étouffés » : `son:"crunch"` retiré, riff `f` en croches (rangs 0-3) + `c` saturés (galop gardé), `chugGain:0.12`, `nappeAccord:true`.
 - Sans la saturée rythmique, le Solo saturé tombe de ≈ 13 dB : `soloDb` 3 à 5. Niveaux : guitare −23 à −24, Solo −21,7 à −22,6, basse −21,7 à −22,3 (`rythmeDb` 17 / 11 / 15 / 10,5).
 - Pics « piano » Fa#5 restants sur Mi7 : 6e harmonique du Si2 du clavier, pas une fausse note.
+
+## v1537 — le « bzz bzz en rythme »
+Jérémy : « c'est quoi qui fait bzz bzz en rythme ? C'est déjà arrivé sur d'autres grilles et je voudrais l'enlever. » C'était l'étouffé saturé du riff (`"c"` : note grave saturée coupée à 110 ms). Son choix : **les enlever partout**. `outils/patch1537.py` retire les 59 frappes `c` de 12 grilles (Polymétrie, 7 Échelles Metal, `cla-echhong-hongrois`, les 4 Malmsteen/Megadeth) ; folk seule remontée à ≈ −23,2 dB (`rythmeDb` +1,5 à +2). **Ne plus utiliser le type `c`.**
