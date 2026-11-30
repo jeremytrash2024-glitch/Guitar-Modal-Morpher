@@ -58,3 +58,9 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 
 ## v1550 (30/11)
 - `jz-arpege-cache-suivant` : Jérémy a trouvé les positions injouables ; doigtés choisis par lui (boutons) : Cmaj7 8-x-9-9-8-x, Am7 5-x-5-5-5-x, Fmaj7 x-8-10-9-10-x, Dm7 x-5-7-5-6-x, Bm7b5 7-x-7-7-6-x, G7 3-x-3-4-3-x, Em7 x-7-9-7-8-x. Il a écarté la chaîne sur les 4 cordes aiguës (x-x-5-5-5-7 → … ) que je recommandais : la « seule voix qui bouge » n'est plus dans la rythmique, elle reste dans le Solo et dans l'arpège affiché (appui long). Desc ajustée. Niveaux : rythmique −23,6, Solo −22,2, basse −22,0. Artifact `1796048732-2f32`.
+
+## v1551 et v1552 (30/11) — leçons 2 et 3 sur les arpèges (Jazz, 76)
+- Mêmes accords et doigtés (choisis par Jérémy) : Am7 5-x-5-5-5-x, Dm7 x-5-7-5-6-x, G7 x-x-5-7-6-7, Cmaj7 x-3-5-4-5-x ; position cases 3 à 8 ; `fondamentale:"nom"`.
+- `jz-une-position` (v1551) : le Solo joue l'arpège de chaque accord dans la position (Am7 en montée sur deux octaves, Dm7 descente-montée, Sol 7 et Do maj7 montée-descente).
+- `jz-arpege-tierce` (v1552, demande de Jérémy : « une leçon qui me fait utiliser 3, 5, 7 et 9 ») : le Solo joue l'arpège qui part de la tierce (Do maj7 sur La m7, Fa maj7 sur Ré m7, Si m7b5 sur Sol 7, Mi m7 sur Do maj7) ; finit sur la 9 de Do maj7 (Ré) tenue.
+- Toutes les notes vérifiées : dans la position cases 4 à 8, dans l'arpège voulu. Niveaux : rythmique −23,8/−23,5, Solo −22,3, basse −21,8. Artifact `1796050071-00c4`.
