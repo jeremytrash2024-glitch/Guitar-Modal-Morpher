@@ -40,3 +40,6 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 
 ## v1545 (30/11)
 - Carte d'accord touchée (grille) avec « Manche : gamme + arpège » ou « Manche : arpège » : le manche affiche l'arpège de CET accord ; en paysage, bascule directe de la vue Accords vers le manche. Artifact `1796045296-11cf`.
+
+## v1546 (30/11)
+- Portrait, cartes d'accords de grille : toucher = l'accord + sa gamme (le bouton repasse à « Manche : gamme ») ; appui long (0,5 s, petite vibration) = l'arpège de l'accord (« Manche : arpège »). Paysage inchangé (v1545). Artifact `1796045965-9cb6`.

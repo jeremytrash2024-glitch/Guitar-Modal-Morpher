@@ -12383,14 +12383,22 @@ rolesRootPc:_cr?_cr.pc:null
 }));
 card.appendChild(diagWrap);
 const midis=voicingToMidi(voicing,_tuning);
-card.addEventListener("click",()=>{
+// v1546 — en portrait (Jérémy) : toucher = l'accord et sa gamme ; appui long = l'arpège de l'accord sur le manche. En paysage, inchangé (v1545).
+const _carteToucher=(arp)=>{
 initAudio();
 playMidiNotes(midis, chordSoundMode==="block"?"block":"sweep", "guitar");
+let paysage=false; try{ paysage=_paysageActif(); }catch(e){}
+if(!paysage){ if(arp){ if(_fbArpMode===0) _fbArpMode=2; } else _fbArpMode=0; }
 if(_fbArpMode>0) _fbArp=_fbArpDepuisAccord(c);   // v1545 : avec « Manche : arpège », la carte touchée affiche SON arpège (Jérémy)
 if(!_gridPlayOn) _gridMontrerGamme(c);   // v1480 : à l'arrêt, la carte touchée affiche sa gamme
-if(_fbArpMode>0){ try{ if(_paysageActif() && _paysageVue==="accords") _paysageBasculer(); }catch(e){}   // en paysage, on passe directement au manche
-  if(_gridPlayOn && typeof renderFretboard==="function") renderFretboard(); if(typeof _syncArpBtn==="function") _syncArpBtn(); }
-});
+if(!paysage || _fbArpMode>0){ try{ if(paysage && _paysageVue==="accords") _paysageBasculer(); }catch(e){}   // en paysage, on passe directement au manche
+  if((_gridPlayOn || !paysage) && typeof renderFretboard==="function") renderFretboard(); if(typeof _syncArpBtn==="function") _syncArpBtn(); }
+};
+let _carteLong=null, _carteLongFait=false;
+card.addEventListener("pointerdown",()=>{ _carteLongFait=false; clearTimeout(_carteLong); _carteLong=setTimeout(()=>{ _carteLongFait=true; try{ if(navigator.vibrate) navigator.vibrate(20); }catch(e){} _carteToucher(true); },500); });
+["pointerup","pointerleave","pointercancel"].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(_carteLong)));
+card.addEventListener("contextmenu",e=>e.preventDefault());
+card.addEventListener("click",()=>{ if(_carteLongFait){ _carteLongFait=false; return; } _carteToucher(false); });
 grid.appendChild(card);
 });
 return _tona;
