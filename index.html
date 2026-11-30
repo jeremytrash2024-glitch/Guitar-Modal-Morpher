@@ -11138,6 +11138,7 @@ function _syncArpBtn(){
 const b=document.getElementById("boardArpBtn"); if(!b) return;
 b.textContent=_arpBtnText();
 b.setAttribute("aria-pressed", _fbArpMode===0 ? "false" : "true");
+b.style.border="2px solid #f5c518"; b.style.fontWeight="700"; b.style.background=_fbArpMode===0?"transparent":"#f5c518"; b.style.color=_fbArpMode===0?"#f5c518":"#182234";   // v1558 : plus visible (Jérémy)
 b.title = _fbArpMode>0 && _fbArpCourant()
 ? "Arpège affiché : "+_fbArpCourant().nom
 : "Manche : gamme, gamme + arpège de l'accord, ou arpège seul";
@@ -12262,14 +12263,15 @@ if(!layer){layer=document.createElementNS("http://www.w3.org/2000/svg","g");laye
 return layer;
 }
 var _soloDernPos=null;
-function _soloPosAffichee(midi){   // v1553 (Jérémy : « l'arpège ne joue pas toujours comme c'est affiché ») : d'abord une pastille déjà dessinée, la plus proche de la note précédente
+function _soloPosAffichee(midi, dern){   // v1558 : dern = la note précédente de CETTE voix (Solo ou sax)
+  if(dern===undefined) dern=_soloDernPos;   // v1553 (Jérémy : « l'arpège ne joue pas toujours comme c'est affiché ») : d'abord une pastille déjà dessinée, la plus proche de la note précédente
   try{ const svg=document.getElementById("board"); if(!svg) return null; const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8, tun=INSTRUMENTS[appState.instrument].tunings;
     const dots=[...svg.querySelectorAll("circle")].filter(c=>!c.closest("#soloLiveLayer") && +c.getAttribute("r")>=10).map(c=>[+c.getAttribute("cx"),+c.getAttribute("cy")]);
     for(let m=Math.round(midi),k=0;k<3;k++,m-=12){ let best=null;
       tun.forEach((o,s)=>{ const f=m-o; if(f<0||f>12) return; const cx=f===0?openW/2+4:boardX+(f-0.5)*fretW, cy=padTop+s*rowH;
         if(!dots.some(d=>Math.abs(d[0]-cx)<2 && Math.abs(d[1]-cy)<2)) return;
         const _ac=(typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.chords) ? _activeGrid.chords[((typeof _gridAudibleIdx==="number"?_gridAudibleIdx:0)%_activeGrid.chords.length+_activeGrid.chords.length)%_activeGrid.chords.length] : null;
-        const sc=(_ac && typeof _ac.position==="number") ? Math.abs(f-(_ac.position+1))*2+(_soloDernPos?Math.abs(f-_soloDernPos.fret)*0.3:0) : _soloDernPos ? Math.abs(f-_soloDernPos.fret)+Math.abs(s-_soloDernPos.string)*0.6 : Math.abs(f-7);   // v1554 : champ « position »
+        const sc=(_ac && typeof _ac.position==="number") ? Math.abs(f-(_ac.position+1))*2+(dern?Math.abs(f-dern.fret)*0.3:0) : dern ? Math.abs(f-dern.fret)+Math.abs(s-dern.string)*0.6 : Math.abs(f-7);   // v1554 : champ « position »
         if(!best||sc<best.score) best={string:s,fret:f,score:sc}; });
       if(best) return best; } }catch(e){}
   return null;
@@ -12283,6 +12285,17 @@ const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.classList.a
 const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r","11");c.setAttribute("fill","#ffd84d");c.setAttribute("stroke","#fff3a6");c.setAttribute("stroke-width","2.5");
 const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",cx);t.setAttribute("y",cy+4);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","10");t.setAttribute("font-weight","700");t.setAttribute("fill","#182234");t.textContent=NOTES[((midi%12)+12)%12]||"";
 g.appendChild(c);g.appendChild(t);layer.appendChild(g);while(layer.querySelectorAll(".solo-live-note").length>6)layer.firstElementChild.remove();
+}
+var _phraseDernPos=null;
+function _phraseShowFret(midi){   // v1558 — le sax (la Phrase) s'allume en rose, à côté du Solo en jaune (Jérémy)
+const pos=_soloPosAffichee(midi,_phraseDernPos)||_soloFretPosition(midi),svg=document.getElementById("board"),layer=_soloLiveLayer(); if(!pos||!svg||!layer)return; _phraseDernPos=pos;
+const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8;
+const cx=pos.fret===0?openW/2+4:boardX+(pos.fret-0.5)*fretW,cy=padTop+pos.string*rowH;
+layer.querySelectorAll(".phrase-live-note").forEach(n=>{n.setAttribute("opacity","0.18");});
+const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.classList.add("phrase-live-note");
+const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r","11");c.setAttribute("fill","#ff6fb1");c.setAttribute("stroke","#ffc4df");c.setAttribute("stroke-width","2.5");
+const tx=document.createElementNS("http://www.w3.org/2000/svg","text");tx.setAttribute("x",cx);tx.setAttribute("y",cy+4);tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","10");tx.setAttribute("font-weight","700");tx.setAttribute("fill","#2a0f1c");tx.textContent=NOTES[((midi%12)+12)%12]||"";
+g.appendChild(c);g.appendChild(tx);layer.appendChild(g);const ph=layer.querySelectorAll(".phrase-live-note");if(ph.length>6)ph[0].remove();
 }
 function _scheduleSoloBar(barStart,ch,gr,chordIdx,barDansAccord,barBeats,beatSec,debutDansAccord){
 try{ if(!barDansAccord && gr && gr.chords && gr.chords.some(c=>c.wah)){ const w=!!(ch&&ch.wah); setTimeout(()=>{ if(_wahGrilleCur!==w){ _wahGrilleCur=w; _planchesAppliquer(); } }, Math.max(0,(barStart-audioCtx.currentTime)*1000-20)); } }catch(e){}   // v1358 : la wah écrite s'allume pile au début de l'accord
@@ -15083,6 +15096,7 @@ function _rudessNote(midi, t, dur, vel, G){
   try{ const st=os[0].stop.bind(os[0]); os[0].stop=(tt)=>{ os.slice(1).concat([pb]).forEach(n=>{ try{ n.stop(tt); }catch(e){} }); st(tt); }; }catch(e){}   // couper la Phrase coupe toute la voix
 }
 function _phraseNote(midi, t, dur, vel, geste){
+try{ if(typeof _gridPlayOn!=="undefined" && _gridPlayOn){ const _m=midi; setTimeout(()=>{ if(_gridPlayOn && _gridPhraseOn) _phraseShowFret(_m); }, Math.max(0,(t-audioCtx.currentTime)*1000)+40); } }catch(e){}   // v1558 : le sax en rose sur le manche
 try{ _phraseDiag.n++; if(t<audioCtx.currentTime-0.005) _phraseDiag.tard++; _effaceNote(t, t+dur); }catch(e){}   // v1351 : le diagnostic compte les notes de la Phrase
 if(_phraseSonGrille==="shakuhachi"){ try{ _shakuNote(midi, t, dur, vel); return; }catch(e){} }   // v1329
 if(_phraseSonGrille==="rudess"){ try{ _rudessNote(midi, t, dur, vel, _gesteDe(String(geste||"").split(/\s+/))); return; }catch(e){} }   // v1481

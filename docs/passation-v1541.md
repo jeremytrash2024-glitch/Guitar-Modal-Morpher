@@ -90,3 +90,7 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - Nouveau drapeau de grille `soloTour2Muet:true` : aux tours impairs la guitare (Solo écrit) se tait (moteur : `_tour2` vrai aussi sans `soloEcrit2`). `phrase:[]` aux tours pairs, `phrase2` aux tours impairs, `phraseAuto:true`, `phraseSon:"sax"`, `phraseDb:5`.
 - `phrase2` générée par `outils/patch1557.py` : sur chaque accord, le sax part de la même note que la guitare (dans son registre, La3-Sol5) et parcourt le même arpège (`arpJoue` ou l'accord) avec trois rythmes qui tournent (1,5+0,5+1+1 / trois croches + note longue / 1+1+2) ; dernier accord : note longue. Toutes les notes vérifiées dans l'arpège.
 - Niveaux : sax −22,6 et −21,4 (Solo guitare ≈ −22,3). Vérifié en lecture : guitare au 1er tour, silence au 2e. Artifact `1796063840-ad02`.
+
+## v1558 (30/11)
+- Bouton « Manche : … » plus visible : cadre doré, texte doré en gamme, fond doré (texte sombre) en gamme + arpège / arpège (`_syncArpBtn`).
+- Le sax (la Phrase) s'allume en rose (#ff6fb1) sur le manche pendant la lecture, comme le Solo en jaune : `_phraseShowFret`, appelé depuis `_phraseNote` (+40 ms), position choisie par `_soloPosAffichee(midi, dern)` avec la mémoire propre au sax (`_phraseDernPos`). Vérifié : tour 1 jaune, tour 2 rose. Artifact `1796066564-e069`.
