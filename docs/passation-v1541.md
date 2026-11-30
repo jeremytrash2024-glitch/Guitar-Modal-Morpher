@@ -101,3 +101,9 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - Solo (tour 1) : sweeps 3 cordes Sol-Si-Mi aiguë en triolets (montée, redescente, montée, note tenue), cases 4 à 10 ; sur La m et Ré m7 la Mi aiguë garde 5-8, sur Sol# dim7 et Mi elle garde 4-7. Sweeps 5 cordes (depuis la La case 7) sur le La m et le Mi de la descente, en doubles croches ; le Mi finit sur Sol#. `position` sur chaque accord. Vérifié en lecture : toutes les notes jaunes sur les cases écrites.
 - Tour 2 : guitare muette (`soloTour2Muet`), shakuhachi (`phrase2`, notes d'accord, respirations) allumé en VERT (#3ed67a) : `_phraseShowFret` prend le vert quand `_phraseSonGrille==="shakuhachi"`, le rose reste pour le sax.
 - Niveaux (bande téléphone) : rythmique −25,8 (comme Malmsteen Bach), Solo −24,2, flûte −24,0. Artifact `1796068277-714e`. Outil : `outils/patch1559.py`.
+
+## v1560 (30/11) — `metal-becker-si-reste` « Becker — le Si qui reste » (Metal, 76, ballad, Mi majeur)
+- 2e grille sweep demandée par Jérémy (« c'est bien écrit, tu m'en fais une autre ? »). Ses choix : côté lumineux (majeur) ; synthé à la Rudess au 2e tour ; rythmique cases 4 à 7 : Mi x-7-6-4-x-x, Si/Ré# x-6-4-4-x-x, Do#m7 x-4-6-6-5-x, La add9 x-x-7-6-5-x, Mi/Sol# x-x-6-4-5-x, Si x-2-4-4-x-x.
+- Grille : Mi, Si/Ré#, Do#m7, La add9, Mi/Sol#, La add9, Si, Mi (basse Mi Ré# Do# La / Sol# La Si Mi). Chaque sweep (3 cordes, triolets) finit sur le même Si tenu, Mi aiguë case 7 ; sur Si, le sweep monte au Do# (case 9) et retombe sur Si. Sweep 5 cordes seulement sur le dernier Mi (La case 7).
+- Synthé (`phrase2`, `phraseSon:"rudess"`) en VIOLET (#b07cff) sur le manche : `_phraseShowFret` → vert shakuhachi, violet synthé, rose sax.
+- Niveaux : rythmique −24,7, Solo −23,2, synthé −23,6, basse −24,5. Vérifié en lecture : 114 notes sur les cases écrites, couleurs justes. Artifact `1796070166-cde1`. Outil : `outils/patch1560.py` (arguments phraseDb rythmeDb soloDb).
