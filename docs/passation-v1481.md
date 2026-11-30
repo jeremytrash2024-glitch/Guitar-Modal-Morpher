@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1532
+# Guitar Modal Morpher : passation v1481 → v1533
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1532** (voir `list_files`), v1531 `1795984979-d35e` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1533** (voir `list_files`), v1532 `1795985772-6481` |
 | GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1532.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1533.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -66,6 +66,17 @@ Jérémy, sur v1526 : « Direct ça va pas. C'est quoi ces accords ? C'est pour 
 - pas de corde muette entre deux cordes jouées, sauf la forme drop 3 classique (A muette sous une basse sur la Mi) ;
 - au plus 3 cases ;
 - au plus 4 doigts.
+
+**v1533** — Jérémy, sur v1532 : « c'est bien mieux ». Il demande la basse aux doigts enregistrée par défaut en Metal : `FAMILLE_BASSE_DEFAUT.metal = "fingerReel"` (c'était `"metal"`, toujours au menu). `metal-friedman-nuage` garde son `basseSon`. Niveaux en bande tél., ancienne → nouvelle :
+
+| Grille | Avant | Après |
+|---|---|---|
+| Haendel | −18,6 | −19,9 |
+| Polymétrie | −19,2 | −20,0 |
+| Échelle phrygienne | −20,5 | −22,6 |
+| Blast | — | −21,4 |
+
+La basse reste devant la guitare (≈ −24/−25).
 
 **v1532** — Jérémy : « j'aime bien toutes sauf le hongrois, qui sonne faux » (`metal-echhong-ultraphrygien`).
 - **Cause 1** : la note du mode (Fa#) en haut de Fa maj7, et en haut de Solb maj7 au-dessus de son Fa, fait une neuvième mineure. Corrigé :
