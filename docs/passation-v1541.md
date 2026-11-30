@@ -22,3 +22,11 @@ Fait suite à `passation-v1538.md` (règles de Jérémy, pièges, méthode : tou
 - Avis de Jérémy sur le mode Arpèges (niveaux 3 à 5 surtout) et sur la grille v1541.
 - Tout ce qui restait en v1538 (barrés en case 1, Malmsteen/Megadeth, Solos Metal…).
 - `outils/verif-justesse.py` dépend de `/tmp/rec.py`, absent d'une session neuve.
+
+## v1543 (30/11, 14 h 17) — retrait
+Jérémy n'a pas compris l'usage des niveaux, puis a dit : « enlève les niveaux, on choisit juste quel arpège on veut » → **retirés** : le mode « Solo : arpèges » (v1540) et la grille `jz-arpeges-cinq-niveaux` (v1541, v1542). Restent : v1539 (notes du Solo au-dessus de la case 12) et v1542 côté manche (« Manche : gamme / gamme + arpège / arpège », qui marche aussi à l'arrêt).
+Artifact en ligne : `1796044752-d8f8`.
+
+### Prochaine étape, validée dans le principe
+Section « Arpèges » dans l'onglet Manche, comme les outils en ligne (MusGo, GuitarToolHub, Fretmap) : note + type d'accord (maj, m, 7, maj7, m7, m7b5, dim7, aug, sus2, sus4, 6, m6, m(maj7)) ; manche entier ou une position à la fois (5 formes, ‹ ›) — il a choisi « les deux » ; ▶ joue l'arpège qui monte et descend, chaque note s'allume en jaune. Pas de niveaux.
+Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord (notes communes, demi-ton, ton). Il avait dit plus tôt qu'il fallait « montrer comment on choisit des notes de liaison ». Lui redemander avant de coder.
