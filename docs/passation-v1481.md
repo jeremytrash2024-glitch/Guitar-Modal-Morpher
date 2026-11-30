@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1533
+# Guitar Modal Morpher : passation v1481 → v1535
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1533** (voir `list_files`), v1532 `1795985772-6481` |
-| GitHub | branche `Guitar`, **à jour en v1527** (commit `b24ebfd`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1533.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1535** `1796026037-352b` (SHA `84d7c121…`), v1533 `1796025196-e5d5` |
+| GitHub | branche `Guitar`, **à jour en v1535** (commit `11f64ce`). v1526 = `057ca97` |
+| Copie locale | `/home/claude/w/art1535.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -247,6 +247,7 @@ Emplacements : 🎬 Cinéma 1/7 et 7/7 ; 🌀 Progressif 2/7 ; 🎻 Classique 3/
 Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese-hindou` supprimée.
 
 ## Reste à faire
+- Avis de Jérémy sur les 4 grilles Malmsteen / Megadeth (v1535) et sur les bends/vibrato réparés.
 - **En attente : barrés en case 1** (48 occurrences, Jérémy « on y reviendra »). Proposition faite :
   - Fa 1-3-3-2-1-1 → x-x-3-5-6-5
   - Fam7 1-x-1-1-1-x → x-x-3-5-4-4
