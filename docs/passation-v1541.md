@@ -94,3 +94,10 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 ## v1558 (30/11)
 - Bouton « Manche : … » plus visible : cadre doré, texte doré en gamme, fond doré (texte sombre) en gamme + arpège / arpège (`_syncArpBtn`).
 - Le sax (la Phrase) s'allume en rose (#ff6fb1) sur le manche pendant la lecture, comme le Solo en jaune : `_phraseShowFret`, appelé depuis `_phraseNote` (+40 ms), position choisie par `_soloPosAffichee(midi, dern)` avec la mémoire propre au sax (`_phraseDernPos`). Vérifié : tour 1 jaune, tour 2 rose. Artifact `1796066564-e069`.
+
+## v1559 (30/11) — `metal-becker-sweep` « Becker — le sweep qui garde la main » (Metal, 76, ballad, La mineur harmonique)
+- Demande de Jérémy : la flûte en vert, une progression à la Jason Becker pour apprendre le sweeping. Ses choix (boutons) : un tour chacun ; sweeps sur 3 cordes, 5 seulement quand c'est nécessaire ; les deux harmonies tour à tour ; shakuhachi.
+- Accords : La m, Ré m7, Sol# dim7, Mi (mineur harmonique) puis La m, Sol, Fa, Mi (descente). Rythmique choisie par moi faute de réponse (à faire valider) : Am 5-7-7-5-x-x, Dm7 x-5-7-5-6-x, G#dim7 4-x-3-4-3-x, E 0-2-2-1-x-x, G 3-5-5-4-x-x, F 1-3-3-2-x-x.
+- Solo (tour 1) : sweeps 3 cordes Sol-Si-Mi aiguë en triolets (montée, redescente, montée, note tenue), cases 4 à 10 ; sur La m et Ré m7 la Mi aiguë garde 5-8, sur Sol# dim7 et Mi elle garde 4-7. Sweeps 5 cordes (depuis la La case 7) sur le La m et le Mi de la descente, en doubles croches ; le Mi finit sur Sol#. `position` sur chaque accord. Vérifié en lecture : toutes les notes jaunes sur les cases écrites.
+- Tour 2 : guitare muette (`soloTour2Muet`), shakuhachi (`phrase2`, notes d'accord, respirations) allumé en VERT (#3ed67a) : `_phraseShowFret` prend le vert quand `_phraseSonGrille==="shakuhachi"`, le rose reste pour le sax.
+- Niveaux (bande téléphone) : rythmique −25,8 (comme Malmsteen Bach), Solo −24,2, flûte −24,0. Artifact `1796068277-714e`. Outil : `outils/patch1559.py`.
