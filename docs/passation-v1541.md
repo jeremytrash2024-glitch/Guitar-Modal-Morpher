@@ -30,3 +30,10 @@ Artifact en ligne : `1796044752-d8f8`.
 ### Prochaine étape, validée dans le principe
 Section « Arpèges » dans l'onglet Manche, comme les outils en ligne (MusGo, GuitarToolHub, Fretmap) : note + type d'accord (maj, m, 7, maj7, m7, m7b5, dim7, aug, sus2, sus4, 6, m6, m(maj7)) ; manche entier ou une position à la fois (5 formes, ‹ ›) — il a choisi « les deux » ; ▶ joue l'arpège qui monte et descend, chaque note s'allume en jaune. Pas de niveaux.
 Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord (notes communes, demi-ton, ton). Il avait dit plus tôt qu'il fallait « montrer comment on choisit des notes de liaison ». Lui redemander avant de coder.
+
+## v1544 (30/11) — section « Arpèges » (onglet Manche), sans niveaux
+- Code : `outils/section1544.html` (un `<details id="accArpeges">` + son `<script>` autonome), inséré juste après la section Accords. Artifact `1796044999-ee02`.
+- Note (Do…Si) + type (majeur, m, 7, maj7, m7, m7b5, dim7, aug, sus2, sus4, 6, m6, m(maj7)) ; degrés dans les pastilles, fondamentale cerclée d'or, cordes à vide à gauche du sillet.
+- « Tout le manche » (0-12, la position en cours en pointillés) ↔ « Position k / N » (fenêtres de 5 cases ancrées sur les fondamentales des cordes 6 à 2 ; Do maj7 : cases 0, 2, 4, 7, 9) ; ‹ › changent de position.
+- ▶ joue la position en cours, montée puis descente, en croches au tempo du curseur « Tempo » ; la note qui sonne passe en jaune. Choix gardés (`gmmArpOutil`).
+- Plus tard (Jérémy) : les notes de liaison vers un 2e accord.
