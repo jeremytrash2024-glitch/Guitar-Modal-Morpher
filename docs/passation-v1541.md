@@ -68,3 +68,9 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 ## v1553 (30/11) — « l'arpège ne joue pas toujours comme c'est affiché »
 - Cause 1 : leçon 3, le Solo joue Fa maj7 sur Ré m7 mais le manche montrait Ré m7. Nouveau champ d'accord `arpJoue:"Fmaj7"` lu par `_fbArpDepuisAccord` : le manche montre l'arpège joué, degrés comptés depuis la fondamentale de l'accord (la 2 s'affiche « 9 »), nom « Arpège de Fmaj7 sur Dm7 : Fa · La · Do · Mi » (ordre depuis la fondamentale de l'arpège).
 - Cause 2 (toutes les grilles) : la note jouée s'allumait sur une case choisie à part. `_soloPosAffichee` la pose d'abord sur une pastille dessinée (la plus proche de la précédente), sinon l'ancien choix ; allumage décalé de 40 ms pour que le manche ait changé d'accord. Mesuré en lecture : 32/32 notes sur une pastille (leçons 2 et 3, gamme et arpège). Artifact `1796051323-00f9`.
+
+## v1554 (30/11) — `jz-tierce-trois-positions` « Le 3-5-7-9 qui monte le manche » (Jazz, 76, 12 mesures)
+- Idée 1 sur 3 (Jérémy a pris les trois : ensuite « Le saut à la quarte » puis « La couleur mineure »).
+- Doigtés choisis par lui. III : Am7 x-0-2-2-1-3, Dm7 x-x-3-5-3-5, G7 3-x-3-4-3-x, Cmaj7 x-3-2-0-0-0. V : ceux des leçons 2-3. VIII : Am7 x-x-7-9-8-8, Dm7 x-x-10-10-10-10, G7 x-x-9-10-8-10, Cmaj7 x-x-10-9-8-7.
+- Solo écrit à la main : arpège de la tierce dans la boîte de la position (III = cases 2-6, V = 4-8, VIII = 7-11), vérifié note par note ; chaque position finit sur la 9 (Ré) tenue, la dernière en Ré5.
+- Nouveau champ d'accord `position` : `_soloPosAffichee` allume la note dans cette position (95/95 en lecture, gamme et arpège). Niveaux : rythmique −23,5, Solo −22,4, basse −21,6. Artifact `1796058525-218c`.
