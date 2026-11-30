@@ -12383,22 +12383,31 @@ rolesRootPc:_cr?_cr.pc:null
 }));
 card.appendChild(diagWrap);
 const midis=voicingToMidi(voicing,_tuning);
-// v1546 — en portrait (Jérémy) : toucher = l'accord et sa gamme ; appui long = l'arpège de l'accord sur le manche. En paysage, inchangé (v1545).
+// v1546 — toucher = l'accord et sa gamme ; appui long = l'arpège de l'accord sur le manche (Jérémy).
+// v1547 — aussi en paysage (on passe au manche) ; sur Android l'appui long déclenche « contextmenu » vers 0,5 s puis annule le geste :
+//   on s'en sert comme signal, minuterie à 0,4 s, pas de sélection de texte ; repère visuel (cadre doré) car la vibration est bloquée dans l'appli Claude.
 const _carteToucher=(arp)=>{
 initAudio();
 playMidiNotes(midis, chordSoundMode==="block"?"block":"sweep", "guitar");
 let paysage=false; try{ paysage=_paysageActif(); }catch(e){}
-if(!paysage){ if(arp){ if(_fbArpMode===0) _fbArpMode=2; } else _fbArpMode=0; }
-if(_fbArpMode>0) _fbArp=_fbArpDepuisAccord(c);   // v1545 : avec « Manche : arpège », la carte touchée affiche SON arpège (Jérémy)
+if(arp){ if(_fbArpMode===0) _fbArpMode=2; } else _fbArpMode=0;
+if(_fbArpMode>0) _fbArp=_fbArpDepuisAccord(c);
 if(!_gridPlayOn) _gridMontrerGamme(c);   // v1480 : à l'arrêt, la carte touchée affiche sa gamme
-if(!paysage || _fbArpMode>0){ try{ if(paysage && _paysageVue==="accords") _paysageBasculer(); }catch(e){}   // en paysage, on passe directement au manche
-  if((_gridPlayOn || !paysage) && typeof renderFretboard==="function") renderFretboard(); if(typeof _syncArpBtn==="function") _syncArpBtn(); }
+try{ if(arp && paysage && _paysageVue==="accords") _paysageBasculer(); }catch(e){}   // en paysage, l'appui long ouvre le manche
+if(typeof renderFretboard==="function") renderFretboard(); if(typeof _syncArpBtn==="function") _syncArpBtn();
 };
+card.style.webkitUserSelect="none"; card.style.userSelect="none"; card.style.webkitTouchCallout="none";
 let _carteLong=null, _carteLongFait=false;
-card.addEventListener("pointerdown",()=>{ _carteLongFait=false; clearTimeout(_carteLong); _carteLong=setTimeout(()=>{ _carteLongFait=true; try{ if(navigator.vibrate) navigator.vibrate(20); }catch(e){} _carteToucher(true); },500); });
-["pointerup","pointerleave","pointercancel"].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(_carteLong)));
-card.addEventListener("contextmenu",e=>e.preventDefault());
-card.addEventListener("click",()=>{ if(_carteLongFait){ _carteLongFait=false; return; } _carteToucher(false); });
+const _carteLongue=()=>{ if(_carteLongFait) return; clearTimeout(_carteLong); _carteLongFait=true;
+  try{ if(navigator.vibrate) navigator.vibrate(20); }catch(e){}
+  card.style.outline="3px solid #f5c518"; setTimeout(()=>{ card.style.outline=""; },350);
+  _carteToucher(true); };
+card.addEventListener("pointerdown",()=>{ _carteLongFait=false; clearTimeout(_carteLong); _carteLong=setTimeout(_carteLongue,400); });
+["pointerup","pointerleave"].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(_carteLong)));
+card.addEventListener("pointercancel",()=>{});   // Android annule le geste juste avant l'appui long : la minuterie continue
+card.addEventListener("touchmove",()=>clearTimeout(_carteLong),{passive:true});   // un vrai glissé (défilement) l'arrête
+card.addEventListener("contextmenu",e=>{ e.preventDefault(); _carteLongue(); });
+card.addEventListener("click",()=>{ if(_carteLongFait){ _carteLongFait=false; return; } clearTimeout(_carteLong); _carteToucher(false); });
 grid.appendChild(card);
 });
 return _tona;

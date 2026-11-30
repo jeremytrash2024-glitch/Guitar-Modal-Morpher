@@ -43,3 +43,6 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 
 ## v1546 (30/11)
 - Portrait, cartes d'accords de grille : toucher = l'accord + sa gamme (le bouton repasse à « Manche : gamme ») ; appui long (0,5 s, petite vibration) = l'arpège de l'accord (« Manche : arpège »). Paysage inchangé (v1545). Artifact `1796045965-9cb6`.
+
+## v1547 (30/11)
+- Appui long « reste sur la gamme, ne vibre pas » (Jérémy, en paysage) : (1) v1546 ne traitait l'appui long qu'en portrait ; (2) sur Android l'appui long envoie `pointercancel` puis `contextmenu` vers 0,5 s, ce qui annulait la minuterie de 0,5 s. Corrigé : minuterie à 0,4 s, `pointercancel` ignoré, `contextmenu` = appui long, glissé (`touchmove`) = annulation, pas de sélection de texte. Portrait et paysage : toucher = gamme, appui long = arpège (en paysage, ouvre le manche). Vibration bloquée dans l'iframe de l'appli Claude → cadre doré bref à la place. Vérifié avec un vrai toucher tactile (CDP, mobile émulé). Artifact `1796046373-7b39`.
