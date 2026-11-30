@@ -37,3 +37,6 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - « Tout le manche » (0-12, la position en cours en pointillés) ↔ « Position k / N » (fenêtres de 5 cases ancrées sur les fondamentales des cordes 6 à 2 ; Do maj7 : cases 0, 2, 4, 7, 9) ; ‹ › changent de position.
 - ▶ joue la position en cours, montée puis descente, en croches au tempo du curseur « Tempo » ; la note qui sonne passe en jaune. Choix gardés (`gmmArpOutil`).
 - Plus tard (Jérémy) : les notes de liaison vers un 2e accord.
+
+## v1545 (30/11)
+- Carte d'accord touchée (grille) avec « Manche : gamme + arpège » ou « Manche : arpège » : le manche affiche l'arpège de CET accord ; en paysage, bascule directe de la vue Accords vers le manche. Artifact `1796045296-11cf`.

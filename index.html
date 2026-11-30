@@ -12386,7 +12386,10 @@ const midis=voicingToMidi(voicing,_tuning);
 card.addEventListener("click",()=>{
 initAudio();
 playMidiNotes(midis, chordSoundMode==="block"?"block":"sweep", "guitar");
+if(_fbArpMode>0) _fbArp=_fbArpDepuisAccord(c);   // v1545 : avec « Manche : arpège », la carte touchée affiche SON arpège (Jérémy)
 if(!_gridPlayOn) _gridMontrerGamme(c);   // v1480 : à l'arrêt, la carte touchée affiche sa gamme
+if(_fbArpMode>0){ try{ if(_paysageActif() && _paysageVue==="accords") _paysageBasculer(); }catch(e){}   // en paysage, on passe directement au manche
+  if(_gridPlayOn && typeof renderFretboard==="function") renderFretboard(); if(typeof _syncArpBtn==="function") _syncArpBtn(); }
 });
 grid.appendChild(card);
 });
