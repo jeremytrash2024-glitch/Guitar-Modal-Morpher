@@ -1,0 +1,23 @@
+# Guitar Modal Morpher — passation v1541
+
+Fait suite à `passation-v1538.md` (règles de Jérémy, pièges, méthode : toujours valables).
+
+## Où en est-on
+| Élément | Valeur |
+|---|---|
+| Artifact | slug `58b79e64-…`, public. En ligne : **v1541** `1796043332-2ade` |
+| GitHub | branche `Guitar`, à jour en v1541. Le dépôt a changé d'adresse : `https://github.com/jeremytrash2024-glitch/Guitar-Modal-Morpher.git` |
+| Livraison | désormais par `edit_version` (modifications ciblées) : plus besoin de reconstruire la copie de l'artifact |
+
+## Fait dans cette session (30/11, d'après le reel « 5 níveis de arpejos »)
+- **v1539** — notes du Solo invisibles : le manche s'arrête case 12 et `_soloFretPosition` rejetait toute note au-dessus du Mi aigu case 12 (2 512 notes écrites sur 9 119). Elles s'allument maintenant une octave plus bas, sans marque (choix de Jérémy).
+- **v1540** — 3e mode du Solo, **« Solo : arpèges »**, sur toutes les grilles (le bouton de mode est maintenant toujours visible ; « écrit » seulement si la grille a un thème).
+  - « Arpèges solo » : auto (un niveau de plus par tour) ou 1 à 5 — 1 fondamentale, 2 note proche, 3 triades + motifs (notes de l'accord seules), 4 approche chromatique (un demi-ton avant le temps fort tous les deux temps et avant l'accord suivant), 5 motifs mélodiques (1-2-3-5, encerclement, gamme).
+  - « Rythme solo » : auto (croches, noires au-dessus de 130), noires, croches, triolets. Réglages gardés (`gmmArpNiv`, `gmmArpRythme`).
+  - Moteur : `outils/arp1540.js` (tétrade lue dans le NOM de l'accord, `_arpIntervalles`), patch `outils/patch1540.py`. Mesuré sur 339 grilles : aucune note répétée dans un accord, aucun saut > sixte dans les niveaux 2 à 5.
+- **v1541** — grille Jazz **`jz-arpeges-cinq-niveaux`** « Les arpèges en cinq niveaux », Mi mineur, 80 : Em7 x-7-9-7-8-x, Cmaj7 8-x-9-9-8-x, Am7 5-x-5-5-5-x, B7 7-x-7-8-7-x. Un passage de rythmique seule, puis 5 passages écrits à la main (un niveau chacun). Pas de doublon : `jz-pivot-do-sol` (la grille Do/Sol du reel) n'a pas été refaite. Niveaux mesurés : rythmique −23,2, Solo −21,9, basse −21,9.
+
+## Reste à faire
+- Avis de Jérémy sur le mode Arpèges (niveaux 3 à 5 surtout) et sur la grille v1541.
+- Tout ce qui restait en v1538 (barrés en case 1, Malmsteen/Megadeth, Solos Metal…).
+- `outils/verif-justesse.py` dépend de `/tmp/rec.py`, absent d'une session neuve.
