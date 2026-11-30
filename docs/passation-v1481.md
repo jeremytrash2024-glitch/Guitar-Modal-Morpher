@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1535
+# Guitar Modal Morpher : passation v1481 → v1536
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1535** `1796026037-352b` (SHA `84d7c121…`), v1533 `1796025196-e5d5` |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1536** `1796027400-6618` (SHA `4ee3f0a8…`), v1535 `1796026037-352b`, v1533 `1796025196-e5d5` |
 | GitHub | branche `Guitar`, **à jour en v1535** (commit `11f64ce`). v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1535.html` (identique à l'artifact) |
+| Copie locale | `/home/claude/w/art1536.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -276,3 +276,10 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 - Bug : le `js()` des patchs 1523→1527 collait les gestes (« tirévib », « tiré½vib ») → bends et vibrato muets dans les Solos Metal v1523→v1533. 66 gestes réparés, `js()` corrigé (`separators=(",",":")`).
 - 4 grilles Metal neuves (après Haendel, en tête des Nouveautés) : `metal-malmsteen-sensible` (diminué 0-x-3-4-3-4 qui monte de 3 cases sur le Mi à vide), `metal-malmsteen-bach` (basse La-Sol-Fa#-Fa-Mi sous le La tenu, Solo en sextolets), `metal-megadeth-mi` (galop étouffé sur Mi, Em/F/G/Bb), `metal-megadeth-kiko` (Fa# tenu sur Em9, Cmaj7#11, Am13, B7).
 - Niveaux bande tél. : guitare ≈ −24, Solo ≈ −21,7, basse −21 à −22,8. Justesse : seuls des harmoniques signalés.
+
+## v1536 — retours de Jérémy sur Malmsteen 2, folk pour les quatre
+- « Ré/Fa# injouable » (2-x-x-2-3-5) → **2-x-0-2-3-2** (son choix). Le La tenu lâche sur cet accord.
+- « À partir d'E7sus4 ça sonne faux » : **piège du champ `scale`** — le 1er champ est la TONIQUE DU MODE (ex. `E:harmonicMinor:4` = Mi phrygien dominant sur E7 ; `A:1` = La dorien). J'avais écrit `A:harmonicMinor:4` (= La phrygien dominant : Sib, Do#…) sur E7 et les diminués ; le clavier en tirait Do#/Sib. Corrigé : `E:harmonicMinor:4` (Malmsteen 1 et 2), `B:harmonicMinor:4` sur B7 (Kiko), `A:1` sur Ré/Fa# et La m13, `E:6` (locrien, Sib) sur Bb/E.
+- « Jouer les accords sur folk en arpèges (pour les quatre) » + « folk + étouffés » : `son:"crunch"` retiré, riff `f` en croches (rangs 0-3) + `c` saturés (galop gardé), `chugGain:0.12`, `nappeAccord:true`.
+- Sans la saturée rythmique, le Solo saturé tombe de ≈ 13 dB : `soloDb` 3 à 5. Niveaux : guitare −23 à −24, Solo −21,7 à −22,6, basse −21,7 à −22,3 (`rythmeDb` 17 / 11 / 15 / 10,5).
+- Pics « piano » Fa#5 restants sur Mi7 : 6e harmonique du Si2 du clavier, pas une fausse note.
