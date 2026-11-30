@@ -12067,12 +12067,12 @@ _soloLastMidi=midi;
 });
 return events;
 }
-function _soloFretPosition(midi){
+function _soloFretPosition(midi){   // v1539 : au-dessus de la case 12, la note s'allume une octave plus bas (Jérémy : « afficher quand même »)
 const inst=INSTRUMENTS[appState.instrument];
 if(!inst || !Array.isArray(inst.tunings)) return null;
 const target=Math.round(midi); let best=null;
 inst.tunings.forEach((open,s)=>{const fret=target-open;if(fret<0||fret>12)return;const score=Math.abs(fret-7)+(fret===0?1.5:0)+s*0.015;if(!best||score<best.score)best={string:s,fret,score};});
-if(!best) inst.tunings.forEach((open,s)=>{let fret=target-open;while(fret<0)fret+=12;if(fret>12)return;const score=Math.abs(fret-9)+s*0.015;if(!best||score<best.score)best={string:s,fret,score};});
+if(!best) inst.tunings.forEach((open,s)=>{let fret=target-open;while(fret<0)fret+=12;while(fret>12)fret-=12;const score=Math.abs(fret-9)+s*0.015;if(!best||score<best.score)best={string:s,fret,score};});
 return best;
 }
 function _soloLiveLayer(){
