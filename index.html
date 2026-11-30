@@ -11419,6 +11419,13 @@ const W=boardX+boardW+16;
 const H=padTop+(nStr-1)*rowH+padBottom;
 svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
 svg.appendChild(el("rect",{x:boardX,y:8,width:boardW,height:H-16,rx:14,fill:"#33384a"}));
+try{ const _an=_fbArpMode>0 ? _fbArpCourant() : null;   // v1548 : le nom de l'arpège affiché, en jaune sous le manche (Jérémy)
+  if(_an && _an.pcs){ const FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"}, bem=/^[A-G]b/.test(_an.nom||""), D=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], Bm=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+    const fr=pc=>{ const n=(bem?Bm:D)[pc]; return FR[n[0]]+(n.length>1?n[1]:""); };
+    const ordre=[..._an.pcs].map(pc=>((pc-_an.rootPc)%12+12)%12).sort((a,b)=>a-b).map(s=>fr((_an.rootPc+s)%12));
+    const nom=(_an.nom==="arpège du mode") ? "Arpège du mode" : "Arpège de "+String(_an.nom).split("/")[0];
+    svg.setAttribute("viewBox",`0 0 ${W} ${H+44}`);
+    const tx=el("text",{x:boardX+boardW/2,y:H+30,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#f5c518"}); tx.textContent=nom+" : "+ordre.join(" · "); svg.appendChild(tx); } }catch(e){}
 for(let f=0;f<=frets;f++){
 const x=boardX+f*fretW;
 svg.appendChild(el("line",{x1:x,y1:8,x2:x,y2:H-8,
