@@ -55,3 +55,6 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - Solo écrit : chaque accord commence sur la note qui vient d'arriver (tenue, vibrato) et finit sur celle qui va bouger.
 - Niveaux : rythmique −23,3, Solo −22,2, basse −21,7.
 - Leçon 2 à faire ensuite (Jérémy : « les deux dans l'ordre », Jazz) : « Une position, quatre arpèges » — main immobile cases 5 à 8, La m7 / Ré m7 / Sol 7 / Do maj7, le Solo joue chaque arpège dans la même boîte.
+
+## v1550 (30/11)
+- `jz-arpege-cache-suivant` : Jérémy a trouvé les positions injouables ; doigtés choisis par lui (boutons) : Cmaj7 8-x-9-9-8-x, Am7 5-x-5-5-5-x, Fmaj7 x-8-10-9-10-x, Dm7 x-5-7-5-6-x, Bm7b5 7-x-7-7-6-x, G7 3-x-3-4-3-x, Em7 x-7-9-7-8-x. Il a écarté la chaîne sur les 4 cordes aiguës (x-x-5-5-5-7 → … ) que je recommandais : la « seule voix qui bouge » n'est plus dans la rythmique, elle reste dans le Solo et dans l'arpège affiché (appui long). Desc ajustée. Niveaux : rythmique −23,6, Solo −22,2, basse −22,0. Artifact `1796048732-2f32`.
