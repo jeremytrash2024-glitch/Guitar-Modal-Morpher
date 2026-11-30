@@ -49,3 +49,9 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 
 ## v1548 (30/11)
 - En mode « Manche : gamme + arpège » ou « arpège », le nom de l'arpège s'affiche en jaune sous le manche (ex. « Arpège de Fmaj7 : Fa · La · Do · Mi » ; bémols si l'accord est écrit en bémol ; « Arpège du mode » sans grille). Le viewBox du manche grandit de 44. Artifact `1796047142-f354`.
+
+## v1549 (30/11) — leçon 1 : `jz-arpege-cache-suivant` « Chaque arpège cache le suivant » (Jazz, 76)
+- Do maj7 x-3-5-4-5-x → La m7 x-3-5-2-5-x → Fa maj7 x-3-3-2-5-x → Ré m7 x-3-3-2-3-x → Si m7b5 x-2-3-2-3-x → Sol 7 x-2-3-0-3-x → Mi m7 x-2-2-0-3-x (renversements ; `fondamentale:"nom"` pour que la basse joue les fondamentales). Une seule voix descend d'un ton ou d'un demi-ton à chaque accord (vérifié note par note) ; à la boucle, la main remonte.
+- Solo écrit : chaque accord commence sur la note qui vient d'arriver (tenue, vibrato) et finit sur celle qui va bouger.
+- Niveaux : rythmique −23,3, Solo −22,2, basse −21,7.
+- Leçon 2 à faire ensuite (Jérémy : « les deux dans l'ordre », Jazz) : « Une position, quatre arpèges » — main immobile cases 5 à 8, La m7 / Ré m7 / Sol 7 / Do maj7, le Solo joue chaque arpège dans la même boîte.
