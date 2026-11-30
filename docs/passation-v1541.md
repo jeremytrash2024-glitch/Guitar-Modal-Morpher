@@ -80,3 +80,8 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - Solo : arpège de la tierce, cases 4 à 7 ; la seconde moitié = la première + une quarte (même dessin, mêmes cordes, cases 9 à 12). Vérifié note par note ; `arpJoue` et `position` (5 puis 10) sur chaque accord : 57/57 notes allumées dans la bonne zone.
 - Niveaux : rythmique −23,6, Solo −22,4, basse −21,9. Artifact `1796061395-d819`.
 - Reste l'idée 3 : « La couleur mineure » (Si m7b5, Mi 7, La m7 en La mineur, deux positions ; sur Mi 7 l'arpège de la tierce = Sol# Si Ré Fa, la 9 mineure). Demander les doigtés avant.
+
+## v1556 (30/11) — `jz-couleur-mineure` « La couleur mineure » (Jazz, 76, 8 mesures, La mineur)
+- V : Si m7b5 7-x-7-7-6-x, Mi 7 0-x-6-7-5-x, La m7 5-x-5-5-5-x (×2). VIII : Si m7b5 x-x-9-10-10-10, Mi 7 x-x-9-9-9-10, La m7 x-x-7-9-8-8 (×2). Doigtés choisis par Jérémy.
+- Solo (arpège de la tierce) : Ré m7 sur Si m7b5, Sol# dim7 sur Mi 7 (3, 5, b7, b9), Do maj7 sur La m7 ; chaque moitié finit sur Si (9 de La) tenu. `arpJoue` accepte maintenant `dim7`, et la b9 s'affiche « b9 ». 57/57 notes allumées dans la bonne position. Niveaux : rythmique −23,2, Solo −22,3, basse −22,3. Artifact `1796062503-8c33`.
+- Les trois idées de 17 h 28 sont faites (v1554, v1555, v1556).
