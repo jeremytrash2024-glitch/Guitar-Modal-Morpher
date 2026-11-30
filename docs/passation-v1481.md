@@ -1,4 +1,4 @@
-# Guitar Modal Morpher : passation v1481 → v1537
+# Guitar Modal Morpher : passation v1481 → v1538
 
 Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
@@ -6,9 +6,9 @@ Fait suite à la passation v1478 (qui couvre jusqu'à la v1480).
 
 | Élément | Valeur |
 |---|---|
-| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1537** `1796028590-f4a2` (SHA `d609c0d4…`), v1536 `1796027400-6618`, v1535 `1796026037-352b`, v1533 `1796025196-e5d5` |
-| GitHub | branche `Guitar`, **à jour en v1537**. v1526 = `057ca97` |
-| Copie locale | `/home/claude/w/art1537.html` (identique à l'artifact) |
+| Artifact | slug `58b79e64-97a5-41f5-b199-4a0f02dc73f8`, public. Version en ligne **v1538** `1796029939-fdb6` (SHA `95ddb73d…`), v1537 `1796028590-f4a2`, v1536 `1796027400-6618`, v1535 `1796026037-352b`, v1533 `1796025196-e5d5` |
+| GitHub | branche `Guitar`, **à jour en v1538**. v1526 = `057ca97` |
+| Copie locale | `/home/claude/w/art1538.html` (identique à l'artifact) |
 
 ## Comment Jérémy écoute
 **Sur son téléphone, toujours avec la nappe et le chœur.** Tester ainsi :
@@ -286,3 +286,6 @@ Lots 1-4 ; `rock-un-doigt-re` et `rock-cinq-boites-la` validées ; `rock-fadiese
 
 ## v1537 — le « bzz bzz en rythme »
 Jérémy : « c'est quoi qui fait bzz bzz en rythme ? C'est déjà arrivé sur d'autres grilles et je voudrais l'enlever. » C'était l'étouffé saturé du riff (`"c"` : note grave saturée coupée à 110 ms). Son choix : **les enlever partout**. `outils/patch1537.py` retire les 59 frappes `c` de 12 grilles (Polymétrie, 7 Échelles Metal, `cla-echhong-hongrois`, les 4 Malmsteen/Megadeth) ; folk seule remontée à ≈ −23,2 dB (`rythmeDb` +1,5 à +2). **Ne plus utiliser le type `c`.**
+
+## v1538 — La m6 hongrois
+Jérémy : « sur l'échelle hongroise, Am6 est vraiment casse-doigts » (`metal-echhong-ultraphrygien`, 5-x-4-5-7-x). Son choix parmi trois : **x-0-7-5-7-5** (La à vide, barré 5, Fa# en haut sur la Si). Justesse : seul G5 = harmonique du Do.
