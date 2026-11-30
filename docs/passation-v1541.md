@@ -85,3 +85,8 @@ Option proposée, PAS encore acceptée : les notes de liaison vers un 2e accord 
 - V : Si m7b5 7-x-7-7-6-x, Mi 7 0-x-6-7-5-x, La m7 5-x-5-5-5-x (×2). VIII : Si m7b5 x-x-9-10-10-10, Mi 7 x-x-9-9-9-10, La m7 x-x-7-9-8-8 (×2). Doigtés choisis par Jérémy.
 - Solo (arpège de la tierce) : Ré m7 sur Si m7b5, Sol# dim7 sur Mi 7 (3, 5, b7, b9), Do maj7 sur La m7 ; chaque moitié finit sur Si (9 de La) tenu. `arpJoue` accepte maintenant `dim7`, et la b9 s'affiche « b9 ». 57/57 notes allumées dans la bonne position. Niveaux : rythmique −23,2, Solo −22,3, basse −22,3. Artifact `1796062503-8c33`.
 - Les trois idées de 17 h 28 sont faites (v1554, v1555, v1556).
+
+## v1557 (30/11) — le sax dans les 6 grilles d'arpèges, « un tour chacun » (choix de Jérémy)
+- Nouveau drapeau de grille `soloTour2Muet:true` : aux tours impairs la guitare (Solo écrit) se tait (moteur : `_tour2` vrai aussi sans `soloEcrit2`). `phrase:[]` aux tours pairs, `phrase2` aux tours impairs, `phraseAuto:true`, `phraseSon:"sax"`, `phraseDb:5`.
+- `phrase2` générée par `outils/patch1557.py` : sur chaque accord, le sax part de la même note que la guitare (dans son registre, La3-Sol5) et parcourt le même arpège (`arpJoue` ou l'accord) avec trois rythmes qui tournent (1,5+0,5+1+1 / trois croches + note longue / 1+1+2) ; dernier accord : note longue. Toutes les notes vérifiées dans l'arpège.
+- Niveaux : sax −22,6 et −21,4 (Solo guitare ≈ −22,3). Vérifié en lecture : guitare au 1er tour, silence au 2e. Artifact `1796063840-ad02`.
