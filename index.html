@@ -1666,7 +1666,7 @@ body:not(.pv-accords) #ltDispo{display:none !important;}   /* en vue Gamme, la p
         <button class="pill-btn" id="pentaSimplifyBtn" title="Simplifier en pentatonique">✦ Penta</button>
         <button class="pill-btn" id="morphIsolateBtn" aria-pressed="false" title="N'afficher que les notes qui changent entre les deux modes">🔍 Isoler</button>
         <button class="pill-btn" id="boardLabelBtn" aria-pressed="false" title="Étiquettes : frettes, degrés ou noms de notes">Frettes</button>
-        <button class="pill-btn" id="boardArpBtn" aria-pressed="false" title="Manche : gamme, gamme + arpège de l'accord, ou arpège seul">Gamme</button>
+        <button class="pill-btn" id="boardArpBtn" aria-pressed="false" title="Manche : gamme, gamme + arpège de l'accord, ou arpège seul">Manche : gamme</button>
         <span class="nps-vue" id="npsVueP"><button class="pill-btn nv-btn" type="button" title="Gamme complète ou une seule forme 3 notes par corde (2 pour une pentatonique)">▦ Complète</button><button class="pill-btn nv-prev" type="button" aria-label="Forme précédente">‹</button><button class="pill-btn nv-next" type="button" aria-label="Forme suivante">›</button></span>
     </div>
 
@@ -7195,15 +7195,11 @@ chords:[{name:"Cmaj7",beats:8,voicing:"x-3-2-0-0-0",scale:"C:0",basseLigne:[[0,1
 {name:"Am7",beats:8,voicing:"x-0-2-0-1-0",scale:"A:1",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,22,1],[4,12,1],[5,10,1],[6,9,1],[7,7,1]],soloEcrit:[],soloEcrit2:[[0,"C5",.5],[.5,"E5",.5],[1,"A5",1.5,"vib"],[2.5,"G5",.5],[3,"E5",1],[4,"C5",2],[6,"D5",2]]},
 {name:"D7",beats:8,voicing:"x-x-0-2-1-2",scale:"D:4",basseLigne:[[0,12,1],[1,14,1],[2,16,1],[3,19,1],[4,12,1],[5,10,1],[6,9,1],[7,7,1]],soloEcrit:[[0,"A4",.5],[.5,"C5",.5],[1,"D5",.5],[1.5,"F#5",1.5,"vib"],[3,"E5",.5],[3.5,"D5",.5],[4,"C5",2],[6,"A4",2]],soloEcrit2:[]}   /* v758 — doigte apporte par Jeremy : ramene le saut de main de 3,17 a 0,17 case, le pivot se fait sans bouger */,
 {name:"Gmaj7",beats:8,voicing:"3-x-0-0-0-2",scale:"G:0",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,23,1],[4,24,1],[5,23,1],[6,19,1],[7,16,1]],soloEcrit:[],soloEcrit2:[[0,"B4",.5],[.5,"D5",.5],[1,"F#5",1.5,"vib"],[2.5,"E5",.5],[3,"D5",1],[4,"B4",2],[6,"G4",2]]}]},
-{id:"jz-arpeges-cinq-niveaux", soloAuto:true, soloDb:8.5, basseDb:-3, rythmeDb:13, root:"E", scale:"E:5", lecons:{cadences:2, voicings:2, harmonique:2},   // v1541 — Jérémy, d'après « 5 níveis de arpejos » : un tour de rythmique, puis le Solo monte d'un niveau à chaque passage
+{id:"jz-arpeges-cinq-niveaux", soloAuto:true, soloDb:8.5, basseDb:-3, rythmeDb:13, root:"E", scale:"E:5", lecons:{cadences:2, voicings:2, harmonique:2},   // v1541 — Jérémy, d'après « 5 níveis de arpejos » : le Solo monte d'un niveau à chaque passage
 name:"Les arpèges en cinq niveaux",
 tempo:80, groove:"jazz",
-desc:"Le geste : Mi m7, Do maj7, La m7, Si 7, six fois. D'abord la rythmique seule, puis un niveau par passage : partir de la fondamentale, rejoindre la note la plus proche, mêler triades et motifs, approcher d'un demi-ton, motifs mélodiques. Pour improviser : l'arpège de chaque accord ; sur Si 7, le Do et le Ré#.",
-chords:[{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:5",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,9,1]],soloEcrit:[]},
-{name:"Cmaj7",beats:4,voicing:"8-x-9-9-8-x",scale:"C:3",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,10,1]],soloEcrit:[]},
-{name:"Am7",beats:4,voicing:"5-x-5-5-5-x",scale:"A:1",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,13,1]],soloEcrit:[]},
-{name:"B7",beats:4,voicing:"7-x-7-8-7-x",scale:"B:harmonicMinor:4",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,18,1]],soloEcrit:[]},
-{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:5",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,9,1]],soloEcrit:[[0,"E4",1],[1,"G4",1],[2,"B4",1],[3,"D5",1]]},
+desc:"Le geste : Mi m7, Do maj7, La m7, Si 7, cinq fois, un niveau par passage : partir de la fondamentale, rejoindre la note la plus proche, mêler triades et motifs, approcher d'un demi-ton, motifs mélodiques. Pour improviser : l'arpège de chaque accord ; sur Si 7, le Do et le Ré#.",
+chords:[{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:5",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,9,1]],soloEcrit:[[0,"E4",1],[1,"G4",1],[2,"B4",1],[3,"D5",1]]},
 {name:"Cmaj7",beats:4,voicing:"8-x-9-9-8-x",scale:"C:3",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,10,1]],soloEcrit:[[0,"C4",1],[1,"E4",1],[2,"G4",1],[3,"B4",1]]},
 {name:"Am7",beats:4,voicing:"5-x-5-5-5-x",scale:"A:1",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,13,1]],soloEcrit:[[0,"A3",1],[1,"C4",1],[2,"E4",1],[3,"G4",1]]},
 {name:"B7",beats:4,voicing:"7-x-7-8-7-x",scale:"B:harmonicMinor:4",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,18,1]],soloEcrit:[[0,"B3",1],[1,"D#4",1],[2,"F#4",1],[3,"A4",1,"vib"]]},
@@ -10987,15 +10983,22 @@ if(rootPc===null) rootPc=((midis[0]%12)+12)%12;
 return {pcs:pcs, rootPc:rootPc, nom:chord.name||""};
 }catch(e){ return null; }
 }
+function _fbArpCourant(){   // v1542 : à l'arrêt (Jérémy : « arpège est activé et ça change rien »), l'accord en cours de la grille choisie, sinon l'arpège du mode
+if(_fbArp) return _fbArp;
+try{ const g=(typeof _activeGrid!=="undefined" && _activeGrid)||(typeof _selectedGrid!=="undefined" && _selectedGrid)||null;
+if(g && Array.isArray(g.chords) && g.chords.length){ const i=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx:0; const a=_fbArpDepuisAccord(g.chords[i % g.chords.length]); if(a) return a; } }catch(e){}   // _activeGrid peut ne pas exister encore au chargement
+try{ const m=modeOf(appState.source), r=NOTES.indexOf(effSrcRoot()); if(m && Array.isArray(m.formula) && m.formula.length>=7 && r>=0){ const f=m.formula; return {pcs:new Set([0,f[2],f[4],f[6]].map(x=>(r+x)%12)), rootPc:r, nom:"arpège du mode"}; } }catch(e){}
+return null;
+}
 function _arpBtnText(){
-return _fbArpMode===0 ? "Gamme" : _fbArpMode===1 ? "Gamme + arpège" : "Arpège";
+return _fbArpMode===0 ? "Manche : gamme" : _fbArpMode===1 ? "Manche : gamme + arpège" : "Manche : arpège";   // v1542 : pour ne plus confondre avec « Solo : arpèges »
 }
 function _syncArpBtn(){
 const b=document.getElementById("boardArpBtn"); if(!b) return;
 b.textContent=_arpBtnText();
 b.setAttribute("aria-pressed", _fbArpMode===0 ? "false" : "true");
-b.title = _fbArp && _fbArpMode>0
-? "Arpège affiché : "+_fbArp.nom
+b.title = _fbArpMode>0 && _fbArpCourant()
+? "Arpège affiché : "+_fbArpCourant().nom
 : "Manche : gamme, gamme + arpège de l'accord, ou arpège seul";
 }
 function _cycleArpMode(){
@@ -11430,12 +11433,13 @@ const _estCarac = !isRoot && (p<50 ? (inS && _caracS.includes(semiS)) : (inT && 
 if(_estCarac){ stroke="#b56cff"; strokeW=3.5; }   // v1104 : le pointillé reste — violet pointillé = la couleur du mode qui s'en va au morphing
 if(isRoot){ stroke="#f5c518"; strokeW=3.5; }
 let _arpFade=false;
-if(_fbArpMode>0 && _fbArp && _fbArp.pcs){
+const _fbA=_fbArpMode>0 ? _fbArpCourant() : null;   // v1542
+if(_fbArpMode>0 && _fbA && _fbA.pcs){
 const _pc=((midi%12)+12)%12;
-const _inArp=_fbArp.pcs.has(_pc);
+const _inArp=_fbA.pcs.has(_pc);
 if(_fbArpMode===2 && !_inArp) continue;   // arpège seul : le reste disparaît
 if(_inArp){
-const _semi=((_pc-_fbArp.rootPc)%12+12)%12;
+const _semi=((_pc-_fbA.rootPc)%12+12)%12;
 if(_labelMode==="deg") label=SEMITONE_DEGREE_LABELS[_semi];
 fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2; dash=""; textOpacity=1;
 if(_semi===0){ stroke="#f5c518"; strokeW=3.5; }
@@ -21059,6 +21063,7 @@ function _paysageNomGrille(gr){   // v1288
 }
 function _loadGridOntoBoard(gr){
 if(!gr) return;
+_fbArp=null;   // v1542 : l'arpège affiché suit la nouvelle grille
 try{ _paysageNomGrille(gr); }catch(e){}   // v1288
 _activeGrid=gr;                    // 8b : la section Accords affichera cette grille
 _selectedGrid=gr;                  // garde la sélection cohérente si on ressort

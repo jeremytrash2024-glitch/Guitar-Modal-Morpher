@@ -18,6 +18,7 @@ Fait suite à `passation-v1538.md` (règles de Jérémy, pièges, méthode : tou
 - **v1541** — grille Jazz **`jz-arpeges-cinq-niveaux`** « Les arpèges en cinq niveaux », Mi mineur, 80 : Em7 x-7-9-7-8-x, Cmaj7 8-x-9-9-8-x, Am7 5-x-5-5-5-x, B7 7-x-7-8-7-x. Un passage de rythmique seule, puis 5 passages écrits à la main (un niveau chacun). Pas de doublon : `jz-pivot-do-sol` (la grille Do/Sol du reel) n'a pas été refaite. Niveaux mesurés : rythmique −23,2, Solo −21,9, basse −21,9.
 
 ## Reste à faire
+- **v1542** : bouton du manche renommé « Manche : gamme / gamme + arpège / arpège », et il agit aussi à l'arrêt (accord en cours de la grille choisie, sinon arpège du mode : `_fbArpCourant`). La grille v1541 n'a plus de passage sans Solo (5 passages). Non reproduit : en paysage, lecture, Jérémy a vu la gamme complète alors que « Arpège » était choisi.
 - Avis de Jérémy sur le mode Arpèges (niveaux 3 à 5 surtout) et sur la grille v1541.
 - Tout ce qui restait en v1538 (barrés en case 1, Malmsteen/Megadeth, Solos Metal…).
 - `outils/verif-justesse.py` dépend de `/tmp/rec.py`, absent d'une session neuve.
