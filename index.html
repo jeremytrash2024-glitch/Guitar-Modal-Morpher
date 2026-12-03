@@ -8885,7 +8885,7 @@ chords:[{name:"Eaug",beats:2,voicing:"x-7-6-5-5-x",scale:"C:symmetric:2",basseLi
 function _ouvrirGammesCourtes(){
 const lire=v=>{
 if(!v || typeof v!=="string") return v;           // deja un objet
-const p=v.split(":");
+const p=v.split(":"); p[0]=({"Db":"C#","Eb":"D#","Gb":"F#","Ab":"G#","Bb":"A#"})[p[0]]||p[0];   // v1574 : le manche ne lit que les dièses (la carte Si♭maj7 était vide)
 return (p.length===2) ? {root:p[0], family:"major", idx:+p[1]}
 : {root:p[0], family:p[1],   idx:+p[2]};
 };
@@ -11642,6 +11642,8 @@ const _bougePcs = _morphMovingPcs();
 const _peutIsoler = _morphIsolate && _bougePcs.size>0;
 const _npsGarde = _npsVueCases(src, inst, tgt, p);
 const _caracS = _caracSemis(src && src.formula), _caracT = _caracSemis(tgt && tgt.formula);   // v1104 : anneau violet partout (Styles, Étude, Magic) — celui de la gamme qui sonne
+const _arpSeul = (_fbArpMode===2) ? _fbArpCourant() : null;   // v1574 : arpège seul = toutes les notes de l'accord, même hors gamme / hors penta (Jérémy)
+const _arpZone = (_arpSeul && _npsGarde && _npsGarde.size) ? (()=>{ const F=[..._npsGarde].map(k=>+k.split(":")[1]); return [Math.min(...F)-1, Math.max(...F)+1]; })() : null;   // en vue position, on reste dans les cases de la forme
 const _magicSeul = homeMode==="magic" && appState.morphProgress===0;   // v1102 : dans Magic, tant qu'on ne morphe pas, seule la gamme choisie — plus de pastilles orange de la cible   // v1063 ; v1065 : en morphing, la forme suit la gamme affichée et garde les notes qui bougent : null = gamme complète ; sinon les cases de la forme 3nps (ou 2nps) choisie
 for(let s=0;s<nStr;s++){
 const y=padTop+s*rowH;
@@ -11651,9 +11653,12 @@ const semiS=((midi%12)-srcRootIdx+12)%12;
 const semiT=((midi%12)-tgtRootIdx+12)%12;
 const inS=_srcEffF.includes(semiS);
 const inT=_tgtEffF.includes(semiT);
+if(_arpSeul && _arpSeul.pcs){ if(!_arpSeul.pcs.has(((midi%12)+12)%12)) continue; if(_arpZone && (f<_arpZone[0] || f>_arpZone[1])) continue; }   // v1574
+else {
 if(!inS&&!inT) continue;
 if(_magicSeul && !inS) continue;
 if(_npsGarde && !_npsGarde.has(s+":"+f)) continue;   // v1063
+}
 const cx = f===0 ? openW/2+4 : boardX+(f-0.5)*fretW;
 let label, fill, stroke, strokeW, dash="", textOpacity=1;
 const p=appState.morphProgress; // 0..100
@@ -11687,7 +11692,7 @@ label=tgtLabel;
 fill="#f0851f"; stroke="#f5a623"; strokeW=2;
 }
 }
-const _estCarac = !isRoot && (p<50 ? (inS && _caracS.includes(semiS)) : (inT && _caracT.includes(semiT)));
+const _estCarac = !_arpSeul && !isRoot && (p<50 ? (inS && _caracS.includes(semiS)) : (inT && _caracT.includes(semiT)));
 if(_estCarac){ stroke="#b56cff"; strokeW=3.5; }   // v1104 : le pointillé reste — violet pointillé = la couleur du mode qui s'en va au morphing
 if(isRoot){ stroke="#f5c518"; strokeW=3.5; }
 let _arpFade=false;
@@ -11705,11 +11710,12 @@ if(_semi===0){ stroke="#f5c518"; strokeW=3.5; }
 _arpFade=true;                        // gamme + arpège : le fond recule
 }
 }
+if(_arpSeul && (label===null || label===undefined)) label = _labelMode==="fret" ? String(f) : (/^[A-G]b/.test(_arpSeul.nom||"") ? _NOTES_BEMOL : NOTES)[((midi%12)+12)%12];   // v1574 : note hors gamme
 const g=el("g",{class:"note-hit"+(sustainedNotes.has(midi)?" held":"")+(_estCarac?" carac":"")});
 if(_peutIsoler && inS===inT) g.setAttribute("opacity","0.16");
 if(_arpFade) g.setAttribute("opacity","0.45");   // v1573 : 0,22 → 0,45 (Jérémy)
-if(!g.hasAttribute("opacity")){ const _ro=_repereOpacite(p<50?semiS:semiT, ((midi%12)+12)%12, p<50?src.formula:tgt.formula, _fbArp); if(_ro<1) g.setAttribute("opacity",String(_ro)); }   // v1236
-if(_repereCerclee(p<50?semiS:semiT, p<50?src.formula:tgt.formula)){ fill="#1b1f2a"; if(!isRoot && !_estCarac){ stroke="#4d82e8"; strokeW=2.5; } dash=""; textOpacity=1; g.classList.add("rep-cercle"); }   // v1303 : la penta seule, en cercle
+if(!g.hasAttribute("opacity") && !_arpSeul){ const _ro=_repereOpacite(p<50?semiS:semiT, ((midi%12)+12)%12, p<50?src.formula:tgt.formula, _fbArp); if(_ro<1) g.setAttribute("opacity",String(_ro)); }   // v1236
+if(!_arpSeul && _repereCerclee(p<50?semiS:semiT, p<50?src.formula:tgt.formula)){ fill="#1b1f2a"; if(!isRoot && !_estCarac){ stroke="#4d82e8"; strokeW=2.5; } dash=""; textOpacity=1; g.classList.add("rep-cercle"); }   // v1303 : la penta seule, en cercle
 g.setAttribute("data-midi",midi);
 const circAttrs={cx:cx,cy:y,r:R,fill:fill,stroke:stroke,"stroke-width":strokeW};
 if(dash) circAttrs["stroke-dasharray"]=dash;
