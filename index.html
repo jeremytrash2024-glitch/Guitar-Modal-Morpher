@@ -4087,6 +4087,7 @@ return ev.length?ev:null;
 function _gbDecalBasse(p){ return (p && p.bass!==null && p.bass!==undefined && p.root!==null) ? ((p.root-p.bass)%12+12)%12 : 0; }
 function _gridBassEventsForBar(chord, o){
 o=o||{};
+if(chord && Array.isArray(chord.basseLigne2) && chord.basseLigne2.length && o.tour%2===1) chord=Object.assign({},chord,{basseLigne:chord.basseLigne2});   // v1584 : la ligne de basse du 2e tour
 if(chord && chord.basse==="tenue") return [];   // v968 : pédale tenue — la basse liée de l'accord précédent continue, rien n'est rejoué
 const beats=(o.barBeats===undefined)?4:o.barBeats;
 // v927 — LIGNE DE BASSE ÉCRITE PAR ACCORD : [[temps, demi-tons depuis la basse], …]. Elle passe avant tout palier et tout motif,
@@ -7489,6 +7490,17 @@ chords:[{name:"Am7",position:6,beats:8,voicing:"5-x-5-5-5-x",scale:"A:1",soloEcr
 {name:"Bm7",position:6,beats:8,voicing:"7-x-7-7-7-x",scale:"B:2",soloEcrit:[[0,"B3",1],[1,"D4",1],[2,"F#4",1],[3,"A4",1],[4,"B4",1],[5,"A4",0.5],[5.5,"F#4",2.5,"vib"]],soloEcrit2:[[0,"A4",1],[1,"F#4",1],[2,"D4",1],[3,"B3",1],[4,"D4",0.5],[4.5,"F#4",0.5],[5,"B4",3,"vib"]]},
 {name:"Cmaj7",position:6,beats:8,voicing:"8-x-9-9-8-x",scale:"C:3",soloEcrit:[[0,"C4",1],[1,"E4",1],[2,"G4",1],[3,"B4",3,"vib"],[6,"G4",0.5],[6.5,"E4",1.5]],soloEcrit2:[[0,"B4",1],[1,"G4",1],[2,"E4",1],[3,"C4",1],[4,"E4",0.5],[4.5,"G4",1],[5.5,"B4",2.5,"vib"]]},
 {name:"D7",position:6,beats:8,voicing:"x-5-7-5-7-x",scale:"D:4",soloEcrit:[[0,"D4",1],[1,"F#4",1],[2,"A4",1],[3,"C5",1],[4,"A4",0.5],[4.5,"F#4",0.5],[5,"D4",3,"vib"]],soloEcrit2:[[0,"C5",1],[1,"A4",1],[2,"F#4",1],[3,"D4",1],[4,"F#4",0.5],[4.5,"A4",0.5],[5,"F#4",3,"vib"]]}]},
+{id:"jz-basse-marche", fondamentale:"nom", soloAuto:false, phraseAuto:true, phraseSon:"sax", phraseDb:0, basseSon:"uprightReel", basseHauteurReelle:true, basseDb:4, basseHarmoniques:-6, rythmeDb:12, root:"E", scale:"E:5", lecons:{basses:3, cadences:1},   // v1584 — Jérémy (03/12), leçon d'arpèges 5 sur 5 : grille de la leçon 4, R-3-5 + approche puis avec la 7, rythmique + sax, swing 100 (ses choix)
+name:"L'arpège qui marche — à la basse",
+tempo:100, groove:"jazz",
+desc:"Le geste (basse) : une note par temps. Mesure 1 : fondamentale, tierce, quinte, tierce. Mesure 2 : la fondamentale, deux notes de l'accord qui vont vers le suivant, et la 4e note tombe à un demi-ton de la fondamentale qui arrive. Au 1er tour, ce demi-ton est en dessous ; au 2e tour, la mesure 1 monte jusqu'à la 7 et le demi-ton arrive par-dessus. Mi m7, La m7, Ré 7, Sol maj7, Do maj7, Si 7, deux mesures chacun. Pas de Solo : écoute la contrebasse, puis joue-la avec elle.",
+phrase:[["G4",1,6.5],["G4",9,6.5],["F#4",17,6.5],["F#4",25,6.5],["E4",33,6.5],["D#4",41,6.5]], phrase2:[["D5",1,6.5],["C5",9,6.5],["C5",17,6.5],["B4",25,6.5],["B4",33,6.5],["A4",41,6.5]],
+chords:[{name:"Em7",beats:8,voicing:"x-7-9-7-8-x",scale:"E:5",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,15,1],[4,12,1],[5,10,1],[6,15,1],[7,16,1]],basseLigne2:[[0,12,1],[1,15,1],[2,19,1],[3,22,1],[4,12,1],[5,15,1],[6,19,1],[7,18,1]]},
+{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:1",basseLigne:[[0,12,1],[1,15,1],[2,19,1],[3,15,1],[4,12,1],[5,10,1],[6,7,1],[7,4,1]],basseLigne2:[[0,12,1],[1,15,1],[2,19,1],[3,22,1],[4,12,1],[5,10,1],[6,7,1],[7,6,1]]},
+{name:"D7",beats:8,voicing:"x-5-7-5-7-x",scale:"D:4",basseLigne:[[0,0,1],[1,4,1],[2,7,1],[3,4,1],[4,0,1],[5,4,1],[6,7,1],[7,4,1]],basseLigne2:[[0,0,1],[1,4,1],[2,7,1],[3,10,1],[4,0,1],[5,4,1],[6,7,1],[7,6,1]]},
+{name:"Gmaj7",beats:8,voicing:"x-x-5-7-7-7",scale:"G:0",basseLigne:[[0,12,1],[1,16,1],[2,19,1],[3,16,1],[4,12,1],[5,11,1],[6,7,1],[7,4,1]],basseLigne2:[[0,12,1],[1,16,1],[2,19,1],[3,23,1],[4,12,1],[5,11,1],[6,7,1],[7,6,1]]},
+{name:"Cmaj7",beats:8,voicing:"8-x-9-9-8-x",scale:"C:3",basseLigne:[[0,0,1],[1,4,1],[2,7,1],[3,4,1],[4,0,1],[5,-1,1],[6,-5,1],[7,-2,1]],basseLigne2:[[0,0,1],[1,4,1],[2,7,1],[3,11,1],[4,0,1],[5,-5,1],[6,-1,1],[7,0,1]]},
+{name:"B7",beats:8,voicing:"7-x-7-8-7-x",scale:"E:harmonicMinor:4",basseLigne:[[0,0,1],[1,4,1],[2,7,1],[3,4,1],[4,0,1],[5,4,1],[6,7,1],[7,4,1]],basseLigne2:[[0,0,1],[1,4,1],[2,7,1],[3,10,1],[4,0,1],[5,4,1],[6,7,1],[7,6,1]]}]},
 {id:"jz-deux-noms-un-accord", /* v1522 : shuffle gardé par Jérémy (« on les garde toutes ») */ feel:"shuffle", soloAuto:true, phrase:[["F#4",8,1],["A#4",9,.5],["C5",9.5,.5],["D#5",10,1.5],["C5",11.5,.5],["A#4",12,1],["G#4",13,1],["F#4",14,2],["G4",24,1],["A4",25,.5],["C5",25.5,.5],["D#5",26,2],["C5",28,1],["A4",29,1],["G4",30,2]], phrase2:[["G4",0,1],["A4",1,.5],["C5",1.5,.5],["D#5",2,2],["C5",4,1],["A4",5,1],["G4",6,2],["A#3",16,1],["D4",17,1],["F4",18,1],["A4",19,1],["G4",20,2],["F4",22,1],["D4",23,1],["D4",32,2],["F4",34,1],["A4",35,1],["G4",36,4]],   /* v1404 : sax écrit (Jérémy) — la même phrase sur La m7b5 et sur Do m6, seule la basse change le nom */ phraseAuto:true, phraseDb:-1, soloDb:5, basseDb:-3, rythmeDb:13 /* v1522 : rythmique à ≈ −23,5 dB (Jérémy : « vraiment trop faible ») */, root:"G", scale:"G:1", lecons:{immobile:4, voicings:1, melodique:2, cadences:2},
 name:"Deux noms, un seul accord — La m7b5 et Do m6", tempo:84, groove:"jazz",
 desc:"Le geste : le même doigté (x-x-7-8-8-8) porte deux noms, La m7b5 puis Do m6 ; seule la basse change. Pour improviser : La locrien, Ré altéré, Sol dorien, puis Do mineur mélodique sur le Do m6 ; la phrase est la même sur les deux noms.",
@@ -15144,7 +15156,7 @@ const t=startTime+g.start*beatSec, barIdx=idx[g.bar], derniere=(k===seg.length-1
         if(_gridGuitarOn) _scheduleGuitarBar(t+_humT(), null, null, voicingMidi, _gridGrooveName(chord, sig), barIdx, chord, g.beats, beatSec, g.bar, chordBeats);
 if(_gridBassOn && !(typeof seqBassOn!=="undefined" && seqBassOn && DRUM_GROOVES.perso.bass && DRUM_GROOVES.perso.bass.hits.length)){
 const rel1=(t-audioCtx.currentTime);
-const evs=_gridBassEventsForBar(chord, {barIdx:g.bar, barBeats:g.beats, fifthUp:fifthUp,
+const evs=_gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:g.bar, barBeats:g.beats, fifthUp:fifthUp,
 guides:!!(gr && gr.basseGuides) && !_basseMotifChoisi, motif:(gr && gr.basseGuides && !_basseMotifChoisi) ? null : undefined,   // v1135 : un motif choisi au panneau passe devant les notes guides
 derniere:derniere, prochainePc:_gbProchainePc(gr, chordIdx)});
             evs.filter(e=>e.beat < g.beats-1e-6).forEach(e=>{   // v862 : rien après la fin du segment
@@ -15613,7 +15625,7 @@ _playGridBass(mp, (fin-t)*beatSec*0.96, rel1+t*beatSec+_feelLagFor("bass", t, be
 pedaleJouee=true;
 }
 }
-const evs=pedaleJouee ? [] : _gridBassEventsForBar(chord, {barIdx:bar, barBeats:barBeats, fifthUp:fifthUp,
+const evs=pedaleJouee ? [] : _gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:bar, barBeats:barBeats, fifthUp:fifthUp,
 guides:!!(gr && gr.basseGuides) && !_basseMotifChoisi, motif:(gr && gr.basseGuides && !_basseMotifChoisi) ? null : undefined,   // v1135 : un motif choisi au panneau passe devant les notes guides
 derniere:(bar===nBars-1), prochainePc:_gbProchainePc(gr, chordIdx)});
 evs.forEach(e=>{
@@ -20749,6 +20761,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["jz-basse-marche","nouvelle v1584 : l'arpège qui marche, à la basse (leçon d'arpèges)"],   // v1584
 ["fus-accent-glisse","nouvelle v1582 : l'accent qui glisse (leçon d'arpèges)"],   // v1582
 ["jz-basse-immobile","nouvelle v1579 : la basse ne bouge pas, La dorien qui monte (leçon d'arpèges)"],   // v1579
 ["jz-tierce-dessous","nouvelle v1577 : la tierce en dessous, puis au-dessus (leçon d'arpèges)"],   // v1577
