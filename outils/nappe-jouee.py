@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 JS=r'''async ([id,sec])=>{
  let gr=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id===id){gr=x; _currentFamily=f;} }));
  gr=Object.assign({},gr,{tempo:240});
- _loadGridOntoBoard(gr); initAudio(); _gridNappeOn=true; _gridChoeurOn=false;
+ _loadGridOntoBoard(gr); initAudio(); _gridNappeOn=true; _nappeLock=true; _gridChoeurOn=false;
  const R=[]; const v0=voiceFn; window.voiceFn=function(id){ const f=v0(id); return function(m,...a){ if(!_routeNappeVoile) R.push([_gridAudibleIdx,Math.round(m)]); return f(m,...a); }; };
  const btn=document.createElement("button"); document.body.appendChild(btn); toggleGridPlay(gr,btn);
  await new Promise(r=>setTimeout(r,sec*1000)); toggleGridPlay(gr,btn); return R;
