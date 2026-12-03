@@ -1304,7 +1304,10 @@ body.in-app.grid-mode.pv-accords #ltDispo{display:flex;}
 }
 @keyframes paysNeuf{from{opacity:0}to{opacity:1}}
 #ltDispo{left:max(6px, env(safe-area-inset-left, 0px));font-size:.72rem;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}   /* v1162 : l'appui long ne sélectionne plus le texte */
-body:not(.pv-accords) #ltDispo{display:none !important;}   /* en vue Gamme, la place est aux flèches ‹ › des gammes */
+body:not(.pv-accords) #ltDispo{display:none !important;}
+#ltArp{left:max(6px, env(safe-area-inset-left, 0px));font-size:.66rem;line-height:1.05;text-align:center;white-space:normal;}   /* v1572 */
+body.pv-accords #ltArp{display:none !important;}
+#ltArp.on{background:#f5c518;color:#182234;}   /* en vue Gamme, la place est aux flèches ‹ › des gammes */
 </style>
 </head>
 <body>
@@ -11240,6 +11243,7 @@ function _arpBtnText(){
 return _fbArpMode===0 ? "Manche : gamme" : _fbArpMode===1 ? "Manche : gamme + arpège" : "Manche : arpège";   // v1542 : pour ne plus confondre avec « Solo : arpèges »
 }
 function _syncArpBtn(){
+{ const l=document.getElementById("ltArp"); if(l){ l.textContent=_fbArpMode===0?"Gamme":_fbArpMode===1?"Gamme + arp.":"Arpège"; l.classList.toggle("on",_fbArpMode>0); l.setAttribute("aria-pressed",_fbArpMode>0?"true":"false"); } }   // v1572 : le bouton du paysage
 const b=document.getElementById("boardArpBtn"); if(!b) return;
 b.textContent=_arpBtnText();
 b.setAttribute("aria-pressed", _fbArpMode===0 ? "false" : "true");
@@ -24337,7 +24341,9 @@ function _landChangerGrille(delta){
     mk("ltStop","■","Stop",()=>{ const s=document.getElementById("globalStopBtn"); if(s) s.click(); });
     mk("ltPrev","⏮","Progression précédente (appui long)",()=>{});
     mk("ltNext","⏭","Progression suivante (appui long)",()=>{});
+    setTimeout(()=>{ try{ _syncArpBtn(); _ltLayout(); }catch(e){} },0);   // v1572
     setTimeout(()=>{ const d=document.getElementById("ltDispo"); if(d && !d._diag){ d._diag=1; let t=0; d.addEventListener("pointerdown",()=>{ t=setTimeout(()=>{ t=-1; _accDiag(); },700); }); d.addEventListener("contextmenu",e=>e.preventDefault()); d.addEventListener("selectstart",e=>e.preventDefault()); ["pointerup","pointerleave","pointercancel"].forEach(ev=>d.addEventListener(ev,()=>{ if(t>0) clearTimeout(t); })); d.addEventListener("click",e=>{ if(t===-1){ e.stopImmediatePropagation(); t=0; } },true); } },0);   /* v1161 : appui long = diagnostic */
+    mk("ltArp","Gamme","Manche : gamme, gamme + arpège de l'accord, ou arpège seul",()=>{ if(typeof _cycleArpMode==="function") _cycleArpMode(); });   // v1572
     mk("ltDispo","Par 4","Accords : par 4, par 6 ou par 8",()=>{ const nC=document.querySelectorAll("#chordGrid > .chord-card").length||8; const modes=[4,6,8].filter((m,i,a)=>i===0 || nC>a[i-1]);   /* v1160 : par 8 n'a de sens qu'au-delà de 6 accords */
       _accMode=modes[(modes.indexOf(_accMode)+1)%modes.length]||4; try{ localStorage.setItem("gmmAccMode",String(_accMode)); }catch(e){} _accDisposer(); }); /* v1159 : 4 → 6 → 8 */ _accDisposer(); };   // v1154
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go(); })();
@@ -24350,10 +24356,12 @@ function _ltLayout(){
   const H=window.innerHeight, bh=Math.max(30, Math.min(38, Math.round(H*0.11))), g=6, t1=36, t2=t1+bh+g, fin=t2+bh+g;
   ["ltStop","ltPlay"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.top=on?t1+"px":""; e.style.height=on?bh+"px":""; } });
   ["ltPrev","ltNext"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.top=on?t2+"px":""; e.style.height=on?bh+"px":""; } });
-  const ah=Math.max(48, Math.min(96, H-fin-90));   // il reste de la place pour la colonne d'info en dessous
+  { const la=document.getElementById("ltArp"); if(la){ la.style.top=on?fin+"px":""; la.style.height=on?bh+"px":""; } }   // v1572 : « Gamme / Arpège » sous ⏮
+  const fa=fin+bh+g;   // v1572 : les flèches des gammes laissent sa place
+  const ah=Math.max(48, Math.min(96, H-fa-90));   // il reste de la place pour la colonne d'info en dessous
   ["gammePrec","gammeSuiv"].forEach(id=>{ const e=document.getElementById(id); if(!e) return;
-    if(on){ e.style.top=(fin+2)+"px"; e.style.transform="none"; e.style.height=ah+"px"; } else { e.style.top=""; e.style.transform=""; e.style.height=""; } });
-  const inf=document.getElementById("gammeInfo"); if(inf) inf.style.top=on?(fin+2+ah+6)+"px":"";
+    if(on){ e.style.top=(fa+2)+"px"; e.style.transform="none"; e.style.height=ah+"px"; } else { e.style.top=""; e.style.transform=""; e.style.height=""; } });
+  const inf=document.getElementById("gammeInfo"); if(inf) inf.style.top=on?(fa+2+ah+6)+"px":"";
   const di=document.getElementById("ltDispo"); if(di){ di.style.top=on?fin+"px":""; di.style.height=on?bh+"px":""; }   // v1154 : sous ⏮
   { const t3=fin+bh+g, h3=Math.max(48, Math.min(96, H-t3-20)); ["accPrec","accSuiv"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.top=on?t3+"px":""; e.style.height=on?h3+"px":""; } }); }   // v1374 : sous « Par 4 », à la place des flèches des gammes
   try{ _accDisposer(); }catch(e){}
