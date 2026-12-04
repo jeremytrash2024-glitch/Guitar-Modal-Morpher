@@ -1664,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1597 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1598 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -26527,6 +26527,7 @@ function entrer(){
 }
 function sousVue(tab,ids,retour){
  const rb=$("etudeRetour"); if(rb){ rb.textContent = retour==="accueil" ? "← Accueil" : "← Parcours"; rb.dataset.retour = retour||""; }
+ document.body.classList.toggle("sv-parcours", retour!=="accueil");
  document.body.classList.remove("etude-parcours");
  document.body.classList.add("etude-sousvue");
  if(window._showTab) window._showTab(tab);
@@ -26549,7 +26550,7 @@ window.applyHomeChoice=function(mode){
 /* raccourcis de l'accueil (Paires, Finders…) et onglets : ils ouvrent un onglet entier, en sous-vue */
 document.addEventListener("click",e=>{
  const t=e.target && e.target.closest ? e.target.closest("#tabBar .tab-btn") : null;
- if(t && enParcours()){ document.body.classList.remove("etude-parcours"); document.body.classList.add("etude-sousvue"); const rb=$("etudeRetour"); if(rb){ rb.textContent="← Accueil"; rb.dataset.retour="accueil"; } }
+ if(t && enParcours()){ document.body.classList.remove("etude-parcours"); document.body.classList.add("etude-sousvue"); const rb=$("etudeRetour"); if(rb){ rb.textContent="← Accueil"; rb.dataset.retour="accueil"; } document.body.classList.remove("sv-parcours"); }
 },true);
 document.addEventListener("click",e=>{
  if(e.target && e.target.closest && (e.target.closest("#homeBtn") || e.target.closest("#homeCards .home-card"))) sortir();
@@ -26557,8 +26558,8 @@ document.addEventListener("click",e=>{
 })();
 </script>
 <style>/* v1597 — nouveau venu */
-.back-fab{width:auto !important;min-width:52px;padding:0 16px;border-radius:26px !important;font-size:.95rem !important;font-weight:600;gap:6px;}
-body.etude-sousvue #appBackBtn{display:none !important;}
+body.etude-sousvue.sv-parcours #appBackBtn{display:none !important;}
+body.etude-sousvue:not(.sv-parcours) #etudeRetour{display:none !important;}
 body.etude-sousvue #boardScaleNow{display:none !important;}
 body.mode-magic #neckHead .legend, body.mode-magic #boardMorphProg, body.mode-magic #boardScaleNow{display:none !important;}
 .home-groupe{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f5c518;opacity:.9;margin:10px 4px -8px;}
@@ -26583,7 +26584,7 @@ function rangerAccueil(){
   reste.forEach(c=>box.appendChild(c));   /* une carte ajoutée plus tard reste visible, à la fin */
 }
 /* B — les flèches de retour disent où elles mènent */
-function etiqueterRetours(){ document.querySelectorAll(".back-fab").forEach(b=>{ if(!b.dataset.lbl){ b.dataset.lbl="1"; b.textContent="← Accueil"; b.setAttribute("aria-label","Retour à l'accueil"); } }); }
+function etiqueterRetours(){}   /* v1598 : retiré à la demande de Jérémy, la flèche ← reste seule */
 /* C — ce que veut dire chaque entraînement */
 const NPS={scale:"<b>3nps</b> : la gamme à 3 notes par corde, une position après l'autre.",
   arp:"<b>Arpèges</b> : les notes de l'accord, jouées une par une.",
