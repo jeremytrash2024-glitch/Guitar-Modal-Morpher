@@ -1664,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1598 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1599 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -18787,10 +18787,10 @@ const SCALE_STEP_MS=280;
 function playScaleUp(mode, rootName){
 if(!mode) return;
 initAudio();
-const rootMidi=getNoteMidi(rootName || appState.root, appState.instrument==="bass4"?2:3);
+const rootMidi=getNoteMidi(rootName || appState.root, appState.instrument==="bass4"?3:4);   // v1599 : une octave plus haut (audible sur le haut-parleur du téléphone)
 const steps=[...mode.formula, 12]; // 7 degrés + octave
 steps.forEach((semi,i)=>{
-setTimeout(()=>playPluck(rootMidi+semi), i*SCALE_STEP_MS);
+setTimeout(()=>playPluck(rootMidi+semi, 0, 0.9, 3.4), i*SCALE_STEP_MS);   // v1599 : plus fort
 });
 return steps.length*SCALE_STEP_MS;
 }
@@ -26351,7 +26351,7 @@ function gammeEtude(ref, depart){
  f.forEach((s,i)=>playPluck(base+s, (depart||0)+i*pas, 0.9, 3.4));
  return f.length*pas;
 }
-let _droneRegle=false;
+let _droneRegle=false, _chaineRendue=false;
 
 /* ── le curseur et les passages (chaîne de 3 modes ou plus) ── */
 function segs(){ return Math.max(1, appState.chain.length-1); }
@@ -26511,13 +26511,18 @@ function rendreEtat(){
 setInterval(()=>{
  if(!enParcours()) return;
  const sig=JSON.stringify([appState.chain,appState.chainStep,appState.root,appState.instrument]);
- if(sig!==_sig){ _sig=sig; if(!document.activeElement || document.activeElement.tagName!=="SELECT") rendre(); }
+ if(sig!==_sig){ _sig=sig; try{ localStorage.setItem("gmmEtudeChaine", JSON.stringify(appState.chain)); }catch(e){} if(!document.activeElement || document.activeElement.tagName!=="SELECT") rendre(); }
  else rendreEtat();
 },300);
 
 /* ── entrer, sous-vues, sortir ── */
 function entrer(){
  construire();
+ if(!_chaineRendue){ _chaineRendue=true; try{   /* v1599 : la chaîne de la dernière fois */
+   const c=JSON.parse(localStorage.getItem("gmmEtudeChaine")||"null");
+   if(Array.isArray(c) && c.length>=2 && c.every(r=>r && SCALES[r.family] && SCALES[r.family].modes[r.idx] && (!r.root || NOTES.includes(r.root)))){
+     appState.chain=c.map(r=>({family:r.family, idx:r.idx, ...(r.root?{root:r.root}:{})})); appState.chainStep=0; onChainChanged({resetMorph:true}); }
+ }catch(e){} }
  if(!_droneRegle){ _droneRegle=true; const v=$("droneVol"); if(v && parseFloat(v.value)<=0.1){ v.value=0.25; declenche("droneVol"); } }
  document.body.classList.remove("etude-sousvue");
  document.body.classList.add("etude-parcours");
