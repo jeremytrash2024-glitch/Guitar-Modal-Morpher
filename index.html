@@ -768,6 +768,18 @@ box-shadow: 0 3px 14px rgba(0,0,0,.55); display: flex; align-items: center; just
 opacity: .82; transition: opacity .18s;
 }
 .back-fab:active, .back-fab:hover, .back-fab:focus { opacity: 1; }
+/* v1592 — clarté pour un nouveau venu */
+body.grid-mode #chainScaleBtn, body.grid-mode #morphIsolateBtn, body.grid-mode .aide-etude { display:none !important; }
+.aide-btn { min-width:36px; font-weight:800; }
+.aide-boutons { margin:-8px 0 14px; padding:10px 12px; border:1px solid rgba(77,130,232,.45); border-radius:12px; background:#121826; font-size:.84rem; line-height:1.4; color:var(--text); }
+.aide-boutons > div + div { margin-top:6px; }
+.aide-boutons.hidden { display:none; }
+#homeScreen > .home-sub.home-premiere { margin-top:-6px; font-size:.86rem; color:#9fb6e8; }
+.lbl-grille { display:none; }
+body.grid-mode .acc-lbl.lbl-std { display:none; }
+body.grid-mode .acc-lbl.lbl-grille { display:inline; }
+body.fab-cache #appBackBtn { opacity:0 !important; pointer-events:none; }
+
 .back-fab:active { border-color: var(--accent); background: #2a2e38; }
 body.home-open #appBackBtn { display: none; }
 body.grid-mode #accAnalyse,
@@ -1316,6 +1328,7 @@ body.pv-accords #ltArp{display:none !important;}
 <div id="homeScreen">
     <div class="home-title">Guitar<br>Modal Morpher</div>
     <div class="home-sub">Par quoi tu veux commencer ?</div>
+    <div class="home-sub home-premiere">Première fois ? Commence par <b>🎸 Jouer sur un style</b> : choisis une grille, appuie sur ▶ et improvise sur le manche.</div>
     <div class="home-cards" id="homeCards">
         <button class="home-card" id="homeStyle">
             <span class="hc-emoji">🎸</span>
@@ -1651,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1314 · 15/11</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1592 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -1664,13 +1677,23 @@ body.pv-accords #ltArp{display:none !important;}
 
     <div id="neckHead">
     <div class="header-actions play-row" style="margin-bottom:16px;">
-        <button class="pill-btn" id="playScaleBtn" title="Jouer la gamme active">&#9654; Jouer</button>
+        <button class="pill-btn" id="playScaleBtn" title="Écouter la gamme affichée, note par note">&#9654; Gamme</button>
         <button class="pill-btn" id="chainScaleBtn" title="Jouer source puis cible à la suite">&#9199; Enchaîner</button>
         <button class="pill-btn" id="pentaSimplifyBtn" title="Simplifier en pentatonique">✦ Penta</button>
         <button class="pill-btn" id="morphIsolateBtn" aria-pressed="false" title="N'afficher que les notes qui changent entre les deux modes">🔍 Isoler</button>
         <button class="pill-btn" id="boardLabelBtn" aria-pressed="false" title="Étiquettes : frettes, degrés ou noms de notes">Frettes</button>
         <button class="pill-btn" id="boardArpBtn" aria-pressed="false" title="Manche : gamme, gamme + arpège de l'accord, ou arpège seul">Manche : gamme</button>
         <span class="nps-vue" id="npsVueP"><button class="pill-btn nv-btn" type="button" title="Gamme complète ou une seule forme 3 notes par corde (2 pour une pentatonique)">▦ Complète</button><button class="pill-btn nv-prev" type="button" aria-label="Forme précédente">‹</button><button class="pill-btn nv-next" type="button" aria-label="Forme suivante">›</button></span>
+        <button class="pill-btn aide-btn" id="aideBoutonsBtn" type="button" aria-expanded="false" title="À quoi servent ces boutons ?">?</button>
+    </div>
+    <div id="aideBoutons" class="aide-boutons hidden">
+        <div><b>▶ Gamme</b> : écoute la gamme affichée, note par note. Pour lancer la grille avec le groupe, c'est <b>▶ Jouer la grille</b>, plus bas.</div>
+        <div class="aide-etude"><b>⏯ Enchaîner</b> : joue le mode de départ, puis le mode d'arrivée.</div>
+        <div><b>✦ Penta</b> : ne garde que les 5 notes de la pentatonique. Touche encore pour revenir aux 7 notes.</div>
+        <div class="aide-etude"><b>🔍 Isoler</b> : ne montre que les notes qui changent entre les deux modes.</div>
+        <div><b>Frettes / Degrés / Notes</b> : ce qui est écrit dans les pastilles (numéro de case, degré comme R, 3, b7, ou nom de la note).</div>
+        <div><b>Manche : gamme / gamme + arpège / arpège</b> : ce que le manche montre pendant la grille.</div>
+        <div><b>▦ Complète</b> : tout le manche, ou une seule position ; ‹ › pour changer de position.</div>
     </div>
 
     <div class="board-scroll" id="boardScroll">
@@ -1701,7 +1724,7 @@ body.pv-accords #ltArp{display:none !important;}
 
     <!-- 📐 Manche & réglages (ouvert par défaut) -->
     <details class="acc" id="accBoard" data-tab="manche">
-        <summary aria-label="Manche &amp; réglages" title="Manche &amp; réglages">📐 <span class="acc-lbl">Manche</span></summary>
+        <summary aria-label="Manche &amp; réglages" title="Manche &amp; réglages">📐 <span class="acc-lbl lbl-std">Manche</span><span class="acc-lbl lbl-grille">Réglages</span></summary>
         <div class="acc-body">
             <!-- Bandeau instrument + tonalité sur une seule ligne -->
             <div class="ctrl-row instru-row">
@@ -1887,7 +1910,7 @@ body.pv-accords #ltArp{display:none !important;}
     </details>
 
     <details class="acc" id="accChords" data-tab="manche">
-        <summary aria-label="Accords &amp; diagrammes" title="Accords &amp; diagrammes">🎹 <span class="acc-lbl">Accords</span></summary>
+        <summary aria-label="Accords &amp; diagrammes" title="Accords &amp; diagrammes">🎹 <span class="acc-lbl lbl-std">Accords</span><span class="acc-lbl lbl-grille">La grille</span></summary>
         <div class="acc-body">
             <p class="analysis" id="chordModeLabel"></p>
             <div class="ctrl-row" style="margin-top:14px;">
@@ -1967,6 +1990,13 @@ body.pv-accords #ltArp{display:none !important;}
             <div style="overflow-x:auto;"><svg id="arpBoard" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;"></svg></div>
         </div>
     </details>
+<script>/* v1592 — noms de notes en français À L'AFFICHAGE seulement (les données restent en lettres anglaises) */
+var _FR_NOTE={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
+function _noteFr(n){ n=String(n||""); const m=n.match(/^([A-G])([#b♯♭]?)$/); if(!m) return n; return _FR_NOTE[m[1]]+(m[2]==="#"||m[2]==="♯"?"#":m[2]?"♭":""); }
+function _accFr(nom){ nom=String(nom||""); const m=nom.match(/^([A-G])([#b]?)(.*?)(?:\/([A-G][#b]?))?$/); if(!m) return nom;
+  let q=m[3].replace(/b(5|9|13|6)/g,"♭$1"); const r=_noteFr(m[1]+m[2]);
+  return r+(q?(" "+q):"")+(m[4]?("/"+_noteFr(m[4])):""); }
+</script>
 <script>
 (function(){
 const ARP_FR=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
@@ -11825,8 +11855,8 @@ if(_bsn){
 const sameScale = src.name===tgt.name && effSrcRoot()===effTgtRoot();
 const _rs=_racineGrille(appState.source, effSrcRoot()), _rt=_racineGrille(appState.target, effTgtRoot());   // v1480 : Bb, pas A#, sur une gamme de grille posée sur un accord en bémol
 _bsn.textContent = sameScale
-? `🎯 ${_rs} ${src.name}`
-: `🎯 ${_rs} ${src.name}  →  ${_rt} ${tgt.name}`;
+? `🎯 ${_noteFr(_rs)} ${src.name}`
+: `🎯 ${_noteFr(_rs)} ${src.name}  →  ${_noteFr(_rt)} ${tgt.name}`;   // v1592 : Mi, pas E
 const _lg=document.querySelector('.legend');
 if(_lg) _lg.style.display = sameScale ? 'none' : 'flex';
 _updateMorphProg(sameScale);
@@ -11933,10 +11963,10 @@ return paquets.map((p,k)=>{
 const _tp=_tonaDe(gr.chords[p.idx[0]], tona);
 const d=gridChordDegree(p.nom,_tp.pc,_tp.formula);
 if(_pucesMode==="degres"){
-if(!d) return `<span class="prog-chip" data-paquet="${k}">${p.nom}</span>`;   // degres, sans degre connu
-return `<span class="prog-chip" data-paquet="${k}"><span class="chip-deg-main">${d}</span> <span class="chip-nom">(${p.nom})</span></span>`;
+if(!d) return `<span class="prog-chip" data-paquet="${k}">${_accFr(p.nom)}</span>`;   // degres, sans degre connu
+return `<span class="prog-chip" data-paquet="${k}"><span class="chip-deg-main">${d}</span> <span class="chip-nom">(${_accFr(p.nom)})</span></span>`;
 }
-return `<span class="prog-chip" data-paquet="${k}">${p.nom}${d?`<sup class="chip-deg">${d}</sup>`:``}</span>`;
+return `<span class="prog-chip" data-paquet="${k}">${_accFr(p.nom)}${d?`<sup class="chip-deg">${d}</sup>`:``}</span>`;
 }).join(`<span class="prog-arrow">&#8594;</span>`);
 }
 function _pucesBasculer(){
@@ -12574,7 +12604,7 @@ const BP=Math.max(24, Math.ceil(17/Math.max(_ecart,0.125))), X0=18, Y=[70,54,38,
 const W=X0+L.total*BP+10;
 let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="80" viewBox="0 0 '+W+' 80">';
 ["E","A","D","G"].forEach((n,i)=>{ s+='<text x="4" y="'+(Y[i]+4)+'" class="bt-corde">'+n+'</text><line x1="'+X0+'" y1="'+Y[i]+'" x2="'+(W-6)+'" y2="'+Y[i]+'" class="bt-ligne"/>'; });
-let t=0; gr.chords.forEach(c=>{ const x=X0+t*BP; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="76" class="bt-barre"/><text x="'+(x+3)+'" y="10" class="bt-accord">'+c.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>'; t+=(typeof c.beats==="number" && c.beats>0)?c.beats:_chordSig(gr,c); });
+let t=0; gr.chords.forEach(c=>{ const x=X0+t*BP; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="76" class="bt-barre"/><text x="'+(x+3)+'" y="10" class="bt-accord">'+_accFr(c.name).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>'; t+=(typeof c.beats==="number" && c.beats>0)?c.beats:_chordSig(gr,c); });
 L.notes.forEach((n,i)=>{ const d=D[i], x=X0+n.temps*BP+9, y=Y[d.s];
 s+='<g id="bt-'+n.ci+'-'+n.bar+'-'+n.k+'" class="bt-note'+(n.fantome?' bt-fantome':'')+'" data-t="'+n.temps+'" data-corde="'+d.s+'" data-case="'+d.f+'" data-midi="'+n.midi+'"><circle cx="'+x+'" cy="'+y+'" r="7.5"/><text x="'+x+'" y="'+(y+3.5)+'">'+(n.fantome?'x':d.f)+'</text></g>'; });
 s+='</svg>';
@@ -12667,7 +12697,7 @@ const card=document.createElement("div");
 card.className="chord-card";
 card.dataset.cle=cle;
 _gridCardByName[cle]=card;
-card.innerHTML=`<div class="sym">${c.name}</div>`;
+card.innerHTML=`<div class="sym">${_accFr(c.name)}</div>`;   // v1592
 const _tc=_tonaDe(c, _tona);
 card.appendChild(buildDegGhost(gridChordDegree(c.name,_tc.pc,_tc.formula)));
 const diagWrap=document.createElement("div");
@@ -19294,7 +19324,7 @@ catch(e){ return appState.root; }
 function _syncRootChip(){
 const c=document.getElementById("rootChip"); if(!c) return;
 const r=_effRootName();
-c.textContent=r;
+c.textContent=_noteFr(r);   // v1592
 document.querySelectorAll("#rootPop button").forEach(b=>b.classList.toggle("sel", b.dataset.n===r));
 }
 (function initRootPicker(){
@@ -19711,7 +19741,7 @@ function _gammeNavSync(){ const L=_gammesDuMorceau(), multi=L.length>=2 && docum
   const info=document.getElementById("gammeInfo"); if(!info) return;
   if(!multi){ info.innerHTML=""; return; }
   const i=_gammeIndexAffiche(L);
-  info.innerHTML='<b>'+(i<0?'–':(i+1))+' / '+L.length+'</b>'+(i<0?'<span class="gi-acc">gammes du morceau</span>':'<span class="gi-acc">'+L[i].accords.join(" · ")+'</span>')
+  info.innerHTML='<b>'+(i<0?'–':(i+1))+' / '+L.length+'</b>'+(i<0?'<span class="gi-acc">gammes du morceau</span>':'<span class="gi-acc">'+L[i].accords.map(_accFr).join(" · ")+'</span>')
     +(_gammeDiff && i>=0 && _gammeDiff.cle===_gammeCle(L[i].sc) && _gammeDiff.fleches.length?'<span class="gi-chg">'+_gammeDiff.fleches.join("<br>")+'</span>':'');   /* v1004 */
   /* la colonne d'info tient dans la marge noire à gauche du manche */
   try{ const bd=document.getElementById("board"), r=bd&&bd.getBoundingClientRect(); if(r&&r.width) info.style.setProperty("--gi-w", Math.max(52, Math.min(120, r.left-10))+"px"); }catch(e){} }
@@ -20754,7 +20784,7 @@ return {fret:parseInt(t,10)||0};
 }
 function _chordPreview(chords){
 const seq=[]; chords.forEach(c=>{ if(seq[seq.length-1]!==c.name) seq.push(c.name); });
-return seq.join(" · ");
+return seq.map(_accFr).join(" · ");   // v1592
 }
 let _axe="style";
 try{ const a=localStorage.getItem("guitarModalMorpher.axe"); if(a==="lecon"||a==="style") _axe=a; }catch(e){}
@@ -21260,7 +21290,7 @@ niv:parLecon ? (gr.lecons&&gr.lecons[_currentFamily.lecon])||9 : 0}))
 .sort((a,b)=> ordreFixe ? (a.i-b.i) : parLecon ? ((a.niv-b.niv) || (a.i-b.i)) : ((b.n-a.n) || (a.i-b.i)))
 .forEach(e=>{
 const et=e.n>0 ? "★"+e.n+" · " : "";
-const ve=ordreFixe ? (_currentFamily.versions[e.gr.id]+" · ") : "";
+const ve="";   // v1592 : plus de « nouvelle v1584 : » devant le nom (Jérémy : clair pour un nouveau venu)
 ps.appendChild(new Option(ve+et+(_gmmAMelodie(e.gr)?"♪ ":"")+e.gr.name, e.i));   // v1170 (branche Solfège) : ♪ = solo ou phrase écrits, lisibles dans le Solfège
 });
 ps.selectedIndex=0;
@@ -21283,7 +21313,7 @@ box.appendChild(desc);
 if(_fReelle){   // v838 : dire ou la grille vit, pour la retrouver ensuite par son style
 const ou=document.createElement("div");
 ou.className="gd-desc"; ou.style.opacity=".75";
-{ const _v=_currentFamily.versions[gr.id]; ou.textContent=(/^remix /.test(_v) ? "Remixée en "+_v.slice(6) : "Ajoutée en "+_v)+" · rangée dans "+_fReelle.label; }   // v860
+ou.textContent="Rangée dans "+_fReelle.label;   // v1592 : sans numéro de version
 box.appendChild(ou);
 }
 }
@@ -24595,12 +24625,16 @@ let dernier=scrollY;
 addEventListener("scroll",()=>{
 const y=scrollY, j=document.getElementById("paireJouer");
 const dansPaires = typeof npsMode!=="undefined" && npsMode==="paires" && j && j.offsetParent!==null;
-if(!dansPaires){ document.body.classList.remove("fab-cache"); dernier=y; return; }
+const portrait = document.body.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : partout en portrait
+if(!dansPaires && !portrait){ document.body.classList.remove("fab-cache"); dernier=y; return; }
+if(y<40){ document.body.classList.toggle("fab-cache", portrait && !dansPaires); dernier=y; return; }   /* en haut, le bouton maison suffit */
 if(y>dernier+6){ document.body.classList.add("fab-cache"); dernier=y; }
 else if(y<dernier-6){ document.body.classList.remove("fab-cache"); dernier=y; }
 },{passive:true});
 })();
 document.body.classList.add("home-open"); // accueil visible au lancement
+setInterval(()=>{ if(scrollY>=40) return; const B=document.body, port=B.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : tout en haut, en portrait, le 🏠 de l'en-tête suffit ; le ← rond ne cache rien
+  const paires=typeof npsMode!=="undefined" && npsMode==="paires"; B.classList.toggle("fab-cache", port && !paires); }, 600);
 document.getElementById("homeStyle").addEventListener("click",()=>applyHomeChoice("style"));
 document.getElementById("homeStudy").addEventListener("click",()=>applyHomeChoice("study"));
 document.getElementById("homeBtn").addEventListener("click",showHome);
@@ -24652,6 +24686,10 @@ if(board){ board.scrollIntoView({behavior:"smooth",block:"center"}); }
 setTimeout(()=>{ try{ animateMorph(100); }catch(e){} }, 300);
 });
 }
+})();
+(function(){   // v1592 : le bouton « ? » des boutons du haut
+const b=document.getElementById("aideBoutonsBtn"), a=document.getElementById("aideBoutons"); if(!b||!a) return;
+b.addEventListener("click",()=>{ const ouvert=a.classList.toggle("hidden")===false; b.setAttribute("aria-expanded", ouvert?"true":"false"); b.classList.toggle("primary", ouvert); });
 })();
 document.getElementById("chainScaleBtn").addEventListener("click",()=>{
 const b=document.getElementById("chainScaleBtn");
