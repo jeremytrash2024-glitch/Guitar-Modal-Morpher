@@ -1664,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1595 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1596 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11779,18 +11779,18 @@ fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2;
 } else if(inS&&!inT){
 if(p<50){
 label=srcLabel;
-fill=(window._epGris&&window._epGris())?"#7a7f90":"#4d82e8"; stroke="#8a8f9c"; strokeW=2.5; dash=(window._epGris&&window._epGris())?"":"4,3";
+fill=(window._epGris&&window._epGris())?"#f0851f":"#4d82e8"; stroke=(window._epGris&&window._epGris())?"#f5a623":"#8a8f9c"; strokeW=2.5; dash=(window._epGris&&window._epGris())?"":"4,3";
 } else {
 label=srcLabel;
-fill="#33384a"; stroke="#6b7180"; strokeW=2; dash="4,3"; textOpacity=0.55;
+fill="#33384a"; stroke=(window._epGris&&window._epGris())?"#f0851f":"#6b7180"; strokeW=2; dash="4,3"; textOpacity=0.55;
 }
 } else {
 if(p<50){
 label=tgtLabel;
-fill="#33384a"; stroke="#f0851f"; strokeW=2.5; dash="4,3"; textOpacity=0.7;
+fill="#33384a"; stroke=(window._epGris&&window._epGris())?"#2fb36a":"#f0851f"; strokeW=2.5; dash="4,3"; textOpacity=0.7;
 } else {
 label=tgtLabel;
-fill="#f0851f"; stroke="#f5a623"; strokeW=2;
+fill=(window._epGris&&window._epGris())?"#2fb36a":"#f0851f"; stroke=(window._epGris&&window._epGris())?"#5fd08e":"#f5a623"; strokeW=2;
 }
 }
 const _estCarac = !_arpSeul && !isRoot && (p<50 ? (inS && _caracS.includes(semiS)) : (inT && _caracT.includes(semiT)));
@@ -26241,8 +26241,8 @@ body.etude-parcours #epLegende{display:flex;}
 .ep-notes button.sel{border-color:#f5c518;color:#f5c518;}
 .ep-chaine{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;}
 .ep-mode{position:relative;display:inline-flex;align-items:center;border-radius:20px;padding:0 4px 0 0;border:1px solid #333a55;background:#11131c;}
-.ep-mode.a{background:#1e3a8a;border-color:#3d63d4;}
-.ep-mode.b{background:#6b3a12;border-color:#c2681e;}
+.ep-mode.a{background:#6b3a12;border-color:#f0851f;}
+.ep-mode.b{background:#14492c;border-color:#2fb36a;}
 .ep-mode .ep-nom{color:#fff;font-size:.9rem;padding:8px 6px 8px 14px;pointer-events:none;}
 .ep-mode select{position:absolute;left:0;top:0;bottom:0;right:28px;width:calc(100% - 28px);opacity:0;font-size:16px;}
 .ep-mode:not(:has(.ep-x)) select{right:0;width:100%;}
@@ -26254,8 +26254,8 @@ body.etude-parcours #epLegende{display:flex;}
 .ep-curseur input{flex:1;}
 .ep-curseur span{max-width:30%;}
 .ep-change{background:#2a2410;border:1px solid #6b5a1a;border-radius:12px;padding:10px;font-size:.9rem;margin-bottom:6px;line-height:1.45;color:#eee;}
-.ep-change .o{color:#ff9a3c;font-weight:700;}
-.ep-change .g{color:#9a9fb0;text-decoration:line-through;}
+.ep-change .o{color:#4fd18a;font-weight:700;}
+.ep-change .g{color:#ff9a3c;text-decoration:line-through;}
 .ep-change .ep-oreille{display:block;font-size:.78rem;color:#cbbf95;margin-top:3px;}
 .ep-passage{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:.82rem;color:#cfd6e6;}
 .ep-passage button{min-width:44px;}
@@ -26344,6 +26344,14 @@ function proposerVoisin(){
  msg("✨ "+nomMode(appState.chain[st+1])+" : une seule note change. Touche encore pour un autre voisin.");
 }
 function msg(s){ const m=$("epMsg"); if(m) m.textContent=s||""; }
+/* v1596 : gamme jouée une octave plus haut et plus fort que playScaleUp (audible sur le haut-parleur du téléphone) */
+function gammeEtude(ref, depart){
+ initAudio();
+ const base=getNoteMidi(rootOf(ref), appState.instrument==="bass4"?3:4), f=[...modeOf(ref).formula,12], pas=0.3;
+ f.forEach((s,i)=>playPluck(base+s, (depart||0)+i*pas, 0.9, 3.4));
+ return f.length*pas;
+}
+let _droneRegle=false;
 
 /* ── le curseur et les passages (chaîne de 3 modes ou plus) ── */
 function segs(){ return Math.max(1, appState.chain.length-1); }
@@ -26393,7 +26401,7 @@ function construire(){
   <div class="ep-curseur" style="margin-top:6px"><span id="epCurA"></span><input type="range" id="epCurseur" min="0" max="100" step="1"><span id="epCurB"></span></div>
   <div class="ep-ligne" style="margin-top:12px" id="epVoir"></div></section>
  <section class="ep-carte" id="epC4"><div class="ep-titre"><span class="ep-num">4</span>Improvise dessus</div>
-  <div class="ep-sous">L'accompagnement joue tes modes l'un après l'autre. Vise la note orange quand le mode change.</div>
+  <div class="ep-sous">L'accompagnement joue tes modes l'un après l'autre. Vise la note verte quand le mode change.</div>
   <div class="ep-ligne" id="epJouer"></div>
   <div class="ep-curseur">Tempo<input type="range" id="epTempo" min="50" max="200"><span id="epTempoVal"></span></div></section>
  <div class="ep-loin"><h4>Pour aller plus loin</h4><div id="epLoin"></div></div>`;
@@ -26418,9 +26426,9 @@ function construire(){
 
  const ec=$("epEcoute");
  ec.appendChild(bouton("","primary",()=>{ toggleDrone(); rendreEtat(); },"epDrone"));
- ec.appendChild(bouton("","",()=>clic("playSourceBtn"),"epJoueA"));
- ec.appendChild(bouton("","",()=>clic("playTargetBtn"),"epJoueB"));
- ec.appendChild(bouton("⏯ L'un puis l'autre","",()=>clic("chainScaleBtn")));
+ ec.appendChild(bouton("","",()=>gammeEtude(appState.chain[appState.chainStep],0),"epJoueA"));
+ ec.appendChild(bouton("","",()=>gammeEtude(appState.chain[appState.chainStep+1],0),"epJoueB"));
+ ec.appendChild(bouton("⏯ L'un puis l'autre","",()=>{ const d=gammeEtude(appState.chain[appState.chainStep],0); gammeEtude(appState.chain[appState.chainStep+1],d+0.35); }));
  const dv=$("epDroneVol"); dv.addEventListener("input",()=>{ $("droneVol").value=dv.value; declenche("droneVol"); });
 
  $("epCurseur").addEventListener("input",e=>{ if(_anim){ cancelAnimationFrame(_anim); _anim=null; } versPassage(appState.chainStep, parseInt(e.target.value)); });
@@ -26485,7 +26493,7 @@ function rendre(){
  } else pas.style.display="none";
  $("epChange").innerHTML=ceQuiChange(a,b);
  $("epCurA").textContent=nomMode(a); $("epCurB").textContent=nomMode(b);
- $("epLegende").innerHTML=`<span><i style="background:#4d82e8"></i>Dans les deux modes</span><span><i style="background:#7a7f90"></i>${nomMode(a)} seulement</span><span><i style="background:#f0851f"></i>${nomMode(b)} seulement</span>`;
+ $("epLegende").innerHTML=`<span><i style="background:#4d82e8"></i>Dans les deux modes</span><span><i style="background:#f0851f"></i>Part (${nomMode(a)})</span><span><i style="background:#2fb36a"></i>Arrive (${nomMode(b)})</span>`;
  rendreEtat();
 }
 function rendreEtat(){
@@ -26510,6 +26518,7 @@ setInterval(()=>{
 /* ── entrer, sous-vues, sortir ── */
 function entrer(){
  construire();
+ if(!_droneRegle){ _droneRegle=true; const v=$("droneVol"); if(v && parseFloat(v.value)<=0.1){ v.value=0.25; declenche("droneVol"); } }
  document.body.classList.remove("etude-sousvue");
  document.body.classList.add("etude-parcours");
  if(window._showTab) window._showTab("manche");
