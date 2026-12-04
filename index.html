@@ -1664,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1600 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1601 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -26259,6 +26259,12 @@ body.etude-parcours #epLegende{display:flex;}
 .ep-change .ep-oreille{display:block;font-size:.78rem;color:#cbbf95;margin-top:3px;}
 .ep-passage{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:.82rem;color:#cfd6e6;}
 .ep-passage button{min-width:44px;}
+.ep-acc-titre{font-size:.8rem;color:#cfd6e6;margin:12px 0 6px;}
+.ep-accords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ep-accord{background:#11131c;border:1px solid #2a2f45;border-radius:12px;padding:8px 4px;text-align:center;color:#e8eef8;}
+.ep-accord .s{font-weight:700;font-size:.9rem;}
+.ep-accord .r{font-size:.7rem;color:#4fd18a;margin-top:2px;}
+.ep-accord svg{max-width:100%;height:auto;}
 .ep-loin h4{margin:18px 4px 8px;font-size:.82rem;color:#99a;font-weight:600;}
 .ep-loin button{display:flex;justify-content:space-between;width:100%;background:#12141d;border:1px solid #1f2333;border-radius:12px;padding:12px 14px;margin-bottom:6px;font-size:.92rem;color:#e8eef8;text-align:left;}
 .ep-loin button span{color:#667;}
@@ -26352,6 +26358,39 @@ function gammeEtude(ref, depart){
  return f.length*pas;
 }
 let _droneRegle=false, _chaineRendue=false;
+/* v1601 : les accords du 2e mode qui contiennent la note qui arrive (3 au plus) */
+const ROLE=["fondamentale","tierce","quinte","septième"], RANG=[3,0,2,1];
+function accordsRevelateurs(a,b){
+ const ma=modeOf(a), mb=modeOf(b), ra=NOTES.indexOf(rootOf(a)), rb=NOTES.indexOf(rootOf(b));
+ const pa=ma.formula.map(s=>(ra+s)%12), arr=mb.formula.map(s=>(rb+s)%12).filter(x=>!pa.includes(x));
+ if(!arr.length || mb.formula.length!==7) return null;
+ const y=arr[0], sy=(y-rb+12)%12, out=[];
+ mb.formula.forEach((deg,i)=>{
+   const iv=stackChordSemitones(mb.formula,i), q=nameChordQuality(iv), semis=iv.map(s=>deg+s);
+   const j=semis.findIndex(s=>((s%12)+12)%12===sy); if(j<0) return;
+   const root=NOTES[(rb+deg)%12];
+   out.push({ch:{degree:DEGREE_LABELS[i], root, symbol:root+(q==="maj"?"":q==="min"?"m":q), quality:q, semis}, role:j, rang:RANG[j], i});
+ });
+ out.sort((u,v)=>u.rang-v.rang || u.i-v.i);
+ return {note:y, liste:out.slice(0,3)};
+}
+function rendreAccords(a,b){
+ const box=$("epAccordsBox"); if(!box) return; box.innerHTML="";
+ const r=accordsRevelateurs(a,b); if(!r || !r.liste.length) return;
+ const nomY=FR(_spellPc(r.note, rootOf(b), modeOf(b).formula));
+ const ti=document.createElement("div"); ti.className="ep-acc-titre"; ti.textContent=`Les accords qui font entendre ${nomY} (touche pour écouter) :`; box.appendChild(ti);
+ const g=document.createElement("div"); g.className="ep-accords"; box.appendChild(g);
+ const tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
+ r.liste.forEach(o=>{
+   const c=document.createElement("button"); c.type="button"; c.className="ep-accord";
+   const s0=o.ch.symbol.replace("augMaj7","maj7♯5").replace("mMaj7","m(maj7)"), sym=(window._frTraduire?window._frTraduire(s0):s0);
+   c.innerHTML=`<div class="s">${sym}</div><div class="r">${nomY} = ${ROLE[o.role]}</div>`;
+   let v=null; try{ v=chordVoicing(o.ch, o.ch.semis[0], rootOf(b)); }catch(e){}
+   if(v){ const rs=v.findIndex(x=>x.fret!==null); c.appendChild(buildChordDiagramSVG(v,{rootString:rs}));
+     c.addEventListener("click",()=>{ initAudio(); playMidiNotes(voicingToMidi(v,tun),"block","guitar"); }); }
+   g.appendChild(c);
+ });
+}
 /* v1600 : la phrase qui passe par la note qui change, dans un mode ; renvoie sa durée en secondes */
 function phraseNote(ref, c, depart){
  const f=modeOf(ref).formula, k=f.indexOf(c); if(k<0) return 0;
@@ -26423,7 +26462,8 @@ function construire(){
   <div class="ep-change" id="epChange"></div>
   <div class="ep-sous" style="margin:4px 0 0">Bouge le curseur : le manche passe d'un mode à l'autre.</div>
   <div class="ep-curseur" style="margin-top:6px"><span id="epCurA"></span><input type="range" id="epCurseur" min="0" max="100" step="1"><span id="epCurB"></span></div>
-  <div class="ep-ligne" style="margin-top:12px" id="epVoir"></div></section>
+  <div class="ep-ligne" style="margin-top:12px" id="epVoir"></div>
+  <div id="epAccordsBox"></div></section>
  <section class="ep-carte" id="epC4"><div class="ep-titre"><span class="ep-num">4</span>Improvise dessus</div>
   <div class="ep-sous">L'accompagnement joue tes modes l'un après l'autre. Vise la note verte quand le mode change.</div>
   <div class="ep-ligne" id="epJouer"></div>
@@ -26517,6 +26557,7 @@ function rendre(){
    pas.append(g,t,d);
  } else pas.style.display="none";
  $("epChange").innerHTML=ceQuiChange(a,b);
+ rendreAccords(a,b);
  $("epCurA").textContent=nomMode(a); $("epCurB").textContent=nomMode(b);
  $("epLegende").innerHTML=`<span><i style="background:#4d82e8"></i>Dans les deux modes</span><span><i style="background:#f0851f"></i>Part (${nomMode(a)})</span><span><i style="background:#2fb36a"></i>Arrive (${nomMode(b)})</span>`;
  rendreEtat();
