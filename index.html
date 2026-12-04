@@ -1338,7 +1338,7 @@ body.pv-accords #ltArp{display:none !important;}
         <button class="home-card" id="homeStudy">
             <span class="hc-emoji">📚</span>
             <span class="hc-title">Étude modale</span>
-            <span class="hc-desc">Morphing de modes, chaîne modale, entraînement 3nps et quiz de théorie.</span>
+            <span class="hc-desc">Entends et vois ce qui change d'un mode à l'autre, en 4 étapes : choisir deux modes, les écouter, voir la note qui bouge, improviser dessus.</span>
         </button>
         <button class="home-card" id="homeSolfege" type="button" onclick="_gmmOuvrirSolfege()">
             <span class="hc-emoji">📖</span>
@@ -1348,7 +1348,7 @@ body.pv-accords #ltArp{display:none !important;}
         <button class="home-card" id="homeKoto" type="button" onclick="_kotoOuvrir()">
             <span class="hc-emoji">🎋</span>
             <span class="hc-title">Koto</span>
-            <span class="hc-desc">Les 13 cordes du koto en kumoi-jōshi, à pincer et à presser du doigt. Chaque note s'allume sur le manche de guitare.</span>
+            <span class="hc-desc">Les 13 cordes du koto, accordées en kumoi-jōshi (un accord japonais à 5 notes, sombre), à pincer et à presser du doigt. Chaque note s'allume sur le manche de guitare.</span>
         </button>
         <button class="home-card" id="homePaires">
             <span class="hc-emoji">🔺</span>
@@ -1363,7 +1363,7 @@ body.pv-accords #ltArp{display:none !important;}
         <button class="home-card" id="homePentaMap">
             <span class="hc-emoji">🎨</span>
             <span class="hc-title">Penta ↔ Accords</span>
-            <span class="hc-desc">Quelle pentatonique jouer sur quel accord : le mode par défaut plus les substitutions possibles, avec la couleur que chacune apporte. Référence de coloriste.</span>
+            <span class="hc-desc">Quelle pentatonique jouer sur quel accord : le mode par défaut plus les substitutions possibles, avec la couleur que chacune apporte. Pour choisir la couleur de ton solo.</span>
         </button>
         <button class="home-card" id="homeModalColor">
             <span class="hc-emoji">🌈</span>
@@ -1531,7 +1531,7 @@ body.pv-accords #ltArp{display:none !important;}
             <div class="cmx-row"><button id="chordMelodyGrid" class="mc-transport">Voir la grille</button><button id="chordMelodyLabel" class="mc-transport">Manche : degrés</button></div>
         </section>
         <section class="cmx-et" id="cmEt3">
-            <div class="cmx-tete"><span class="cmx-num">3</span><span class="cmx-titre">Arranger (RCR)</span><small id="cmEt3Info">quand chaque note a son accord</small></div>
+            <div class="cmx-tete"><span class="cmx-num">3</span><span class="cmx-titre">Arranger (RCR : Racine, Chord, Rythme)</span><small id="cmEt3Info">quand chaque note a son accord</small></div>
             <div class="cmx-row"><button id="cmRcrBtn" class="mc-transport cm-primary" hidden>🎼 Arranger (RCR)</button></div>
             <section id="cmRcr" hidden>
             <div class="rcr-tete"><b>🎼 Arranger (RCR)</b><button type="button" id="cmRcrFermer" class="mc-transport">✕</button></div>
@@ -1664,7 +1664,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1596 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1597 · 04/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -25468,7 +25468,7 @@ function _memRender(){ const box=document.getElementById("memBody"); if(!box) re
   const O=_memOrdre(), parc='<div class="mem-row"><select id="memParcours" onchange="_memChangerParcours(this.value)">'+MEM_PARCOURS.map(p=>{ const s=p.id===e.parcours?{cercle:e.cercle}:(e.p[p.id]||{cercle:2}); return '<option value="'+p.id+'"'+(p.id===e.parcours?' selected':'')+'>'+p.nom+' — '+s.cercle+'/'+p.ordre.length+'</option>'; }).join("")+'</select></div>';   // v981
   const prog=O.map((i,k)=>'<span class="mem-chip'+(k<c.length?(_memAcquis(i)?' mem-acquis':' mem-in'):' mem-lock')+'">'+(k<c.length?(_memAcquis(i)?'✓ ':''):'🔒 ')+_memNom(i)+'</span>').join("");
   const r10=e.recents.slice(-10), bons=r10.filter(Boolean).length;
-  let h=parc+'<div class="mem-prog">'+prog+'</div><p class="analysis mem-suivi">'+(e.cercle<O.length?('Prochain mode quand 8 des 10 dernières réponses sont bonnes : '+bons+'/'+r10.length+'.'):'Tous les modes du parcours sont dans le cercle.')+' Tonique : Mi, puis une autre tonique pour chaque mode acquis (✓).</p>';
+  let h=parc+'<div class="mem-prog">'+prog+'</div><p class="analysis mem-suivi">'+(e.cercle<O.length?('🔒 Le mode suivant s\'ouvre quand 8 de tes 10 dernières réponses sont bonnes : '+bons+'/'+r10.length+'.'):'Tous les modes du parcours sont dans le cercle.')+' Tonique : Mi, puis une autre tonique pour chaque mode acquis (✓).</p>';
   h+='<div class="mem-row"><button class="pill-btn'+(_memMode==="ecouter"?' primary':'')+'" onclick="_memMode=\'ecouter\';_memRender()">👂 Écouter</button><button class="pill-btn'+(_memMode==="deviner"?' primary':'')+'" onclick="_memMode=\'deviner\';_memRender()">🎯 Deviner</button></div>';
   h+='<div class="mem-row"><button class="pill-btn'+(_memSon==="phrase"?' primary':'')+'" onclick="_memSon=\'phrase\';_memRender()">Phrase</button><button class="pill-btn'+(_memSon==="gamme"?' primary':'')+'" onclick="_memSon=\'gamme\';_memRender()">Gamme</button><button class="pill-btn" onclick="_memDrone=!_memDrone;_memRender()">Drone : '+(_memDrone?'oui':'non')+'</button></div>';
   if(_memMode==="guide"){ h+=_memGuideHtml(); }
@@ -26450,7 +26450,7 @@ function construire(){
    b.addEventListener("click",()=>sousVue(tab,ids)); $("epLoin").appendChild(b); });
 
  const r=document.createElement("button"); r.id="etudeRetour"; r.type="button"; r.textContent="← Parcours";
- r.addEventListener("click",entrer); document.body.appendChild(r);
+ r.addEventListener("click",()=>{ if(r.dataset.retour==="accueil"){ sortir(); showHome(); } else entrer(); }); document.body.appendChild(r);
 }
 
 /* ── rendu ── */
@@ -26525,7 +26525,8 @@ function entrer(){
  document.querySelectorAll(".acc[data-tab]").forEach(a=>a.classList.remove("tab-hidden","tab-active"));
  _sig=""; rendre(); renderFretboard(); window.scrollTo(0,0);
 }
-function sousVue(tab,ids){
+function sousVue(tab,ids,retour){
+ const rb=$("etudeRetour"); if(rb){ rb.textContent = retour==="accueil" ? "← Accueil" : "← Parcours"; rb.dataset.retour = retour||""; }
  document.body.classList.remove("etude-parcours");
  document.body.classList.add("etude-sousvue");
  if(window._showTab) window._showTab(tab);
@@ -26537,7 +26538,7 @@ function sortir(){
  document.body.classList.remove("etude-parcours","etude-sousvue");
  if(_anim){ cancelAnimationFrame(_anim); _anim=null; }
 }
-window._etudeParcours={entrer,sortir,ceQuiChange,voisins,versPassage};
+window._etudeParcours={entrer,sortir,sousVue,ceQuiChange,voisins,versPassage};
 const _orig=window.applyHomeChoice;
 window.applyHomeChoice=function(mode){
  sortir();
@@ -26548,11 +26549,72 @@ window.applyHomeChoice=function(mode){
 /* raccourcis de l'accueil (Paires, Finders…) et onglets : ils ouvrent un onglet entier, en sous-vue */
 document.addEventListener("click",e=>{
  const t=e.target && e.target.closest ? e.target.closest("#tabBar .tab-btn") : null;
- if(t && enParcours()){ document.body.classList.remove("etude-parcours"); document.body.classList.add("etude-sousvue"); }
+ if(t && enParcours()){ document.body.classList.remove("etude-parcours"); document.body.classList.add("etude-sousvue"); const rb=$("etudeRetour"); if(rb){ rb.textContent="← Accueil"; rb.dataset.retour="accueil"; } }
 },true);
 document.addEventListener("click",e=>{
  if(e.target && e.target.closest && (e.target.closest("#homeBtn") || e.target.closest("#homeCards .home-card"))) sortir();
 },true);
+})();
+</script>
+<style>/* v1597 — nouveau venu */
+.back-fab{width:auto !important;min-width:52px;padding:0 16px;border-radius:26px !important;font-size:.95rem !important;font-weight:600;gap:6px;}
+body.etude-sousvue #appBackBtn{display:none !important;}
+body.etude-sousvue #boardScaleNow{display:none !important;}
+body.mode-magic #neckHead .legend, body.mode-magic #boardMorphProg, body.mode-magic #boardScaleNow{display:none !important;}
+.home-groupe{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f5c518;opacity:.9;margin:10px 4px -8px;}
+.home-groupe:first-child{margin-top:0;}
+#modalColorRoot{min-width:0 !important;max-width:84px !important;width:84px !important;flex:0 0 84px !important;}
+.gmm-explique{font-size:.8rem;color:var(--text-dim,#9aa3b5);line-height:1.4;margin:2px 2px 10px;}
+.gmm-explique b{color:var(--text,#e8eef8);}
+</style>
+<script>/* v1597 — NOUVEAU VENU : accueil rangé par usage, retours qui disent où ils mènent, mots d'initié expliqués. */
+(function(){
+const $=id=>document.getElementById(id);
+/* B — l'accueil en 4 groupes */
+const GROUPES=[["Jouer",["homeStyle","homeMagic","homeKoto"]],
+  ["Comprendre",["homeStudy","homeModalColor","homeEmotions","homePentaMap"]],
+  ["S'entraîner",["homePaires","homeSolfege"]],
+  ["Outils",["homeFinders","homeChordFinder","homeChordMelody","homeVoiceLeading"]]];
+function rangerAccueil(){
+  const box=$("homeCards"); if(!box || box.dataset.range) return; box.dataset.range="1";
+  const reste=[...box.querySelectorAll(":scope > .home-card")];
+  GROUPES.forEach(([titre,ids])=>{ const h=document.createElement("div"); h.className="home-groupe"; h.textContent=titre; box.appendChild(h);
+    ids.forEach(id=>{ const c=$(id); if(c){ box.appendChild(c); reste.splice(reste.indexOf(c),1); } }); });
+  reste.forEach(c=>box.appendChild(c));   /* une carte ajoutée plus tard reste visible, à la fin */
+}
+/* B — les flèches de retour disent où elles mènent */
+function etiqueterRetours(){ document.querySelectorAll(".back-fab").forEach(b=>{ if(!b.dataset.lbl){ b.dataset.lbl="1"; b.textContent="← Accueil"; b.setAttribute("aria-label","Retour à l'accueil"); } }); }
+/* C — ce que veut dire chaque entraînement */
+const NPS={scale:"<b>3nps</b> : la gamme à 3 notes par corde, une position après l'autre.",
+  arp:"<b>Arpèges</b> : les notes de l'accord, jouées une par une.",
+  sweep:"<b>Sweep</b> : un arpège balayé d'un seul geste de médiator, une note par corde.",
+  skip:"<b>Skip</b> : on saute une corde, pour des écarts plus larges qu'en gamme.",
+  penta:"<b>Penta</b> : la pentatonique du mode, 2 notes par corde.",
+  duo:"<b>Duo</b> : une ligne harmonisée, deux notes qui avancent ensemble.",
+  paires:"<b>Paires</b> : deux triades sur un bourdon, puis des quartes empilées, sur 3 cordes."};
+function expliquer(id,apres,html){ if($(id)) { $(id).innerHTML=html; return; } const a=$(apres); if(!a||!a.parentNode) return;
+  const d=document.createElement("div"); d.id=id; d.className="gmm-explique"; d.innerHTML=html; a.parentNode.insertBefore(d,a.nextSibling); }
+function majNps(){ if(typeof npsMode!=="undefined") expliquer("npsExplique","npsModeSwitch",NPS[npsMode]||""); }
+function textesFixes(){
+  expliquer("cmHarmExplique","cmHarmSw","<b>Accords du mode</b> : les accords de la gamme qui contiennent la note. <b>Barry Harris</b> : un seul accord par note, à la façon du pianiste de jazz Barry Harris.");
+  const tb=document.querySelector("#modalColorPlay") ? document.querySelector("#modalColorPlay").closest(".mc-toolbar") : null;
+  if(tb && !$("mcExplique")){ tb.id=tb.id||"mcToolbar"; expliquer("mcExplique",tb.id,"<b>Pédale</b> : la fondamentale tenue en dessous, pour ancrer l'oreille. <b>Groupe</b> : batterie aux balais et contrebasse sous la nappe."); }
+}
+/* A — Magic : pas de légende ni de bandeau du morphing */
+const _ahc=window.applyHomeChoice;
+window.applyHomeChoice=function(mode){ document.body.classList.toggle("mode-magic", mode==="magic"); return _ahc.apply(this,arguments); };
+/* A — raccourcis de l'accueil : une seule section, et le retour mène à l'accueil */
+function raccourci(ids, tab){ const ep=window._etudeParcours; if(!ep || !ep.sousVue) return; ep.sousVue(tab, ids, "accueil"); }
+function brancher(){
+  const p=$("homePaires"); if(p && !p.dataset.v1597){ p.dataset.v1597="1"; p.addEventListener("click",()=>setTimeout(()=>{ raccourci(["accNps"],"entrainement"); majNps();
+    const l=$("npsModeLabel"); if(l){ l.scrollIntoView({block:"start"}); scrollBy(0,-90); } },220)); }
+  ["homeFinders","homeChordFinder"].forEach(id=>{ const b=$(id); if(b && !b.dataset.v1597){ b.dataset.v1597="1";
+    b.addEventListener("click",()=>setTimeout(()=>raccourci(["accFinders"],"finders"),260)); } });
+  const sw=$("npsModeSwitch"); if(sw && !sw.dataset.v1597){ sw.dataset.v1597="1"; sw.addEventListener("click",()=>setTimeout(majNps,30)); }
+}
+function demarrer(){ rangerAccueil(); etiqueterRetours(); brancher(); textesFixes(); majNps(); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",demarrer); else demarrer();
+setTimeout(demarrer,1500);
 })();
 </script>
 </body>
