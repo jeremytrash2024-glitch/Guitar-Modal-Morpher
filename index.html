@@ -1707,7 +1707,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1605 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1606 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12909,16 +12909,47 @@ function _kotoMien(){   // l'accordage choisi à la main : un accordage du koto,
 // chevalet. Les décalages sont gardés par accordage et par tonique (« jp:hira:4 ») : revenir à hira en Mi retrouve ses chevalets.
 function _kotoChevCle(){ return String(_kotoEtat.acc)+":"+(((_kotoEtat.ton|0)%12+12)%12); }
 function _kotoDecal(){ const c=_kotoEtat.chev && _kotoEtat.chev[_kotoChevCle()]; return Array.isArray(c) && c.length===13 ? c : null; }
+// v1606 — RECONNAÎTRE CE QU'ON OBTIENT (Jérémy). Quand les chevalets donnent exactement les notes d'un accordage du koto ou d'une gamme de
+// l'app, le koto le dit. D'abord depuis la tonique choisie, sinon depuis une autre note du koto (« In sen depuis Mi »). Ordre de priorité :
+// accordages du koto, gammes japonaises, pentatoniques, puis les autres familles dans l'ordre de l'app.
+function _kotoCatalogue(){
+  if(_kotoCatalogue.c) return _kotoCatalogue.c; const c=[];
+  Object.keys(KOTO_JP).forEach(k=>c.push({nom:KOTO_JP[k].nom, rel:[...new Set(KOTO_JP[k].o.map(x=>x%12))].sort((a,b)=>a-b).join(",")}));
+  const fams=["japanese","pentatonic"].filter(f=>SCALES[f]).concat(Object.keys(SCALES).filter(f=>f!=="japanese"&&f!=="pentatonic"));
+  fams.forEach(f=>SCALES[f].modes.forEach(md=>c.push({nom:md.name, rel:[...new Set(md.formula.map(x=>((x%12)+12)%12))].sort((a,b)=>a-b).join(",")})));
+  return _kotoCatalogue.c=c;
+}
+function _kotoReconnaitre(cordes, ton){   // → {nom, depuis} ou null
+  const pcs=[...new Set(cordes.map(m=>m%12))], cat=_kotoCatalogue();
+  const essais=[ton].concat(pcs.filter(p=>p!==ton).sort((x,y)=>((x-ton+12)%12)-((y-ton+12)%12)));
+  for(const t of essais){ if(!pcs.includes(t)) continue;
+    const rel=pcs.map(p=>(p-t+12)%12).sort((a,b)=>a-b).join(","), hit=cat.find(e=>e.rel===rel);
+    if(hit) return {nom:hit.nom, depuis:t}; }
+  return null;
+}
 function _kotoMienRegle(){   // mon accordage avec ses chevalets déplacés
   const m=_kotoMien(), d=_kotoDecal(); if(!d || d.every(x=>!x)) return m;
   const cordes=m.cordes.map((x,i)=>x+(d[i]|0)), ton=m.root, pcs=[...new Set(cordes.map(x=>x%12))].sort((x,y)=>((x-ton+12)%12)-((y-ton+12)%12));
   const qui=d.map((x,i)=>x?(i+1)+(x>0?" +":" −")+(Math.abs(x)===1?"½":"1"):"").filter(Boolean).join(", ");
-  return Object.assign({}, m, {cle:m.cle+":"+d.join(","), cordes, nom:m.nom+" (réglé)", ints:pcs.map(pc=>KOTO_DEG[(pc-ton+12)%12]),
-    fiche:"Chevalets déplacés : corde "+qui+". "+m.fiche, modifie:true});
+  const rec=_kotoReconnaitre(cordes, ton), memeBase=rec && rec.depuis===ton && rec.nom===m.nom;
+  const nomRec=!rec||memeBase ? null : (rec.depuis===ton ? rec.nom : rec.nom+" depuis "+KOTO_NOMS[rec.depuis]);
+  return Object.assign({}, m, {cle:m.cle+":"+d.join(","), cordes, nom:memeBase ? m.nom : (nomRec ? (rec.depuis===ton ? rec.nom : m.nom+" (réglé)") : m.nom+" (réglé)"),
+    titre:nomRec && rec.depuis!==ton ? "= "+nomRec : null, reconnu:nomRec,
+    guitare:nomRec ? ((Object.values(KOTO_JP).find(t=>t.nom===rec.nom && rec.depuis===ton)||{}).guitare || "joue "+nomRec) : m.guitare,   // le conseil suit ce qu'on a obtenu
+    ints:pcs.map(pc=>KOTO_DEG[(pc-ton+12)%12]),
+    fiche:"Chevalets déplacés : corde "+qui+"."+(nomRec ? " → Tu es en "+nomRec+"." : "")+" Base : "+m.nom+".", modifie:true});
+}
+function _kotoBulle(txt){   // v1606 : une bulle 2 s au-dessus des cordes
+  const ov=document.getElementById("kotoOverlay"); if(!ov) return; let b=document.getElementById("kotoBulle");
+  if(!b){ b=document.createElement("div"); b.id="kotoBulle"; const z=ov.querySelector("#kotoCordes"); (z||ov).appendChild(b); }
+  b.textContent=txt; b.classList.remove("vue"); void b.offsetWidth; b.classList.add("vue");
+  clearTimeout(_kotoBulle.t); _kotoBulle.t=setTimeout(()=>b.classList.remove("vue"),2200);
 }
 function _kotoBouger(i, pas){   // ▲ ▼ : monte ou baisse le chevalet de la corde i d'un demi-ton, puis la fait sonner
   const k=_kotoChevCle(), d=(_kotoDecal()||new Array(13).fill(0)).slice(); d[i]=Math.max(-2,Math.min(2,(d[i]|0)+pas));
+  const avant=_kotoMienRegle().reconnu||null;
   const chev=Object.assign({}, _kotoEtat.chev||{}); chev[k]=d; _kotoChoisir({chev, suivre:false}); try{ _kotoPincer(i); }catch(e){}
+  const apres=_kotoMienRegle().reconnu||null; if(apres && apres!==avant) _kotoBulle("→ Tu es en "+apres);   // v1606
 }
 function _kotoRemettre(){ const chev=Object.assign({}, _kotoEtat.chev||{}); delete chev[_kotoChevCle()]; _kotoChoisir({chev}); }
 const KOTO_DIESES=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
@@ -12960,7 +12991,7 @@ function _kotoAccorder(){   // v1604 : la grille accorde si l'interrupteur dit �
     const j=el.querySelector(".koto-ji"); if(j) j.style.top=Math.round(Math.max(10,Math.min(80,18+(m-50)*1.75)))+"%"; });   // le chevalet suit la hauteur de la corde
   { const t=document.getElementById("kotoGamme"), f=document.getElementById("kotoFormule"), nn=document.getElementById("kotoNotesG");
     const r0=_kotoRefPc, pcs=[...new Set(_kotoCordes.map(m=>m%12))], tri=pcs.sort((a,b)=>((a-r0+12)%12)-((b-r0+12)%12));
-    if(t) t.textContent=_kotoNomGamme+" · "+noms[r0];
+    if(t) t.textContent=(mien && mien.titre) ? mien.titre : _kotoNomGamme+" · "+noms[r0];   // v1606 : « = In sen depuis Mi » quand la gamme part d'une autre note
     if(f) f.textContent=(g ? (g.ints.length ? g.ints : tri.map(pc=>KOTO_DEG[(pc-r0+12)%12])) : mien.ints).join(" ");
     if(nn) nn.textContent=tri.map(pc=>noms[pc]).join(" ");
     const band=document.getElementById("kotoBandeau"); if(band && band.animate) band.animate([{background:"rgba(245,197,24,.35)"},{background:"rgba(245,197,24,0)"}],{duration:700,easing:"ease-out"}); }
@@ -25824,6 +25855,8 @@ function _memRaz(){ if(!_memRazArme){ _memRazArme=true; _memRender(); setTimeout
 #kotoOverlay .koto-aide{align-items:center}
 #kotoOverlay.chev .koto-aide .koto-aide-chev{display:inline}
 #kotoManche{height:34vh}
+#kotoBulle{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);background:#3fb37f;color:#04210f;font-weight:800;font-size:1rem;padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5;white-space:nowrap}
+#kotoBulle.vue{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #kotoCordes .koto-corde.tonique .koto-note{color:#f5c518;outline:1.5px solid #f5c518}
 @media (orientation:portrait){ #kotoOverlay .koto-regl{flex-wrap:wrap} #kotoOverlay .koto-fiche{flex-basis:100%;white-space:normal} #kotoOverlay .koto-qui-lb{display:none} }
 #gmmSolfegeOverlay{display:none}
