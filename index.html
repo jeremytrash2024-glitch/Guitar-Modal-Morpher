@@ -1320,6 +1320,49 @@ body:not(.pv-accords) #ltDispo{display:none !important;}
 #ltArp{left:max(6px, env(safe-area-inset-left, 0px));font-size:10px;line-height:1.05;text-align:center;white-space:normal;overflow:hidden;padding:0 2px;}   /* v1572 ; v1573 : taille fixe, le texte débordait sur le téléphone */
 body.pv-accords #ltArp{display:none !important;}
 #ltArp.on{background:#f5c518;color:#182234;}   /* en vue Gamme, la place est aux flèches ‹ › des gammes */
+/* v1602 — Triades & quartes en parcours */
+#tqPanel{width:100%;max-width:440px;box-sizing:border-box;padding:4px 0 96px;display:flex;flex-direction:column;gap:14px;text-align:left;}
+#tqPanel .tq-tete{text-align:center;}
+#tqPanel.hidden{display:none;}
+#tqPanel h1{margin:0;font-size:1.35rem;color:#fff;}
+#tqPanel .tq-tete{display:flex;flex-direction:column;gap:4px;}
+#tqPanel .tq-p{margin:0;font-size:.9rem;line-height:1.45;color:#c9cdd6;}
+#tqPanel .tq-dimp{color:#9aa0ab;font-size:.82rem;}
+#tqPanel .tq-dim{color:#9aa0ab;font-size:.8rem;}
+#tqPanel .tq-b{color:#fff;}
+#tqPanel .tq-modes{display:flex;gap:10px;}
+#tqPanel .tq-modes label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:#9aa0ab;}
+#tqPanel select{min-height:44px;background:var(--ctrl-bg);color:var(--text);border:1px solid #3a4052;border-radius:10px;padding:0 8px;font-size:.95rem;min-width:0;width:100%;}
+#tqPanel .tq-carte{background:#14161d;border:1px solid #262a35;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;}
+#tqPanel .tq-h{display:flex;gap:10px;align-items:center;}
+#tqPanel .tq-h h2{margin:0;font-size:1.05rem;color:#fff;}
+#tqPanel .tq-num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#f5c518;color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;}
+#tqPanel .tq-notes{display:flex;justify-content:space-between;gap:2px;flex-wrap:wrap;}
+#tqPanel .tq-note{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:#c9cdd6;min-width:38px;}
+#tqPanel .tq-pastille{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#fff;box-sizing:border-box;}
+#tqPanel .tq-pastille.tq-ton{box-shadow:0 0 0 2.5px #f5c518;}
+#tqPanel .tq-pastille.tq-absente{border:2px dashed #7d8494;color:#9aa0ab;}
+#tqPanel .tq-pastille.tq-hors{outline:2px dashed #fff;outline-offset:2px;}
+#tqPanel .tq-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#c9cdd6;}
+#tqPanel .tq-leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
+#tqPanel .tq-btn{display:block;width:100%;min-height:44px;border:0;border-radius:10px;background:#2b4f9e;color:#fff;font-weight:600;font-size:.92rem;padding:6px 10px;}
+#tqPanel .tq-btn2{min-height:44px;border:1px solid #3a4052;border-radius:10px;background:var(--ctrl-bg);color:var(--text);font-size:.88rem;padding:4px 12px;}
+#tqPanel .tq-on{background:#2b4f9e !important;border-color:#2b4f9e !important;color:#fff !important;}
+#tqPanel .tq-en-cours{background:#9e2b4f !important;}
+#tqPanel .tq-large{width:100%;}
+#tqPanel .tq-rang{display:flex;gap:6px;}
+#tqPanel .tq-rang.tq-wrap{flex-wrap:wrap;}
+#tqPanel .tq-grand{flex:2 1 0;width:auto;}
+#tqPanel .tq-bpm{flex:1 1 0;padding:0;}
+#tqPanel .tq-cordes{display:flex;flex-direction:column;gap:6px;}
+#tqPanel .tq-chips{display:flex;gap:6px;}
+#tqPanel .tq-chip{flex:1 1 0;min-height:44px;border:1px solid #3a4052;border-radius:10px;background:var(--ctrl-bg);color:var(--text);font-size:.88rem;padding:0 2px;}
+#tqPanel .tq-manche{background:#000;border-radius:10px;padding:6px 4px;overflow-x:auto;}
+#tqPanel .tq-legforme{color:#9aa0ab;font-size:.8rem;min-height:2.3em;}
+#tqPanel .tq-loin summary{font-weight:600;color:#fff;cursor:pointer;min-height:28px;}
+#tqPanel .tq-choix{display:flex;gap:8px;align-items:center;}
+#tqPanel .tq-choix select{flex:1 1 0;}
+#tqPanel .tq-ab{flex:0 0 auto;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center;}
 </style>
 </head>
 <body>
@@ -1664,7 +1707,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1601 · 04/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1602 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -26688,6 +26731,305 @@ function demarrer(){ rangerAccueil(); etiqueterRetours(); brancher(); textesFixe
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",demarrer); else demarrer();
 setTimeout(demarrer,1500);
 })();
+</script>
+<script>
+/* v1602 — Triades & quartes, refonte : un écran à part, en parcours.
+   En haut la tonique et le mode ; ① les deux triades et les notes du mode ; ② le manche, un jeu de 3 cordes ;
+   ③ les quartes, des mêmes notes ; « Pour aller plus loin » : choisir ses triades, modes qui contiennent la paire.
+   Réutilise _paireDuMode, _paireFormes, _paireEchelle, _paireQuartesMode, _paireNom (Entraînement › Paires). */
+(function(){
+const $=(id)=>document.getElementById(id);
+const TQ={fam:"major", idx:1, ton:"A", s0:null, tempo:72, manuel:null, selT:-1, selQ:-1, jeu:null, ctx:null};
+try{ const st=JSON.parse(localStorage.getItem("gmmTQ")||"null");
+  if(st && SCALES[st.fam] && SCALES[st.fam].modes[st.idx] && NOTES.includes(st.ton)){ TQ.fam=st.fam; TQ.idx=st.idx; TQ.ton=st.ton; if([60,72,88].includes(st.tempo)) TQ.tempo=st.tempo; }
+  else if(typeof appState!=="undefined" && appState.source){ TQ.fam=appState.source.family; TQ.idx=appState.source.idx; TQ.ton=refRootName(appState.source); }
+}catch(e){}
+function sauver(){ try{ localStorage.setItem("gmmTQ", JSON.stringify({fam:TQ.fam, idx:TQ.idx, ton:TQ.ton, tempo:TQ.tempo})); }catch(e){} }
+const COUL={A:"#4d82e8", B:"#a070e0", Q:"#27ae60"};
+const SUF={maj:"", min:" m", dim:"°", aug:"+", sus4:" sus4"};
+const QUALN={maj:"majeur", min:"mineur", dim:"diminué", aug:"augmenté", sus4:"sus4"};
+function tuning(){ const inst=INSTRUMENTS[appState.instrument]; return [...inst.tunings].reverse(); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ——— calcul : tout ce que l'écran montre ——— */
+function calculer(){
+  const mode=SCALES[TQ.fam].modes[TQ.idx], F=mode.formula, tonPc=NOTES.indexOf(TQ.ton);
+  const tun=tuning(), nStr=tun.length;
+  if(TQ.s0===null || TQ.s0>nStr-3 || TQ.s0<0) TQ.s0=nStr-3;
+  const nom=(pc)=>_paireNom(pc, TQ.ton, F);
+  const deg=(pc)=>{ const s=((pc-tonPc)%12+12)%12; return s===0 ? "1" : _degLabelFromScale(s, mode); };
+  const auto=_paireDuMode(F);
+  const paire=TQ.manuel || (auto ? {A:auto.A, B:auto.B} : null);
+  const modePcs=F.map(i=>(tonPc+i)%12);
+  const c={mode, F, tonPc, tun, nStr, nom, deg, paire, modePcs, auto:!TQ.manuel};
+  c.quartes=_paireQuartesMode(F, tonPc, tun, TQ.s0).map((f,i)=>Object.assign(f,{k:"q"+i}));
+  if(paire){
+    const pcs=(t)=>PAIRE_QUAL[t.q].map(i=>(tonPc+t.r+i)%12);
+    c.pcsA=pcs(paire.A); c.pcsB=pcs(paire.B);
+    c.nomA=nom((tonPc+paire.A.r)%12)+SUF[paire.A.q]; c.nomB=nom((tonPc+paire.B.r)%12)+SUF[paire.B.q];
+    c.triades=_paireEchelle(_paireFormes(c.pcsA,true,tun,TQ.s0), _paireFormes(c.pcsB,true,tun,TQ.s0)).map((f,i)=>Object.assign(f,{k:"t"+i}));
+    const u=new Set(c.pcsA.concat(c.pcsB));
+    c.manque=modePcs.filter(p=>!u.has(p));
+    c.dehors=[...u].filter(p=>!modePcs.includes(p)).sort((a,b)=>((a-tonPc+12)%12)-((b-tonPc+12)%12));
+  } else c.triades=[];
+  return c;
+}
+
+/* ——— le manche : seulement les 3 cordes du jeu, aiguë en haut ——— */
+const SVGNS="http://www.w3.org/2000/svg";
+function mk(tag, at){ const e=document.createElementNS(SVGNS, tag); for(const k in at) e.setAttribute(k, at[k]); return e; }
+function manche(formes, sel, pre, c){
+  const nF=Math.max(12, ...formes.flatMap(f=>f.frets))+0;
+  const nut=34, fw=26, W=nut+nF*fw+6, rowH=30, top=14, H=top+2*rowH+30, R=11;
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${H}`, width:String(Math.round(W*1.15)), height:String(Math.round(H*1.15)), role:"img", "aria-label":"Manche, cordes "+jeuNom(c)});   // v1602 : à taille de doigt, le cadre défile
+  svg.classList.add("tq-svg"); svg.style.display="block";
+  const y=(j)=>top+(2-j)*rowH, x=(f)=>f===0 ? nut-14 : nut+(f-0.5)*fw;
+  for(let f=1; f<=nF; f++) svg.appendChild(mk("line",{x1:nut+f*fw, y1:top-8, x2:nut+f*fw, y2:top+2*rowH+8, stroke:"#2c303b", "stroke-width":1}));
+  svg.appendChild(mk("line",{x1:nut, y1:top-8, x2:nut, y2:top+2*rowH+8, stroke:"#c9cdd6", "stroke-width":3}));
+  for(let j=0;j<3;j++){
+    svg.appendChild(mk("line",{x1:nut, y1:y(j), x2:W-4, y2:y(j), stroke:"#5a6070", "stroke-width":1.2+(2-j)*0.3}));
+  }
+  [3,5,7,9,12,15].filter(f=>f<=nF).forEach(f=>{ const t=mk("text",{x:x(f), y:H-6, "font-size":11, fill:"#7d8494", "text-anchor":"middle"}); t.textContent=String(f); svg.appendChild(t); });
+  const ordre=formes.map((f,n)=>n).filter(n=>n!==sel); if(sel>=0 && sel<formes.length) ordre.push(sel);
+  ordre.forEach(n=>{
+    const f=formes[n], on=n===sel, col=COUL[f.qui]||COUL.Q;
+    const g=mk("g",{"data-tk":f.k, class:"tq-forme"+(on?" tq-sel":""), opacity:on?"1":"0.42"});
+    g.style.cursor="pointer";
+    g.appendChild(mk("polyline",{points:f.frets.map((fr,j)=>`${x(fr)},${y(j)}`).join(" "), fill:"none", stroke:col, "stroke-width":on?3:2}));
+    f.frets.forEach((fr,j)=>{
+      const pc=((f.midis[j]%12)+12)%12, ton=pc===c.tonPc, hors=!c.modePcs.includes(pc);
+      const ci=mk("circle",{cx:x(fr), cy:y(j), r:on?R:R-1, fill:col});
+      if(ton){ ci.setAttribute("stroke","#f5c518"); ci.setAttribute("stroke-width","2.6"); }
+      else if(hors){ ci.setAttribute("stroke","#fff"); ci.setAttribute("stroke-dasharray","3 2"); ci.setAttribute("stroke-width","1.6"); }
+      else if(on){ ci.setAttribute("stroke","#fff"); ci.setAttribute("stroke-width","2"); }
+      g.appendChild(ci);
+      const t=mk("text",{x:x(fr), y:y(j)+4, "font-size":on?12:11, "font-weight":"700", fill:"#fff", "text-anchor":"middle"});
+      t.textContent=c.deg(pc); t.style.pointerEvents="none"; g.appendChild(t);
+    });
+    g.addEventListener("click",()=>{ arreter(); choisir(pre, n, true); });
+    svg.appendChild(g);
+  });
+  return svg;
+}
+function jeuNom(c){ const a=c.nStr-TQ.s0; return `${a-2}-${a-1}-${a}`; }
+function cordesNoms(c){ return [0,1,2].map(j=>_paireFr(NOTES[((c.tun[TQ.s0+j]%12)+12)%12])).join(", "); }
+function legendeForme(pre, n){
+  const c=TQ.ctx; if(!c) return "";
+  const L=pre==="t"?c.triades:c.quartes, f=L[n]; if(!f) return pre==="t" ? "Touche une forme pour l'entendre." : "Touche une forme pour l'entendre.";
+  const cases=`cases ${f.frets.join("-")} (${cordesNoms(c)})`;
+  if(pre==="t"){
+    const qui=f.qui==="A"?c.nomA:c.nomB, inv=["fondamentale en bas","1er renversement, fondamentale en haut","2e renversement, fondamentale au milieu"][f.inv];
+    return `Forme ${n+1} sur ${L.length} : ${qui}, ${inv} · ${cases}`;
+  }
+  const aug=(f.midis[1]-f.midis[0]===6 || f.midis[2]-f.midis[1]===6);
+  return `Forme ${n+1} sur ${L.length} : ${f.midis.map(m=>c.nom(m)).join(", ")} (${f.midis.map(m=>c.deg(((m%12)+12)%12)).join(", ")})${aug?", une quarte augmentée":""} · ${cases}`;
+}
+function choisir(pre, n, jouer){
+  if(pre==="t") TQ.selT=n; else TQ.selQ=n;
+  const c=TQ.ctx; if(!c) return;
+  const L=pre==="t"?c.triades:c.quartes;
+  const box=$(pre==="t"?"tqMancheT":"tqMancheQ");
+  if(box){ box.innerHTML=""; box.appendChild(manche(L, n, pre, c));
+    const f=L[n]; if(f){ const mid=(Math.min(...f.frets)+Math.max(...f.frets))/2, px=(34+(mid-0.5)*26)*1.15; box.scrollLeft=Math.max(0, px-box.clientWidth/2); } }
+  const lg=$(pre==="t"?"tqLegT":"tqLegQ"); if(lg) lg.textContent=legendeForme(pre, n);
+  if(jouer && L[n]){ initAudio(); playMidiNotes(L[n].midis, "block", "guitar"); }
+}
+
+/* ——— lecture ——— */
+function arreter(){
+  const j=TQ.jeu; if(!j) return;
+  j.to.forEach(clearTimeout); TQ.jeu=null;
+  if(j.drone){ try{ _droneArret(j.drone); }catch(e){} }
+  document.querySelectorAll("#tqPanel [data-tqjoue]").forEach(b=>{ b.innerHTML=b.dataset.tqtxt; b.classList.remove("tq-en-cours"); });
+}
+/* plan : [{t (s), midis:[...], dur, block, k}] ; boucle tant qu'on n'arrête pas */
+function lancer(bouton, plan, boucle){
+  if(TQ.jeu && TQ.jeu.bouton===bouton){ arreter(); return; }
+  arreter(); if(!plan.ev.length) return;
+  initAudio();
+  const jouer=voiceFn("guitar"), c=TQ.ctx;
+  const j={to:[], bouton, drone:null};
+  if(!isDronePlaying){ try{ const vol=parseFloat((document.getElementById("droneVol")||{}).value)||0.3; j.drone=_droneSon(midiToFreq(getNoteMidi(TQ.ton, appState.instrument==="bass4"?1:2)), vol, audioCtx.currentTime+0.05); }catch(e){} }
+  TQ.jeu=j; bouton.innerHTML="&#9632; Stop"; bouton.classList.add("tq-en-cours");
+  const tour=(base)=>{
+    plan.ev.forEach(e=>{
+      e.midis.forEach((m,i)=>jouer(m, base+e.t+(e.block?i*0.025:0), e.dur));
+      if(e.k){ const ms=Math.max(0,(base+e.t-audioCtx.currentTime)*1000); j.to.push(setTimeout(()=>{ if(TQ.jeu!==j) return; choisir(e.k[0], parseInt(e.k.slice(1),10), false); }, ms)); }
+    });
+    const fin=Math.max(0,(base+plan.total-audioCtx.currentTime)*1000);
+    j.to.push(setTimeout(()=>{ if(TQ.jeu!==j) return; if(boucle) tour(base+plan.total); else arreter(); }, fin-120));
+  };
+  tour(audioCtx.currentTime+0.25);
+}
+function planAccords(c){   // ① les deux triades plaquées, 2 temps chacune, deux fois
+  const b=60/TQ.tempo, ev=[], t0=c.triades;
+  const fa=t0.find(f=>f.qui==="A"), fb=t0.find(f=>f.qui==="B") ;
+  const vo=(pcs)=>{ let m=getNoteMidi("C",3)+((pcs[0]-0)%12); const r=[m]; for(let i=1;i<3;i++){ let x=r[i-1]+1; while(((x%12)+12)%12!==pcs[i]) x++; r.push(x); } return r; };
+  const A=fa?fa.midis:vo(c.pcsA), B=fb?fb.midis:vo(c.pcsB);
+  [A,B,A,B].forEach((m,i)=>ev.push({t:i*2*b, midis:m, dur:2*b*0.95, block:true}));
+  return {ev, total:8*b};
+}
+function planFormes(montee, descente){   // une forme = un temps, arpégée en triolets
+  const b=60/TQ.tempo, tri=b/3, ev=[]; let t=0;
+  const pose=(L, sens)=>L.forEach(f=>{ const ns=sens>0?f.midis:f.midis.slice().reverse(); ns.forEach((m,i)=>ev.push({t:t+i*tri, midis:[m], dur:tri*2.2, k:i===0?f.k:null})); t+=b; });
+  pose(montee, 1); pose(descente, -1);
+  return {ev, total:t};
+}
+
+/* ——— l'écran ——— */
+function bouton(txt, cls, fn, id){ const b=document.createElement("button"); b.className=cls||"tq-btn2"; b.innerHTML=txt; if(id) b.id=id; b.addEventListener("click",fn); return b; }
+function boutonJeu(txt, cls, planFn, boucle, id){ const b=bouton(txt, cls, ()=>{ const p=planFn(); if(p) lancer(b, p, boucle); }, id); b.dataset.tqjoue="1"; b.dataset.tqtxt=txt; return b; }
+function para(html, cls){ const p=document.createElement("p"); p.className=cls||"tq-p"; p.innerHTML=html; return p; }
+function carte(n, titre){ const s=document.createElement("section"); s.className="tq-carte"; const h=document.createElement("div"); h.className="tq-h"; h.innerHTML=`<span class="tq-num">${n}</span><h2>${titre}</h2>`; s.appendChild(h); return s; }
+
+function rendre(){
+  arreter();
+  const c=calculer(); TQ.ctx=c;
+  if(TQ.selT>=c.triades.length) TQ.selT=-1;
+  if(TQ.selQ>=c.quartes.length) TQ.selQ=-1;
+  const corps=$("tqCorps"); corps.innerHTML="";
+  const B=(t)=>`<b class="tq-b">${esc(t)}</b>`;
+  const modeNom=`${_paireFr(TQ.ton)} ${c.mode.name.replace(/ \(.*\)$/,"").toLowerCase()}`;
+
+  /* ① */
+  const s1=carte(1, "Deux accords, presque tout le mode");
+  if(c.paire){
+    const n=c.modePcs.length, dans=n-c.manque.length;
+    let txt=`${B(c.nomA+" + "+c.nomB)} donnent `;
+    if(c.dehors.length) txt+=`${dans} des ${n} notes de ${esc(modeNom)}, mais aussi ${c.dehors.map(p=>B(c.nom(p))).join(" et ")}, qui ${c.dehors.length>1?"sortent":"sort"} du mode (pointillé sur le manche).`;
+    else if(!c.manque.length) txt+=`toutes les notes de ${esc(modeNom)}.`;
+    else txt+=`${dans} des ${n} notes de ${esc(modeNom)}. Il ne manque que ${c.manque.map(p=>"le "+B(c.nom(p))).join(" et ")}.`;
+    const car=(typeof _caracSemis==="function") ? _caracSemis(c.F).map(s=>(c.tonPc+s)%12) : [];
+    const carDans=car.filter(p=>c.pcsA.includes(p)||c.pcsB.includes(p));
+    if(carDans.length===1){ const p=carDans[0]; txt+=` Le ${esc(c.nom(p))}, la note qui fait sonner ce mode, est dans ${esc(c.pcsA.includes(p)?c.nomA:c.nomB)}.`; }
+    s1.appendChild(para(txt));
+    const rang=document.createElement("div"); rang.className="tq-notes";
+    c.modePcs.concat(c.dehors).forEach(p=>{
+      const inA=c.pcsA.includes(p), inB=c.pcsB.includes(p), hors=!c.modePcs.includes(p);
+      const d=document.createElement("div"); d.className="tq-note";
+      const pa=document.createElement("span"); pa.className="tq-pastille"+(!inA&&!inB?" tq-absente":"")+(hors?" tq-hors":"")+(p===c.tonPc?" tq-ton":"");
+      pa.style.background = inA&&inB ? `linear-gradient(90deg, ${COUL.A} 50%, ${COUL.B} 50%)` : inA ? COUL.A : inB ? COUL.B : "transparent";
+      pa.textContent=c.deg(p);
+      const nm=document.createElement("span"); nm.textContent=c.nom(p);
+      d.appendChild(pa); d.appendChild(nm); rang.appendChild(d);
+    });
+    s1.appendChild(rang);
+    const lg=document.createElement("div"); lg.className="tq-leg";
+    lg.innerHTML=`<span><i style="background:${COUL.A}"></i>${esc(c.nomA)}</span><span><i style="background:${COUL.B}"></i>${esc(c.nomB)}</span>${c.manque.length?'<span class="tq-dim">pointillé : absente</span>':""}`;
+    s1.appendChild(lg);
+    s1.appendChild(boutonJeu(`&#9654; Écouter : ${esc(c.nomA)}, ${esc(c.nomB)} sur un bourdon de ${esc(_paireFr(TQ.ton))}`, "tq-btn", ()=>planAccords(c), true, "tqEcouter"));
+  } else {
+    s1.appendChild(para(`Ce mode n'a pas deux triades qui le résument. Passe directement aux quartes, ou choisis tes deux triades dans « Pour aller plus loin ».`));
+  }
+  corps.appendChild(s1);
+
+  /* ② */
+  const s2=carte(2, "Sur le manche");
+  s2.appendChild(para(c.triades.length ? `Les deux accords se relaient en montant : une forme de ${esc(c.nomA)}, puis ${esc(c.nomB)} juste au-dessus. Touche une forme pour l'entendre.` : (c.paire ? "Aucune forme fermée sur ces cordes : essaie un autre jeu de cordes." : "Pas de triades à placer pour ce mode.")));
+  const lc=document.createElement("div"); lc.className="tq-cordes";
+  lc.innerHTML='<span class="tq-dim">Cordes</span>';
+  const rc=document.createElement("div"); rc.className="tq-chips";
+  for(let s=c.nStr-3; s>=0; s--){ const a=c.nStr-s; const b=bouton(`${a-2}-${a-1}-${a}`, "tq-chip"+(s===TQ.s0?" tq-on":""), ()=>{ TQ.s0=s; TQ.selT=-1; TQ.selQ=-1; rendre(); }); b.dataset.s0=String(s); rc.appendChild(b); }
+  lc.appendChild(rc); s2.appendChild(lc);
+  if(c.triades.length){
+    const m=document.createElement("div"); m.className="tq-manche"; m.id="tqMancheT"; s2.appendChild(m);
+    const lg=para("", "tq-p tq-legforme"); lg.id="tqLegT"; s2.appendChild(lg);
+    const rj=document.createElement("div"); rj.className="tq-rang";
+    rj.appendChild(boutonJeu("&#9654; Monter le manche", "tq-btn tq-grand", ()=>planFormes(c.triades, c.triades.slice(1,-1).reverse()), true, "tqMonter"));
+    [60,72,88].forEach(bpm=>{ const b=bouton(String(bpm), "tq-btn2 tq-bpm"+(TQ.tempo===bpm?" tq-on":""), ()=>{ TQ.tempo=bpm; sauver(); document.querySelectorAll("#tqPanel .tq-bpm").forEach(x=>x.classList.toggle("tq-on", x===b)); arreter(); }); b.setAttribute("aria-label","Tempo "+bpm); rj.appendChild(b); });
+    s2.appendChild(rj);
+  }
+  corps.appendChild(s2);
+
+  /* ③ */
+  const s3=carte(3, "Les mêmes notes, en quartes");
+  if(c.quartes.length){
+    const ramene=c.paire ? c.manque.filter(p=>c.quartes.some(f=>f.midis.some(m=>((m%12)+12)%12===p))) : [];
+    s3.appendChild(para(`On empile des quartes au lieu des tierces : plus de majeur ni de mineur, un son ouvert, suspendu.${ramene.length?` Et les quartes ramènent ${ramene.map(p=>"le "+B(c.nom(p))).join(" et ")} qui manquait aux triades.`:""}`));
+    const m=document.createElement("div"); m.className="tq-manche"; m.id="tqMancheQ"; s3.appendChild(m);
+    const lg=para("", "tq-p tq-legforme"); lg.id="tqLegQ"; s3.appendChild(lg);
+    const aug=c.quartes.filter(f=>f.midis[1]-f.midis[0]===6 || f.midis[2]-f.midis[1]===6);
+    if(aug.length){
+      const paires=[...new Set(aug.map(f=>{ const i=(f.midis[1]-f.midis[0]===6)?0:1; return c.nom(f.midis[i])+"–"+c.nom(f.midis[i+1]); }))];
+      s3.appendChild(para(`${aug.length} ${aug.length>1?"formes ont":"forme a"} une quarte augmentée (${paires.join(", ")}) : c'est elle qui donne son grain au mode.`, "tq-p tq-dimp"));
+    } else s3.appendChild(para("Toutes les quartes sont justes sur ces cordes.", "tq-p tq-dimp"));
+    s3.appendChild(boutonJeu("&#9654; Écouter les quartes", "tq-btn", ()=>planFormes(c.quartes, c.quartes.slice(1,-1).reverse()), true, "tqQuartes"));
+    if(c.triades.length) s3.appendChild(boutonJeu("&#9654; Enchaîner : monter en triades, redescendre en quartes", "tq-btn2 tq-large", ()=>planFormes(c.triades, c.quartes.slice().reverse()), true, "tqEnchainer"));
+  } else s3.appendChild(para("Aucune pile de quartes sur ces cordes : essaie un autre jeu de cordes."));
+  corps.appendChild(s3);
+
+  /* Pour aller plus loin */
+  const d=document.createElement("details"); d.className="tq-carte tq-loin"; d.id="tqLoin"; if(TQ.loinOuvert || TQ.manuel) d.open=true;
+  d.addEventListener("toggle",()=>{ TQ.loinOuvert=d.open; });
+  const sm=document.createElement("summary"); sm.textContent="Pour aller plus loin"; d.appendChild(sm);
+  d.appendChild(para("Choisir mes deux triades"));
+  const p0=c.paire || {A:{r:0,q:"maj"}, B:{r:2,q:"maj"}};
+  ["A","B"].forEach(cle=>{
+    const t=p0[cle], r=document.createElement("div"); r.className="tq-choix";
+    r.innerHTML=`<span class="tq-ab" style="background:${COUL[cle]}">${cle}</span>`;
+    const sr=document.createElement("select"); sr.id="tqRacine"+cle; sr.setAttribute("aria-label","Fondamentale de la triade "+cle);
+    for(let k=0;k<12;k++) sr.appendChild(new Option(`${c.nom((c.tonPc+k)%12)} (${k===0?"1":_degLabelFromScale(k, c.mode)})`, String(k)));
+    sr.value=String(t.r);
+    const sq=document.createElement("select"); sq.id="tqQual"+cle; sq.setAttribute("aria-label","Qualité de la triade "+cle);
+    Object.keys(PAIRE_QUAL).forEach(q=>sq.appendChild(new Option(QUALN[q], q))); sq.value=t.q;
+    const maj=()=>{ const p=JSON.parse(JSON.stringify(p0)); p[cle]={r:parseInt(sr.value,10), q:sq.value}; TQ.manuel=p; TQ.selT=-1; rendre(); };
+    sr.addEventListener("change", maj); sq.addEventListener("change", maj);
+    r.appendChild(sr); r.appendChild(sq); d.appendChild(r);
+  });
+  if(c.paire && c.dehors.length){
+    const semis=[...new Set(c.pcsA.concat(c.pcsB))].map(p=>(p-c.tonPc+12)%12), cands=[];
+    for(const fam in SCALES) SCALES[fam].modes.forEach((m,i)=>{ if(!semis.every(x=>m.formula.includes(x))) return; const moins=c.F.filter(x=>!m.formula.includes(x)), plus=m.formula.filter(x=>!c.F.includes(x)); cands.push({fam, i, m, d:moins.length+plus.length}); });
+    cands.sort((a,b)=>a.d-b.d);
+    d.appendChild(para(cands.length ? "Ta paire sort du mode. Ces modes la contiennent toute :" : "Aucun mode de l'app ne contient toute la paire : les notes en pointillé restent des frottements à assumer.", "tq-p tq-dimp"));
+    const rr=document.createElement("div"); rr.className="tq-rang tq-wrap"; rr.id="tqSuggestions";
+    cands.slice(0,4).forEach(k=>{ const b=bouton(esc(k.m.name), "tq-btn2", ()=>{ TQ.fam=k.fam; TQ.idx=k.i; sauver(); syncSelects(); rendre(); }); b.dataset.ref=k.fam+":"+k.i; rr.appendChild(b); });
+    d.appendChild(rr);
+  }
+  d.appendChild(bouton(TQ.manuel ? "&#8634; Revenir à la paire du mode" : "&#10003; La paire suit le mode", "tq-btn2 tq-large"+(TQ.manuel?"":" tq-on"), ()=>{ TQ.manuel=null; TQ.selT=-1; rendre(); }, "tqDefaut"));
+  corps.appendChild(d);
+
+  choisir("t", TQ.selT, false); choisir("q", TQ.selQ, false);
+}
+
+function syncSelects(){ const t=$("tqTon"), m=$("tqMode"); if(t) t.value=TQ.ton; if(m) m.value=TQ.fam+":"+TQ.idx; }
+function construire(){
+  if($("tqPanel")) return;
+  const p=document.createElement("div"); p.id="tqPanel"; p.className="hidden";
+  p.innerHTML=`<div class="tq-tete"><h1>🔺 Triades &amp; quartes</h1><p class="tq-dimp tq-p">Jouer un mode avec deux accords, puis avec des quartes.</p></div>
+  <div class="tq-modes"><label>Tonique<select id="tqTon"></select></label><label>Mode<select id="tqMode"></select></label></div>
+  <div id="tqCorps"></div>
+  <button class="back-fab" id="tqBackBtn" aria-label="Retour">&#8592;</button>`;
+  const ref=$("emotionsPanel");
+  (ref && ref.parentNode ? ref.parentNode : document.body).insertBefore(p, ref ? ref.nextSibling : null);
+  const st=$("tqTon"); NOTES.forEach(n=>st.appendChild(new Option(_paireFr(n), n)));
+  const sm=$("tqMode");
+  for(const fam in SCALES){ const og=document.createElement("optgroup"); og.label=SCALES[fam].name; SCALES[fam].modes.forEach((m,i)=>og.appendChild(new Option(m.name, fam+":"+i))); sm.appendChild(og); }
+  syncSelects();
+  st.addEventListener("change",()=>{ TQ.ton=st.value; TQ.manuel=null; TQ.selT=TQ.selQ=-1; sauver(); rendre(); });
+  sm.addEventListener("change",()=>{ const [f,i]=sm.value.split(":"); TQ.fam=f; TQ.idx=parseInt(i,10); TQ.manuel=null; TQ.selT=TQ.selQ=-1; sauver(); rendre(); });
+  $("tqBackBtn").addEventListener("click", fermer);
+}
+function ouvrir(){
+  construire();
+  ["pentaMapPanel","modalColorPanel","chordMelodyPanel","voiceLeadingPanel","emotionsPanel","playPanel"].forEach(id=>{ const e=$(id); if(e) e.classList.add("hidden"); });
+  $("homeCards").classList.add("hidden");
+  $("tqPanel").classList.remove("hidden");
+  rendre(); scrollTo(0,0);
+}
+function fermer(){ arreter(); $("tqPanel").classList.add("hidden"); $("homeCards").classList.remove("hidden"); }
+window._tq={ouvrir, fermer, rendre, etat:TQ, calculer, arreter};
+
+/* la carte d'accueil ouvre ce panneau (on retire les anciens écouteurs en la clonant) */
+function brancherCarte(){
+  const old=$("homePaires"); if(!old || old.dataset.tq) return;
+  const neu=old.cloneNode(true); neu.dataset.tq="1"; neu.dataset.v1597="1";
+  neu.querySelector(".hc-desc").textContent="Jouer un mode avec deux accords, puis avec des quartes, sur 3 cordes.";
+  neu.addEventListener("click", ouvrir);
+  old.parentNode.replaceChild(neu, old);
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancherCarte); else brancherCarte();
+})();
+
 </script>
 </body>
 </html>
