@@ -716,6 +716,19 @@ color: var(--text); transition: background .15s, border-color .15s;
 .mc-chord .mc-mode { font-size: .66rem; color: #b0a0e0; text-align: center; line-height: 1.2; }
 .mc-chord.mc-borrowed { border-color: #c07030; border-style: dashed; }
 .mc-chord.mc-active { border-color: #2ecc71; background: rgba(46,204,113,.12); }
+/* v1614 — Couleurs modales en trois étapes */
+.mc-etape{ font-size:.8rem; color:#8fb0ff; margin:0 0 6px; display:flex; align-items:center; gap:6px; }
+.mc-num{ display:inline-flex; width:18px; height:18px; border-radius:50%; background:#24314f; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; }
+.mc-cartes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(72px,120px)); justify-content:center; gap:6px; margin-bottom:8px; }
+.mc-cartes .mc-chord{ min-width:0; padding:6px 2px; gap:2px; }
+.mc-cartes .mc-sym{ font-size:.95rem; white-space:nowrap; }
+.mc-pill{ display:inline-block; margin-top:3px; border:2px solid #b56cff; border-radius:9px; padding:0 6px; font-size:.7rem; font-weight:700; }
+.mc-pill.mc-calme{ border:none; color:var(--text-dim); font-weight:400; }
+.mc-joue{ display:flex; align-items:center; justify-content:center; gap:10px; }
+.mc-joue .mc-forme{ background:none; border:none; padding:0; color:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; }
+.mc-joue .mc-forme svg{ width:120px !important; max-width:120px !important; height:auto !important; }
+.mc-reglages{ border-top:1px solid var(--panel-line); padding-top:6px; margin-bottom:10px; }
+.mc-reglages > summary{ font-size:.82rem; color:var(--text-dim); cursor:pointer; text-align:center; padding:4px 0; }
 .mc-transport {
 background: #1d2b6b; color: #fff; border: 1px solid #3450b0; border-radius: 10px;
 padding: 8px 16px; font-size: .9rem; font-weight: 600; cursor: pointer;
@@ -941,6 +954,10 @@ box-shadow:0 0 0 2px rgba(0,0,0,.35); }
 @media (orientation:landscape){
 #modalColorPanel > .home-sub{ display:none; }
 #modalColorMeta{ margin-bottom:4px !important; font-size:.74rem; }
+.mc-etape, #mcExplique{ display:none !important; }   /* paysage : la hauteur va au manche */
+.mc-cartes .mc-chord{ padding:3px 2px; }
+.mc-pill{ margin-top:1px; }
+.mc-joue .mc-forme svg{ width:96px !important; max-width:96px !important; }
 .mc-toolbar{
 gap:6px !important; margin-bottom:6px !important;
 flex-wrap:nowrap !important;
@@ -1483,35 +1500,44 @@ body.pv-accords #ltArp{display:none !important;}
 
     <!-- Écran Couleurs modales : gamme fixe + accords qui défilent -->
     <div id="modalColorPanel" class="hidden">
-        <div class="home-sub" style="margin-bottom:14px;">Une gamme fixe, des accords qui défilent : chaque accord fait « basculer » la couleur modale de la même gamme. Choisis une progression et une tonalité.</div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:nowrap;">
             <button id="modalColorProgPrev" aria-label="Progression précédente" style="flex:0 0 auto;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 12px;font-size:1.1rem;font-weight:700;line-height:1;">&#8249;</button>
             <select id="modalColorProg" style="flex:1 1 auto;min-width:0;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 10px;font-size:.95rem;font-weight:600;"></select>
             <button id="modalColorProgNext" aria-label="Progression suivante" style="flex:0 0 auto;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 12px;font-size:1.1rem;font-weight:700;line-height:1;">&#8250;</button>
             <select id="modalColorRoot" aria-label="Tonalité" style="flex:0 0 auto;width:auto;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 10px;text-align:center;font-weight:600;"></select>
         </div>
-        <div id="modalColorMeta" style="font-size:.82rem;color:var(--text-dim);margin-bottom:10px;"></div>
-        <div class="mc-toolbar" style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:12px;flex-wrap:wrap;">
-            <button id="modalColorPlay" class="mc-transport">&#9654; Play</button>
+        <div id="modalColorMeta" style="font-size:.8rem;color:var(--text-dim);margin-bottom:10px;text-align:center;"></div>
+        <!-- v1614 — rangé en trois étapes : Écoute, Vois, Joue l'accord ; réglages d'écoute repliés -->
+        <div class="mc-etape"><span class="mc-num">1</span>Écoute</div>
+        <div class="mc-toolbar" style="display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:10px;flex-wrap:wrap;">
+            <button id="modalColorPlay" class="mc-transport cm-primary">&#9654; Play</button>
             <button id="modalColorPedal" class="mc-transport">Pédale : off</button>
-            <button id="modalColorDegToggle" class="mc-transport" aria-pressed="true">Chiffres : depuis l'accord</button>
             <button id="modalColorCoul" class="mc-transport active" aria-pressed="true" data-full="Note de couleur : oui" title="Après chaque accord, la guitare joue la note qui fait sa couleur">Note de couleur : oui</button>
-            <button id="modalColorBand" class="mc-transport" aria-pressed="false" title="Batterie brossée + contrebasse sous la nappe">Groupe : off</button>
+        </div>
+        <div id="modalColorChords" class="mc-cartes"></div>
+        <div id="modalColorCouleur" style="font-size:.86rem;text-align:center;margin:0 0 12px;min-height:1.3em;color:var(--text);"></div>
+        <div class="mc-etape"><span class="mc-num">2</span>Vois</div>
+        <div id="modalColorBoard" style="margin-bottom:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;"></div>
+        <div style="display:flex;justify-content:center;margin-bottom:14px;"><button id="modalColorDegToggle" class="mc-transport" aria-pressed="true">Chiffres : depuis l'accord</button></div>
+        <div class="mc-etape"><span class="mc-num">3</span>Joue l'accord</div>
+        <div id="modalColorJoue" style="margin-bottom:14px;"></div>
+        <details id="modalColorReglages" class="mc-reglages"><summary>⚙ Réglages d'écoute</summary>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0 4px;">
             <label style="font-size:.78rem;color:var(--text-dim);display:flex;align-items:center;gap:6px;">Tempo
                 <input id="modalColorTempo" type="range" min="40" max="140" value="68" style="width:90px;">
                 <span id="modalColorTempoVal" style="font-size:.74rem;color:var(--text-dim);min-width:104px;text-align:left;white-space:nowrap;">68 bpm · 882 ms/temps</span>
             </label>
-            <label style="font-size:.78rem;color:var(--text-dim);display:flex;align-items:center;gap:6px;"><span class="lbl-full">Durée/accord</span><span class="lbl-short">Durée</span>
+            <label style="font-size:.78rem;color:var(--text-dim);display:flex;align-items:center;gap:6px;">Durée/accord
                 <select id="modalColorDur" style="background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:6px 8px;font-weight:600;font-size:.8rem;">
                     <option value="2">½ mesure</option>
                     <option value="4" selected>1 mesure</option>
                     <option value="8">2 mesures</option>
                 </select>
             </label>
-        </div>
-        <div id="modalColorCouleur" style="font-size:.86rem;text-align:center;margin:0 0 8px;min-height:1.3em;color:var(--text);"></div>
-        <div id="modalColorBoard" style="margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;"></div>
-        <div id="modalColorChords" style="display:flex;gap:6px;flex-wrap:nowrap;justify-content:center;align-items:flex-start;margin-bottom:14px;"></div>
+            <button id="modalColorBand" class="mc-transport" aria-pressed="false" title="Batterie aux balais + contrebasse sous la nappe">Groupe : off</button>
+          </div>
+          <div style="font-size:.74rem;color:var(--text-dim);text-align:center;">Groupe : batterie aux balais et contrebasse sous la nappe.</div>
+        </details>
         <button class="back-fab" id="modalColorBackBtn" aria-label="Retour">&#8592;</button>
     </div>
 
@@ -1709,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1613 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1614 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24206,11 +24232,12 @@ else { _cmGridView=false; const gb=document.getElementById("chordMelodyGrid"); i
 }
 function renderModalColor(){
 _modalLastCharPc=null; // repart sans note verte résiduelle d'une session précédente
+_mcJoueIdx=0; _mcFormeChoix={};   // v1614
 const prog=MODAL_COLOR_PROGS[_modalColorProgIdx];
 const parentMode=SCALES[prog.parent.family].modes[prog.parent.idx];
 const rootIdx=NOTES.indexOf(_modalColorRoot);
 const meta=document.getElementById("modalColorMeta");
-if(meta) meta.innerHTML=`Gamme fixe : <b>${_modalColorRoot} ${parentMode.name}</b> — elle ne bouge pas. Ce sont les accords qui révèlent chaque couleur.`;
+if(meta) meta.innerHTML=`<b>${_noteFr(_modalColorRoot)} ${parentMode.name}</b> · la gamme ne bouge pas, les accords changent sa couleur`;   // v1614
 const boardWrap=document.getElementById("modalColorBoard");
 const inst=INSTRUMENTS[appState.instrument];
 const tuningLowToHigh=[...inst.tunings].reverse();
@@ -24236,7 +24263,8 @@ const c=_modalChordFromStep(parentMode.formula, step);
 const chRootIdx=(rootIdx+c.rootPc)%12;
 _mcActiveDegRoot = chRootIdx; // les degrés se comptent désormais depuis cet accord
 if(_modalSeq) _modalSeq._actif = chRootIdx;   // v1613
-const voicing=findKnownShape(nameChordQuality(c.iv), chRootIdx, tuningLowToHigh);
+const _fj=_mcJoueVoicing(i);   // v1614 : on entend la forme choisie à l'étape 3
+const voicing=_fj ? _fj.voicing : findKnownShape(nameChordQuality(c.iv), chRootIdx, tuningLowToHigh);
 if(!silent){
 if(voicing) playMidiNotes(voicingToMidi(voicing, tuningLowToHigh),"block","pad",1,holdSec);
 else playMidiNotes(spreadChordVoicing(c.iv.map(iv=>60+chRootIdx+iv)),"block","pad",1,holdSec);
@@ -24256,6 +24284,7 @@ _mcJouerCouleur(m, duree, delai);
 _drawModalBoard(_modalLastCharPc);
 const cards=document.querySelectorAll("#modalColorChords .mc-chord");
 cards.forEach((x,j)=>x.classList.toggle("mc-active", j===i));
+if(_mcJoueIdx!==i){ _mcJoueIdx=i; _mcJoueRender(); }   // v1614 : l'étape 3 suit l'accord actif
 }
 _modalSeq = { nSteps:prog.steps.length, activate:_activateStep, rootIdx,
 steps: prog.steps.map(st=>{
@@ -24275,57 +24304,67 @@ const suffix = q==="maj" ? "" : q==="min" ? "m" : q==="dim" ? "°" : q==="aug" ?
 const symbol=NOTES[chRootIdx]+suffix;
 const card=document.createElement("button");
 card.className="mc-chord"+(step.borrowed?" mc-borrowed":"");
-const voicing=findKnownShape(q, chRootIdx, tuningLowToHigh);
-const head=document.createElement("div");
-head.innerHTML=`<span class="mc-sym">${symbol}</span><span class="mc-mode">${step.mode}</span>${step.borrowed?'<span class="mc-tag">emprunté</span>':''}`;
-head.style.cssText="display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:6px;";
-card.appendChild(head);
-if(voicing){
-const rootString=voicing.findIndex(v=>v && v.fret!==null && !v.muted);
-const mkDiag=()=>buildChordDiagramSVG(voicing,{rootString, tuningLowToHigh:tuningLowToHigh,
-highlightTuning:tuningLowToHigh, showRoles:true, rolesRootPc:chRootIdx,
-cmLabelMode:_modalShowDegrees?1:0});   // 1 = rôles (R 3 5 b7), relatifs à l'accord
-let diagEl=mkDiag();
-card.appendChild(diagEl);
-_mcDiagRefresh.push(()=>{ const n=mkDiag(); diagEl.replaceWith(n); diagEl=n; });
-}
+// v1614 — carte compacte : le nom, le mode, et la note de couleur en pastille violette. Le diagramme passe à l'étape 3.
+const spec=MODE_CHAR_NOTE[step.mode];
+let pill;
+if(spec===null) pill='<span class="mc-pill mc-calme">repos</span>';
+else if(spec===undefined) pill='<span class="mc-pill mc-calme">passage</span>';
+else { const cp=_modalCharPc(step, c.rootPc, rootIdx), ref=(typeof spec==="object")?rootIdx:chRootIdx; pill='<span class="mc-pill">'+(_MC_DEG[((cp-ref)%12+12)%12]||"?")+'</span>'; }
+card.innerHTML=`<span class="mc-sym">${_accFr(symbol)}</span><span class="mc-mode">${step.mode}</span>${step.borrowed?'<span class="mc-tag">emprunté</span>':''}${pill}`;
 card.addEventListener("click",()=>_activateStep(stepIdx));
-if(_PENTA_MAP_QUALITIES.includes(q)){
-const coach=document.createElement("span");
-coach.textContent="🎓";
-coach.title="Étudier arpège / gammes / sweep de cet accord";
-coach.style.cssText="position:absolute;top:2px;right:4px;font-size:.72rem;opacity:.55;cursor:pointer;line-height:1;";
-coach.addEventListener("click",(e)=>{ e.stopPropagation(); openPentaMapAtChord(NOTES[chRootIdx], q); });
-card.style.position="relative";
-card.appendChild(coach);
-}
-if(c.iv.length>=3){
-const chev=document.createElement("button");
-chev.textContent="▽";
-chev.title=c.iv.length>=4?"Voir les voicings (Drop 2 / Drop 3)":"Voir les renversements de la triade";
-chev.style.cssText="background:none;border:none;color:var(--accent);font-size:.85rem;cursor:pointer;padding:2px 8px;margin-top:2px;opacity:.75;display:block;margin-left:auto;margin-right:auto;";
-const dropPanel=document.createElement("div");
-dropPanel.style.cssText="display:none;margin-top:6px;padding:8px 4px;border:1px solid var(--panel-line);border-radius:10px;background:var(--ctrl-bg);width:100%;box-sizing:border-box;overflow:hidden;";
-chev.addEventListener("click",(e)=>{
-e.stopPropagation();
-const open=dropPanel.style.display==="none";
-dropPanel.style.display=open?"block":"none";
-chev.textContent=open?"△":"▽";
-if(open && !dropPanel.dataset.built){
-_magicBuildDropSelector(dropPanel, {root:NOTES[chRootIdx], semis:c.iv.slice(), symbol:symbol},
-{allowAdd:false, labelMode:()=>_modalShowDegrees?1:0, timbre:"pad"});
-_mcDiagRefresh.push(()=>{ if(dropPanel._redraw) dropPanel._redraw(); });
-dropPanel.dataset.built="1";
-}
-});
-card.appendChild(chev);
-card.appendChild(dropPanel);
-}
 chordsBox.appendChild(card);
 });
+_mcJoueRender();
+_mcDiagRefresh.push(()=>_mcJoueRender());
 }
 }
 let _modalSeq = null;         // {nSteps, activate(i), rootIdx} rempli par renderModalColor
+// v1614 — étape 3 « Joue l'accord » : les formes de l'accord actif, ‹ › pour en changer ; la forme choisie est celle qu'on entend.
+let _mcJoueIdx=0, _mcFormeChoix={};
+function _mcFormes(iv, chRootIdx, tun){
+const q=nameChordQuality(iv), out=[], vu=new Set();
+const pousse=(v,label)=>{ if(!v) return; const k=v.map(x=>x&&!x.muted&&x.fret!==null?x.fret:"x").join("-"); if(vu.has(k)) return; vu.add(k); out.push({voicing:v,label}); };
+const corde=v=>{ const i=v.findIndex(x=>x&&!x.muted&&x.fret!==null); return ["Mi grave","La","Ré","Sol","Si","Mi aigu"][i]||""; };
+const k=findKnownShape(q, chRootIdx, tun); if(k) pousse(k, "Forme barrée · fond. sur "+corde(k));
+(CHORD_SHAPES[q]||[]).forEach(sh=>{ const v=placeShape(sh, chRootIdx, tun); if(v) pousse(v, "Forme barrée · fond. sur "+corde(v)); });
+const semis=iv.map(x=>x-iv[0]);
+try{
+if(semis.length===3) allTriadInversions(semis, chRootIdx, tun, defaultTriadSet(semis, chRootIdx, tun)).forEach(d=>pousse(d.voicing, d.label));
+else if(semis.length===4) allDropVoicings(semis, chRootIdx, tun, "drop2").forEach(d=>pousse(d.voicing, d.label));
+}catch(e){}
+return out;
+}
+function _mcJoueInfo(i){
+if(!_modalSeq || !_modalSeq.steps || !_modalSeq.steps[i]) return null;
+const st=_modalSeq.steps[i], tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
+const iv=st.semis, formes=_mcFormes(iv, st.rootPc, tun);
+const n=formes.length, idx=n ? (((_mcFormeChoix[i]||0)%n)+n)%n : 0;
+return {st, tun, formes, idx, forme:formes[idx]||null, sym:_accFr(_mcSymbole(iv, st.rootPc))};
+}
+function _mcJoueRender(){
+const box=document.getElementById("modalColorJoue"); if(!box) return;
+const J=_mcJoueInfo(_mcJoueIdx); box.innerHTML="";
+if(!J || !J.forme){ box.innerHTML='<div style="text-align:center;font-size:.8rem;color:var(--text-dim)">Pas de forme connue pour cet accord.</div>'; return; }
+const row=document.createElement("div"); row.className="mc-joue";
+const fl=(t,d,lab)=>{ const b=document.createElement("button"); b.type="button"; b.className="mc-transport"; b.textContent=t; b.setAttribute("aria-label",lab); b.style.padding="6px 12px";
+  b.addEventListener("click",()=>{ _mcFormeChoix[_mcJoueIdx]=J.idx+d; _mcJoueRender(); _mcJoueJouer(); }); return b; };
+const fig=document.createElement("button"); fig.type="button"; fig.className="mc-forme"; fig.title="Toucher pour entendre cette forme";
+const v=J.forme.voicing;
+fig.appendChild(buildChordDiagramSVG(v,{rootString:v.findIndex(x=>x&&x.fret!==null&&!x.muted), tuningLowToHigh:J.tun, highlightTuning:J.tun, showRoles:true, rolesRootPc:J.st.rootPc, cmLabelMode:_modalShowDegrees?1:0}));
+const cap=document.createElement("div"); cap.style.cssText="font-size:.76rem;color:var(--text-dim);text-align:center;"; cap.textContent=J.sym+" · "+J.forme.label+" · "+(J.idx+1)+"/"+J.formes.length;
+fig.appendChild(cap); fig.addEventListener("click",()=>_mcJoueJouer());
+if(J.formes.length>1) row.appendChild(fl("‹",-1,"Forme précédente"));
+row.appendChild(fig);
+if(J.formes.length>1) row.appendChild(fl("›",1,"Forme suivante"));
+box.appendChild(row);
+const q=nameChordQuality(J.st.semis);
+if(typeof _PENTA_MAP_QUALITIES!=="undefined" && _PENTA_MAP_QUALITIES.includes(q)){
+const et=document.createElement("div"); et.style.cssText="text-align:center;margin-top:6px;";
+const b=document.createElement("button"); b.type="button"; b.className="mc-transport"; b.style.fontSize=".78rem"; b.textContent="🎓 Arpège et gammes de "+J.sym;
+b.addEventListener("click",()=>openPentaMapAtChord(NOTES[J.st.rootPc], q)); et.appendChild(b); box.appendChild(et); }
+}
+function _mcJoueVoicing(i){ const J=_mcJoueInfo(i); return J&&J.forme ? {voicing:J.forme.voicing, tun:J.tun} : null; }
+function _mcJoueJouer(){ const f=_mcJoueVoicing(_mcJoueIdx); if(f) playMidiNotes(voicingToMidi(f.voicing, f.tun),"block","pad",1); }
 let _mcCoulOn = true;         // v1613 : la note de couleur jouée après chaque accord
 function _mcJouerCouleur(m, duree, delai){ _playGuitarMidiGlobal(m, duree, delai, 0.75); }
 let _modalShowDegrees = true;      // v1612 : chiffres comptés depuis l'accord par défaut (Ré dorien : la couleur est la 6) ; false = depuis la tonique
@@ -27070,7 +27109,7 @@ function majNps(){ if(typeof npsMode!=="undefined") expliquer("npsExplique","nps
 function textesFixes(){
   expliquer("cmHarmExplique","cmHarmSw","<b>Accords du mode</b> : les accords de la gamme qui contiennent la note. <b>Barry Harris</b> : un seul accord par note, à la façon du pianiste de jazz Barry Harris.");
   const tb=document.querySelector("#modalColorPlay") ? document.querySelector("#modalColorPlay").closest(".mc-toolbar") : null;
-  if(tb && !$("mcExplique")){ tb.id=tb.id||"mcToolbar"; expliquer("mcExplique",tb.id,"<b>Pédale</b> : une basse tenue ; « suit l'accord » fait entendre chaque mode, « tonique » garde la gamme fixe. <b>Note de couleur</b> : la note qui fait le mode, jouée après l'accord. <b>Groupe</b> : batterie aux balais et contrebasse sous la nappe."); }
+  if(tb && !$("mcExplique")){ tb.id=tb.id||"mcToolbar"; expliquer("mcExplique",tb.id,"<b>Pédale</b> : une basse tenue, qui suit l'accord ou reste sur la tonique. <b>Note de couleur</b> : la note qui fait le mode, jouée après l'accord."); }
 }
 /* A — Magic : pas de légende ni de bandeau du morphing */
 const _ahc=window.applyHomeChoice;
