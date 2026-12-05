@@ -719,7 +719,7 @@ color: var(--text); transition: background .15s, border-color .15s;
 /* v1614 — Couleurs modales en trois étapes */
 .mc-etape{ font-size:.8rem; color:#8fb0ff; margin:0 0 6px; display:flex; align-items:center; gap:6px; }
 .mc-num{ display:inline-flex; width:18px; height:18px; border-radius:50%; background:#24314f; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; }
-.mc-cartes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(72px,120px)); justify-content:center; gap:6px; margin-bottom:8px; }
+.mc-cartes{ display:grid; grid-template-columns:repeat(4,minmax(0,120px)); justify-content:center; gap:6px; margin-bottom:8px; }
 .mc-cartes .mc-chord{ min-width:0; padding:6px 2px; gap:2px; }
 .mc-cartes .mc-sym{ font-size:.95rem; white-space:nowrap; }
 .mc-pill{ display:inline-block; margin-top:3px; border:2px solid #b56cff; border-radius:9px; padding:0 6px; font-size:.7rem; font-weight:700; }
@@ -1735,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1614 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1615 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2532,26 +2532,33 @@ const MODAL_COLOR_PROGS = [
 steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:4,seventh:true,mode:"Mixolydien"},{deg:0,seventh:true,mode:"Ionien"},{deg:3,seventh:true,mode:"Lydien"}] },
 { name:"Tour ii-V-I", style:"Jazz", parent:{family:"major",idx:0},
 steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:4,seventh:true,mode:"Mixolydien"},{deg:0,seventh:true,mode:"Ionien"}] },
-{ name:"Vamp dorien-mixo", style:"Rock modal", parent:{family:"major",idx:0},
-steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:4,seventh:true,mode:"Mixolydien"}] },
+{ name:"Le Si reste au cœur", style:"Manouche", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Si, corde de Ré case 9, sous les 8 accords
+steps:[{explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
+{explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
+{explicit:true,rootDeg:3,iv:[0,4,7,11,6],nom:"maj7#11",mode:"Lydien",voicing:"x-8-9-9-10-x"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},
+{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"}] },
 { name:"Ascension lydienne", style:"Pop", parent:{family:"major",idx:0},
 steps:[{deg:0,seventh:false,mode:"Ionien"},{deg:1,seventh:false,mode:"Dorien"},{deg:3,seventh:false,mode:"Lydien"},{deg:0,seventh:false,mode:"Ionien"}] },
 { name:"Respiration dorienne", style:"Fusion", parent:{family:"major",idx:0},
 steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:3,seventh:true,mode:"Lydien"}] },
-{ name:"Flottement lydien", style:"Ambient", parent:{family:"major",idx:0},
-steps:[{deg:3,seventh:true,mode:"Lydien"},{deg:0,seventh:true,mode:"Ionien"}] },
+{ name:"Le Mi suspendu", style:"Manouche", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Mi, corde de Sol case 9
+steps:[{deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},
+{deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},
+{deg:2,seventh:false,mode:"Phrygien",voicing:"x-7-9-9-8-7"},{explicit:true,rootDeg:4,iv:[0,4,7,9,2],nom:"6/9",mode:"Mixolydien",voicing:"x-10-9-9-10-10"},
+{deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,9,2],nom:"6/9",mode:"Mixolydien",voicing:"x-10-9-9-10-10"}] },
 { name:"Groove mixolydien", style:"Funk", parent:{family:"major",idx:4},
 steps:[{deg:0,seventh:true,mode:"Mixolydien"},{deg:3,seventh:true,mode:"Ionien (IV)"}] },
 { name:"Descente éolienne", style:"Ciné", parent:{family:"major",idx:5},
 steps:[{deg:0,seventh:false,mode:"Éolien"},{deg:6,seventh:false,mode:"Mixo (bVII)"},{deg:5,seventh:false,mode:"Lydien (bVI)"},{deg:6,seventh:false,mode:"Mixo (bVII)"}] },
-{ name:"Vamp éolien-lydien", style:"Ciné", parent:{family:"major",idx:5},
-steps:[{deg:0,seventh:false,mode:"Éolien"},{deg:5,seventh:false,mode:"Lydien (bVI)"}] },
+{ name:"Le Sol ne bouge pas", style:"Manouche", parent:{family:"major",idx:5}, voicingRoot:"C",   // v1615 : le Sol, corde de Ré case 5
+steps:[{deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},
+{deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},
+{explicit:true,rootDeg:6,iv:[0,4,7,9],nom:"6",mode:"Mixo (bVII)",voicing:"6-x-5-7-6-x"},{explicit:true,rootDeg:2,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-6-5-5-6-6"},
+{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},{explicit:true,rootDeg:6,iv:[0,4,7,9],nom:"6",mode:"Mixo (bVII)",voicing:"6-x-5-7-6-x"}] },
 { name:"Andalouse diatonique", style:"Flamenco", parent:{family:"major",idx:2},
 steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:6,seventh:false,mode:"bVII"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:false,mode:"v°"}] },
 { name:"Andalouse flamenco", style:"Flamenco", parent:{family:"major",idx:2},
 steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:6,seventh:false,mode:"bVII"},{deg:5,seventh:false,mode:"bVI"},{explicit:true,rootDeg:4,iv:[0,4,7],mode:"V (emprunté)",borrowed:true}] },
-{ name:"Cadence phrygienne", style:"Flamenco", parent:{family:"major",idx:2},
-steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:1,seventh:false,mode:"bII"},{deg:0,seventh:false,mode:"Phrygien"}] },
 { name:"Boucle phrygienne", style:"Metal", parent:{family:"major",idx:2},
 steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:1,seventh:false,mode:"bII"},{deg:0,seventh:false,mode:"Phrygien"}] },
 { name:"Cadence classique mineure", style:"Néoclassique", parent:{family:"harmonicMinor",idx:0},
@@ -2593,19 +2600,28 @@ const MODE_CHAR_NOTE = {
   "Dorien":9, "Dorien b2 (ii)":9,
   "Phrygien":1, "bII":{keyRel:1}, // la couleur du bII = la b2 de la tonique (dans la gamme)
   "Lydien":6, "Lydien (bVI)":6, "Lydien dom. (IV7)":6, "Lydien (II7)":6, "Lydien (#IV)":6,
-  "Mixolydien":10, "Mixo (bVII)":10, "Mixo b13 (V)":10,
+  "Mixolydien":10, "Mixo (bVII)":10, "Mixo b13 (V)":8,   // v1615 : mixolydien b6 → la b6 (c'était la b7)
   "Éolien":8,
   "Phrygien dom. (V7)":1, "V7 (phrygien dom.)":1,
   "Altéré (VII)":1,
 };
 // v1612 — la ligne au-dessus du manche : quel accord, quelle couleur, et LA note qui la fait (chiffrée depuis l'accord).
 const _MC_DEG={1:"b2",2:"2",3:"b3",4:"3",5:"4",6:"#4",7:"5",8:"b6",9:"6",10:"b7",11:"7"};
-function _mcSymbole(iv, chRootIdx){ const q=nameChordQuality(iv); const suf=q==="maj"?"":q==="min"?"m":q==="dim"?"°":q==="aug"?"+":q; return NOTES[chRootIdx]+suf; }
+// v1615 — doigté écrit d'un pas (écrit pour voicingRoot), décalé avec la tonique choisie ; null s'il ne tient plus sur le manche.
+function _mcVoicingEcrit(v, refRoot, rootIdx){
+if(!v) return null; const ref=NOTES.indexOf(refRoot||"C"); let d=((rootIdx-ref)%12+12)%12; if(d>6) d-=12;
+const f=v.split("-"), nums=f.filter(x=>x!=="x").map(Number);
+if(Math.min(...nums)+d<1) d+=12; if(Math.max(...nums)+d>15) d-=12;
+if(Math.min(...nums)+d<1 || Math.max(...nums)+d>15) return null;
+return f.map(x=>x==="x"?"x":String(+x+d)).join("-");
+}
+function _mcSymbole(iv, chRootIdx, nom){ if(nom) return NOTES[chRootIdx]+nom; const q=nameChordQuality(iv); const suf=q==="maj"?"":q==="min"?"m":q==="dim"?"°":q==="aug"?"+":q; return NOTES[chRootIdx]+suf; }
 const _MC_BEM=["Do","Réb","Ré","Mib","Mi","Fa","Solb","Sol","Lab","La","Sib","Si"];
 function _mcNom(pc, keyRootIdx, deg){ pc=((pc%12)+12)%12; if(deg&&deg[0]==="#") return _noteFr(NOTES[pc]); const d=((pc-keyRootIdx)%12+12)%12; return (deg&&deg[0]==="b")||[1,3,8,10].includes(d) ? _MC_BEM[pc] : _noteFr(NOTES[pc]); }   // Réb plutôt que Do# pour la b2
+function _mcNomAccord(iv, chRootIdx, nom, keyRootIdx){ return _accFr(_mcSymbole(iv, chRootIdx, nom)).replace(/^\S+?(?=\s|$|[m°+])/, _mcNom(chRootIdx, keyRootIdx)); }   // v1615
 function _mcCouleurTexte(step, c, chRootIdx, keyRootIdx){
 if(!step) return "Touche un accord : la note qui fait sa couleur s'allume d'un anneau violet.";
-const sym=_accFr(_mcSymbole(c.iv, chRootIdx)).replace(/^\S+?(?=\s|$|[m°+])/, _mcNom(chRootIdx, keyRootIdx));
+const sym=_accFr(_mcSymbole(c.iv, chRootIdx, step.nom)).replace(/^\S+?(?=\s|$|[m°+])/, _mcNom(chRootIdx, keyRootIdx));
 const spec=MODE_CHAR_NOTE[step.mode];
 if(spec===null) return sym+" → "+step.mode+" · pas de note à part : c'est le repos.";
 if(spec===undefined) return sym+" → "+step.mode+" · accord de passage : la couleur reste celle de la gamme.";
@@ -24242,7 +24258,8 @@ const boardWrap=document.getElementById("modalColorBoard");
 const inst=INSTRUMENTS[appState.instrument];
 const tuningLowToHigh=[...inst.tunings].reverse();
 const scalePcs=parentMode.formula.map(s=>(rootIdx+s+120)%12);
-const posFrets=build3npsPosition(scalePcs, tuningLowToHigh, 3);
+const _mcMins=prog.steps.map(st=>_mcVoicingEcrit(st.voicing, prog.voicingRoot, rootIdx)).filter(Boolean).map(v=>Math.min(...v.split("-").filter(x=>x!=="x").map(Number)));
+const posFrets=build3npsPosition(scalePcs, tuningLowToHigh, _mcMins.length ? Math.min(..._mcMins) : 3);   // v1615 : le manche se place là où la grille se joue
 const pentaSemis = PENTA_TABLE[parentMode.formula.join(",")] || _autoPenta(parentMode.formula);
 const pentaPcs = new Set(pentaSemis.map(s=>(rootIdx+s+120)%12));
 let _mcActiveDegRoot = rootIdx; // racine de référence pour les degrés : accord actif, sinon tonique fixe
@@ -24289,7 +24306,7 @@ if(_mcJoueIdx!==i){ _mcJoueIdx=i; _mcJoueRender(); }   // v1614 : l'étape 3 sui
 _modalSeq = { nSteps:prog.steps.length, activate:_activateStep, rootIdx,
 steps: prog.steps.map(st=>{
 const c=_modalChordFromStep(parentMode.formula, st);
-return { rootPc:(rootIdx+c.rootPc)%12, semis:c.iv.slice() };
+return { rootPc:(rootIdx+c.rootPc)%12, semis:c.iv.slice(), nom:st.nom, voicing:_mcVoicingEcrit(st.voicing, prog.voicingRoot, rootIdx) };   // v1615
 }) };
 const chordsBox=document.getElementById("modalColorChords");
 if(chordsBox){
@@ -24310,10 +24327,11 @@ let pill;
 if(spec===null) pill='<span class="mc-pill mc-calme">repos</span>';
 else if(spec===undefined) pill='<span class="mc-pill mc-calme">passage</span>';
 else { const cp=_modalCharPc(step, c.rootPc, rootIdx), ref=(typeof spec==="object")?rootIdx:chRootIdx; pill='<span class="mc-pill">'+(_MC_DEG[((cp-ref)%12+12)%12]||"?")+'</span>'; }
-card.innerHTML=`<span class="mc-sym">${_accFr(symbol)}</span><span class="mc-mode">${step.mode}</span>${step.borrowed?'<span class="mc-tag">emprunté</span>':''}${pill}`;
+card.innerHTML=`<span class="mc-sym">${_mcNomAccord(c.iv, chRootIdx, step.nom, rootIdx)}</span><span class="mc-mode">${step.mode}</span>${step.borrowed?'<span class="mc-tag">emprunté</span>':''}${pill}`;
 card.addEventListener("click",()=>_activateStep(stepIdx));
 chordsBox.appendChild(card);
 });
+chordsBox.style.gridTemplateColumns="repeat("+Math.min(4,prog.steps.length)+",minmax(0,120px))";   // v1615 : 4 cartes par rangée au plus
 _mcJoueRender();
 _mcDiagRefresh.push(()=>_mcJoueRender());
 }
@@ -24321,10 +24339,11 @@ _mcDiagRefresh.push(()=>_mcJoueRender());
 let _modalSeq = null;         // {nSteps, activate(i), rootIdx} rempli par renderModalColor
 // v1614 — étape 3 « Joue l'accord » : les formes de l'accord actif, ‹ › pour en changer ; la forme choisie est celle qu'on entend.
 let _mcJoueIdx=0, _mcFormeChoix={};
-function _mcFormes(iv, chRootIdx, tun){
+function _mcFormes(iv, chRootIdx, tun, ecrit){
 const q=nameChordQuality(iv), out=[], vu=new Set();
 const pousse=(v,label)=>{ if(!v) return; const k=v.map(x=>x&&!x.muted&&x.fret!==null?x.fret:"x").join("-"); if(vu.has(k)) return; vu.add(k); out.push({voicing:v,label}); };
 const corde=v=>{ const i=v.findIndex(x=>x&&!x.muted&&x.fret!==null); return ["Mi grave","La","Ré","Sol","Si","Mi aigu"][i]||""; };
+if(ecrit && tun.length===6){ try{ pousse(_parseVoicing(ecrit), "Doigté de la grille"); }catch(e){} }   // v1615 : la forme écrite d'abord
 const k=findKnownShape(q, chRootIdx, tun); if(k) pousse(k, "Forme barrée · fond. sur "+corde(k));
 (CHORD_SHAPES[q]||[]).forEach(sh=>{ const v=placeShape(sh, chRootIdx, tun); if(v) pousse(v, "Forme barrée · fond. sur "+corde(v)); });
 const semis=iv.map(x=>x-iv[0]);
@@ -24337,9 +24356,9 @@ return out;
 function _mcJoueInfo(i){
 if(!_modalSeq || !_modalSeq.steps || !_modalSeq.steps[i]) return null;
 const st=_modalSeq.steps[i], tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
-const iv=st.semis, formes=_mcFormes(iv, st.rootPc, tun);
+const iv=st.semis, formes=_mcFormes(iv, st.rootPc, tun, st.voicing);
 const n=formes.length, idx=n ? (((_mcFormeChoix[i]||0)%n)+n)%n : 0;
-return {st, tun, formes, idx, forme:formes[idx]||null, sym:_accFr(_mcSymbole(iv, st.rootPc))};
+return {st, tun, formes, idx, forme:formes[idx]||null, sym:_mcNomAccord(iv, st.rootPc, st.nom, _modalSeq.rootIdx)};
 }
 function _mcJoueRender(){
 const box=document.getElementById("modalColorJoue"); if(!box) return;
