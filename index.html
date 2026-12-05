@@ -1735,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1615 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1616 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2532,25 +2532,31 @@ const MODAL_COLOR_PROGS = [
 steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:4,seventh:true,mode:"Mixolydien"},{deg:0,seventh:true,mode:"Ionien"},{deg:3,seventh:true,mode:"Lydien"}] },
 { name:"Tour ii-V-I", style:"Jazz", parent:{family:"major",idx:0},
 steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:4,seventh:true,mode:"Mixolydien"},{deg:0,seventh:true,mode:"Ionien"}] },
-{ name:"Le Si reste au cœur", style:"Manouche", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Si, corde de Ré case 9, sous les 8 accords
+{ name:"Le Si reste au cœur", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Si, corde de Ré case 9, sous les 8 accords
 steps:[{explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
 {explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
 {explicit:true,rootDeg:3,iv:[0,4,7,11,6],nom:"maj7#11",mode:"Lydien",voicing:"x-8-9-9-10-x"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},
 {deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"}] },
 { name:"Ascension lydienne", style:"Pop", parent:{family:"major",idx:0},
 steps:[{deg:0,seventh:false,mode:"Ionien"},{deg:1,seventh:false,mode:"Dorien"},{deg:3,seventh:false,mode:"Lydien"},{deg:0,seventh:false,mode:"Ionien"}] },
-{ name:"Respiration dorienne", style:"Fusion", parent:{family:"major",idx:0},
-steps:[{deg:1,seventh:true,mode:"Dorien"},{deg:3,seventh:true,mode:"Lydien"}] },
-{ name:"Le Mi suspendu", style:"Manouche", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Mi, corde de Sol case 9
+{ name:"Respiration dorienne", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1616 : le La, corde de Ré case 7
+steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},
+{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},
+{deg:6,seventh:true,mode:"Locrien",voicing:"7-x-7-7-6-x"},{explicit:true,rootDeg:0,iv:[0,4,7,9],nom:"6",mode:"Ionien",voicing:"8-x-7-9-8-x"},
+{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},{explicit:true,rootDeg:0,iv:[0,4,7,9],nom:"6",mode:"Ionien",voicing:"8-x-7-9-8-x"}] },
+{ name:"Le Mi suspendu", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Mi, corde de Sol case 9
 steps:[{deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},
 {deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},
 {deg:2,seventh:false,mode:"Phrygien",voicing:"x-7-9-9-8-7"},{explicit:true,rootDeg:4,iv:[0,4,7,9,2],nom:"6/9",mode:"Mixolydien",voicing:"x-10-9-9-10-10"},
 {deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,9,2],nom:"6/9",mode:"Mixolydien",voicing:"x-10-9-9-10-10"}] },
-{ name:"Groove mixolydien", style:"Funk", parent:{family:"major",idx:4},
-steps:[{deg:0,seventh:true,mode:"Mixolydien"},{deg:3,seventh:true,mode:"Ionien (IV)"}] },
+{ name:"Groove mixolydien", style:"Jazz", parent:{family:"major",idx:4}, voicingRoot:"C",   // v1616 : le Ré, corde de Si case 3
+steps:[{explicit:true,rootDeg:0,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-3-2-3-3-3"},{deg:4,seventh:true,mode:"Dorien",voicing:"3-x-3-3-3-x"},
+{explicit:true,rootDeg:0,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-3-2-3-3-3"},{deg:4,seventh:true,mode:"Dorien",voicing:"3-x-3-3-3-x"},
+{deg:6,seventh:true,mode:"Lydien",voicing:"x-1-3-2-3-x"},{explicit:true,rootDeg:4,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"3-x-2-3-3-x"},
+{deg:6,seventh:true,mode:"Lydien",voicing:"x-1-3-2-3-x"},{explicit:true,rootDeg:0,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-3-2-3-3-3"}] },
 { name:"Descente éolienne", style:"Ciné", parent:{family:"major",idx:5},
 steps:[{deg:0,seventh:false,mode:"Éolien"},{deg:6,seventh:false,mode:"Mixo (bVII)"},{deg:5,seventh:false,mode:"Lydien (bVI)"},{deg:6,seventh:false,mode:"Mixo (bVII)"}] },
-{ name:"Le Sol ne bouge pas", style:"Manouche", parent:{family:"major",idx:5}, voicingRoot:"C",   // v1615 : le Sol, corde de Ré case 5
+{ name:"Le Sol ne bouge pas", style:"Jazz", parent:{family:"major",idx:5}, voicingRoot:"C",   // v1615 : le Sol, corde de Ré case 5
 steps:[{deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},
 {deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},
 {explicit:true,rootDeg:6,iv:[0,4,7,9],nom:"6",mode:"Mixo (bVII)",voicing:"6-x-5-7-6-x"},{explicit:true,rootDeg:2,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-6-5-5-6-6"},
@@ -2567,12 +2573,18 @@ steps:[{deg:0,seventh:true,mode:"i(maj7)"},{deg:3,seventh:false,mode:"iv"},{deg:
 steps:[{deg:0,seventh:false,mode:"i"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"V7"}] },
 { name:"Flamenco tendu", style:"Flamenco", parent:{family:"harmonicMinor",idx:0},
 steps:[{deg:4,seventh:true,mode:"Phrygien dom. (V7)"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)"}] },
-{ name:"Mineur-majeur signature", style:"Jazz/Fusion", parent:{family:"melodicMinor",idx:0},
-steps:[{deg:0,seventh:true,mode:"i(maj7)"},{deg:3,seventh:true,mode:"Lydien dom. (IV7)"}] },
+{ name:"Mineur-majeur signature", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le Mib, corde de Sol case 8
+steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
+{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
+{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,9],nom:"13",mode:"Lydien dom. (IV7)",voicing:"x-8-x-8-10-10"},
+{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"}] },
 { name:"Montée jazz", style:"Jazz", parent:{family:"melodicMinor",idx:0},
 steps:[{deg:1,seventh:true,mode:"Dorien b2 (ii)"},{deg:4,seventh:true,mode:"Mixo b13 (V)"},{deg:0,seventh:true,mode:"i(maj7)"}] },
-{ name:"Tension altérée", style:"Jazz moderne", parent:{family:"melodicMinor",idx:0},
-steps:[{deg:6,seventh:true,mode:"Altéré (VII)"},{deg:0,seventh:true,mode:"i(maj7)"}] },
+{ name:"Tension altérée", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le La, corde de Sol case 2 ; la tension monte (m7b5, 7b9, 7#9), retombe sur Dom6
+steps:[{deg:6,seventh:true,mode:"Altéré (VII)",voicing:"x-2-3-2-3-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},
+{explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},
+{explicit:true,rootDeg:6,iv:[0,4,10,3],nom:"7#9",mode:"Altéré (VII)",voicing:"x-2-1-2-3-x"},{explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},
+{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"}] },
 { name:"Cadence andalouse harmonique", style:"Flamenco", parent:{family:"harmonicMinor",idx:0},
 steps:[{deg:0,seventh:false,mode:"i"},{deg:6,seventh:false,mode:"bVII°"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"V7 (phrygien dom.)"}] },
 { name:"Cinq couleurs qui défilent", style:"Jazz", parent:{family:"major",idx:0},
@@ -2601,7 +2613,7 @@ const MODE_CHAR_NOTE = {
   "Phrygien":1, "bII":{keyRel:1}, // la couleur du bII = la b2 de la tonique (dans la gamme)
   "Lydien":6, "Lydien (bVI)":6, "Lydien dom. (IV7)":6, "Lydien (II7)":6, "Lydien (#IV)":6,
   "Mixolydien":10, "Mixo (bVII)":10, "Mixo b13 (V)":8,   // v1615 : mixolydien b6 → la b6 (c'était la b7)
-  "Éolien":8,
+  "Éolien":8, "Locrien":6,   // v1616
   "Phrygien dom. (V7)":1, "V7 (phrygien dom.)":1,
   "Altéré (VII)":1,
 };
@@ -2627,7 +2639,7 @@ if(spec===null) return sym+" → "+step.mode+" · pas de note à part : c'est le
 if(spec===undefined) return sym+" → "+step.mode+" · accord de passage : la couleur reste celle de la gamme.";
 const pc=_modalCharPc(step, c.rootPc, keyRootIdx);
 const ref=(typeof spec==="object") ? keyRootIdx : chRootIdx;
-const deg=_MC_DEG[((pc-ref)%12+12)%12]||"?";
+let deg=_MC_DEG[((pc-ref)%12+12)%12]||"?"; if(deg==="#4" && c.iv.includes(6)) deg="b5";   // v1616 : quinte diminuée dans l'accord (m7b5) → b5
 return sym+" → "+step.mode+" · sa couleur : la "+deg+(typeof spec==="object"?" de "+_noteFr(NOTES[keyRootIdx]):"")+" ("+_mcNom(pc, keyRootIdx, deg)+")";
 }
 function _mcCouleurTxt(step, c, chRootIdx, keyRootIdx){ const el=document.getElementById("modalColorCouleur"); if(el) el.textContent=_mcCouleurTexte(step, c, chRootIdx, keyRootIdx); }
@@ -24326,7 +24338,7 @@ const spec=MODE_CHAR_NOTE[step.mode];
 let pill;
 if(spec===null) pill='<span class="mc-pill mc-calme">repos</span>';
 else if(spec===undefined) pill='<span class="mc-pill mc-calme">passage</span>';
-else { const cp=_modalCharPc(step, c.rootPc, rootIdx), ref=(typeof spec==="object")?rootIdx:chRootIdx; pill='<span class="mc-pill">'+(_MC_DEG[((cp-ref)%12+12)%12]||"?")+'</span>'; }
+else { const cp=_modalCharPc(step, c.rootPc, rootIdx), ref=(typeof spec==="object")?rootIdx:chRootIdx; let dg=_MC_DEG[((cp-ref)%12+12)%12]||"?"; if(dg==="#4" && c.iv.includes(6)) dg="b5"; pill='<span class="mc-pill">'+dg+'</span>'; }
 card.innerHTML=`<span class="mc-sym">${_mcNomAccord(c.iv, chRootIdx, step.nom, rootIdx)}</span><span class="mc-mode">${step.mode}</span>${step.borrowed?'<span class="mc-tag">emprunté</span>':''}${pill}`;
 card.addEventListener("click",()=>_activateStep(stepIdx));
 chordsBox.appendChild(card);
