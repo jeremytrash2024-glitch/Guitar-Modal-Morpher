@@ -945,7 +945,7 @@ box-shadow:0 0 0 2px rgba(0,0,0,.35); }
 gap:6px !important; margin-bottom:6px !important;
 flex-wrap:nowrap !important;
 overflow-x:auto;
-justify-content:center;
+justify-content:safe center !important;   /* v1613 : sans « safe », ▶ Lecture sortait à gauche, hors d'atteinte */
 }
 .mc-toolbar > *{ flex:0 0 auto; }
 .mc-toolbar .mc-transport{ padding:4px 10px !important; font-size:.76rem; border-radius:8px; }
@@ -1495,6 +1495,7 @@ body.pv-accords #ltArp{display:none !important;}
             <button id="modalColorPlay" class="mc-transport">&#9654; Play</button>
             <button id="modalColorPedal" class="mc-transport">Pédale : off</button>
             <button id="modalColorDegToggle" class="mc-transport" aria-pressed="true">Chiffres : depuis l'accord</button>
+            <button id="modalColorCoul" class="mc-transport active" aria-pressed="true" data-full="Note de couleur : oui" title="Après chaque accord, la guitare joue la note qui fait sa couleur">Note de couleur : oui</button>
             <button id="modalColorBand" class="mc-transport" aria-pressed="false" title="Batterie brossée + contrebasse sous la nappe">Groupe : off</button>
             <label style="font-size:.78rem;color:var(--text-dim);display:flex;align-items:center;gap:6px;">Tempo
                 <input id="modalColorTempo" type="range" min="40" max="140" value="68" style="width:90px;">
@@ -1708,7 +1709,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1612 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1613 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -22585,7 +22586,7 @@ document.getElementById("modalColorPanel").classList.add("hidden");
 document.getElementById("homeCards").classList.remove("hidden");
 });
 function _mcDegBtnMaj(){ const b=document.getElementById("modalColorDegToggle"); if(b) _mcTxt(b, "Chiffres : depuis "+(_modalShowDegrees?"l'accord":_noteFr(_modalColorRoot))); }   // v1612
-const _MC_COURTS=[[/^Chiffres : d/,"D"],[/^Pédale : /,"Péd. : "],[/^Groupe : /,"Grp : "],[/ · \d+ ms\/temps$/,""]];
+const _MC_COURTS=[[/^Note de couleur : /,"Couleur : "],[/^Chiffres : d/,"D"],[/^Pédale : /,"Péd. : "],[/^Groupe : /,"Grp : "],[/ · \d+ ms\/temps$/,""]];
 function _mcPaysage(){
 try{ return window.matchMedia("(orientation:landscape)").matches; }
 catch(e){ return false; }
@@ -22621,6 +22622,7 @@ b.setAttribute("aria-pressed", _modalBandOn?"true":"false");
 if(_modalBandOn && _modalPlayTimer && audioCtx) _modalBarT=Math.max(_modalBarT, audioCtx.currentTime);
 });
 document.getElementById("modalColorPedal").addEventListener("click",_modalTogglePedal);
+document.getElementById("modalColorCoul").addEventListener("click",e=>{ _mcCoulOn=!_mcCoulOn; const b=e.currentTarget; _mcTxt(b,"Note de couleur : "+(_mcCoulOn?"oui":"non")); b.classList.toggle("active",_mcCoulOn); b.setAttribute("aria-pressed",_mcCoulOn?"true":"false"); });   // v1613
 function _modalUpdateTempoLabel(){
 const el=document.getElementById("modalColorTempo");
 const out=document.getElementById("modalColorTempoVal");
@@ -24233,6 +24235,7 @@ const step=prog.steps[i];
 const c=_modalChordFromStep(parentMode.formula, step);
 const chRootIdx=(rootIdx+c.rootPc)%12;
 _mcActiveDegRoot = chRootIdx; // les degrés se comptent désormais depuis cet accord
+if(_modalSeq) _modalSeq._actif = chRootIdx;   // v1613
 const voicing=findKnownShape(nameChordQuality(c.iv), chRootIdx, tuningLowToHigh);
 if(!silent){
 if(voicing) playMidiNotes(voicingToMidi(voicing, tuningLowToHigh),"block","pad",1,holdSec);
@@ -24240,6 +24243,16 @@ else playMidiNotes(spreadChordVoicing(c.iv.map(iv=>60+chRootIdx+iv)),"block","pa
 }
 _modalLastCharPc=_modalCharPc(step, c.rootPc, rootIdx);
 _mcCouleurTxt(step, c, chRootIdx, rootIdx);
+_modalPedalSuivre(chRootIdx);   // v1613 : la basse tenue suit la fondamentale de l'accord (mode « accord »)
+if(!silent && _mcCoulOn && _modalLastCharPc!==null){
+// v1613 — on ENTEND la couleur : l'accord d'abord, puis la note seule à la guitare, au-dessus de la nappe.
+// Au toucher : juste après l'accord. En lecture : sur le 2e temps, tenue jusqu'au 4e.
+const per = holdSec ? Math.max(0.5, holdSec-0.18) : 0;
+const delai = holdSec ? Math.min(per*0.25, 0.9) : 0.42;
+const duree = holdSec ? Math.max(0.6, per*0.65) : 1.7;
+let m=72+_modalLastCharPc; if(m>81) m-=12;   // Sib4 – La5 : au-dessus des accords, sous l'aigu qui pique
+_mcJouerCouleur(m, duree, delai);
+}
 _drawModalBoard(_modalLastCharPc);
 const cards=document.querySelectorAll("#modalColorChords .mc-chord");
 cards.forEach((x,j)=>x.classList.toggle("mc-active", j===i));
@@ -24313,6 +24326,8 @@ chordsBox.appendChild(card);
 }
 }
 let _modalSeq = null;         // {nSteps, activate(i), rootIdx} rempli par renderModalColor
+let _mcCoulOn = true;         // v1613 : la note de couleur jouée après chaque accord
+function _mcJouerCouleur(m, duree, delai){ _playGuitarMidiGlobal(m, duree, delai, 0.75); }
 let _modalShowDegrees = true;      // v1612 : chiffres comptés depuis l'accord par défaut (Ré dorien : la couleur est la 6) ; false = depuis la tonique
 const _mcDiagRefresh=[];
 let _modalRedrawBoard = null;      // redessine le board dans l'état courant (rempli par renderModalColor)
@@ -24397,17 +24412,33 @@ const now=audioCtx?audioCtx.currentTime:0;
 _modalPedalNodes.forEach(n=>{ try{ if(n.gain) n.gain.gain.exponentialRampToValueAtTime(0.001, now+0.4); }catch(e){} });
 const nodes=_modalPedalNodes.slice();
 setTimeout(()=>{ nodes.forEach(n=>{ try{n.stop&&n.stop();}catch(e){} try{n.disconnect&&n.disconnect();}catch(e){} }); },450);
-_modalPedalNodes=[];
+_modalPedalNodes=[]; _modalPedalOscs=[]; _modalPedalMode="off";
 const btn=document.getElementById("modalColorPedal");
-if(btn){ _mcTxt(btn,"Pédale : off"); btn.classList.remove("active"); }
+if(btn){ _mcTxt(btn,"Pédale : non"); btn.classList.remove("active"); }
+}
+// v1613 — trois états : non → suit l'accord → tonique → non. Une basse de Do sous un Rém7, c'est Do ionien, pas Ré dorien :
+// pour ENTENDRE la couleur de chaque accord, la basse tenue doit suivre sa fondamentale.
+let _modalPedalMode="off", _modalPedalOscs=[], _modalPedalBase=0;
+function _modalPedalMidi(pc){ const b=_modalPedalBase; let m=b+((pc-b)%12+12)%12; if(m>b+8) m-=12; return m; }   // près de la tonique, entre -3 et +8 : pas plus grave que La1, inaudible sur un haut-parleur de téléphone
+function _modalPedalSuivre(pc){
+if(_modalPedalMode!=="accord" || !_modalPedalOscs.length || !audioCtx) return;
+const f=midiToFreq(_modalPedalMidi(pc)), now=audioCtx.currentTime;
+_modalPedalOscs.forEach(o=>{ try{ o.osc.frequency.setTargetAtTime(f*(1+o.detune/100), now, 0.04); }catch(e){} });
 }
 function _modalTogglePedal(){
-if(_modalPedalNodes.length){ _modalStopPedal(); return; }
+if(_modalPedalNodes.length){
+const suite = _modalPedalMode==="accord" ? "tonique" : "off";
+_modalStopPedal();
+if(suite==="off") return;
+_modalPedalMode=suite;
+} else _modalPedalMode="accord";
 if(!_modalSeq) return;
 initAudio();
 const now=audioCtx.currentTime;
 const rootMidi=getNoteMidi(_modalColorRoot, appState.instrument==="bass4"?1:2);
-const freq=midiToFreq(rootMidi);
+_modalPedalBase=rootMidi; _modalPedalOscs=[];
+const _pcAct=(_modalPedalMode==="accord" && _modalSeq && _modalSeq._actif!=null) ? _modalSeq._actif : null;
+const freq=midiToFreq(_pcAct!==null ? _modalPedalMidi(_pcAct) : rootMidi);
 const g=audioCtx.createGain();
 g.gain.setValueAtTime(0, now);
 g.gain.linearRampToValueAtTime(0.22, now+0.6);
@@ -24421,10 +24452,10 @@ osc.type="sawtooth";
 osc.frequency.setValueAtTime(freq*(1+detune/100), now);
 const og=audioCtx.createGain(); og.gain.setValueAtTime(0.33, now);
 osc.connect(og); og.connect(g); osc.start(now);
-_modalPedalNodes.push(osc, og);
+_modalPedalNodes.push(osc, og); _modalPedalOscs.push({osc, detune});
 });
 const btn=document.getElementById("modalColorPedal");
-if(btn){ _mcTxt(btn,"Pédale : on"); btn.classList.add("active"); }
+if(btn){ _mcTxt(btn,"Pédale : "+(_modalPedalMode==="accord"?"suit l'accord":"tonique")); btn.classList.add("active"); }
 }
 function _pentaMapOpenTraining(family, idx){
 appState.root=_pentaMapRoot;
@@ -27039,7 +27070,7 @@ function majNps(){ if(typeof npsMode!=="undefined") expliquer("npsExplique","nps
 function textesFixes(){
   expliquer("cmHarmExplique","cmHarmSw","<b>Accords du mode</b> : les accords de la gamme qui contiennent la note. <b>Barry Harris</b> : un seul accord par note, à la façon du pianiste de jazz Barry Harris.");
   const tb=document.querySelector("#modalColorPlay") ? document.querySelector("#modalColorPlay").closest(".mc-toolbar") : null;
-  if(tb && !$("mcExplique")){ tb.id=tb.id||"mcToolbar"; expliquer("mcExplique",tb.id,"<b>Pédale</b> : la fondamentale tenue en dessous, pour ancrer l'oreille. <b>Groupe</b> : batterie aux balais et contrebasse sous la nappe."); }
+  if(tb && !$("mcExplique")){ tb.id=tb.id||"mcToolbar"; expliquer("mcExplique",tb.id,"<b>Pédale</b> : une basse tenue ; « suit l'accord » fait entendre chaque mode, « tonique » garde la gamme fixe. <b>Note de couleur</b> : la note qui fait le mode, jouée après l'accord. <b>Groupe</b> : batterie aux balais et contrebasse sous la nappe."); }
 }
 /* A — Magic : pas de légende ni de bandeau du morphing */
 const _ahc=window.applyHomeChoice;
