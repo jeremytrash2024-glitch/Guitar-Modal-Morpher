@@ -1707,7 +1707,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1608 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1609 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13104,13 +13104,13 @@ function _kotoOuvrir(){
       +Object.keys(SCALES).map(f=>`<optgroup label="Modes · ${SCALES[f].name}">`+SCALES[f].modes.map((md,i)=>`<option value="mode:${f}:${i}">${md.name}</option>`).join("")+"</optgroup>").join("");
     ov.innerHTML=`<div class="koto-bar"><button type="button" class="koto-fermer">✕ Retour</button>
         <div class="koto-bandeau" id="kotoBandeau"><span class="koto-gamme" id="kotoGamme">${_kotoNomGamme}</span><span class="koto-formule" id="kotoFormule"></span><span class="koto-notesg" id="kotoNotesG"></span></div>
-        <button type="button" class="koto-pp" id="kotoPP" title="Lecture / pause de la grille">▶ Grille</button><span class="koto-info" id="kotoInfo"></span>
+        <button type="button" class="koto-reglbtn" id="kotoReglBtn">⚙ Réglages</button><button type="button" class="koto-pp" id="kotoPP" title="Lecture / pause de la grille">▶ Grille</button><span class="koto-info" id="kotoInfo"></span>
         <button type="button" class="koto-guidebtn on" id="kotoGuideBtn" title="Guide : la corde de la Phrase s'allume">♪ Phrase</button></div>
       <div class="koto-regl"><span class="koto-qui-lb">Qui accorde ?</span><span class="koto-qui"><button type="button" data-s="1">Suivre la grille</button><button type="button" data-s="0">Mon accordage</button></span>
         <span class="koto-mien"><select id="kotoAcc" aria-label="Accordage">${opts}</select><span class="koto-ton"><button type="button" id="kotoTonM" aria-label="Tonique plus bas">‹</button><b id="kotoTon">Ré</b><button type="button" id="kotoTonP" aria-label="Tonique plus haut">›</button></span></span>
         <span class="koto-fiche" id="kotoFiche"></span></div>
       <svg id="kotoManche" viewBox="0 0 760 150" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="koto-aide"><span><b>Toucher</b> = pincer</span><span><b>Glisser en travers</b> = arpège</span><span><b>Glisser vers le haut</b> = presser (½ ton, 1 ton)</span><span class="koto-aide-chev"><b>▼ ▲</b> = baisser / monter le chevalet d'un demi-ton</span><button type="button" class="koto-chevbtn" id="kotoGestesBtn">❔ Gestes</button><button type="button" class="koto-chevbtn" id="kotoChevBtn">✋ Chevalets</button><button type="button" class="koto-chevbtn" id="kotoRemettre" style="display:none">↺ Remettre</button></div>
+      <div class="koto-aide"><span><b>Toucher</b> = pincer</span><span><b>Glisser en travers</b> = arpège</span><span><b>Glisser vers le haut</b> = presser (½ ton, 1 ton)</span><span class="koto-aide-chev"><b>▼ ▲</b> = chevalet ½ ton</span><button type="button" class="koto-chevbtn" id="kotoGestesBtn">❔ Gestes</button><button type="button" class="koto-chevbtn" id="kotoChevBtn">✋ Chevalets</button><button type="button" class="koto-chevbtn" id="kotoRemettre" style="display:none">↺ Remettre</button></div>
       <div id="kotoCordes">${cordes}</div>
       <div class="koto-portrait">↻ En paysage, les cordes sont plus larges</div>`;
     document.body.appendChild(ov);
@@ -13124,6 +13124,8 @@ function _kotoOuvrir(){
     ov.querySelector("#kotoChevBtn").addEventListener("click",e=>{ const on=!ov.classList.contains("chev"); ov.classList.toggle("chev",on); e.currentTarget.classList.toggle("on",on);   // v1605
       if(on && _kotoEtat.suivre) _kotoChoisir({suivre:false}); });   // régler ses chevalets, c'est prendre son accordage
     ov.querySelector("#kotoRemettre").addEventListener("click",_kotoRemettre);
+    ov.querySelector("#kotoReglBtn").addEventListener("click",e=>{ const on=!ov.classList.contains("regl-ouvert"); ov.classList.toggle("regl-ouvert",on); e.currentTarget.classList.toggle("on",on);   // v1609
+      requestAnimationFrame(()=>{ _kotoMancheRef=-1; _kotoManche(); }); });
     ov.querySelector("#kotoGestesBtn").addEventListener("click",e=>{ const on=!ov.classList.contains("gestes"); ov.classList.toggle("gestes",on); e.currentTarget.classList.toggle("on",on); });   // v1608 : les gestes à la demande
     ov.querySelector("#kotoGuideBtn").addEventListener("click",e=>{ _kotoGuideOn=!_kotoGuideOn; e.currentTarget.classList.toggle("on",_kotoGuideOn); if(!_kotoGuideOn) _kotoGuide=[]; });
     window.addEventListener("resize",()=>{ if(ov.classList.contains("ouvert")){ _kotoMancheRef=-1; _kotoManche(); } });
@@ -25911,6 +25913,25 @@ function _memRaz(){ if(!_memRazArme){ _memRazArme=true; _memRender(); setTimeout
   #kotoOverlay .koto-regl .koto-fiche{white-space:nowrap;flex-basis:100%}   /* plus précis que la règle portrait v1604, rangée plus bas */
   #kotoOverlay .koto-regl .koto-fiche.ouverte{white-space:normal}
   #kotoOverlay .koto-portrait{display:none}
+}
+/* v1609 — PAYSAGE CÔTE À CÔTE (choix de Jérémy). Dans la fenêtre de Claude il reste ~300 px de haut : empiler ne marche pas.
+   Barre en haut ; manche à gauche sur toute la hauteur ; à droite, boutons puis cordes. Réglages derrière « ⚙ Réglages ». */
+#kotoOverlay .koto-reglbtn{display:none;border:1.5px solid #3a4152;background:transparent;color:#c9d1e0;border-radius:999px;padding:3px 10px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}
+#kotoOverlay .koto-reglbtn.on{border-color:#f5c518;color:#f5c518}
+@media (orientation:landscape) and (max-height:520px){
+  #kotoOverlay.ouvert{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:auto auto auto minmax(0,1fr)}
+  #kotoOverlay .koto-bar{grid-column:1 / -1;grid-row:1}
+  #kotoOverlay .koto-regl{grid-column:1 / -1;grid-row:2;display:none}
+  #kotoOverlay.regl-ouvert .koto-regl{display:flex}
+  #kotoOverlay .koto-reglbtn{display:inline-block}
+  #kotoManche{grid-column:1;grid-row:3 / 5;width:100%;height:100%;min-height:0;align-self:stretch}
+  #kotoOverlay .koto-aide{grid-column:2;grid-row:3;padding:3px 6px}
+  #kotoCordes{grid-column:2;grid-row:4;min-height:0;margin:2px 6px 6px 4px}
+  #kotoOverlay .koto-portrait{display:none}
+  #kotoOverlay .koto-notesg{display:none}
+  #kotoOverlay .koto-bar{gap:8px}
+  #kotoCordes .koto-mvb{flex-direction:column}   /* colonne étroite : ▼ au-dessus de ▲ */
+  #kotoCordes .koto-mv{top:6px}
 }
 #kotoCordes .koto-corde.tonique .koto-note{color:#f5c518;outline:1.5px solid #f5c518}
 @media (orientation:portrait){ #kotoOverlay .koto-regl{flex-wrap:wrap} #kotoOverlay .koto-fiche{flex-basis:100%;white-space:normal} #kotoOverlay .koto-qui-lb{display:none} }
