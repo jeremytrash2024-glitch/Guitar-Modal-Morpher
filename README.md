@@ -56,3 +56,7 @@ Conçu par Jérémy, guitariste et bassiste. Développé avec l'aide de Claude (
 ## Licence
 
 Aucune licence pour l'instant : le code est visible, mais pas librement réutilisable.
+
+---
+
+© 2026 Jérémy (jeremytrash2024-glitch). Tous droits réservés — voir [LICENSE](LICENSE).
