@@ -59,4 +59,4 @@ Aucune licence pour l'instant : le code est visible, mais pas librement réutili
 
 ---
 
-© 2026 Jérémy (jeremytrash2024-glitch). Tous droits réservés — voir [LICENSE](LICENSE).
+© 2026 Jérémy Montély. Tous droits réservés — voir [LICENSE](LICENSE).
