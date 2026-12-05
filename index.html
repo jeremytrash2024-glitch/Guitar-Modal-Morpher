@@ -1707,7 +1707,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1609 · 05/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1610 · 05/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12991,7 +12991,7 @@ function _kotoAccorder(){   // v1604 : la grille accorde si l'interrupteur dit �
     const j=el.querySelector(".koto-ji"); if(j) j.style.top=Math.round(Math.max(10,Math.min(80,18+(m-50)*1.75)))+"%"; });   // le chevalet suit la hauteur de la corde
   { const t=document.getElementById("kotoGamme"), f=document.getElementById("kotoFormule"), nn=document.getElementById("kotoNotesG");
     const r0=_kotoRefPc, pcs=[...new Set(_kotoCordes.map(m=>m%12))], tri=pcs.sort((a,b)=>((a-r0+12)%12)-((b-r0+12)%12));
-    if(t) t.textContent=(mien && mien.titre) ? mien.titre : _kotoNomGamme+" · "+noms[r0];   // v1606 : « = In sen depuis Mi » quand la gamme part d'une autre note
+    if(t) t.textContent=(mien && mien.titre) ? mien.titre : _kotoNomGamme.replace(" (réglé)"," ✋")+" · "+noms[r0];   // v1610 : titre court, la tonique ne se coupe plus   // v1606 : « = In sen depuis Mi » quand la gamme part d'une autre note
     if(f) f.textContent=(g ? (g.ints.length ? g.ints : tri.map(pc=>KOTO_DEG[(pc-r0+12)%12])) : mien.ints).join(" ");
     if(nn) nn.textContent=tri.map(pc=>noms[pc]).join(" ");
     const band=document.getElementById("kotoBandeau"); if(band && band.animate) band.animate([{background:"rgba(245,197,24,.35)"},{background:"rgba(245,197,24,0)"}],{duration:700,easing:"ease-out"}); }
@@ -13050,7 +13050,7 @@ function _kotoRepere(v){   // v1605 — REPÈRE DE PRESSION : la note de la cord
   if(d<0.15){ el.classList.remove("presse","juste"); n.textContent=noms[base%12]; v.juste=0; return; }
   const cible=d<1.5?1:2, juste=Math.abs(d-cible)<0.15;
   el.classList.add("presse"); el.classList.toggle("juste", juste);
-  n.textContent=juste ? noms[(base+cible)%12]+(cible===1?" ½ ✓":" 1 ton ✓") : (d<1?"→ ½":d<1.5?"½ ↑":"→ 1 ton");
+  n.textContent=juste ? noms[(base+cible)%12]+(cible===1?" ½✓":" 1✓") : (d<1?"→½":d<1.5?"½↑":"→1");   // v1610 : court, ne couvre plus les cordes voisines
   if(juste && v.juste!==cible){ v.juste=cible; _kotoMontrer(base+cible); } else if(!juste) v.juste=0;   // juste : la note atteinte s'allume sur le manche
 }
 function _kotoJouerNote(midi){   // v1607 (Jérémy) : toucher une pastille du manche fait sonner la note, et la corde du koto qui la porte vibre
@@ -25932,7 +25932,18 @@ function _memRaz(){ if(!_memRazArme){ _memRazArme=true; _memRender(); setTimeout
   #kotoOverlay .koto-bar{gap:8px}
   #kotoCordes .koto-mvb{flex-direction:column}   /* colonne étroite : ▼ au-dessus de ▲ */
   #kotoCordes .koto-mv{top:6px}
+  #kotoOverlay .koto-aide{flex-wrap:nowrap;gap:4px;overflow:hidden}   /* v1610 : Gestes, Chevalets, Remettre sur une seule ligne */
+  #kotoOverlay .koto-aide .koto-chevbtn{font-size:.72rem;padding:2px 8px}
+  #kotoOverlay .koto-aide .koto-aide-chev{font-size:.72rem;padding:1px 6px}
+  #kotoOverlay .koto-gamme{font-size:.95rem}
 }
+@media (orientation:portrait){
+  #kotoOverlay .koto-aide{flex-wrap:nowrap;gap:4px;overflow:hidden}
+  #kotoOverlay .koto-aide .koto-chevbtn{font-size:.72rem;padding:2px 8px}
+  #kotoOverlay.chev .koto-aide .koto-aide-chev{display:none}   /* portrait : la ligne ne tient pas avec le texte, les ▼ ▲ parlent d'eux-mêmes */
+  #kotoOverlay .koto-gamme{white-space:nowrap}
+}
+#kotoCordes .koto-corde.presse .koto-note{z-index:4;padding:1px 2px}
 #kotoCordes .koto-corde.tonique .koto-note{color:#f5c518;outline:1.5px solid #f5c518}
 @media (orientation:portrait){ #kotoOverlay .koto-regl{flex-wrap:wrap} #kotoOverlay .koto-fiche{flex-basis:100%;white-space:normal} #kotoOverlay .koto-qui-lb{display:none} }
 #gmmSolfegeOverlay{display:none}

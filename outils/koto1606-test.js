@@ -10,7 +10,7 @@ setTimeout(()=>{ try{
  ok(typeof w._kotoReconnaitre==='function','fonction de reconnaissance');
  // hira → kokin : cordes 4 et 9 montent d'un ton
  w.eval('_kotoBouger(3,1); _kotoBouger(3,1); _kotoBouger(8,1)');
- ok(/réglé/.test(gam()) && !/Kokin/.test(gam()),'étape intermédiaire : réglé ('+gam()+')');
+ ok(/✋/.test(gam()) && !/Kokin/.test(gam()),'étape intermédiaire : réglé ('+gam()+')');
  w.eval('_kotoBouger(8,1)');
  ok(gam()==='Kokin-jōshi · Ré','reconnu : Kokin ('+gam()+')');
  ok(bul()==='→ Tu es en Kokin-jōshi','bulle Kokin ('+bul()+')');

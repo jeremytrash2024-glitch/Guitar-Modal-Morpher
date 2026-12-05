@@ -18,7 +18,7 @@ setTimeout(()=>{ try{
  ok(notes().split(' ')[3]==='Si','corde 4 montée : Sib → Si ('+notes().split(' ')[3]+')');
  ok(d.querySelectorAll('#kotoCordes .koto-corde')[3].classList.contains('bouge'),'chevalet déplacé en vert');
  ok(d.querySelectorAll('#kotoCordes .koto-mvd')[3].textContent==='+½','marque +½');
- ok(/réglé/.test(d.getElementById('kotoGamme').textContent),'nom : (réglé)');
+ ok(/✋ · /.test(d.getElementById('kotoGamme').textContent),'titre : ✋ = chevalets réglés');
  ok(/Chevalets déplacés : corde 4 \+½/.test(d.getElementById('kotoFiche').textContent),'fiche dit quelle corde a bougé');
  down(d.querySelectorAll('#kotoCordes .koto-up')[3]); down(d.querySelectorAll('#kotoCordes .koto-up')[3]);
  ok(w.eval('_kotoCordes[3]')===58+2,'limite à +1 ton');
@@ -39,8 +39,8 @@ setTimeout(()=>{ try{
  w.eval('_kotoPresser(arguments[0],0.5)'.replace('arguments[0]','window.__v=window.__v||null,window.__v')); // noop
  w.__v=v; w.eval('_kotoPresser(__v,0.5)'); const c0=d.querySelectorAll('#kotoCordes .koto-corde')[0], n0=c0.querySelector('.koto-note');
  ok(c0.classList.contains('presse') && !c0.classList.contains('juste') && /½/.test(n0.textContent),'en route vers ½ : '+n0.textContent);
- w.eval('_kotoPresser(__v,1.05)'); ok(c0.classList.contains('juste') && n0.textContent==='Mib ½ ✓','½ ton juste : '+n0.textContent);
- w.eval('_kotoPresser(__v,2)'); ok(c0.classList.contains('juste') && n0.textContent==='Mi 1 ton ✓','1 ton juste : '+n0.textContent);
+ w.eval('_kotoPresser(__v,1.05)'); ok(c0.classList.contains('juste') && n0.textContent==='Mib ½✓','½ ton juste : '+n0.textContent);
+ w.eval('_kotoPresser(__v,2)'); ok(c0.classList.contains('juste') && n0.textContent==='Mi 1✓','1 ton juste : '+n0.textContent);
  w.eval('_kotoPresser(__v,0)'); ok(!c0.classList.contains('presse') && n0.textContent==='Ré','relâché : Ré');
  ok(d.querySelectorAll('.koto-aide span').length>=3,'gestes en cases');
  }catch(e){ ok(false,'exception '+e.message); }
