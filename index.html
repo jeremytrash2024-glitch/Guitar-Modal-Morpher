@@ -27014,7 +27014,7 @@ function ouvrir(){
   ["pentaMapPanel","modalColorPanel","chordMelodyPanel","voiceLeadingPanel","emotionsPanel","playPanel"].forEach(id=>{ const e=$(id); if(e) e.classList.add("hidden"); });
   $("homeCards").classList.add("hidden");
   $("tqPanel").classList.remove("hidden");
-  rendre(); scrollTo(0,0);
+  rendre(); scrollTo(0,0); const hs=$("homeScreen"); if(hs) hs.scrollTop=0;
 }
 function fermer(){ arreter(); $("tqPanel").classList.add("hidden"); $("homeCards").classList.remove("hidden"); }
 window._tq={ouvrir, fermer, rendre, etat:TQ, calculer, arreter};
