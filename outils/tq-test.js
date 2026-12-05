@@ -4,7 +4,7 @@ const html=fs.readFileSync(process.argv[2],'utf8');
 const vc=new VirtualConsole(); const errs=[];
 vc.on('jsdomError',e=>errs.push(String(e.message||e).slice(0,200)));
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://x.test/',
- beforeParse(w){ w.HTMLCanvasElement.prototype.getContext=()=>null; w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}}); w.scrollTo=()=>{}; w.Element.prototype.scrollIntoView=function(){}; }});
+ beforeParse(w){ try{ w.localStorage.setItem('gmm.paires', JSON.stringify({actif:true})); }catch(e){}  w.HTMLCanvasElement.prototype.getContext=()=>null; w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}}); w.scrollTo=()=>{}; w.Element.prototype.scrollIntoView=function(){}; }});
 const w=dom.window, d=w.document; let fail=0;
 const ok=(c,m)=>{ console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++; };
 setTimeout(()=>{
@@ -52,6 +52,8 @@ setTimeout(()=>{
  let bad=[];
  for(const f in w.eval('SCALES')) w.eval('SCALES')[f].modes.forEach((m,i)=>{ try{ sm.value=f+':'+i; sm.dispatchEvent(new w.Event('change')); }catch(e){ bad.push(f+i+e.message);} });
  ok(!bad.length && !errs.some(e=>/tq/.test(e)),'tous les modes rendus '+bad.slice(0,2));
+ ok(!d.querySelector('#npsModeSwitch [data-mode="paires"]'),'v1603 : plus de Paires dans l\'Entraînement');
+ ok(w.eval('npsMode')!=='paires','v1603 : une ancienne sauvegarde ne rouvre pas Paires');
  // retour
  d.getElementById('tqBackBtn').click(); ok(P.classList.contains('hidden') && !d.getElementById('homeCards').classList.contains('hidden'),'retour à l\'accueil');
  console.log(fail?fail+' échec(s)':'TOUT OK'); process.exit(fail?1:0);
