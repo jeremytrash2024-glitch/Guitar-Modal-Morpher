@@ -916,6 +916,43 @@ bottom:calc(66px + env(safe-area-inset-bottom, 0px));}
   border:1px solid rgba(245,197,24,.45);background:#161a26;color:#f5c518;font-size:1.05rem;line-height:1;font-weight:700;}
 .lt-btn:active{background:#f5c518;color:#111;}
 .lt-btn:disabled{opacity:.3;}
+#boucleRow{display:none;} body.grid-mode #boucleRow{display:block;}
+#leconBtn.sans-solo{display:none;}
+#ltLecon{left:max(6px, env(safe-area-inset-left, 0px));font-size:10px;line-height:1.05;text-align:center;white-space:pre-line;padding:0 2px;-webkit-user-select:none;user-select:none;}
+#ltLecon.on{background:#ff6fb1;color:#2a0016;}
+#ltLecon.sans-solo{display:none !important;}
+@media (orientation: landscape) and (max-height: 600px){ body.in-app.grid-mode.gm-grille #leconPanel{display:none !important;} body.in-app.grid-mode.gm-grille #leconLand.ouvert{display:flex;} }
+#leconLand{display:none;position:fixed;z-index:958;left:64px;right:64px;bottom:max(2px, env(safe-area-inset-bottom, 0px));gap:5px;align-items:center;background:rgba(18,24,38,.94);border:1px solid rgba(255,111,177,.5);border-radius:10px;padding:2px 6px;}
+#leconLand button{flex:0 0 auto;height:25px;padding:0 8px;border-radius:7px;background:#1b2232;color:#dce6f5;border:1px solid #3a4558;font:inherit;font-size:.72rem;}
+#leconLand button.rose{border:2px solid #ff6fb1;color:#ff9fcb;font-weight:700;}
+#leconLand .ll-acc{flex:1 1 auto;min-width:0;text-align:center;color:#f5c518;font-size:.74rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#leconLand .ll-n{color:#9aa6b8;font-size:.7rem;white-space:nowrap;}
+#leconBtn.on{background:#ff6fb1;color:#2a0016;border-color:#ff6fb1;}
+#leconPanel{margin:8px 0 12px;background:rgba(255,111,177,.06);border:1px solid rgba(255,111,177,.4);border-radius:10px;padding:10px 12px;font-size:.85rem;color:#dce6f5;}
+#leconPanel .lp-t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:#ff9fcb;}
+#leconPanel .lp-m{color:#9aa6b8;font-size:.78rem;margin:4px 0 8px;}
+#leconPanel .lp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px;}
+#leconPanel .lp-chips button{flex:0 0 auto;padding:4px 10px;border-radius:8px;background:#1b2232;color:#dce6f5;border:1px solid #3a4558;font:inherit;font-size:.8rem;}
+#leconPanel .lp-chips button.on{border:2px solid #f5c518;color:#f5c518;}
+#leconPanel .lp-row{display:flex;gap:6px;margin-top:6px;}
+#leconPanel .lp-row button{flex:1;padding:9px 4px;border-radius:8px;background:#1b2232;color:#dce6f5;border:1px solid #3a4558;font:inherit;font-size:.8rem;cursor:pointer;}
+#leconPanel .lp-row button.rose{border:2px solid #ff6fb1;color:#ff9fcb;font-weight:600;}
+#boucleBtn.on{background:#f5c518;color:#182234;border-color:#f5c518;}
+.chord-card.boucle-on{outline:2px solid #f5c518;outline-offset:1px;background:rgba(245,197,24,.10);}
+.chord-card .boucle-tag{position:absolute;top:3px;left:50%;transform:translateX(-50%);background:#f5c518;color:#2a2200;font-size:.66rem;padding:0 6px;border-radius:6px;white-space:nowrap;z-index:2;}
+.chord-card{position:relative;}
+#bouclePanel{margin-top:12px;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.35);border-radius:10px;padding:10px 12px;font-size:.85rem;}
+#bouclePanel .bp-t,#boucleLand .bp-t{display:flex;justify-content:space-between;align-items:baseline;color:#f5c518;font-weight:600;}
+#bouclePanel .bp-m,#boucleLand .bp-m{color:#9aa6b8;font-size:.78rem;}
+#bouclePanel .bp-bar,#boucleLand .bp-bar{height:6px;background:rgba(120,150,200,.25);border-radius:3px;margin:6px 0 3px;}
+#bouclePanel .bp-bar > div,#boucleLand .bp-bar > div{height:6px;background:#f5c518;border-radius:3px;}
+#bouclePanel .bp-row,#boucleLand .bp-row{display:flex;gap:8px;margin-top:10px;}
+#bouclePanel button,#boucleLand button{flex:1;padding:8px 6px;border-radius:8px;background:#1b2232;color:#dce6f5;border:1px solid #3a4558;font:inherit;font-size:.8rem;cursor:pointer;}
+#bouclePanel button.on,#boucleLand button.on{border-color:#f5c518;color:#f5c518;}
+#ltBoucle{right:max(6px, env(safe-area-inset-right, 0px));font-size:10px;line-height:1.05;text-align:center;white-space:pre-line;padding:0 2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#ltBoucle.on{background:#f5c518;color:#182234;}
+#boucleLand{display:none;position:fixed;z-index:960;right:64px;top:40px;width:260px;background:#121826;border:1px solid rgba(245,197,24,.5);border-radius:12px;padding:10px;font-size:.85rem;color:#dce6f5;}
+body.in-app.grid-mode.gm-grille #boucleLand.ouvert{display:block;}
 /* v1062 — à gauche ce qui recule ou arrête (■, ⏮), à droite ce qui avance ou joue (▶, ⏭) ; positions verticales posées par _ltLayout() */
 #ltStop{left:max(6px, env(safe-area-inset-left, 0px));top:40px;color:#ff8a8a;border-color:rgba(232,80,80,.55);}
 #ltPrev{left:max(6px, env(safe-area-inset-left, 0px));top:80px;}
@@ -1744,7 +1781,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1633 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1636 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -1779,6 +1816,7 @@ body.pv-accords #ltArp{display:none !important;}
     <div class="board-scroll" id="boardScroll">
         <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
+    <div id="leconPanel" class="hidden"></div>
 
     <div class="legend">
         <span class="legend-item"><span class="legend-dot active"></span>À jouer maintenant</span>
@@ -2002,11 +2040,21 @@ body.pv-accords #ltArp{display:none !important;}
                 <button class="pill-btn" id="captureBtn" title="Masquer tout sauf les diagrammes, pour la capture d'ecran"
                         style="flex:0 0 auto;min-width:0;padding:8px 14px;">Capture</button>
             </div>
+            <div id="boucleRow" style="margin-top:10px;">
+                <div style="display:flex;gap:8px;">
+                <button class="pill-btn" id="boucleBtn" title="Boucler un passage : touche le 1er puis le dernier accord" aria-pressed="false"
+                        style="flex:1 1 0;min-width:0;padding:8px 10px;">&#128257; Boucler un passage</button>
+                <button class="pill-btn" id="leconBtn" title="Apprendre le Solo écrit, note par note, accord par accord" aria-pressed="false"
+                        style="flex:1 1 0;min-width:0;padding:8px 10px;">&#127891; Apprendre le Solo</button>
+                </div>
+            </div>
+            <div id="boucleAide" class="hidden" style="margin-top:8px;font-size:.8rem;color:#f5c518;text-align:center;"></div>
             <div id="magicKeyPicker" class="hidden" style="display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap;align-items:center;justify-content:center;">
                 <select id="magicRootSel" aria-label="Tonalité" style="width:auto;flex:0 0 auto;min-width:0;max-width:26vw;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 10px;text-align:center;font-weight:600;"></select>
                 <select id="magicModeSel" aria-label="Mode" style="flex:1 1 auto;min-width:0;max-width:none;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:8px;padding:8px 10px;font-weight:600;"></select>
             </div>
             <div class="chord-grid" id="chordGrid"></div>
+            <div id="bouclePanel" class="hidden"></div>
             <div id="magicPentaBoard" class="hidden" style="margin-top:16px;padding:12px 8px;border:1px solid var(--panel-line);border-radius:12px;background:rgba(232,160,255,.05);text-align:center;">
                 <div id="magicPentaLbl" style="font-size:.82rem;color:#e0b0ff;margin-bottom:8px;font-weight:600;">Tape un accord pour voir sa pentatonique</div>
                 <div id="magicPentaSvg"></div>
@@ -12595,6 +12643,7 @@ if(sustainedNotes.size>0){
 const visibleMidis=new Set(Array.from(svg.querySelectorAll(".note-hit")).map(g=>parseInt(g.getAttribute("data-midi"))));
 Array.from(sustainedNotes.keys()).forEach(m=>{ if(!visibleMidis.has(m)) stopSustainedNote(m); });
 }
+if(typeof _leconDessiner==="function") _leconDessiner();   // v1635 : le chemin du lick reste par-dessus le manche
 const _bsn=document.getElementById("boardScaleNow");
 if(typeof _magicSyncPicker==="function") _magicSyncPicker();   // v1091
 if(_bsn){
@@ -13459,6 +13508,185 @@ if(typeof renderFretboard==="function") renderFretboard();
 if(typeof _landNavSync==="function") _landNavSync();
 setTimeout(()=>{ const gpb=document.getElementById("gridPlayBtn"); if(gpb && !_gridPlayOn && _activeGrid===gr) toggleGridPlay(gr, gpb); },120);
 }
+// v1635 — APPRENDRE LE SOLO (idée reprise d'upScale, sans vidéo) : le Solo écrit, accord par accord ; le chemin numéroté sur le manche,
+// pas à pas (◁ note / ▶ cette note / note ▷), puis le morceau entier lentement ou sur l'accord tenu.
+let _lecon=null;   // {gr, accords:[positions avec Solo écrit], i, n}
+function _leconNotes(ch){
+if(!ch || !Array.isArray(ch.soloEcrit)) return [];
+return ch.soloEcrit.filter(e=>!String(e[3]||"").split(/\s+/).includes("fantome")).map(e=>({beat:e[0], dur:e[2], midi:_soloNoteMidi(e[1]), nom:e[1]})).filter(x=>x.midi!==null).sort((a,b)=>a.beat-b.beat);
+}
+function _leconOuvrir(){
+const gr=(typeof _activeGrid!=="undefined" && _activeGrid)||null; if(!gr || !_soloEcritDispo(gr)) return;
+const accords=gr.chords.map((c,i)=>_leconNotes(c).length?i:-1).filter(i=>i>=0); if(!accords.length) return;
+if(_gridPlayOn) stopGridPlay();
+if(typeof _boucleArreter==="function" && _gridBoucle) _boucleArreter();
+_lecon={gr:gr, accords:accords, i:0, n:-1};
+_leconAller(0);
+}
+function _leconQuitter(){ _lecon=null; const l=document.querySelector("#leconLayer"); if(l) l.remove(); _leconRendre(); }
+function _leconAller(k){
+if(!_lecon) return; const L=_lecon.accords.length; _lecon.i=((k%L)+L)%L; _lecon.n=-1; _lecon.pos=null;
+const ci=_lecon.accords[_lecon.i], ch=_lecon.gr.chords[ci];
+_gridAudibleIdx=ci;
+if(ch.scale && SCALES[ch.scale.family]){ const sc=ch.scale; appState.source={family:sc.family, idx:sc.idx, root:sc.root}; appState.target={family:sc.family, idx:sc.idx, root:sc.root}; appState.root=sc.root; appState.morphProgress=0; }
+document.querySelectorAll(".chord-card.grid-current").forEach(x=>x.classList.remove("grid-current"));
+const cc=_gridCarteDe(ch); if(cc) cc.classList.add("grid-current");
+if(typeof renderFretboard==="function") renderFretboard(); else _leconDessiner();
+_leconRendre();
+}
+function _leconPositions(){   // une case par note, la plus proche de la précédente (même règle que le Solo allumé pendant la lecture)
+if(!_lecon) return [];
+if(_lecon.pos) return _lecon.pos;
+const ch=_lecon.gr.chords[_lecon.accords[_lecon.i]]; let dern=null; const out=[];
+_leconNotes(ch).forEach(x=>{ const p=_soloPosAffichee(x.midi, dern) || _soloFretPosition(x.midi); out.push(p); if(p) dern=p; });
+_lecon.pos=out; return out;
+}
+function _leconDessiner(){
+const svg=document.getElementById("board"); if(!svg) return;
+let L=svg.querySelector("#leconLayer"); if(L) L.remove();
+if(!_lecon) return;
+const pos=_leconPositions(); if(!pos.length) return;
+const NS="http://www.w3.org/2000/svg", openW=38, fretW=50, rowH=54, padTop=26, boardX=openW+8;
+const xy=p=>[p.fret===0?openW/2+4:boardX+(p.fret-0.5)*fretW, padTop+p.string*rowH];
+L=document.createElementNS(NS,"g"); L.id="leconLayer"; L.setAttribute("pointer-events","none");
+const pts=pos.filter(Boolean).map(p=>xy(p).join(",")).join(" ");
+const pl=document.createElementNS(NS,"polyline"); pl.setAttribute("points",pts); pl.setAttribute("fill","none"); pl.setAttribute("stroke","#ff6fb1"); pl.setAttribute("stroke-width","2"); pl.setAttribute("stroke-dasharray","4 4"); pl.setAttribute("opacity","0.8"); L.appendChild(pl);
+const groupes={}, ordre=[];   // une même case jouée plusieurs fois : un seul rond, « 1·3 »
+pos.forEach((p,k)=>{ if(!p) return; const cle=p.string+":"+p.fret; if(!groupes[cle]){ groupes[cle]={p:p, ks:[]}; ordre.push(cle); } groupes[cle].ks.push(k); });
+ordre.forEach(cle=>{ const G=groupes[cle], [x,y]=xy(G.p), cur=G.ks.includes(_lecon.n), lab=G.ks.map(k=>k+1).join("·");
+  const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",(cur?17:15)+(lab.length>2?3:0));
+  c.setAttribute("fill",cur?"#ff6fb1":"#1f2a3c"); c.setAttribute("stroke","#ff6fb1"); c.setAttribute("stroke-width",cur?"0":"2"); c.setAttribute("class","lecon-note"+(cur?" lecon-cur":"")); c.setAttribute("data-k",G.ks.join(",")); L.appendChild(c);
+  const tx=document.createElementNS(NS,"text"); tx.setAttribute("x",x); tx.setAttribute("y",y+4); tx.setAttribute("text-anchor","middle"); tx.setAttribute("font-size",lab.length>3?"10":"12"); tx.setAttribute("font-weight","700"); tx.setAttribute("fill",cur?"#2a0016":"#ffb3d6"); tx.textContent=lab; L.appendChild(tx); });
+svg.appendChild(L);
+}
+function _leconSon(midi, rel, dur){
+const gr=_lecon && _lecon.gr; const _tonR=_gridGuitarTone, _crR=_gridCrunch;
+try{ initAudio(); _gridGuitarTone=_soloTon(); if(gr && gr.soloSon) _gridCrunch=(gr.soloSon==="saturee"); _pedSource="solo"; playGuitarMidi(midi, dur, rel, 0.55*_soloGain()); }
+catch(e){} finally{ _gridGuitarTone=_tonR; _gridCrunch=_crR; _pedSource="rythme"; }
+}
+function _leconNote(d){
+if(!_lecon) return; const N=_leconNotes(_lecon.gr.chords[_lecon.accords[_lecon.i]]); if(!N.length) return;
+if(d!==0) _lecon.n=Math.max(0, Math.min(N.length-1, _lecon.n+d)); else if(_lecon.n<0) _lecon.n=0;
+_leconSon(N[_lecon.n].midi, 0.02, 1.2);
+_leconDessiner(); _leconRendre();
+}
+function _leconMorceau(avecAccord){
+if(!_lecon) return; const ch=_lecon.gr.chords[_lecon.accords[_lecon.i]], N=_leconNotes(ch); if(!N.length) return;
+const beat=60/((backingBpm||90)*0.6);   // lentement : 60 % du tempo
+if(avecAccord){ try{ const vm=voicingToMidi(_parseVoicing(ch.voicing), [...INSTRUMENTS[appState.instrument].tunings].reverse()); if(vm.length) playMidiNotes(vm,"block","guitar"); }catch(e){} }
+const t0=N[0].beat;
+N.forEach((x,k)=>{ const rel=0.15+(x.beat-t0)*beat; _leconSon(x.midi, rel, Math.max(0.25,x.dur*beat));
+  setTimeout(()=>{ if(!_lecon) return; _lecon.n=k; _leconDessiner(); _leconRendre(); }, rel*1000); });
+}
+function _leconRendre(){
+const btn=document.getElementById("leconBtn"), pan=document.getElementById("leconPanel");
+if(btn){ btn.classList.toggle("on",!!_lecon); btn.setAttribute("aria-pressed",_lecon?"true":"false"); btn.textContent=_lecon?"\uD83C\uDF93 Quitter la leçon":"\uD83C\uDF93 Apprendre le Solo"; }
+_leconRendreLand();   // v1636
+if(!pan) return;
+pan.classList.toggle("hidden",!_lecon); pan.innerHTML=""; if(!_lecon) return;
+{ const sv=document.getElementById("board"), hote=sv && (sv.closest(".board-scroll")||sv.parentNode); if(hote && hote.nextSibling!==pan) hote.parentNode.insertBefore(pan, hote.nextSibling); }   // le manche change de place selon l'écran : le panneau le suit
+const gr=_lecon.gr, ci=_lecon.accords[_lecon.i], N=_leconNotes(gr.chords[ci]);
+const h=document.createElement("div"); h.className="lp-t";
+const h1=document.createElement("span"); h1.textContent="Apprendre le Solo"; const h2=document.createElement("span"); h2.style.color="#9aa6b8"; h2.style.fontWeight="400"; h2.style.fontSize=".78rem"; h2.textContent=String(gr.name||"").split(" — ")[0];
+h.appendChild(h1); h.appendChild(h2); pan.appendChild(h);
+const chips=document.createElement("div"); chips.className="lp-chips";
+const mkc=(txt,fn,on)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=txt; if(on) b.classList.add("on"); b.addEventListener("click",fn); chips.appendChild(b); };
+mkc("◁",()=>_leconAller(_lecon.i-1));
+_lecon.accords.forEach((pos,k)=>mkc(_accFr(gr.chords[pos].name),()=>_leconAller(k),k===_lecon.i));
+mkc("▷",()=>_leconAller(_lecon.i+1));
+pan.appendChild(chips);
+const m=document.createElement("div"); m.className="lp-m";
+m.textContent="Accord "+(_lecon.i+1)+" sur "+_lecon.accords.length+" · "+N.length+" note"+(N.length>1?"s":"")+(_lecon.n>=0?" · note "+(_lecon.n+1)+" sur "+N.length+" ("+_leconNomNote(N[_lecon.n].midi)+")":" · touche « note ▷ » pour commencer");
+pan.appendChild(m);
+const row=(defs)=>{ const r=document.createElement("div"); r.className="lp-row"; defs.forEach(([txt,fn,cls])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=txt; if(cls) b.className=cls; b.addEventListener("click",fn); r.appendChild(b); }); pan.appendChild(r); };
+row([["◁ note",()=>_leconNote(-1)],["▶ cette note",()=>_leconNote(0),"rose"],["note ▷",()=>_leconNote(1)]]);
+row([["▶ les "+N.length+" notes, lentement",()=>_leconMorceau(false)],["▶ avec l'accord",()=>_leconMorceau(true)]]);
+row([["Accord suivant ▷",()=>_leconAller(_lecon.i+1)],["Quitter la leçon",()=>_leconQuitter()]]);
+}
+function _leconRendreLand(){   // v1636 — en paysage : une barre basse sous le manche, mêmes gestes que le panneau du portrait
+const lt=document.getElementById("ltLecon"), ll=document.getElementById("leconLand");
+if(lt){ lt.classList.toggle("on",!!_lecon); lt.textContent=_lecon?"Quitter\nla leçon":"Solo\npas à pas"; }
+if(!ll) return;
+ll.classList.toggle("ouvert",!!_lecon); ll.innerHTML=""; if(!_lecon) return;
+const gr=_lecon.gr, ci=_lecon.accords[_lecon.i], N=_leconNotes(gr.chords[ci]);
+const b=(txt,fn,cls,titre)=>{ const x=document.createElement("button"); x.type="button"; x.textContent=txt; if(cls) x.className=cls; if(titre){ x.title=titre; x.setAttribute("aria-label",titre); } x.addEventListener("click",fn); ll.appendChild(x); return x; };
+b("◁",()=>_leconAller(_lecon.i-1),null,"Accord précédent");
+const a=document.createElement("span"); a.className="ll-acc"; a.textContent=_accFr(gr.chords[ci].name)+"  ("+(_lecon.i+1)+"/"+_lecon.accords.length+")"; ll.appendChild(a);
+b("▷",()=>_leconAller(_lecon.i+1),null,"Accord suivant");
+b("◁ note",()=>_leconNote(-1));
+b("▶ note",()=>_leconNote(0),"rose","Rejouer cette note");
+b("note ▷",()=>_leconNote(1));
+const n=document.createElement("span"); n.className="ll-n"; n.textContent=(_lecon.n>=0?(_lecon.n+1):"–")+" / "+N.length; ll.appendChild(n);
+b("▶ lent",()=>_leconMorceau(false),null,"Les notes, lentement");
+b("▶ + accord",()=>_leconMorceau(true),null,"Avec l'accord");
+}
+function _leconNomNote(midi){ try{ return _noteFr(NOTES[((midi%12)+12)%12]); }catch(e){ return ""; } }
+// v1634 — BOUCLE : choix par les cartes, panneau, bouton du paysage
+function _boucleGrille(){ return (typeof _activeGrid!=="undefined" && _activeGrid) || null; }
+function _boucleCommencer(gr, a, b){
+_gridBoucle={gr:gr, a:Math.min(a,b), b:Math.max(a,b), base:null, k:0}; _boucleChoix=null; _boucleF=_boucleRalenti?0.6:1; _boucleT=0;
+_boucleRendre();
+const gpb=document.getElementById("gridPlayBtn");
+if(!_gridPlayOn && gpb){ _gridReprise=_gridBoucle.a; toggleGridPlay(gr, gpb); }
+}
+function _boucleArreter(){ { const B=_gridBoucle; if(B && B.base!==null && B.gr && B.gr.chords) _gridCursor=B.base*B.gr.chords.length+B.b+1; }   // la grille reprend juste après le passage
+_gridBoucle=null; _boucleChoix=null; _boucleF=1; _boucleT=0; _boucleRendre(); }
+function _boucleToucheCarte(gr, cle){
+const pos=gr.chords.map((x,i)=>(x.name+"|"+x.voicing)===cle?i:-1).filter(i=>i>=0); if(!pos.length) return;
+if(_boucleChoix.a===undefined){ _boucleChoix.a=pos[0]; _boucleRendre(); return; }
+const a=_boucleChoix.a, b=pos.find(i=>i>=a);
+_boucleCommencer(gr, a, (b===undefined)?pos[0]:b);
+}
+function _boucleBouton(){
+const gr=_boucleGrille(); if(!gr || !gr.chords) return;
+if(_gridBoucle || _boucleChoix) _boucleArreter(); else { _boucleChoix={gr:gr}; _boucleRendre(); }
+}
+function _boucleCles(){ const B=_gridBoucle; if(!B) return {}; const o={}; for(let i=B.a;i<=B.b;i++){ const c=B.gr.chords[i]; const k=c.name+"|"+c.voicing; if(!(k in o) || i===B.b) o[k]=(i===B.a?"début":i===B.b?"fin":(o[k]||"")); } return o; }
+function _boucleRendre(){
+const btn=document.getElementById("boucleBtn"), aide=document.getElementById("boucleAide"), pan=document.getElementById("bouclePanel"), lt=document.getElementById("ltBoucle");
+const actif=!!(_gridBoucle||_boucleChoix);
+if(btn){ btn.classList.toggle("on",actif); btn.setAttribute("aria-pressed",actif?"true":"false"); }
+if(lt){ lt.classList.toggle("on",!!_gridBoucle); lt.textContent=_gridBoucle?("Boucle\n"+Math.round(_boucleF*100)+" %"):"Boucle"; }
+if(aide){ aide.classList.toggle("hidden",!_boucleChoix); if(_boucleChoix) aide.textContent=(_boucleChoix.a===undefined)?"Touche le 1er accord du passage":"Touche le dernier accord du passage"; }
+document.querySelectorAll("#chordGrid .chord-card").forEach(c=>{ c.classList.remove("boucle-on"); const t=c.querySelector(".boucle-tag"); if(t) t.remove(); });
+const marque=(cle,txt)=>{ const c=(typeof _gridCardByName!=="undefined") && _gridCardByName[cle]; if(!c) return; c.classList.add("boucle-on"); if(txt){ const s=document.createElement("span"); s.className="boucle-tag"; s.textContent=txt; c.appendChild(s); } };
+if(_boucleChoix && _boucleChoix.a!==undefined){ const c=_boucleChoix.gr.chords[_boucleChoix.a]; marque(c.name+"|"+c.voicing,"début"); }
+const cl=_boucleCles(); Object.keys(cl).forEach(k=>marque(k,cl[k]));
+[pan, document.getElementById("boucleLand")].forEach(el=>{ if(el) _boucleControles(el); });
+if(pan) pan.classList.toggle("hidden",!_gridBoucle);
+}
+function _boucleControles(el){
+el.innerHTML="";
+const B=_gridBoucle;
+if(!B){ if(el.id==="boucleLand"){ const m=document.createElement("div"); m.className="bp-m"; m.textContent="Touche « Boucle » pour boucler l'accord en cours et le suivant."; el.appendChild(m); } return; }
+const nom=i=>_accFr(B.gr.chords[i].name);
+const pct=Math.round(_boucleF*100);
+const h=document.createElement("div"); h.className="bp-t";
+const h1=document.createElement("span"); h1.textContent="Boucle : "+nom(B.a)+(B.b>B.a?" → "+nom(B.b):"");
+const h2=document.createElement("span"); h2.className="bp-m"; h2.textContent="tour "+(_boucleT+1);
+h.appendChild(h1); h.appendChild(h2); el.appendChild(h);
+if(_boucleRalenti){
+const m=document.createElement("div"); m.className="bp-m"; m.style.marginTop="6px"; m.textContent="Ralenti progressif : "+pct+" % du tempo (+10 % par tour)"; el.appendChild(m);
+const bar=document.createElement("div"); bar.className="bp-bar"; const f=document.createElement("div"); f.style.width=Math.max(4,Math.round((_boucleF-0.6)/0.4*100))+"%"; bar.appendChild(f); el.appendChild(bar);
+}
+const row=document.createElement("div"); row.className="bp-row";
+const mk=(txt,on,fn)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=txt; if(on) b.classList.add("on"); b.addEventListener("click",fn); row.appendChild(b); return b; };
+mk(_boucleRalenti?"Ralenti : oui":"Ralenti : non", _boucleRalenti, ()=>{ _boucleRalenti=!_boucleRalenti; if(_gridBoucle) _gridBoucle.k=0; _boucleRendre(); });
+mk(_boucleSolo?"Solo et Phrase : joués":"Solo et Phrase : coupés", _boucleSolo, ()=>{ _boucleSolo=!_boucleSolo; _boucleRendre(); });
+el.appendChild(row);
+const row2=document.createElement("div"); row2.className="bp-row"; el.appendChild(row2);
+if(el.id==="boucleLand"){
+const dec=(d)=>{ const L=B.gr.chords.length, n=B.b-B.a; let a=B.a+d; if(a<0) a=0; if(a+n>L-1) a=L-1-n; B.a=a; B.b=a+n; B.k=0; _boucleRendre(); };
+[["◁ décaler",-1],["décaler ▷",1]].forEach(([tx,d])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=tx; b.addEventListener("click",()=>dec(d)); row2.appendChild(b); });
+}
+const st=document.createElement("button"); st.type="button"; st.textContent="Arrêter la boucle"; st.addEventListener("click",()=>{ _boucleArreter(); const l=document.getElementById("boucleLand"); if(l) l.classList.remove("ouvert"); }); row2.appendChild(st);
+}
+function _boucleAffiche(f,tour){
+if(!_gridBoucle) return;
+const chg=(Math.abs(f-_boucleF)>1e-6 || tour!==_boucleT);
+_boucleF=f; _boucleT=tour;
+if(chg) _boucleRendre();
+}
 // Cartes d'accords (diagrammes cliquables) ; renvoie la tonalité de la grille
 function _rgcCartesAccords(gr){
 const grid=document.getElementById("chordGrid");
@@ -13516,9 +13744,13 @@ card.addEventListener("pointerdown",()=>{ _carteLongFait=false; clearTimeout(_ca
 card.addEventListener("pointercancel",()=>{});   // Android annule le geste juste avant l'appui long : la minuterie continue
 card.addEventListener("touchmove",()=>clearTimeout(_carteLong),{passive:true});   // un vrai glissé (défilement) l'arrête
 card.addEventListener("contextmenu",e=>{ e.preventDefault(); _carteLongue(); });
-card.addEventListener("click",()=>{ if(_carteLongFait){ _carteLongFait=false; return; } clearTimeout(_carteLong); _carteToucher(false); });
+card.addEventListener("click",()=>{ if(_carteLongFait){ _carteLongFait=false; return; } clearTimeout(_carteLong); if(_boucleChoix && _boucleChoix.gr===gr){ _boucleToucheCarte(gr, cle); return; } _carteToucher(false); });   // v1634 : en choix de boucle, la carte marque le passage
 grid.appendChild(card);
 });
+if(_gridBoucle && _gridBoucle.gr!==gr) _gridBoucle=null;   // v1634 : autre grille, plus de boucle
+if(_boucleChoix && _boucleChoix.gr!==gr) _boucleChoix=null;
+setTimeout(()=>{ if(typeof _boucleRendre==="function") _boucleRendre(); },0);
+{ const lb=document.getElementById("leconBtn"); if(lb) lb.classList.toggle("sans-solo", !_soloEcritDispo(gr)); const lt=document.getElementById("ltLecon"); if(lt) lt.classList.toggle("sans-solo", !_soloEcritDispo(gr)); if(_lecon && _lecon.gr!==gr) _leconQuitter(); }   // v1635 ; v1636 : le bouton du paysage aussi
 return _tona;
 }
 // Carte « Progression » : puces, Jouer / Stop, gamme en cours
@@ -14744,6 +14976,11 @@ function _gridCarteDe(chord){
 if(!chord) return null;
 return _gridCardByName[chord.name+"|"+chord.voicing] || _gridCardByName[chord.name] || null;
 }
+// v1634 — BOUCLE D'UN PASSAGE (idée reprise d'upScale) : quelques accords qui tournent, ralenti progressif (60 % → 100 %, +10 % par tour), Solo et Phrase au choix.
+let _gridBoucle=null;      // {gr, a, b, base, k} — a..b : positions dans gr.chords ; k : nombre d'accords déjà planifiés dans la boucle
+let _boucleChoix=null;     // en cours de choix par les cartes : {gr, a}
+let _boucleRalenti=true, _boucleSolo=true, _boucleF=1, _boucleT=0;
+function _boucleTait(gr){ return !!(_gridBoucle && _gridBoucle.gr===gr && !_boucleSolo); }
 let _gridGuitarOn=true, _gridBassOn=true, _gridDrumsOn=true, _gridSlapBass=false;
 let _gridBandOn=false;
 const FEEL_STYLES=[
@@ -15262,6 +15499,8 @@ if(typeof s==="number" && isFinite(s) && s>0) return s;
 return _gridSig(gr);
 }
 document.addEventListener("click",function(e){
+const _bb=e.target && e.target.closest ? e.target.closest("#boucleBtn") : null; if(_bb){ _boucleBouton(); return; }   // v1634
+const _lb=e.target && e.target.closest ? e.target.closest("#leconBtn") : null; if(_lb){ if(_lecon) _leconQuitter(); else _leconOuvrir(); return; }   // v1635
 const b=e.target && e.target.closest ? e.target.closest("#captureBtn") : null;
 if(b){ e.preventDefault(); _captureMode(true); }
 });
@@ -16097,8 +16336,10 @@ function _paysAfficher(chord){
 }
 function _gridHighlightTimer(gr, chord, chordIdx, startTime){
 const delayMs=Math.max(0,(startTime-audioCtx.currentTime)*1000);
+const _bF=_boucleF, _bT=_boucleT;   // v1634
 _gridPlayTimers.push(setTimeout(()=>{
 if(!_gridPlayOn) return;
+if(typeof _boucleAffiche==="function") _boucleAffiche(_bF,_bT);   // v1634
 document.querySelectorAll(".chord-card.grid-current").forEach(x=>x.classList.remove("grid-current"));
 const cc=_gridCarteDe(chord);
 if(cc) cc.classList.add("grid-current");
@@ -16133,7 +16374,7 @@ const idx=[];
 for(let bar=0; bar<nBars; bar++){
 const barStart=startTime+plan[bar].start*beatSec, barBeats=plan[bar].beats, barIdx=_gridBarIndex++;
 idx.push(barIdx);
-_scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBeats, beatSec, plan[bar].start);   // v1039 : début de la mesure dans l'accord (mesures inégales)
+if(!_boucleTait(gr)) _scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBeats, beatSec, plan[bar].start);   // v1039 : début de la mesure dans l'accord (mesures inégales)
 if(_gridDrumsOn) _scheduleDrumBar(barStart+_humT(), chord, _gridGrooveName(chord, sig), barIdx, barBeats, beatSec, {toms:gr && gr.toms, finDeGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});
 if(typeof _scheduleTaikoBar==="function") _scheduleTaikoBar(barStart, barBeats, beatSec, bar===nBars-1, chord, {barIdx:barIdx, finGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});   // v1343 : taiko (grooves décalés aussi) ; v1447 : l'accord choisit le motif ; v1448 : appel, réponse, fin de phrase
 if(typeof _scheduleMetroBar==="function"){
@@ -16577,11 +16818,11 @@ _gridEnCours=gr;
 startTime += _GRID_LEAD;
 const chord=gr.chords[chordIdx % gr.chords.length];
 const tempoX=_tempoXDe(chord);
-const beatSec=60/(backingBpm*tempoX);
+const beatSec=60/(backingBpm*tempoX*_boucleF);   // v1634 : ralenti de la boucle
 const sig=_chordSig(gr, chord);          // v582 : l'accord d'abord, la grille ensuite
 const chordBeats=_chordBeats(chord, sig);
 const chordDur=chordBeats*beatSec;
-if(_gridPhraseOn && gr) _phrasePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v900 — phrase-guide
+if(_gridPhraseOn && gr && !_boucleTait(gr)) _phrasePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v900 — phrase-guide
 if(typeof _kotoGuidePlanifier==="function") _kotoGuidePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v1328 — la Phrase s'allume sur le koto
 _nuancePlanifier(chord, startTime);   // v917
 const voicingMidi=voicingToMidi(_parseVoicing(chord.voicing), [...INSTRUMENTS[appState.instrument].tunings].reverse());
@@ -16605,7 +16846,7 @@ for(let bar=0; bar<nBars; bar++){
 const barStart=startTime+plan[bar].start*beatSec;
 const barBeats=plan[bar].beats;
 const barIdx=_gridBarIndex++;   // AVANT les if : couper une piste ne doit pas figer la clave
-_scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBeats, beatSec, plan[bar].start);   // v1039 : début de la mesure dans l'accord (mesures inégales)
+if(!_boucleTait(gr)) _scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBeats, beatSec, plan[bar].start);   // v1039 : début de la mesure dans l'accord (mesures inégales)
         if(_gridGuitarOn){
             _decaleFin=barStart+barBeats*beatSec;   // v862 : la mesure est aussi une fenêtre (motifs plus longs que la mesure : valse, 3/4…)
             const _sonSauve=_sonAccordDebut(chord);   // v916 : crunch par accord
@@ -16678,8 +16919,13 @@ function _gridScheduler(gr){
     _horlogeFigee=null; _horlogeFigee=audioCtx.currentTime;   // v857 : une seule lecture d'horloge par passage
     try{
         while(_gridNextTime < audioCtx.currentTime + _GRID_AHEAD){
-            const dur=_scheduleGridChord(gr, _gridCursor, _gridNextTime);
-            _gridNextTime+=dur; _gridCursor++;
+            let idx=_gridCursor; const B=_gridBoucle;   // v1634 : la boucle choisit l'accord suivant
+            if(B && B.gr===gr){ const L=gr.chords.length, n=B.b-B.a+1;
+                if(B.base===null) B.base=Math.max(Math.floor(_gridCursor/L), gr.intro|0);
+                idx=B.base*L+B.a+(B.k%n); _boucleT=Math.floor(B.k/n); _boucleF=_boucleRalenti?Math.min(1,0.6+0.1*_boucleT):1; B.k++; }
+            else { _boucleF=1; _boucleT=0; }
+            const dur=_scheduleGridChord(gr, idx, _gridNextTime);
+            _gridNextTime+=dur; _gridCursor=idx+1;
         }
     } finally { _horlogeFigee=null; }
 }
@@ -16732,6 +16978,7 @@ if(sl && sl.dataset.rest) sl.textContent=sl.dataset.rest;
 if(typeof _syncLayerBtns==="function") _syncLayerBtns();
 }
 function toggleGridPlay(gr,btn){
+if(_lecon && !_gridPlayOn) _leconQuitter();   // v1635 : lancer la grille ferme la leçon
 if(_gridPlayOn){ stopGridPlay(true); return; }
 initAudio(); _drumBusInit();
 if(_amBusReady && _amGains.master && audioCtx){
@@ -25554,6 +25801,16 @@ function _landChangerGrille(delta){
     setTimeout(()=>{ try{ _syncArpBtn(); _ltLayout(); }catch(e){} },0);   // v1572
     setTimeout(()=>{ const d=document.getElementById("ltDispo"); if(d && !d._diag){ d._diag=1; let t=0; d.addEventListener("pointerdown",()=>{ t=setTimeout(()=>{ t=-1; _accDiag(); },700); }); d.addEventListener("contextmenu",e=>e.preventDefault()); d.addEventListener("selectstart",e=>e.preventDefault()); ["pointerup","pointerleave","pointercancel"].forEach(ev=>d.addEventListener(ev,()=>{ if(t>0) clearTimeout(t); })); d.addEventListener("click",e=>{ if(t===-1){ e.stopImmediatePropagation(); t=0; } },true); } },0);   /* v1161 : appui long = diagnostic */
     mk("ltArp","Gamme","Manche : gamme, gamme + arpège de l'accord, ou arpège seul",()=>{ if(typeof _cycleArpMode==="function") _cycleArpMode(); });   // v1572
+    { const lb=mk("ltBoucle","Boucle","Boucle : l'accord en cours et le suivant (appui long : réglages)",()=>{ if(lb._long){ lb._long=false; return; }   // v1634
+        const gr=_boucleGrille(); if(!gr || !gr.chords) return;
+        if(_gridBoucle){ _boucleArreter(); return; }
+        const L=gr.chords.length, a=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx%L:0; _boucleCommencer(gr, a, Math.min(a+1, L-1)); });
+      let tm=0; lb.addEventListener("pointerdown",()=>{ clearTimeout(tm); tm=setTimeout(()=>{ lb._long=true; const p=document.getElementById("boucleLand"); if(p){ p.classList.toggle("ouvert"); _boucleRendre(); } },450); });
+      ["pointerup","pointerleave"].forEach(ev=>lb.addEventListener(ev,()=>clearTimeout(tm)));
+      lb.addEventListener("contextmenu",e=>e.preventDefault());
+      const pl=document.createElement("div"); pl.id="boucleLand"; document.body.appendChild(pl); }
+    { mk("ltLecon","Solo\npas à pas","Apprendre le Solo, note par note",()=>{ if(_lecon) _leconQuitter(); else _leconOuvrir(); });   // v1636 : la leçon en paysage
+      const ll=document.createElement("div"); ll.id="leconLand"; document.body.appendChild(ll); }
     mk("ltDispo","Par 4","Accords : par 4, par 6 ou par 8",()=>{ const nC=document.querySelectorAll("#chordGrid > .chord-card").length||8; const modes=[4,6,8].filter((m,i,a)=>i===0 || nC>a[i-1]);   /* v1160 : par 8 n'a de sens qu'au-delà de 6 accords */
       _accMode=modes[(modes.indexOf(_accMode)+1)%modes.length]||4; try{ localStorage.setItem("gmmAccMode",String(_accMode)); }catch(e){} _accDisposer(); }); /* v1159 : 4 → 6 → 8 */ _accDisposer(); };   // v1154
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go(); })();
@@ -25566,8 +25823,10 @@ function _ltLayout(){
   const H=window.innerHeight, bh=Math.max(30, Math.min(38, Math.round(H*0.11))), g=6, t1=36, t2=t1+bh+g, fin=t2+bh+g;
   ["ltStop","ltPlay"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.top=on?t1+"px":""; e.style.height=on?bh+"px":""; } });
   ["ltPrev","ltNext"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.top=on?t2+"px":""; e.style.height=on?bh+"px":""; } });
-  { const la=document.getElementById("ltArp"); if(la){ la.style.top=on?fin+"px":""; la.style.height=on?bh+"px":""; } }   // v1572 : « Gamme / Arpège » sous ⏮
-  const fa=fin+bh+g;   // v1572 : les flèches des gammes laissent sa place
+  { const la=document.getElementById("ltArp"); if(la){ la.style.top=on?fin+"px":""; la.style.height=on?bh+"px":""; } }
+  { const lb=document.getElementById("ltBoucle"); if(lb){ lb.style.top=on?fin+"px":""; lb.style.height=on?bh+"px":""; } }   // v1634 : en face de « Gamme », sous ⏭   // v1572 : « Gamme / Arpège » sous ⏮
+  { const ll=document.getElementById("ltLecon"); if(ll){ ll.style.top=on?(fin+bh+g)+"px":""; ll.style.height=on?bh+"px":""; } }   // v1636 : « Solo pas à pas » sous « Gamme »
+  const fa=fin+2*(bh+g);   // v1572 : les flèches des gammes laissent sa place ; v1636 : une rangée de plus (Solo pas à pas)
   const ah=Math.max(48, Math.min(96, H-fa-90));   // il reste de la place pour la colonne d'info en dessous
   ["gammePrec","gammeSuiv"].forEach(id=>{ const e=document.getElementById(id); if(!e) return;
     if(on){ e.style.top=(fa+2)+"px"; e.style.transform="none"; e.style.height=ah+"px"; } else { e.style.top=""; e.style.transform=""; e.style.height=""; } });
