@@ -4,7 +4,10 @@ Aide à la composition pour guitariste et professeur de théorie mise en pratiqu
 
 **▶ Ouvrir l'application : https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/**
 
-Tout tient dans un seul fichier HTML. Rien à installer, pas de compte à créer, aucun serveur derrière. Une fois la page chargée, elle fonctionne sans connexion.
+Rien à installer, pas de compte à créer, aucun serveur derrière. L'application existe en deux versions, qui ont exactement le même contenu :
+
+- **Version en ligne** (le lien ci-dessus) : la page est légère et les sons enregistrés sont chargés à part. Elle s'ouvre plus vite, et les sons restent en mémoire d'une visite à l'autre. Il faut du réseau.
+- **Version complète, de secours** : https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/complet.html. Tout est dans un seul fichier, sons compris. Une fois téléchargée, elle s'ouvre directement sur le téléphone et marche sans connexion. Seul l'export des fiches en PDF demande du réseau.
 
 ## Ce qu'on y fait
 
@@ -25,7 +28,8 @@ Le desktop n'a pas été testé en profondeur. Ça devrait marcher dans un navig
 
 ## Contenu du dépôt
 
-- `index.html` : l'application (build v872)
+- `complet.html` : l'application complète, en un seul fichier. **C'est la version de travail** : c'est elle qu'on modifie.
+- `index.html` et `sons/` : la version en ligne, **fabriquée** à partir de `complet.html` par `python3 outils/build-sons-separes.py`. On ne les modifie pas à la main : on relance le script après chaque changement de `complet.html`.
 - `README.md` : ce fichier
 - les fichiers `gmm-tests-….js` : suites de tests des versions 870 à 872
 
