@@ -1735,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1620 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1621 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24543,6 +24543,14 @@ function _pentaMapOpenTraining(family, idx){
 appState.root=_pentaMapRoot;
 appState.source={family, idx, root:_pentaMapRoot};
 appState.chain[appState.chainStep]={...appState.chain[appState.chainStep], family, idx, root:_pentaMapRoot};
+// v1621 — le 2e mode n'était pas choisi : il restait celui de la dernière chaîne de l'Étude modale.
+// On prend le voisin à une note (même tonique, une seule note change), comme ✨ Voisin dans l'Étude modale.
+{ const f=new Set(SCALES[family].modes[idx].formula); let vz=null;
+  for(const k in SCALES){ SCALES[k].modes.forEach((m,i)=>{ if(vz||m.formula.length!==f.size||(k===family&&i===idx)) return;
+    let d=0; m.formula.forEach(x=>{ if(!f.has(x)) d++; }); if(d===1) vz={family:k, idx:i}; }); if(vz) break; }
+  if(vz){ const nx={family:vz.family, idx:vz.idx, root:_pentaMapRoot}, st=appState.chainStep;
+    if(appState.chain.length<st+2) appState.chain.push(nx); else appState.chain[st+1]=nx;
+    appState.target={...nx}; const ts=document.getElementById("targetModeSelect"); if(ts) ts.value=`${vz.family}:${vz.idx}`; } }
 npsMode="scale";
 if(typeof _paireSauver==="function") _paireSauver(false);   // v1085
 const rs=document.getElementById("rootSelect");
