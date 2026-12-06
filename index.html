@@ -1781,7 +1781,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1638 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1639 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -16334,6 +16334,14 @@ function _paysAfficher(chord){
   el.classList.remove("neuf"); void el.offsetWidth; el.classList.add("neuf");   // v1156 : fondu à chaque nouvelle légende
   clearTimeout(_paysTimer); _paysTimer=setTimeout(()=>el.classList.remove("vu"),2600);
 }
+// v1639 — la légende sous le manche suit la gamme affichée, aussi à l'arrêt (‹ › ou carte touchée) ; avant, elle gardait le dernier mode joué (« Ré mixolydien » sous Si phrygien dominant)
+function _paysMontrerGamme(sc){ try{
+  const el=document.getElementById("paysLabel"); if(!el || !el.textContent) return;   // pas de légende à l'écran : rien à corriger
+  if(!sc || !SCALES[sc.family] || !SCALES[sc.family].modes[sc.idx]) return;
+  const nm=SCALES[sc.family].modes[sc.idx].name;
+  el.textContent=(_NOTE_FR[sc.root]||sc.root)+" "+nm.charAt(0).toLowerCase()+nm.slice(1); el.classList.add("mode"); _paysTexte=null;
+  _paysGamme=sc.root+":"+sc.family+":"+sc.idx; _paysDernier=null; _paysAjuster(el);
+}catch(e){} }
 function _gridHighlightTimer(gr, chord, chordIdx, startTime){
 const delayMs=Math.max(0,(startTime-audioCtx.currentTime)*1000);
 const _bF=_boucleF, _bT=_boucleT;   // v1634
@@ -20926,6 +20934,7 @@ function _gridMontrerGamme(c){ try{ const sc=c && c.scale; if(!sc || !SCALES[sc.
   appState.root=sc.root; appState.morphProgress=0; _gammeDiff=null;
   if(typeof renderFretboard==="function") renderFretboard();
   const sl=document.getElementById("gridScaleNow"); if(sl) sl.textContent="🎯 "+_racineAffichee(sc.root, c.name)+" "+SCALES[sc.family].modes[sc.idx].name;
+  if(!_gridPlayOn && typeof _paysMontrerGamme==="function") _paysMontrerGamme(sc);   // v1639 : à l'arrêt seulement (en lecture, la légende s'annonce au changement d'accord)
   if(typeof _npsSyncFromState==="function") _npsSyncFromState();
   if(typeof _gammeNavSync==="function") _gammeNavSync();
   document.querySelectorAll(".chord-card.grid-current").forEach(x=>x.classList.remove("grid-current"));
@@ -20979,6 +20988,7 @@ function _gammeVoir(dir){ const L=_gammesDuMorceau(); if(L.length<2) return;
   _gammeDorer();
   const sl=document.getElementById("gridScaleNow");
   if(sl){ const m=SCALES[sc.family].modes[sc.idx]; sl.textContent="🎯 "+_racineAffichee(sc.root, L[i].accords[0])+" "+(m?m.name:""); }
+  if(typeof _paysMontrerGamme==="function") _paysMontrerGamme(sc);   // v1639
   if(typeof _npsSyncFromState==="function") _npsSyncFromState();
   _gammeNavSync(); }
 (function(){
