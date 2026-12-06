@@ -1744,7 +1744,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1630 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1633 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2641,7 +2641,7 @@ const _MC_BEM=["Do","Réb","Ré","Mib","Mi","Fa","Solb","Sol","Lab","La","Sib","
 function _mcNom(pc, keyRootIdx, deg){ pc=((pc%12)+12)%12; if(deg&&deg[0]==="#") return _noteFr(NOTES[pc]); const d=((pc-keyRootIdx)%12+12)%12; return (deg&&deg[0]==="b")||[1,3,8,10].includes(d) ? _MC_BEM[pc] : _noteFr(NOTES[pc]); }   // Réb plutôt que Do# pour la b2
 function _mcNomAccord(iv, chRootIdx, nom, keyRootIdx){ return _accFr(_mcSymbole(iv, chRootIdx, nom)).replace(/^\S+?(?=\s|$|[m°+])/, _mcNom(chRootIdx, keyRootIdx)); }   // v1615
 function _mcCouleurTexte(step, c, chRootIdx, keyRootIdx){
-if(!step) return "Touche un accord : la note qui fait sa couleur s'allume d'un anneau violet.";
+if(!step) return "Touche un accord : la note qui fait sa couleur s'allume en violet.";
 const sym=_accFr(_mcSymbole(c.iv, chRootIdx, step.nom)).replace(/^\S+?(?=\s|$|[m°+])/, _mcNom(chRootIdx, keyRootIdx));
 const spec=MODE_CHAR_NOTE[step.mode];
 if(spec===null) return sym+" → "+step.mode+" · pas de note à part : c'est le repos.";
@@ -12270,7 +12270,7 @@ const isRoot = rootPc!==undefined && pc===rootPc;
 const isChar = charPc!==undefined && charPc!==null && pc===charPc && !isRoot;
 const inPenta = !pentaPcs || pentaPcs.has(pc);
 const cx = fret===0 ? openW/2+3 : boardX+(fret-gridStart-0.5)*fretW;
-const fill = isRoot ? "#f5c518" : "#4d82e8";   // v1612 : la note caractéristique garde sa pastille bleue…
+const fill = isRoot ? "#f5c518" : isChar ? "#7a3fd9" : "#4d82e8";   // v1633 : rond violet plein pour la note qui fait le mode   // v1612 : la note caractéristique garde sa pastille bleue…
 const stroke = isRoot ? "#f5c518" : isChar ? "#b56cff" : "#6f9cf0";   // …et prend l'anneau violet, comme partout (v1104)
 let dot, txt=null;
 if(fret===0){
@@ -12540,7 +12540,7 @@ fill=(window._epGris&&window._epGris())?"#2fb36a":"#f0851f"; stroke=(window._epG
 }
 }
 const _estCarac = !_arpSeul && !isRoot && (p<50 ? (inS && _caracS.includes(semiS)) : (inT && _caracT.includes(semiT)));
-if(_estCarac){ stroke="#b56cff"; strokeW=3.5; }   // v1104 : le pointillé reste — violet pointillé = la couleur du mode qui s'en va au morphing
+if(_estCarac){ stroke="#b56cff"; strokeW=3.5; if(fill==="#4d82e8"){ fill="#7a3fd9"; dash=""; } }   // v1633 : la note qui fait le mode en rond violet plein (Jérémy) ; au morphing, une note qui part ou arrive garde son orange/vert et l'anneau   // v1104 : le pointillé reste — violet pointillé = la couleur du mode qui s'en va au morphing
 if(isRoot){ stroke="#f5c518"; strokeW=3.5; }
 let _arpFade=false;
 const _fbA=_fbArpMode>0 ? _fbArpCourant() : null;   // v1542

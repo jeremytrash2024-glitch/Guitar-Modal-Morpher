@@ -1,0 +1,18 @@
+const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
+const vc=new VirtualConsole(); const errs=[]; vc.on('jsdomError',e=>errs.push(String(e.message||e)));
+const dom=new JSDOM(require('fs').readFileSync(process.argv[2],'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://x.test/',beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.scrollTo=()=>{};}});
+let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
+setTimeout(async ()=>{ const w=dom.window,d=w.document; const tick=ms=>new Promise(r=>setTimeout(r,ms||0));
+ w.eval('initAudio=()=>{}; playMidiNotes=()=>{}; toggleGridPlay=function(){};');
+ w.eval('_emoJouerGrille("cin-la-dorien","dorien")'); await tick(300);
+ w.eval('renderFretboard()'); await tick();
+ const vio=[...d.querySelectorAll('#board g.note-hit')].filter(g=>{ const c=g.querySelector('circle'); return c && c.getAttribute('fill')==='#7a3fd9'; });
+ const pcs=[...new Set(vio.map(g=>((+g.getAttribute('data-midi'))%12+12)%12))];
+ ok(vio.length>0,'grille La dorien : des ronds violets pleins ('+vio.length+')');
+ ok(pcs.length===1 && pcs[0]===6,'ce sont tous des Fa# (la 6 du dorien) : '+pcs);
+ ok(vio.every(g=>g.classList.contains('carac')),'ce sont bien les notes « carac »');
+ ok([...d.querySelectorAll('#board g.note-hit rect')].length===0,'aucun carré');
+ const autres=[...d.querySelectorAll('#board g.note-hit:not(.carac) circle')].map(c=>c.getAttribute('fill'));
+ ok(!autres.includes('#7a3fd9'),'les autres notes ne sont pas violettes');
+ ok(errs.length===0,'aucune erreur JS'+(errs.length?' : '+errs.slice(0,2).join(' | '):''));
+ console.log(fail?fail+' ÉCHEC(S)':'TOUT VERT'); process.exit(fail?1:0); },3500);
