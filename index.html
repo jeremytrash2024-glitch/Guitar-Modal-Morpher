@@ -1735,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1621 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1622 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5119,7 +5119,7 @@ const LECONS=[
 {id:"metrique",     label:"⏱ Metrique",             desc:"7/8, half-time, modulation metrique : ce qui se passe quand la pulsation elle-meme devient le sujet."},
 {id:"diminue",      label:"🔗 Diminue & chromatisme", desc:"L'accord qui n'appartient a personne et relie tout : ponts diminues et glissements par demi-tons. C'est ici que vivent les gammes symetriques du corpus — mesure faite, elles y servent presque toujours a un dim7 de passage."},
 {id:"cadences",     label:"🎯 Cadences & ii-V-I",     desc:"Comment une suite d'accords promet un point d'arrivee, le retarde, le detourne ou le rate : de l'anatole aux cycles de tierces."},
-{id:"voicings",     label:"🖐 Voicings & conduite des voix", desc:"Drop 2, quartal, shell : la meme harmonie change de sens selon l'ordre des notes et selon ce que fait chaque voix d'un accord au suivant."},
+{id:"voicings",     label:"🖐 Voicings & conduite de voix", desc:"Drop 2, quartal, shell : la meme harmonie change de sens selon l'ordre des notes et selon ce que fait chaque voix d'un accord au suivant."},
 {id:"exotiques",    label:"🏜 Gammes exotiques",       desc:"Hongroise, phrygien dominant : ce qui sort du systeme majeur/mineur et s'entend immediatement comme ailleurs."},
 {id:"modal",        label:"🌑 Modal — tenir sans resoudre", desc:"Installer une couleur et y rester : pas de cadence a attendre, c'est la duree et le choix des accords qui font tout le mouvement."},
 {id:"immobile",     label:"🪨 Ce qui ne bouge pas",  desc:"Une note, deux cordes ou une main qui restent en place pendant que l'harmonie se deplace dessous : le sens change sans que le son change. Du bourdon evident jusqu'a la grille ou un seul doigt bouge."},
@@ -26675,7 +26675,7 @@ function accords(s){
 }
 const MOTS=[[/^▶ Play$/,"▶ Lecture"],[/^■ Play$/,"■ Lecture"],[/^▶ Backing$/,"▶ Accompagnement"],[/^Backing$/,"Accompagnement"],
   [/Scale Finder/g,"Trouver la gamme"],[/Chord Finder/g,"Trouver l'accord"],[/^Finders$/,"Chercher"],[/\bFinders\b/g,"Chercher"],
-  [/Voice-leading/g,"Conduite des voix"],[/Chord Melody/g,"Mélodie harmonisée"],
+  [/Voice-leading/g,"Conduite de voix"],[/Chord Melody/g,"Mélodie harmonisée"],
   [/^Pad synth$/,"Nappe synthé"],[/^Pad$/,"Nappe"],[/\bLoop\b/g,"Boucle"],[/^Score :/,"Points :"],[/^Labels :/,"Étiquettes :"],[/\bShell\b/g,"Squelette"],[/\bQuartal\b/g,"Quartes"],
   [/ : ON$/," : oui"],[/ : OFF$/," : non"],[/ : on$/," : oui"],[/ : off$/," : non"]];
 function traduire(s){
