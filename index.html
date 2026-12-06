@@ -1735,7 +1735,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1618 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1619 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2561,18 +2561,18 @@ steps:[{deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:
 {deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},
 {explicit:true,rootDeg:6,iv:[0,4,7,9],nom:"6",mode:"Mixo (bVII)",voicing:"6-x-5-7-6-x"},{explicit:true,rootDeg:2,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-6-5-5-6-6"},
 {deg:5,seventh:true,mode:"Lydien (bVI)",voicing:"4-x-5-5-4-x"},{explicit:true,rootDeg:6,iv:[0,4,7,9],nom:"6",mode:"Mixo (bVII)",voicing:"6-x-5-7-6-x"}] },
-{ name:"Andalouse diatonique", style:"Flamenco", parent:{family:"major",idx:2},
-steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:6,seventh:false,mode:"bVII"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:false,mode:"v°"}] },
-{ name:"Andalouse flamenco", style:"Flamenco", parent:{family:"major",idx:2},
-steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:6,seventh:false,mode:"bVII"},{deg:5,seventh:false,mode:"bVI"},{explicit:true,rootDeg:4,iv:[0,4,7],mode:"V (emprunté)",borrowed:true}] },
-{ name:"Boucle phrygienne", style:"Metal", parent:{family:"major",idx:2},
-steps:[{deg:0,seventh:false,mode:"Phrygien"},{deg:1,seventh:false,mode:"bII"},{deg:0,seventh:false,mode:"Phrygien"}] },
-{ name:"Cadence classique mineure", style:"Néoclassique", parent:{family:"harmonicMinor",idx:0},
-steps:[{deg:0,seventh:true,mode:"i(maj7)"},{deg:3,seventh:false,mode:"iv"},{deg:4,seventh:true,mode:"V7 (phrygien dom.)"},{deg:0,seventh:true,mode:"i(maj7)"}] },
-{ name:"Couleur augmentée", style:"Sombre", parent:{family:"harmonicMinor",idx:0},
-steps:[{deg:0,seventh:false,mode:"i"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"V7"}] },
-{ name:"Flamenco tendu", style:"Flamenco", parent:{family:"harmonicMinor",idx:0},
-steps:[{deg:4,seventh:true,mode:"Phrygien dom. (V7)"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)"}] },
+{ name:"Andalouse diatonique", style:"Flamenco", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619
+steps:[{deg:0,seventh:true,mode:"Phrygien",voicing:"x-3-5-3-4-x"},{deg:6,seventh:true,mode:"bVII",voicing:"6-x-6-6-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"v°",voicing:"3-x-3-3-2-x"}] },
+{ name:"Andalouse flamenco", style:"Flamenco", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619 : finit sur Sol7, le Si bécarre
+steps:[{deg:0,seventh:true,mode:"Phrygien",voicing:"x-3-5-3-4-x"},{deg:6,seventh:true,mode:"bVII",voicing:"6-x-6-6-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10],mode:"V (emprunté)",borrowed:true,voicing:"3-x-3-4-3-x"}] },
+{ name:"Boucle phrygienne", style:"Metal", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619 : un barré monte d'une case et redescend
+steps:[{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"},{deg:1,seventh:false,mode:"bII",voicing:"x-4-6-6-6-4"},{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"}] },
+{ name:"Cadence classique mineure", style:"Néoclassique", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
+steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{deg:3,seventh:false,mode:"iv",voicing:"x-8-10-10-9-8"},{explicit:true,rootDeg:4,iv:[0,4,7,10,1],nom:"7b9",mode:"V7 (phrygien dom.)",voicing:"x-10-9-10-9-x"},{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"}] },
+{ name:"Couleur augmentée", style:"Sombre", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
+steps:[{deg:0,seventh:false,mode:"i",voicing:"x-3-5-5-4-3"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"V7",voicing:"3-x-3-4-3-x"}] },
+{ name:"Flamenco tendu", style:"Flamenco", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619 : le demi-ton Lab–Sol sous la main
+steps:[{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"}] },
 { name:"Mineur-majeur signature", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le Mib, corde de Sol case 8
 steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
 {deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
@@ -2585,16 +2585,16 @@ steps:[{deg:6,seventh:true,mode:"Altéré (VII)",voicing:"x-2-3-2-3-x"},{explici
 {explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},
 {explicit:true,rootDeg:6,iv:[0,4,10,3],nom:"7#9",mode:"Altéré (VII)",voicing:"x-2-1-2-3-x"},{explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},
 {explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"}] },
-{ name:"Cadence andalouse harmonique", style:"Flamenco", parent:{family:"harmonicMinor",idx:0},
-steps:[{deg:0,seventh:false,mode:"i"},{deg:6,seventh:false,mode:"bVII°"},{deg:5,seventh:false,mode:"bVI"},{deg:4,seventh:true,mode:"V7 (phrygien dom.)"}] },
+{ name:"Cadence andalouse harmonique", style:"Flamenco", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
+steps:[{deg:0,seventh:false,mode:"i",voicing:"x-3-5-5-4-3"},{deg:6,seventh:true,mode:"bVII°",voicing:"7-x-6-7-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"V7 (phrygien dom.)",voicing:"3-x-3-4-3-x"}] },
 { name:"Cinq couleurs qui défilent", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618
 steps:[{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{deg:5,seventh:true,mode:"Éolien",voicing:"5-x-5-5-5-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,9],nom:"13",mode:"Mixolydien",voicing:"3-x-3-4-5-x"}] },
 { name:"Backdoor", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1617 : le Lab tombe sur le Sol
 steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootPc:10,iv:[0,4,7,10],mode:"Mixo (bVII)",borrowed:true,voicing:"6-x-6-7-6-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{explicit:true,rootDeg:0,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-3-2-2-3-3"}] },
 { name:"Modale montante", style:"Fusion", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618 : fondamentale sur la corde de La, la main monte de 2 cases à chaque accord
 steps:[{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-x-4-5-3"},{explicit:true,rootPc:2,iv:[0,4,7,10],mode:"Lydien (II7)",borrowed:true,voicing:"x-5-x-5-7-5"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},{explicit:true,rootPc:6,iv:[0,3,6,10],mode:"Lydien (#IV)",borrowed:true,voicing:"x-9-10-9-10-x"}] },
-{ name:"Épique cinématique", style:"Ciné", parent:{family:"harmonicMinor",idx:0},
-steps:[{deg:0,seventh:false,mode:"Éolien"},{deg:5,seventh:false,mode:"Lydien (bVI)"},{explicit:true,rootPc:10,iv:[0,4,7,10],mode:"Mixo (bVII)",borrowed:true},{deg:4,seventh:true,mode:"Phrygien dom. (V7)"},{deg:0,seventh:false,mode:"Éolien"}] },
+{ name:"Épique cinématique", style:"Ciné", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619 : des barrés pleins qui montent
+steps:[{deg:0,seventh:false,mode:"Éolien",voicing:"x-3-5-5-4-3"},{deg:5,seventh:false,mode:"Lydien (bVI)",voicing:"4-6-6-5-4-4"},{explicit:true,rootPc:10,iv:[0,4,7],mode:"Mixo (bVII)",borrowed:true,voicing:"6-8-8-7-6-6"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"},{deg:0,seventh:false,mode:"Éolien",voicing:"x-3-5-5-4-3"}] },
 ];
 function _modalChordFromStep(parentFormula, step){
 if(step.explicit){
