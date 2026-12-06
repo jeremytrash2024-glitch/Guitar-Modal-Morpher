@@ -17,7 +17,7 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - En paysage, « 🎯 La Dorien » (bandeau gridScaleNow, joue la gamme au tap) et « La dorien » (légende #paysLabel) disaient la même chose. Choix de Jérémy : garder le haut ; le bas n'écrit plus de nom de gamme.
 - _paysAfficher : sur une grille sans étapes (pays), la légende se vide → le nom de la grille reprend sa place (#paysageGrilleNom, vue Accords). Les annonces d'étapes (🇮🇪 Irlande…) restent.
 - _paysMontrerGamme (v1639) : ne réécrit plus de gamme ; à l'arrêt, ‹ › ne remplace plus une annonce d'étape par un nom de gamme (bug de v1639, vu par le test).
-- La ligne « Arpège de La m7 : … » est un autre élément, inchangée. La place de la ligne sous le manche reste réservée (piste : la rendre au manche sur les grilles sans étapes).
+- La ligne « Arpège de La m7 : … » est un autre élément, inchangée. La place de la ligne sous le manche restait réservée : rendue au manche en v1641.
 - Test : outils/legende1640-test.js (7 OK ; 5 FAIL sur v1639). legende1639-test.js marqué obsolète. Repassés verts : marche1637, accent1638, lecon1635, lecon1636, boucle1634, carac1633, equi1630, emo1625, sons1640.
 - Artefact BxQFAd… : v1640 = 1796578579-0e1d.
 
@@ -26,3 +26,10 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - Le nom de grille annoncé par ⏭ (_landChangerGrille) passe en bandeau sombre centré sur le bas du manche, et s'efface au bout de 2,6 s (avant, il restait posé).
 - Test : outils/manche1641-test.js (Chrome sans tête ; à servir en http://127.0.0.1:8766/ ; 3 FAIL sur v1640). Repassés verts : legende1640 et les suites 1625→1638, sons1640.
 - Artefact BxQFAd… : v1641 = 1796578888-3b9b.
+
+## Partage et pistes ouvertes (état au 06/12, 19 h 50)
+- Partage : le lien à donner est la version légère (lien Pages habituel). complet.html se mentionne en second, « pour jouer hors ligne » (fichier téléchargé). Le lien artefact Claude ne se partage pas.
+- Honnêteté sur le gain : à la 1re visite, la légère télécharge à peu près autant (~12 Mo, les sons sont chargés dès l'ouverture) ; le gain vient aux visites suivantes et à chaque mise à jour (seule la page de 3 Mo est rechargée).
+- Piste proposée, pas lancée : charger chaque banque de sons seulement quand une grille en a besoin (1re visite plus légère). Gros chantier → questions à Jérémy avant de coder.
+- L'outil de publication signale que des personnes hors organisation n'ont pas pu ouvrir une version précédente de l'artefact (raison inconnue) ; sans conséquence, Jérémy ne partage que GitHub.
+- Dernier état : v1641 partout (artefact 1796578888-3b9b, GitHub 3fcdb3f, branche Guitar). Clone de travail : /home/claude/guitar-modal-morpher ; jsdom pour les tests dans /tmp/jsd (à réinstaller dans une nouvelle session : npm i jsdom@24).
