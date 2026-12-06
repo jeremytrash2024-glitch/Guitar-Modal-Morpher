@@ -20,3 +20,9 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - La ligne « Arpège de La m7 : … » est un autre élément, inchangée. La place de la ligne sous le manche reste réservée (piste : la rendre au manche sur les grilles sans étapes).
 - Test : outils/legende1640-test.js (7 OK ; 5 FAIL sur v1639). legende1639-test.js marqué obsolète. Repassés verts : marche1637, accent1638, lecon1635, lecon1636, boucle1634, carac1633, equi1630, emo1625, sons1640.
 - Artefact BxQFAd… : v1640 = 1796578579-0e1d.
+
+## v1641 (06/12) — la hauteur de la ligne du bas rendue au manche
+- body.sans-etapes (tenu à jour toutes les 400 ms d'après _activeGrid, qui change en une dizaine d'endroits) : grille sans annonces d'étapes → plus de place réservée sous le manche. En paysage 1206×540 : manche 476 → 504 px (+6 %). Grilles à étapes : inchangées (476 px).
+- Le nom de grille annoncé par ⏭ (_landChangerGrille) passe en bandeau sombre centré sur le bas du manche, et s'efface au bout de 2,6 s (avant, il restait posé).
+- Test : outils/manche1641-test.js (Chrome sans tête ; à servir en http://127.0.0.1:8766/ ; 3 FAIL sur v1640). Repassés verts : legende1640 et les suites 1625→1638, sons1640.
+- Artefact BxQFAd… : v1641 = 1796578888-3b9b.

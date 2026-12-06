@@ -1370,6 +1370,12 @@ body.in-app.grid-mode #paysLabel.neuf{animation:paysNeuf .5s ease;}
 body.grid-mode.pv-accords:has(#paysLabel:not(:empty)) #paysageGrilleNom{visibility:hidden;}   /* v1377 : en grille, la légende reste affichée (opacité forcée) : on cache le nom dès qu'elle a un texte, pas seulement pendant son fondu (v1375 ne tenait que 2,6 s) */   /* v1156 : le fondu, quand la légende change */
 body.in-app.grid-mode #boardScroll{padding-bottom:calc(.86rem * 1.3 + 10px) !important;}   /* v1156 : la ligne de légende a sa place sous le manche */
 body.in-app.grid-mode svg#board{height:calc(100dvh - 46px - .86rem * 1.3) !important;max-height:calc(100dvh - 46px - .86rem * 1.3) !important;}   /* le manche rapetisse d'autant (36 + 26) */
+/* v1641 — grille sans étapes (pays) : la ligne du bas ne sert plus (v1640), sa hauteur revient au manche ; le nom de grille annoncé au changement passe en bandeau sur le manche, 2,6 s */
+body.in-app.grid-mode.sans-etapes #boardScroll{padding-bottom:0 !important;}
+body.in-app.grid-mode.sans-etapes svg#board{height:calc(100dvh - 36px) !important;max-height:calc(100dvh - 36px) !important;}
+body.in-app.grid-mode.sans-etapes:not(.pv-accords) #paysLabel{left:50% !important;right:auto !important;transform:translateX(-50%) !important;width:auto !important;max-width:calc(100vw - 140px);
+  background:rgba(0,0,0,.78);border-radius:10px;padding:2px 12px;bottom:6px;}
+body.in-app.grid-mode.sans-etapes:not(.pv-accords) #paysLabel:empty{display:none !important;}
 body.in-app.grid-mode.pv-accords #ltDispo{display:flex;}
 }
 @keyframes paysNeuf{from{opacity:0}to{opacity:1}}
@@ -1781,7 +1787,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1640 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1641 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -16323,6 +16329,12 @@ function _paysAfficher(chord){
   clearTimeout(_paysTimer); _paysTimer=setTimeout(()=>el.classList.remove("vu"),2600);
 }
 // v1639 — la légende sous le manche suit la gamme affichée, aussi à l'arrêt (‹ › ou carte touchée) ; avant, elle gardait le dernier mode joué (« Ré mixolydien » sous Si phrygien dominant)
+// v1641 — body.sans-etapes : la grille active n'a pas d'annonces d'étapes → la ligne sous le manche lui est rendue (CSS). Vérifié 2,5 fois par seconde : _activeGrid change en une dizaine d'endroits.
+(function(){ let avant=null; setInterval(function(){ try{
+  const g=(typeof _activeGrid!=="undefined")?_activeGrid:null;
+  const sans=!!(g && Array.isArray(g.chords) && !g.chords.some(c=>c.pays));
+  if(sans!==avant){ avant=sans; document.body.classList.toggle("sans-etapes",sans); }
+}catch(e){} },400); })();
 // v1640 — la légende n'écrit plus de nom de gamme (doublon du bandeau 🎯) : à l'arrêt, sur une grille sans étapes, elle se vide ; une annonce d'étape reste en place
 function _paysMontrerGamme(sc){ try{
   const el=document.getElementById("paysLabel"); if(!el || !el.textContent) return;
@@ -25786,7 +25798,9 @@ function _landChangerGrille(delta){
     let el=document.getElementById("paysLabel");
     if(g){ if(!el){ el=document.createElement("div"); el.id="paysLabel"; document.body.appendChild(el); }
       el.textContent=String(g.name||"").split(" — ")[0]; el.classList.add("mode"); _paysAjuster(el); el.classList.add("vu");   // v1155 clearTimeout(_paysTimer); _paysTimer=setTimeout(()=>el.classList.remove("vu"),2600); _paysTexte=null;
-      _paysPause=Date.now()+2600; }   // le nom de la grille reste lisible avant que le premier pays ne s'annonce
+      _paysPause=Date.now()+2600;   // le nom de la grille reste lisible avant que le premier pays ne s'annonce
+      if(!(Array.isArray(g.chords) && g.chords.some(c=>c.pays))){ const nomG=el.textContent; setTimeout(()=>{ if(el.textContent===nomG){ el.textContent=""; el.classList.remove("mode","vu"); } },2600); }   // v1641 : sans étapes, le nom ne reste pas posé sur le manche
+    }
     if(typeof _syncGlobalStop==="function") _syncGlobalStop(); if(typeof _landNavSync==="function") _landNavSync();
   },120);
 }
