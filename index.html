@@ -748,6 +748,10 @@ border-radius: 10px; cursor: pointer; font-size: 1.1rem; padding: 6px 12px;
 #backToMagicBtn:active { border-color: #e0b0ff; }
 #pentaMapPanel, #modalColorPanel, #chordMelodyPanel,
 #voiceLeadingPanel, #emotionsPanel { padding-bottom: 84px; }
+.emo-grille{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--ctrl-bg);border:1px solid var(--panel-line);border-radius:10px;padding:10px 12px;margin-top:8px;color:inherit;font:inherit;cursor:pointer}
+.emo-grille .eg-play{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+.emo-grille .eg-nom{font-size:.9rem;line-height:1.3}
+.emo-grille .eg-fam{font-size:.75rem;color:var(--text-dim);margin-top:2px}
 .cm-transport { margin-bottom: 10px; }
 .cm-row {
 display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -1690,6 +1694,11 @@ body.pv-accords #ltArp{display:none !important;}
                 <div style="font-size:.8rem;color:var(--muted,#8a94a7);">Accord de référence</div>
                 <div id="emoChordDiagram"></div>
             </div>
+            <!-- v1624 — choix en plus (idée reprise d'upScale) : jouer sur une grille qui va avec l'émotion. La fiche reste comme avant. -->
+            <div style="display:flex;justify-content:center;margin-bottom:8px;">
+                <button id="emoGrillesBtn" class="mc-transport" aria-expanded="false">&#9654; Jouer sur une grille</button>
+            </div>
+            <div id="emoPlayList" class="hidden" style="max-width:560px;margin:0 auto 14px;"></div>
             <div style="display:flex;justify-content:center;margin-top:10px;">
                 <button id="emoGridBtn" class="mc-transport">← Toutes les émotions</button>
             </div>
@@ -1735,7 +1744,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1622 · 06/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1630 · 06/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -7647,7 +7656,7 @@ chords:[{name:"Am7",position:4,basseLigne:[[0,0,2],[2,7,1],[3,12,1],[4,0,1.5],[5
 {name:"Em7",position:7,basseLigne:[[0,5,2],[2,12,1],[3,15,1],[4,5,1.5],[5.5,12,0.5],[6.0,19,1],[7.0,22,1]],beats:8,voicing:"x-7-9-7-8-x",scale:"E:5",soloEcrit:[[0,"G4",0.5],[0.5,"B4",0.5],[1,"E5",3,"vib"],[4,"D5",1],[5,"B4",0.5],[5.5,"D5",0.5],[6,"E5",2,"vib"]],soloEcrit2:[]},
 {name:"F#m7b5",position:8,basseLigne:[[0,3,2],[2,10,1],[3,12,1],[4,3,1.5],[5.5,10,0.5],[6.0,12,1],[7.0,10,1]],beats:8,voicing:"x-9-10-9-10-x",scale:"F#:6",soloEcrit:[[0.5,"C5",0.5],[1,"A4",1],[2,"E5",1.5,"vib"],[3.5,"D5",0.5],[4,"C5",1],[5,"A4",0.5],[5.5,"F#4",0.5],[6,"A4",2,"vib"]],soloEcrit2:[]},
 {name:"Gmaj7",position:10,basseLigne:[[0,2,2],[2,7,1],[3,11,1],[4,2,1.5],[5.5,7,0.5],[6.0,12,1],[7.0,9,1]],beats:8,voicing:"x-10-12-11-12-x",scale:"G:0",soloEcrit:[[0,"B4",1],[1,"D5",1],[2,"E5",0.5],[2.5,"D5",0.5],[3,"B4",1],[4,"A4",3,"vib"]],soloEcrit2:[]}]},
-{id:"jz-basse-marche", nappeAccord:true, choeurLarge:true, fondamentale:"nom", soloAuto:false, phraseAuto:true, phraseSon:"sax", phraseDb:0, basseSon:"uprightReel", basseHauteurReelle:true, basseDb:4, basseHarmoniques:-6, rythmeDb:12, root:"E", scale:"E:5", lecons:{basses:3, cadences:1},   // v1584 — Jérémy (03/12), leçon d'arpèges 5 sur 5 : grille de la leçon 4, R-3-5 + approche puis avec la 7, rythmique + sax, swing 100 (ses choix)
+{id:"jz-basse-marche", nappeAccord:true, choeurLarge:true, fondamentale:"nom", soloAuto:false, phraseAuto:true, phraseSon:"sax", phraseDb:0, basseSon:"uprightReel", basseHauteurReelle:true, basseDb:4, basseHarmoniques:-6, rythmeDb:19.5 /* v1629 : −1,5 dB (Jérémy : « un poil trop fort ») ; v1628 : encore +3 dB (Jérémy : « encore un peu plus fort ») ; v1627 : +6 dB (Jérémy : rythmique « de moins en moins » audible avec nappe, chœurs et sax ; la basse, sujet de la leçon, ne bouge pas) */, root:"E", scale:"E:5", lecons:{basses:3, cadences:1},   // v1584 — Jérémy (03/12), leçon d'arpèges 5 sur 5 : grille de la leçon 4, R-3-5 + approche puis avec la 7, rythmique + sax, swing 100 (ses choix)
 name:"L'arpège qui marche — à la basse",
 tempo:100, groove:"jazz",
 desc:"Le geste (basse) : une note par temps. Mesure 1 : fondamentale, tierce, quinte, tierce. Mesure 2 : la fondamentale, deux notes de l'accord qui vont vers le suivant, et la 4e note tombe à un demi-ton de la fondamentale qui arrive. Au 1er tour, ce demi-ton est en dessous ; au 2e tour, la mesure 1 monte jusqu'à la 7 et le demi-ton arrive par-dessus. Mi m7, La m7, Ré 7, Sol maj7, Do maj7, Si 7, deux mesures chacun. Pas de Solo : écoute la contrebasse, puis joue-la avec elle.",
@@ -9299,9 +9308,631 @@ const ARP_GAIN_DB=8;
 function _arpGainRythme(g){
   const arp=(g && (g.mode==="arp" || g.mode==="egrene")) || (typeof chordSoundMode!=="undefined" && chordSoundMode==="arp");   // v1301 : l'égrené joue note par note comme un arpège, il reçoit le même +8 dB (Jérémy montait la rythmique à 225 %)
   const saturee=(_gridGuitarTone==="electric" && (_gridDrive||_gridCrunch));
-  return ((arp && !saturee) ? Math.pow(10,ARP_GAIN_DB/20) : 1)*Math.pow(10,_rythmeDbGrille/20);
+  return ((arp && !saturee) ? Math.pow(10,ARP_GAIN_DB/20) : 1)*Math.pow(10,(_rythmeDbGrille+_equilibreRB()/2+_equilibreMix())/20);   // v1626 : + moitié de l'équilibre ; v1630 : + équilibre dans le mélange
 }
 let _rythmeDbGrille=0;
+// v1626 — ÉQUILIBRE guitare rythmique / basse (Jérémy, 06/12 : « la guitare rythmique est éteinte comparé à la basse », sur toutes les grilles).
+// Mesuré grille par grille, chaque couche seule, bande du téléphone (300-3000 Hz) : médiane −7 dB, jusqu'à −17 dB. Cible choisie : guitare 3 dB sous la basse.
+// Valeur = dB qui manquaient × 1,3 (le limiteur général et le compresseur de basse en mangent une part : sur 40 grilles, ×1 laissait −4,7 dB de médiane, ×1,5 donnait −2,0) ; la moitié monte la rythmique, l'autre moitié baisse la basse (choix « un peu des deux »). Grilles déjà à la cible : absentes.
+const EQUILIBRE_RB={
+"bea-corde-sol-descend":18,
+"bea-deux-doigts-re":14.5,
+"bea-doigt-monte":15,
+"bea-echelle-ionien":14.5,
+"bea-echharm-ionien-5":14.5,
+"bea-echhmaj-majeur-harm":14,
+"bea-forme-glisse":13.5,
+"bea-mi-majeur-interdit":14,
+"bea-petit-doigt":13.5,
+"bea-pouce-descend":17.5,
+"bea-un-doigt-suffit":15.5,
+"bossa-bascule":4,
+"bossa-basse-chromatique":5.5,
+"bossa-chaines-ii-V":6,
+"bossa-descente":5.5,
+"bossa-domineur":5.5,
+"bossa-dorien-la":4.5,
+"bossa-la":4,
+"bossa-lydien":4,
+"bossa-mi":3,
+"bossa-mib":6.5,
+"bossa-porte":4.5,
+"bossa-reb":4.5,
+"bossa-sim":5,
+"bossa-sol":5,
+"bossa-solm":5.5,
+"bossa-v-deux-visages":4.5,
+"bossa-vamp-iv":6,
+"cin-bascule":4.5,
+"cin-basse-decide":4.5,
+"cin-descente-modale-la":11.5,
+"cin-deux-pentas-la":5.5,
+"cin-echelle-lydien":2,
+"cin-echharm-ultralocrien":1.5,
+"cin-echhmaj-lydien-aug-2":1.5,
+"cin-echmel-lydien-aug":1.5,
+"cin-japon-cinq-gammes":5,
+"cin-journee-ragas-do":7,
+"cin-la-dorien":2,
+"cin-la-mineur-harmonique":1.5,
+"cin-la-oriental":2.5,
+"cin-la-ukrainien":1.5,
+"cin-lydien-b7":7.5,
+"cin-matsuri-re":14,
+"cin-mediterranee-rythmes-la":4.5,
+"cin-mib-lydien-augmente":7,
+"cin-miyako-nuage-la":4.5,
+"cin-mor-dorien-ouest":4,
+"cin-mor-plagale":3,
+"cin-mor-valse":10.5,
+"cin-pedale-deux-graves":2.5,
+"cin-penta-re-lumieres":16.5,
+"cin-rondo-dorien-si":11.5,
+"cin-si-sol-trois-roles":2.5,
+"cin-sixte-dorien":4,
+"cin-tour-ameriques-afrique-sol":4,
+"cin-tour-asie-la":4.5,
+"cin-tour-du-monde-mi":5,
+"cin-tour-mediterranee-re":11.5,
+"cin-trois-couleurs":2.5,
+"cine-grieg-matin":7.5,
+"cla-bach-choral-picarde":5,
+"cla-bach-prelude-do":4,
+"cla-bach-toccata":4,
+"cla-echharm-mineur":8.5,
+"cla-haendel-quintes":6,
+"cla-purcell-ground":1.5,
+"cla-tarrega-lagrima":7,
+"fk-col-dim7":15,
+"fk-col-mmaj7":11,
+"fk-echelle-dorien":9.5,
+"fk-fusion-alt":11,
+"fk-hendrix":12,
+"fk-jaco-basse-file":12.5,
+"fk-paspalj-funk-lam":14,
+"fk-rock-e":15,
+"fk-tierce-qui-mord":9,
+"fk-trois-mixolydiens":16,
+"fu-backdoor-do":16.5,
+"fu-neosoul-sib":15.5,
+"fus-am11-cycle":6,
+"fus-asato-soupir":3,
+"fus-asato-soupir-mineur":5,
+"fus-beautiful-e":3,
+"fus-bright-lydian":6,
+"fus-carlton-blues":4.5,
+"fus-carlton-dominante-sombre":9,
+"fus-carlton-fa-dorien":13,
+"fus-carlton-iivi-ton":22,
+"fus-carlton-sans-fondamentale":13.5,
+"fus-carlton-seule-dominante":10,
+"fus-carlton-si-immobile":21,
+"fus-carlton-triton":20.5,
+"fus-cordes-vides-prog":14,
+"fus-cycle-quartes-mi":16,
+"fus-demiton-boucle":4.5,
+"fus-demiton-fuite":4.5,
+"fus-dorien-glisse-b5":14,
+"fus-dorien-lydien-b5":18.5,
+"fus-e-pedal-lydom":3,
+"fus-echhmaj-lydien-b3":2.5,
+"fus-echmel-lydien-dom":4,
+"fus-gardiner-cm-tour":6,
+"fus-gardiner-neosoul-re":5.5,
+"fus-golden-hour":5.5,
+"fus-gospel-g":2,
+"fus-govan-dominante-tiroirs":5.5,
+"fus-govan-dorien-re":6,
+"fus-govan-triades":6,
+"fus-govan-vamp":7.5,
+"fus-harmonic-cdm":3.5,
+"fus-harmonic-chaos":7,
+"fus-hmaj-vers-lydom":7,
+"fus-holdsworth-nappes-lam":3.5,
+"fus-howe-majeur-mineur-mi":10.5,
+"fus-howe-vamp-lam":3,
+"fus-ii-v-i-alt":8,
+"fus-just-two-of-us":11.5,
+"fus-la-sixte-mixo-b6":16.5,
+"fus-lydian-altered":7,
+"fus-lydian-turn":3,
+"fus-lydom-vers-hmaj":9,
+"fus-mancuso-cascade-rem":12,
+"fus-melodique-demiton-dessus":1.5,
+"fus-melodique-note-qui-monte":12.5,
+"fus-melodique-quinte-dessous":3,
+"fus-metheny-lydien-do":5.5,
+"fus-mi-immobile-hm-ld":11.5,
+"fus-mi-mixob6-harmonique":7.5,
+"fus-miller-triade":10,
+"fus-mineur-tiroirs-la":6,
+"fus-mmaj7-tiroirs-la":2.5,
+"fus-modern-darkness":6.5,
+"fus-neosoul-am":4.5,
+"fus-neosoul-chroma":8.5,
+"fus-neosoul-dix-couleurs":18,
+"fus-neosoul-dm":3.5,
+"fus-neosoul-do-mineur":19,
+"fus-neosoul-long":4,
+"fus-neosoul-mi-quarte-retournee":10.5,
+"fus-nitti-anticipation":23,
+"fus-nitti-basse-monte":21,
+"fus-nitti-dixiemes":22.5,
+"fus-ostro-boite":16,
+"fus-penta-dominante-melodique":9,
+"fus-quartal-susp":6,
+"fus-quartes-re-dorien":14.5,
+"fus-quatre-doriens":13,
+"fus-quatre-ioniens":12,
+"fus-re-sol-vides-prog":9,
+"fus-shell-corde-vide-mi":5,
+"fus-side-slip-la":14,
+"fus-side-slip-la-bas":4,
+"fus-stern-sans-tierce-mi":11,
+"fus-stern-trois-notes-lam":15.5,
+"fus-trois-portes-enigmatique":9.5,
+"fus-two-of-us":19,
+"jz-anatole":6.5,
+"jz-carlton-broderie-aigues":6,
+"jz-carlton-quartes-sans-fonda":4,
+"jz-cm-tour-riche":10,
+"jz-constant-lydien":3.5,
+"jz-constant-varie":15.5,
+"jz-descente-eclats":10,
+"jz-douze-visages":9.5,
+"jz-drop2":5.5,
+"jz-drop2-voiceleading":10.5,
+"jz-echhmaj-dorien-b5":13,
+"jz-echmel-altere":14,
+"jz-echmel-melodique":14.5,
+"jz-hongrois":2.5,
+"jz-ii-v-i-maj":6,
+"jz-ligne-qui-descend":5.5,
+"jz-ligne-qui-monte":3.5,
+"jz-mesure-impaire":10,
+"jz-modulations-tierces":10,
+"jz-modulations-tierces-min":9,
+"jz-paliers-quarte":8.5,
+"jz-quartal-dorien":4.5,
+"jz-rhythm-changes-pont":9,
+"jz-so-what":9,
+"jz-substitution-triton":9,
+"jz-tonalites-manquantes":9.5,
+"jz-trois-paliers":8,
+"jz-wes-quintes-fam":11.5,
+"man-echharm-dorien-4":7,
+"metal-friedman-nuage":9,
+"metal-haendel-ballade":4.5,
+"metal-heavy-phrygien":1.5,
+"metal-malmsteen-bach":1.5,
+"prog-arrivee-lam":8.5,
+"prog-arrivee-re":13,
+"prog-brosh-demiton":9.5,
+"prog-brosh-fa-immobile":7,
+"prog-brosh-sept-huit":13,
+"prog-devin-mur-mi":7.5,
+"prog-do-index-si":10.5,
+"prog-echharm-locrien-6":5,
+"prog-echhmaj-locrien-bb7":5,
+"prog-echmel-mixo-b6":8.5,
+"prog-eolien-7":10.5,
+"prog-funk-fa-mi":7,
+"prog-half-time":9,
+"prog-in-sen-mi":11,
+"prog-la-bemol-9":5,
+"prog-locrien-5":4.5,
+"prog-lydien-7":7,
+"prog-lydien-augmente-altere":9,
+"prog-marche-arabe-mi":9,
+"prog-marche-espagnole-mi":9.5,
+"prog-marche-harmonique-la":4.5,
+"prog-marche-hongrois-la":11,
+"prog-marche-majeur-harmonique-la":8.5,
+"prog-melodique-5":6,
+"prog-meme-tonique":13.5,
+"prog-memes-notes":8.5,
+"prog-mixob6-5":9,
+"prog-mixte-entonnoir":7.5,
+"prog-modulation-metrique":14.5,
+"prog-petrucci-large":14.5,
+"prog-petrucci-triades":8,
+"prog-phrygdom-7":10.5,
+"prog-phrygien-hongrois":4.5,
+"prog-plini-cordes-vides-re":9.5,
+"prog-rythme-croche-en-moins":15,
+"prog-rythme-en-avance":15.5,
+"prog-rythme-en-retard":16.5,
+"prog-rythme-place":15.5,
+"prog-si-a-vide-re":14.5,
+"prog-sol-a-vide-la":6.5,
+"prog-sol-a-vide-mi":8,
+"prog-ukrainien-9":8,
+"prog-zytecki-mi-vide":4.5,
+"punk-descente":19,
+"punk-troisaccords":22,
+"rock-deux-cordes-vides":15.5,
+"rock-echelle-eolien":12.5,
+"rock-echelle-mixolydien":17.5,
+"rock-echhmaj-mixo-b2":18,
+"rock-echhong-double-harm":1.5,
+"rock-friedman-cordes-koto":8.5,
+"rock-friedman-sous-nuage":7.5,
+"rock-loureiro-tierce-qui-bouge":4,
+"rock-penta-mi-ombres":16,
+"rock-sans-quinte-la":2.5,
+"rock-thammarat-soulevement":2.5,
+"rock-tierce-hesite-la":4,
+"rock-timmons-triade-glisse":2.5,
+"rock-trois-boites-la":10,
+"rock-voix-qui-descend":19,
+"voy-espagne-maroc-mi":6.5,
+"voy-route-soie-la":16
+};
+// v1630 — ÉQUILIBRE DANS LE MÉLANGE ÉCOUTÉ (nappe et chœurs allumés, comme Jérémy écoute toujours). Repère validé à l'oreille le 06/12 sur
+// « L'arpège qui marche » (rythmeDb 19,5 après « encore un peu plus fort » puis « un poil trop fort ») : la rythmique y sort ≈ +3,7 dB au-dessus de la
+// somme basse + nappe + chœurs (couches seules, bande 300-3000 Hz). Valeur = dB de rythmique ajoutés (guitare seule, plafond 14) pour rejoindre ce repère.
+const EQUILIBRE_MIX={
+"bea-corde-sol-descend":10,
+"bea-deux-doigts-re":11.5,
+"bea-doigt-monte":11.5,
+"bea-echelle-ionien":11.5,
+"bea-echharm-ionien-5":11.5,
+"bea-echhmaj-majeur-harm":11.5,
+"bea-forme-glisse":10.5,
+"bea-mi-majeur-interdit":11.5,
+"bea-petit-doigt":11,
+"bea-pouce-descend":9,
+"bea-un-doigt-suffit":11,
+"bossa-bascule":13,
+"bossa-basse-chromatique":13,
+"bossa-chaines-ii-V":14,
+"bossa-descente":12.5,
+"bossa-domineur":13,
+"bossa-dorien-la":13,
+"bossa-la":12,
+"bossa-lydien":12,
+"bossa-mi":12,
+"bossa-mib":12,
+"bossa-porte":13,
+"bossa-reb":12,
+"bossa-sim":12,
+"bossa-sol":12,
+"bossa-solm":12.5,
+"bossa-v-deux-visages":11,
+"bossa-vamp-iv":13,
+"cin-bascule":9.5,
+"cin-basse-decide":10.5,
+"cin-cartoon-do":5.5,
+"cin-descente-modale-la":13,
+"cin-deux-pentas-la":7.5,
+"cin-echelle-lydien":10,
+"cin-echharm-lydien-2":11,
+"cin-echharm-ultralocrien":10,
+"cin-echhmaj-lydien-aug-2":10,
+"cin-echhong-locrien-bb3-bb7":8,
+"cin-echhong-lydien-2-6":9,
+"cin-echmel-lydien-aug":10,
+"cin-fadiese-descente":9.5,
+"cin-hirajoshi-mi":8,
+"cin-japon-cinq-gammes":8.5,
+"cin-journee-ragas-do":9.5,
+"cin-la-dorien":10,
+"cin-la-majeur-harmonique":11,
+"cin-la-majeur-melodique":11,
+"cin-la-mineur-harmonique":10.5,
+"cin-la-mineur-melodique":10.5,
+"cin-la-oriental":9.5,
+"cin-la-ukrainien":10.5,
+"cin-lydien-b7":10.5,
+"cin-matsuri-re":8.5,
+"cin-mediterranee-rythmes-la":9,
+"cin-mib-lydien-augmente":11,
+"cin-miyako-nuage-la":7.5,
+"cin-mor-dorien-ouest":10,
+"cin-mor-napolitaine":11,
+"cin-mor-plagale":9.5,
+"cin-mor-valse":11.5,
+"cin-pedale-deux-graves":10,
+"cin-pedale-la-re":10.5,
+"cin-penta-re-lumieres":8,
+"cin-rondo-dorien-si":9.5,
+"cin-si-sol-trois-roles":9.5,
+"cin-sixte-dorien":9.5,
+"cin-tour-ameriques-afrique-sol":9.5,
+"cin-tour-asie-la":9.5,
+"cin-tour-du-monde-mi":9.5,
+"cin-tour-mediterranee-re":11,
+"cin-trois-couleurs":9.5,
+"cine-grieg-matin":10.5,
+"cla-bach-choral-picarde":11.5,
+"cla-bach-prelude-do":11.5,
+"cla-bach-toccata":13,
+"cla-beethoven-napolitaine":9,
+"cla-chopin-prelude4":5,
+"cla-debussy-voiles":7,
+"cla-echharm-mineur":14,
+"cla-echhong-hongrois":6,
+"cla-folia-corde-si":11.5,
+"cla-grieg-matin":5,
+"cla-grieg-roi":9.5,
+"cla-haendel-quintes":13,
+"cla-pachelbel-voix-descend":10.5,
+"cla-purcell-ground":11,
+"cla-satie-fa-flotte":10,
+"cla-tarrega-lagrima":13,
+"fk-col-dim7":10,
+"fk-col-mmaj7":10,
+"fk-echelle-dorien":10.5,
+"fk-fusion-alt":10,
+"fk-hendrix":9,
+"fk-jaco-basse-file":11.5,
+"fk-paspalj-funk-lam":10.5,
+"fk-rock-e":9.5,
+"fk-tierce-qui-mord":9.5,
+"fk-trois-mixolydiens":10.5,
+"fu-backdoor-do":12.5,
+"fu-neosoul-sib":13,
+"fus-accent-glisse":6.5,
+"fus-am11-cycle":9.5,
+"fus-asato-soupir":10,
+"fus-asato-soupir-mineur":9.5,
+"fus-beautiful-e":10,
+"fus-bright-lydian":11,
+"fus-carlton-blues":9.5,
+"fus-carlton-dominante-sombre":9,
+"fus-carlton-fa-dorien":8,
+"fus-carlton-iivi-ton":13,
+"fus-carlton-sans-fondamentale":10.5,
+"fus-carlton-seule-dominante":9,
+"fus-carlton-si-immobile":14,
+"fus-carlton-triton":12.5,
+"fus-cordes-vides-prog":13.5,
+"fus-cycle-quartes-mi":12,
+"fus-demiton-boucle":10,
+"fus-demiton-fuite":9.5,
+"fus-dorien-glisse-b5":11.5,
+"fus-dorien-lydien-b5":13,
+"fus-e-pedal-lydom":10,
+"fus-echhmaj-lydien-b3":11,
+"fus-echhong-oriental":9,
+"fus-echmel-lydien-dom":11,
+"fus-gardiner-cm-tour":10,
+"fus-gardiner-neosoul-re":9.5,
+"fus-golden-hour":10,
+"fus-gospel-g":10,
+"fus-govan-dominante-tiroirs":10.5,
+"fus-govan-dorien-re":10.5,
+"fus-govan-triades":10,
+"fus-govan-vamp":11.5,
+"fus-harmonic-cdm":10,
+"fus-harmonic-chaos":10,
+"fus-henderson-blues-tordu-sol":8,
+"fus-hmaj-vers-lydom":9.5,
+"fus-holdsworth-nappes-lam":10,
+"fus-howe-majeur-mineur-mi":12,
+"fus-howe-vamp-lam":10.5,
+"fus-ii-v-i-alt":11,
+"fus-just-two-of-us":12.5,
+"fus-la-sixte-mixo-b6":14,
+"fus-lydian-altered":10,
+"fus-lydian-turn":11,
+"fus-lydom-vers-hmaj":9,
+"fus-mancuso-cascade-rem":11,
+"fus-melodique-demiton-dessus":10.5,
+"fus-melodique-note-qui-monte":13.5,
+"fus-melodique-quinte-dessous":10.5,
+"fus-metheny-lydien-do":9.5,
+"fus-mi-immobile-hm-ld":10.5,
+"fus-mi-mixob6-harmonique":12,
+"fus-miller-triade":9.5,
+"fus-mineur-tiroirs-la":10.5,
+"fus-mmaj7-tiroirs-la":11,
+"fus-modern-darkness":10,
+"fus-neosoul-am":10,
+"fus-neosoul-chroma":9,
+"fus-neosoul-dix-couleurs":10.5,
+"fus-neosoul-dm":10.5,
+"fus-neosoul-do-mineur":10.5,
+"fus-neosoul-long":10.5,
+"fus-neosoul-mi-quarte-retournee":12.5,
+"fus-nitti-anticipation":12,
+"fus-nitti-basse-monte":12,
+"fus-nitti-dixiemes":12,
+"fus-ostro-boite":13.5,
+"fus-penta-dominante-melodique":12.5,
+"fus-quartal-susp":10,
+"fus-quartes-re-dorien":12.5,
+"fus-quatre-doriens":14,
+"fus-quatre-ioniens":11.5,
+"fus-re-sol-vides-prog":9.5,
+"fus-shell-corde-vide-mi":10.5,
+"fus-side-slip-la":13,
+"fus-side-slip-la-bas":10.5,
+"fus-stern-sans-tierce-mi":10.5,
+"fus-stern-trois-notes-lam":13,
+"fus-trois-portes-enigmatique":11.5,
+"fus-two-of-us":11,
+"jz-anatole":9.5,
+"jz-arpege-atterrit":3,
+"jz-arpege-cache-suivant":8,
+"jz-arpege-immobile":4,
+"jz-arpege-tierce":7.5,
+"jz-autumn":8,
+"jz-ballade-double-time":6,
+"jz-ballade-mib":4.5,
+"jz-basse-descend":3,
+"jz-basse-immobile":2.5,
+"jz-bird-blues":6.5,
+"jz-blues-fa":7.5,
+"jz-blues-gamme-mineure":5,
+"jz-blues-mineur-do":5,
+"jz-bobby-timmons-soul-fam":7.5,
+"jz-carlton-broderie-aigues":10,
+"jz-carlton-quartes-sans-fonda":8.5,
+"jz-cm-tour-riche":8.5,
+"jz-constant-lydien":10,
+"jz-constant-varie":10,
+"jz-couleur-mineure":7,
+"jz-cycle-tierces":7.5,
+"jz-descente-eclats":8.5,
+"jz-deux-noms-un-accord":4.5,
+"jz-diminue-quatre-sorties":8.5,
+"jz-dominante-trompeuse":3.5,
+"jz-douze-visages":8.5,
+"jz-drop2":10,
+"jz-drop2-voiceleading":9,
+"jz-echhmaj-dorien-b5":10.5,
+"jz-echmel-altere":10.5,
+"jz-echmel-melodique":11,
+"jz-harris-sixte-dim":8,
+"jz-harris-sixte-min":7,
+"jz-hongrois":10,
+"jz-ii-v-altere":6.5,
+"jz-ii-v-i-maj":9.5,
+"jz-lespaul-seconde-voix":7.5,
+"jz-ligne-qui-descend":9.5,
+"jz-ligne-qui-monte":9.5,
+"jz-m7b5-tiroirs-la":6,
+"jz-majeur-devient-mineur":3.5,
+"jz-mesure-impaire":8.5,
+"jz-mineur-devient-dominante":4.5,
+"jz-modulations-tierces":9,
+"jz-modulations-tierces-min":8.5,
+"jz-notes-qui-frottent":5,
+"jz-paliers-quarte":8,
+"jz-pivot-do-sol":6,
+"jz-quartal-dorien":10,
+"jz-rhythm-changes-pont":8.5,
+"jz-saut-quarte":7,
+"jz-so-what":8.5,
+"jz-so-what-deplace":5,
+"jz-sol-change-de-role":4.5,
+"jz-substitution-triton":8,
+"jz-tierce-dessous":3,
+"jz-tierce-trois-positions":6.5,
+"jz-tonalites-manquantes":8.5,
+"jz-triades-superieures":8,
+"jz-triton-change-de-nom":3.5,
+"jz-tritone-chain":6.5,
+"jz-trois-paliers":8.5,
+"jz-trois-paliers-role":4,
+"jz-une-position":7.5,
+"jz-wes-quintes-fam":9,
+"jz-wes-solmineur":6.5,
+"man-anatole":4,
+"man-anatole-dim":4.5,
+"man-blues-majeur":4.5,
+"man-blues-mineur":3.5,
+"man-cycle-quintes":4,
+"man-dim-monte":4,
+"man-djangologie":4.5,
+"man-echharm-dorien-4":12,
+"man-minor-swing":4.5,
+"man-slow-sombre":2.5,
+"man-standard-c":4,
+"man-yeux-noirs":4.5,
+"metal-becker-si-reste":6.5,
+"metal-becker-sweep":6.5,
+"metal-black-blast":7,
+"metal-croche-volee":6.5,
+"metal-djent-locrien":5.5,
+"metal-djent-poly":6.5,
+"metal-doom-descente":6.5,
+"metal-echelle-locrien":7.5,
+"metal-echelle-phrygien":6.5,
+"metal-echharm-phrygien-dom":6,
+"metal-echhmaj-phrygien-b4":6.5,
+"metal-echhong-ultraphrygien":4.5,
+"metal-echmel-dorien-b2":6.5,
+"metal-echmel-locrien-2":7,
+"metal-friedman-nuage":8,
+"metal-grieg-roi":7.5,
+"metal-haendel-ballade":8,
+"metal-heavy-phrygien":7.5,
+"metal-malmsteen-bach":7.5,
+"metal-malmsteen-sensible":7,
+"metal-megadeth-kiko":7,
+"metal-megadeth-mi":6.5,
+"prog-arrivee-lam":9.5,
+"prog-arrivee-re":9,
+"prog-brosh-demiton":9.5,
+"prog-brosh-fa-immobile":8.5,
+"prog-brosh-sept-huit":9.5,
+"prog-devin-mur-mi":8.5,
+"prog-do-index-si":8.5,
+"prog-echharm-locrien-6":9,
+"prog-echhmaj-locrien-bb7":9,
+"prog-echhong-ionien-5-2":8.5,
+"prog-echmel-mixo-b6":9.5,
+"prog-eolien-7":8,
+"prog-funk-fa-mi":9,
+"prog-half-time":8.5,
+"prog-in-sen-mi":7,
+"prog-la-bemol-9":9,
+"prog-locrien-5":9,
+"prog-lydien-7":9,
+"prog-lydien-augmente-altere":8.5,
+"prog-marche-arabe-mi":9,
+"prog-marche-espagnole-mi":9,
+"prog-marche-harmonique-la":9,
+"prog-marche-hongrois-la":9.5,
+"prog-marche-majeur-harmonique-la":8.5,
+"prog-melodique-5":9,
+"prog-meme-tonique":8.5,
+"prog-memes-notes":9,
+"prog-mixob6-5":8.5,
+"prog-mixte-entonnoir":9.5,
+"prog-modulation-metrique":9.5,
+"prog-petrucci-large":9.5,
+"prog-petrucci-triades":9,
+"prog-phrygdom-7":9,
+"prog-phrygien-hongrois":9,
+"prog-plini-cordes-vides-re":8.5,
+"prog-rythme-croche-en-moins":10,
+"prog-rythme-en-avance":10,
+"prog-rythme-en-retard":10.5,
+"prog-rythme-place":10,
+"prog-si-a-vide-re":8.5,
+"prog-sol-a-vide-la":9.5,
+"prog-sol-a-vide-mi":8.5,
+"prog-ukrainien-9":8.5,
+"prog-zytecki-mi-vide":9.5,
+"psy-chromatique":3.5,
+"psy-minor-e":6,
+"psy-surf":4,
+"punk-descente":14,
+"punk-troisaccords":11,
+"rab-slow":5,
+"rab-turnaround":7.5,
+"rock-carlton-ii-v-devie":7.5,
+"rock-cinq-boites-la":8,
+"rock-deux-cordes-vides":9.5,
+"rock-deux-re":7,
+"rock-echelle-eolien":10,
+"rock-echelle-mixolydien":10.5,
+"rock-echhmaj-mixo-b2":10.5,
+"rock-echhong-double-harm":9,
+"rock-fadiese-en-haut":6.5,
+"rock-friedman-cordes-koto":7.5,
+"rock-friedman-sous-nuage":8,
+"rock-loureiro-tierce-qui-bouge":7.5,
+"rock-penta-mi-ombres":11,
+"rock-sans-quinte-la":7.5,
+"rock-sixte-fondamentale-autre":7.5,
+"rock-thammarat-dernier-refrain":5,
+"rock-thammarat-soulevement":7.5,
+"rock-tierce-hesite-la":7,
+"rock-timmons-lumiere-la":8,
+"rock-timmons-mi-pedale":7,
+"rock-timmons-triade-glisse":7.5,
+"rock-trois-boites-la":7,
+"rock-un-doigt-re":8,
+"rock-voix-qui-descend":10.5,
+"voy-espagne-maroc-mi":11,
+"voy-route-soie-la":8.5
+};
+function _equilibreMix(){ try{ const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; return (g && EQUILIBRE_MIX[g.id])||0; }catch(e){ return 0; } }
+function _equilibreRB(){ try{ const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; return (g && EQUILIBRE_RB[g.id])||0; }catch(e){ return 0; } }
 const RYTHME_DB_FAMILLE={funk:-3, bossa:6};   // v1253 : funk −3 dB ; v1268 : bossa remontée (mesurée à −36 dB, 11 dB sous la batterie)   // v1250 : une grille peut remonter (ou baisser) sa rythmique, rythmeDb en dB
 // v1247 — CHORUS de la rythmique (Jérémy : un effet avec interrupteur, léger, et un + pour en ajouter). En parallèle du son sec :
 // deux retards modulés, un à gauche, un à droite (vraie stéréo aux écouteurs). Quatre degrés, du léger au marqué.
@@ -12794,6 +13425,39 @@ vampWrap.style.display="flex";
 } else if(vampWrap){
 vampWrap.style.display="none";   // un seul (ou zéro) vamp : pas de sélecteur
 }
+_rgcSelecteurEmotion();   // v1625
+}
+// v1625 — rangé par émotion : ◁ émotion ▷ au-dessus du choix de grille ; changer d'émotion charge et lance sa 1re grille.
+function _rgcSelecteurEmotion(){
+let w=document.getElementById("emoSwitchWrap");
+const actif=!!(_currentFamily && _currentFamily.emotion && homeMode==="style");
+if(!actif){ if(w) w.style.display="none"; return; }
+const vw=document.getElementById("vampSwitchWrap"); if(!vw) return;
+if(!w){
+w=document.createElement("div"); w.id="emoSwitchWrap"; w.style.cssText="display:flex;align-items:center;gap:6px;margin:8px 0 0;";
+const mk=(txt,d,lab)=>{ const b=document.createElement("button"); b.textContent=txt; b.setAttribute("aria-label",lab);
+b.style.cssText="flex:0 0 auto;width:38px;padding:8px 0;border-radius:8px;background:var(--panel,#182234);color:var(--text,#dce6f5);border:1px solid rgba(120,150,200,0.25);font-size:1rem;cursor:pointer;user-select:none;";
+b.addEventListener("click",()=>{ const s=document.getElementById("emoSwitch"), n=s.options.length; _emoChangerEmotion(((s.selectedIndex+d)%n+n)%n); }); return b; };
+const s=document.createElement("select"); s.id="emoSwitch";
+s.style.cssText="flex:1 1 auto;padding:8px 10px;border-radius:8px;background:var(--panel,#182234);color:var(--text,#dce6f5);border:1px solid rgba(120,150,200,0.25);font-size:.82rem;";
+s.addEventListener("change",()=>_emoChangerEmotion(s.selectedIndex));
+w.appendChild(mk("\u25C1",-1,"Émotion précédente")); w.appendChild(s); w.appendChild(mk("\u25B7",1,"Émotion suivante"));
+}
+if(w.nextSibling!==vw) vw.parentNode.insertBefore(w, vw);
+const s=document.getElementById("emoSwitch"), gs=_groupesEmotions();
+s.innerHTML=""; gs.forEach((g,i)=>{ const o=new Option(g.label, i); if(g.emotion===_currentFamily.emotion) o.selected=true; s.appendChild(o); });
+w.style.display="flex";
+}
+function _emoChangerEmotion(i){
+const fs=document.getElementById("famSelect"); if(!fs || _axe!=="emotion") return;
+fs.value=String(i); fillProgSelect();
+const gr=_selectedGrid; if(!gr) return;
+if(typeof stopGridPlay==="function") stopGridPlay();
+_loadGridOntoBoard(gr);
+if(typeof renderChords==="function") renderChords();
+if(typeof renderFretboard==="function") renderFretboard();
+if(typeof _landNavSync==="function") _landNavSync();
+setTimeout(()=>{ const gpb=document.getElementById("gridPlayBtn"); if(gpb && !_gridPlayOn && _activeGrid===gr) toggleGridPlay(gr, gpb); },120);
 }
 // Cartes d'accords (diagrammes cliquables) ; renvoie la tonalité de la grille
 function _rgcCartesAccords(gr){
@@ -15271,7 +15935,7 @@ function _basseTelFiltre(ctx,id){ const g=_basseTelDb(id); if(!_basseHP || !(g>0
 const FAMILLE_BASSE_DB={beatles:-6, rock:6, prog:5, metal:2, funk:0, cinema:-3, voyage:-3, jazz:-11, fusion:-5, bossa:-3, manouche:-1, classique:-2, rockabilly:5, reggae:3};
 function _basseDbFamille(){ try{ const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!g) return 0;
   if(!_famParGrille){ _famParGrille=new Map(); STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>_famParGrille.set(x.id,f.id))); }
-  return FAMILLE_BASSE_DB[_famParGrille.get(g.id)]||0; }catch(e){ return 0; } }
+  return (FAMILLE_BASSE_DB[_famParGrille.get(g.id)]||0)-_equilibreRB()/2; }catch(e){ return 0; } }   // v1626 : − moitié de l'équilibre
 // v1134 : volume de la basse choisi au panneau 🎚 (25 % à 200 %), pour tous les sons — kits portés et rendus locaux
 let _basseVol=(()=>{ try{ const v=parseFloat(localStorage.getItem("gmmBasseVol")); return (v>=0.25 && v<=2) ? v : 1; }catch(e){ return 1; } })();
 function _setBasseVol(v){ _basseVol=Math.max(0.25, Math.min(2, Math.round(v*4)/4)); try{ localStorage.setItem("gmmBasseVol", String(_basseVol)); }catch(e){} }
@@ -21084,7 +21748,7 @@ const seq=[]; chords.forEach(c=>{ if(seq[seq.length-1]!==c.name) seq.push(c.name
 return seq.map(_accFr).join(" · ");   // v1592
 }
 let _axe="style";
-try{ const a=localStorage.getItem("guitarModalMorpher.axe"); if(a==="lecon"||a==="style") _axe=a; }catch(e){}
+try{ const a=localStorage.getItem("guitarModalMorpher.axe"); if(a==="lecon"||a==="style"||a==="emotion") _axe=a; }catch(e){}
 // v894 — TEMPORAIRE : grilles à écouter en tête des Nouveautés (doom et galop par accord : batterie / filtre).
 // Retirer cette liste (la vider) une fois le correctif moteur validé. Les versions affichées restent celles de NOUVEAUTES.
 const A_ECOUTER=[];
@@ -21490,7 +22154,14 @@ grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=v;
 });
 return grids.length ? {label:"🆕 Nouveautés", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }
+function _groupesEmotions(){   // v1625 : rangement par émotion (grilles de EMO_GRILLES, dans l'ordre choisi par Jérémy)
+if(typeof _EMO_FICHES==="undefined" || typeof EMO_GRILLES==="undefined") return [];
+return _EMO_FICHES.map(f=>{ const famDe={}, grids=[];
+(EMO_GRILLES[f.id]||[]).forEach(id=>{ const x=_emoGrilleTrouve(id); if(x){ grids.push(x.gr); famDe[id]=x.fam; } });
+return {label:(f.emoji?f.emoji+" ":"")+f.emotion, emotion:f.id, id:null, groove:null, grids, famDe}; }).filter(g=>g.grids.length);
+}
 function _groupesAxe(){
+if(_axe==="emotion") return _groupesEmotions();   // v1625
 let base;
 if(_axe!=="lecon" || typeof LECONS==="undefined") base=STYLE_FAMILIES;
 else {
@@ -21518,9 +22189,9 @@ box.innerHTML = n===0 ? "" :
 }
 function _syncAxeUI(){
 const btn=document.getElementById("axeToggle");
-if(btn) btn.textContent = "Ranger par : " + (_axe==="lecon" ? "leçon" : "style");
+if(btn) btn.textContent = "Ranger par : " + (_axe==="lecon" ? "leçon" : _axe==="emotion" ? "émotion" : "style");
 const lab=document.getElementById("axeLabelTexte");
-if(lab) lab.textContent = (_axe==="lecon" ? "Leçon" : "Style");
+if(lab) lab.textContent = (_axe==="lecon" ? "Leçon" : _axe==="emotion" ? "Émotion" : "Style");
 _renderAxeInfo();
 }
 function _remplirAxe(){
@@ -21554,7 +22225,7 @@ document.getElementById("famPrevBtn").addEventListener("click",()=>stepFam(-1));
 document.getElementById("famNextBtn").addEventListener("click",()=>stepFam(1));
 const at=document.getElementById("axeToggle");
 if(at) at.addEventListener("click",()=>{
-_axe = (_axe==="lecon") ? "style" : "lecon";
+_axe = (_axe==="style") ? "lecon" : (_axe==="lecon") ? "emotion" : "style";   // v1625 : style → leçon → émotion
 try{ localStorage.setItem("guitarModalMorpher.axe", _axe); }catch(e){}
 _remplirAxe();
 });
@@ -21580,7 +22251,7 @@ _currentFamily=_groupesAxe()[parseInt(document.getElementById("famSelect").value
 const ps=document.getElementById("progSelect");
 ps.innerHTML="";
 const parLecon=(_axe==="lecon" && _currentFamily.lecon);
-const ordreFixe=!!_currentFamily.nouveautes;   // v838 : la plus recente d'abord, sans tri
+const ordreFixe=!!(_currentFamily.nouveautes || _currentFamily.emotion);   // v1625 : émotion = ordre choisi   // v838 : la plus recente d'abord, sans tri
 _currentFamily.grids
 .map((gr,i)=>({gr:gr, i:i, n:_noteDe(gr.id).n||0,
 niv:parLecon ? (gr.lecons&&gr.lecons[_currentFamily.lecon])||9 : 0}))
@@ -21596,7 +22267,7 @@ showSelectedGrid();
 function showSelectedGrid(){
 const gr=_currentFamily.grids[parseInt(document.getElementById("progSelect").value,10)];
 _selectedGrid=gr;
-const _fReelle=_currentFamily.nouveautes ? _currentFamily.famDe[gr.id] : null;
+const _fReelle=(_currentFamily.nouveautes || _currentFamily.emotion) ? _currentFamily.famDe[gr.id] : null;   // v1625
 if(_fReelle){ _currentFamily.id=_fReelle.id; _currentFamily.groove=_fReelle.groove||null; }
 _updateProgNav();
 const box=document.getElementById("gridDisplay");
@@ -22144,10 +22815,67 @@ const rootPc=NOTES.indexOf(f.root);
 return mode.formula.map(iv=>((rootPc+iv)%12+12)%12);
 }
 function _emoColorPc(f){ return ((NOTES.indexOf(f.root)+f.colorInterval)%12+12)%12; }
+// v1623/v1624 — émotion → grilles à jouer, en choix en plus (idée reprise d'upScale). Choisies une par une par Jérémy le 06/12, 3 ou 4 par émotion.
+const EMO_GRILLES={
+phrygien:["prog-marche-espagnole-mi","voy-espagne-maroc-mi","metal-echelle-phrygien"],
+eolien:["rock-sans-quinte-la","fus-asato-soupir-mineur","cla-folia-corde-si","rock-loureiro-tierce-qui-bouge"],
+mixolydien:["rock-echelle-mixolydien","fus-howe-majeur-mineur-mi","fus-stern-sans-tierce-mi"],
+lydien:["prog-zytecki-mi-vide","fus-metheny-lydien-do","prog-petrucci-triades","prog-lydien-7"],
+lydienAug:["cin-echmel-lydien-aug","prog-modulation-metrique","fus-holdsworth-nappes-lam","cin-basse-decide"],
+harmoMineur:["cin-la-mineur-harmonique","cla-bach-toccata","fus-mmaj7-tiroirs-la"],
+ionien:["rock-timmons-lumiere-la","rock-thammarat-soulevement","cine-grieg-matin","bea-mi-majeur-interdit"],
+dorien:["fus-carlton-fa-dorien","fus-govan-dorien-re","cin-la-dorien","jz-basse-immobile"],
+majeurHarmo:["cin-la-majeur-harmonique","prog-sol-a-vide-la","fus-mi-immobile-hm-ld","fus-trois-portes-enigmatique"],
+phrygienDom:["prog-brosh-fa-immobile","prog-marche-arabe-mi","prog-phrygdom-7","prog-brosh-demiton"],
+sus4:["cin-tour-mediterranee-re","jz-triades-superieures","fus-side-slip-la","fus-melodique-quinte-dessous"],
+locrien:["metal-echelle-locrien","prog-locrien-5","jz-m7b5-tiroirs-la","jz-deux-noms-un-accord"],
+locrien2:["jz-so-what","prog-do-index-si","prog-funk-fa-mi"],
+add9:["cla-pachelbel-voix-descend","prog-plini-cordes-vides-re","bea-forme-glisse","rock-timmons-mi-pedale"],
+lydienDom:["fus-lydom-vers-hmaj","fus-echmel-lydien-dom","prog-funk-fa-mi","jz-substitution-triton"],
+altere:["jz-echmel-altere","fus-melodique-demiton-dessus","jz-triton-change-de-nom","jz-diminue-quatre-sorties"]
+};
+function _emoGrilleTrouve(id){
+const f=STYLE_FAMILIES.find(x=>!x.nouveautes && (x.grids||[]).some(g=>g.id===id));
+return f ? {fam:f, gr:f.grids.find(g=>g.id===id)} : null;
+}
+function _emoRenderGrilles(f){
+const box=document.getElementById("emoPlayList"); if(!box) return;
+box.innerHTML="";
+(EMO_GRILLES[f.id]||[]).forEach(id=>{
+const t=_emoGrilleTrouve(id); if(!t) return;
+const b=document.createElement("button"); b.type="button"; b.className="emo-grille";
+const pl=document.createElement("span"); pl.className="eg-play"; pl.textContent="\u25B6";
+const tx=document.createElement("span"); tx.style.flex="1"; tx.style.minWidth="0";
+const nm=document.createElement("div"); nm.className="eg-nom"; nm.textContent=t.gr.name;
+const fm=document.createElement("div"); fm.className="eg-fam"; fm.textContent=t.fam.label+(t.gr.tempo?" · "+t.gr.tempo+" bpm":"");
+tx.appendChild(nm); tx.appendChild(fm); b.appendChild(pl); b.appendChild(tx);
+b.addEventListener("click",()=>_emoJouerGrille(id, f.id));
+box.appendChild(b);
+});
+}
+function _emoJouerGrille(id, emoId){
+const t=_emoGrilleTrouve(id); if(!t) return;
+_emoStop();
+document.getElementById("emotionsPanel").classList.add("hidden");
+if(emoId) _axe="emotion";   // v1625 : on arrive rangé par émotion, pour changer d'émotion sans repasser par l'accueil (pas mémorisé)
+applyHomeChoice("style");
+const fs=document.getElementById("famSelect"), ps=document.getElementById("progSelect");
+let gi=emoId ? _groupesAxe().findIndex(g=>g.emotion===emoId) : -1;
+if(gi<0) gi=_groupesAxe().findIndex(g=>!g.nouveautes && (g.grids||[]).indexOf(t.gr)>=0);
+if(gi<0) gi=_groupesAxe().findIndex(g=>(g.grids||[]).indexOf(t.gr)>=0);   // rangé par leçon : la grille peut ne vivre que dans les Nouveautés
+if(gi<0) return;
+fs.value=String(gi); fillProgSelect();
+const k=_currentFamily.grids.indexOf(t.gr);
+for(let i=0;i<ps.options.length;i++) if(parseInt(ps.options[i].value,10)===k){ ps.selectedIndex=i; break; }
+showSelectedGrid();
+enterPlay();
+setTimeout(()=>{ const gpb=document.getElementById("gridPlayBtn"); if(gpb && !_gridPlayOn && _activeGrid===t.gr) toggleGridPlay(t.gr, gpb); },120);
+}
 function _emoRender(){
 const f=_emoCurrent();
 document.getElementById("emoTitle").textContent="🎭 "+f.emotion;
 document.getElementById("emoDesc").textContent=f.sub+" · racine "+f.root;
+_emoRenderGrilles(_EMO_FICHES[_emoIdx]);   // v1623
 document.getElementById("emoWhy").innerHTML=f.why;
 const tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();  // grave→aigu (MIDI)
 const rootPc=NOTES.indexOf(f.root);
@@ -22313,6 +23041,7 @@ _emoStop();
 _emoIdx=i;
 _emoChordVar=0;   // repart sur la variante par défaut de la fiche
 _emoColorVar=0;   // idem pour la note-couleur
+{ const l=document.getElementById("emoPlayList"), b=document.getElementById("emoGrillesBtn"); if(l) l.classList.add("hidden"); if(b) b.setAttribute("aria-expanded","false"); }   // v1624 : la liste repart repliée
 document.getElementById("emoGrid").classList.add("hidden");
 document.getElementById("emoPanelTitle").classList.add("hidden");
 document.getElementById("emoPanelTitle").nextElementSibling.classList.add("hidden");
@@ -22320,6 +23049,7 @@ document.getElementById("emoCard").classList.remove("hidden");
 _emoRender();
 }
 document.getElementById("emoGridBtn").addEventListener("click",_emoShowGrid);
+document.getElementById("emoGrillesBtn").addEventListener("click",e=>{ const l=document.getElementById("emoPlayList"); const ouvre=l.classList.contains("hidden"); l.classList.toggle("hidden",!ouvre); e.currentTarget.setAttribute("aria-expanded",ouvre?"true":"false"); });   // v1624
 document.getElementById("emotionsBackBtn").addEventListener("click",()=>{
 _emoStop();
 const cardVisible=!document.getElementById("emoCard").classList.contains("hidden");

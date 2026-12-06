@@ -1,0 +1,15 @@
+const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
+const vc=new VirtualConsole(); const errs=[]; vc.on('jsdomError',e=>errs.push(String(e.message||e)));
+const dom=new JSDOM(require('fs').readFileSync(process.argv[2],'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://x.test/',beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.scrollTo=()=>{};}});
+let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
+setTimeout(()=>{ const w=dom.window; const M=w.eval('typeof EQUILIBRE_MIX!=="undefined"?EQUILIBRE_MIX:null');
+ ok(!!M && Object.keys(M).length>=300,'table EQUILIBRE_MIX ('+(M?Object.keys(M).length:0)+' grilles)');
+ ok(M && Math.max(...Object.values(M))<=14,'plafond 14 dB respecté');
+ ok(M && !('jz-basse-marche' in M),'« L\'arpège qui marche » (repère réglé à l\'oreille) absente');
+ ok(w.eval('(()=>{ let g=null; STYLE_FAMILIES.forEach(F=>(F.grids||[]).forEach(x=>{ if(x.id==="jz-basse-marche") g=x; })); return g.rythmeDb; })()')===19.5,'repère : rythmeDb 19,5');
+ const db=(id,f)=>w.eval(`(()=>{ let g=null; STYLE_FAMILIES.forEach(F=>(F.grids||[]).forEach(x=>{ if(x.id==="${id}") g=x; })); _activeGrid=g; _rythmeDbGrille=0; return ${f}; })()`);
+ const id='bea-forme-glisse', m=M?M[id]:0, e=w.eval('EQUILIBRE_RB["'+id+'"]')||0;
+ ok(Math.abs(20*Math.log10(db(id,'_arpGainRythme({mode:"strum"})'))-(e/2+m))<0.01,id+' : rythmique +'+(e/2)+' +'+m+' dB');
+ ok(Math.abs(db(id,'_basseDbFamille()')-db(id,'(FAMILLE_BASSE_DB[_famParGrille.get(_activeGrid.id)]||0)')+e/2)<0.01,'  basse : seulement la moitié de v1626 (le mélange ne touche pas la basse)');
+ ok(errs.length===0,'aucune erreur JS');
+ console.log(fail?fail+' ÉCHEC(S)':'TOUT VERT'); process.exit(fail?1:0); },3500);
