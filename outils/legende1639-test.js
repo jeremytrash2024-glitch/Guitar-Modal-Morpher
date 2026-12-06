@@ -1,3 +1,4 @@
+// OBSOLÈTE depuis v1640 : la légende du bas n’écrit plus de nom de gamme (voir legende1640-test.js).
 // v1639 — la légende sous le manche (« Ré mixolydien ») suit la gamme affichée quand on feuillette à l'arrêt
 const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
 const dom=new JSDOM(require('fs').readFileSync(process.argv[2],'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),url:'https://x.test/',beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.scrollTo=()=>{};}});

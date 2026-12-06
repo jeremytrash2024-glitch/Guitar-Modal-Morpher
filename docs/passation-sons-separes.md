@@ -12,3 +12,11 @@ Piège trouvé : un commentaire `/* … */` cherché avec `.*?` en mode DOTALL t
 
 À savoir : l'export PDF charge jsPDF depuis cdnjs → demande du réseau, même dans la version complète.
 Routine de livraison : modifier complet.html → build → tests → commit des trois (complet.html, index.html, sons/) ; artefact = complet.html.
+
+## v1640 (06/12) — légende du bas sans doublon de gamme
+- En paysage, « 🎯 La Dorien » (bandeau gridScaleNow, joue la gamme au tap) et « La dorien » (légende #paysLabel) disaient la même chose. Choix de Jérémy : garder le haut ; le bas n'écrit plus de nom de gamme.
+- _paysAfficher : sur une grille sans étapes (pays), la légende se vide → le nom de la grille reprend sa place (#paysageGrilleNom, vue Accords). Les annonces d'étapes (🇮🇪 Irlande…) restent.
+- _paysMontrerGamme (v1639) : ne réécrit plus de gamme ; à l'arrêt, ‹ › ne remplace plus une annonce d'étape par un nom de gamme (bug de v1639, vu par le test).
+- La ligne « Arpège de La m7 : … » est un autre élément, inchangée. La place de la ligne sous le manche reste réservée (piste : la rendre au manche sur les grilles sans étapes).
+- Test : outils/legende1640-test.js (7 OK ; 5 FAIL sur v1639). legende1639-test.js marqué obsolète. Repassés verts : marche1637, accent1638, lecon1635, lecon1636, boucle1634, carac1633, equi1630, emo1625, sons1640.
+- Artefact BxQFAd… : v1640 = 1796578579-0e1d.
