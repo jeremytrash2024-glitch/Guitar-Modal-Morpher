@@ -40,3 +40,11 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - Notes hors arpège seulement en croches à contretemps, résolues d'un demi-ton (Ré#→Mi, Do#→Ré, Si→Si♭, Sol#→La, Si♭→La). Rien au-dessus de Do5.
 - Script outils/patch1642.py ; test outils/tierce1642-test.js (7 FAIL sur v1641, 4 sabotages rouges). Repassés verts : accent1638, marche1637, lecon1635, lecon1636, boucle1634, carac1633, equi1630, emo1625, legende1640.
 - Artefact BxQFAd… : v1642 = 1796587249-67bc. GitHub : 74c7009 poussé sur la branche Guitar (07/12, après autorisation du dépôt dans la session).
+
+## v1643 (07/12) — « La tierce en dessous » : guitare et sax se répondent
+- Choix de Jérémy : dialogue, un accord chacun ; le sax joue les mêmes arpèges que la leçon (dessous en 1re moitié, dessus en 2e).
+- Tour 1 : guitare sur les accords d'index pair (Ré m7, Do 6/9, Do 7…), sax (phrase) sur les autres. Tour 2 : rôles inversés (soloEcrit2 = l'ancienne phrase de guitare des accords impairs ; phrase2 = sax sur les pairs) → chaque arpège passe une fois à la guitare. soloTour2Muet retiré ; l'ancien sax du 2e tour (24 mesures seul) est remplacé.
+- Relais : l'un finit souvent sur une note voisine d'un demi-ton, l'autre entre sur la note visée. Sax entre Do#4 et La5, temps forts dans l'arpège, voisines à contretemps.
+- Niveaux (couches.py, bande tél., chaque voix ne joue qu'un accord sur deux) : Solo −27,6, sax −28,0 avec phraseDb 4 → 5.
+- Script outils/patch1643.py ; test outils/tierce1643-test.js (12 FAIL sur v1642, sabotages rouges) ; tierce1642-test.js marqué obsolète. Suites 1625→1640 vertes.
+- Artefact BxQFAd… : v1643 = 1796622715-915e. GitHub : f37dbe6 (branche Guitar).
