@@ -33,3 +33,10 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - Piste proposée, pas lancée : charger chaque banque de sons seulement quand une grille en a besoin (1re visite plus légère). Gros chantier → questions à Jérémy avant de coder.
 - L'outil de publication signale que des personnes hors organisation n'ont pas pu ouvrir une version précédente de l'artefact (raison inconnue) ; sans conséquence, Jérémy ne partage que GitHub.
 - Dernier état : v1641 partout (artefact 1796578888-3b9b, GitHub 3fcdb3f, branche Guitar). Clone de travail : /home/claude/guitar-modal-morpher ; jsdom pour les tests dans /tmp/jsd (à réinstaller dans une nouvelle session : npm i jsdom@24).
+
+## v1642 (06/12) — « La tierce en dessous » : la 2e moitié ne répète plus le même dessin
+- Jérémy : « les derniers accords ont le même schéma d'arpège ». 10 accords sur 12 suivaient le même moule : 4 croches qui montent, note longue au temps 3, redescente, note longue au temps 7.
+- Ses choix : réécrire la 2e moitié entière (tierce au-dessus) avec les quatre façons mélangées : arpège qui descend, arpège brisé, approches d'un demi-ton, rythme et silences. La 1re moitié, le sax, la basse, les doigtés et les arpèges affichés ne bougent pas.
+- Notes hors arpège seulement en croches à contretemps, résolues d'un demi-ton (Ré#→Mi, Do#→Ré, Si→Si♭, Sol#→La, Si♭→La). Rien au-dessus de Do5.
+- Script outils/patch1642.py ; test outils/tierce1642-test.js (7 FAIL sur v1641, 4 sabotages rouges). Repassés verts : accent1638, marche1637, lecon1635, lecon1636, boucle1634, carac1633, equi1630, emo1625, legende1640.
+- Artefact BxQFAd… : v1642 = 1796587249-67bc. GitHub : 74c7009 poussé sur la branche Guitar (07/12, après autorisation du dépôt dans la session).
