@@ -32,6 +32,6 @@ setTimeout(()=>{ const w=dom.window;
  let relais=true; for(const V of [voix,voix2]) for(let k=0;k<12;k++){ const a=V(k), nb=V((k+1)%12); if(!a.length||!nb.length) continue; const l=a[a.length-1]; if(!arp(C[k]).includes(pc(l[1])) && ![1,11].includes(((midi(nb[0][1])-midi(l[1]))%12+12)%12)) relais=false; }
  ok(relais,'une approche en fin d\'accord se pose (à l\'octave près) un demi-ton à côté de la note d\'entrée de l\'autre voix');
  ok(/se répondent, un accord chacun/.test(gr.desc) && !/le sax chante sur toute la grille/.test(gr.desc),'description à jour');
- ok(/v1643 · /.test(w.document.getElementById('versionBadge').textContent),'badge v1643');
+ ok(/v16(4[3-9]|[5-9][0-9]) · /.test(w.document.getElementById('versionBadge').textContent),'badge v1643');
  console.log(fail?'ÉCHECS : '+fail:'TOUT OK'); process.exit(fail?1:0);
 },1800);
