@@ -1,3 +1,4 @@
+// OBSOLÈTE depuis v1643 (la guitare ne joue plus qu'un accord sur deux par tour) : voir tierce1643-test.js
 // v1642 — « La tierce en dessous » : à la 2e moitié, plus deux accords avec le même dessin d'arpège (Jérémy : « les derniers accords ont le même schéma d'arpège »)
 const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
 const load=f=>new JSDOM(require('fs').readFileSync(f,'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),url:'https://x.test/',beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.scrollTo=()=>{};}});
