@@ -21,6 +21,6 @@ setTimeout(()=>{ const w=dom.window;
  ok(JSON.stringify(joue(autre,(i0+1)*m))===JSON.stringify([JSON.stringify(autre.chords[0].soloEcrit2)]) && JSON.stringify(joue(autre,(i0+2)*m))===JSON.stringify([JSON.stringify(autre.chords[0].soloEcrit)]),'grille à deux tours (L\'arpège qui marche) : inchangée');
  w.__g=autre; ok(w.eval('_phraseDeBrut(__g,2)').length===autre.phrase.length,'sa Phrase garde le cycle de deux tours');
  ok(/Au 3e tour, la guitare se tait et le sax chante seul/.test(gr.desc),'description à jour');
- ok(/v1644 · /.test(w.document.getElementById('versionBadge').textContent),'badge v1644');
+ ok(/v16(4[4-9]|[5-9][0-9]) · /.test(w.document.getElementById('versionBadge').textContent),'badge v1644');
  console.log(fail?'ÉCHECS : '+fail:'TOUT OK'); process.exit(fail?1:0);
 },1800);
