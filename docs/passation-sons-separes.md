@@ -55,3 +55,8 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - Test outils/tierce1644-test.js (rouge sur v1643, 3 sabotages rouges) ; tierce1643-test.js accepte désormais les badges ≥ v1643. Suites 1625→1643 vertes.
 - Piège : un ', ' de trop avant phrase3 → SyntaxError (le test l'a vu : STYLE_FAMILIES absent). Toujours passer chaque <script> par vm.Script.
 - Artefact BxQFAd… : v1644 = 1796625752-9415. GitHub : 872bf08 (branche Guitar).
+
+## v1645 (07/12) — « La tierce en dessous » : contrebasse plus forte
+- Jérémy aime la v1644 (3 tours) ; a demandé la contrebasse « un peu plus forte ». basseDb 0 → 3 (ne s'applique que parce que la grille a nappeAccord:true).
+- Mesuré (couches.py, bande tél.) : basse −26,7 → −24,5 dB ; guitare −21,6 inchangée (la rythmique reste devant, repère v1630).
+- Test outils/basse1645-test.js. Artefact v1645 = 1796631990-f4dd. GitHub 7ff0baa.
