@@ -48,3 +48,10 @@ Routine de livraison : modifier complet.html → build → tests → commit des 
 - Niveaux (couches.py, bande tél., chaque voix ne joue qu'un accord sur deux) : Solo −27,6, sax −28,0 avec phraseDb 4 → 5.
 - Script outils/patch1643.py ; test outils/tierce1643-test.js (12 FAIL sur v1642, sabotages rouges) ; tierce1642-test.js marqué obsolète. Suites 1625→1640 vertes.
 - Artefact BxQFAd… : v1643 = 1796622715-915e. GitHub : f37dbe6 (branche Guitar).
+
+## v1644 (07/12) — « La tierce en dessous » : 3e tour, le sax seul
+- Choix de Jérémy : remettre l'ancien sax du 2e tour (v1591, 24 mesures, Do majeur puis Fa majeur) en 3e tour.
+- Moteur : nouveau champ de grille `phrase3` = cycle de trois tours. _phraseDeBrut renvoie phrase / phrase2 / phrase3 selon tour%3 ; _scheduleSoloBar : `_tour3` → la guitare se tait, `_tour2` suit tour%3===1. Les grilles sans phrase3 gardent leur cycle de deux tours (vérifié sur jz-basse-marche).
+- Test outils/tierce1644-test.js (rouge sur v1643, 3 sabotages rouges) ; tierce1643-test.js accepte désormais les badges ≥ v1643. Suites 1625→1643 vertes.
+- Piège : un ', ' de trop avant phrase3 → SyntaxError (le test l'a vu : STYLE_FAMILIES absent). Toujours passer chaque <script> par vm.Script.
+- Artefact BxQFAd… : v1644 = 1796625752-9415. GitHub : 872bf08 (branche Guitar).
