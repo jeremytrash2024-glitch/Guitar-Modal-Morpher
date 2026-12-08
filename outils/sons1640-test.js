@@ -1,3 +1,4 @@
+// OBSOLÈTE depuis v1646 : index.html ne charge plus les banques à l'ouverture (sons à la demande). Voir outils/sons1646-test.js.
 // Compare la version légère (index.html + sons/) et la complète dans un vrai Chrome.
 // Lancer : python3 -m http.server 8765 --bind 127.0.0.1 (racine du dépôt), puis node outils/sons1640-test.js index.html complet.html
 // Sabotage vérifié : une banque mal découpée (regex de commentaire trop gourmande) → ROUGE (BASS_ECH_PICK absent, SyntaxError).

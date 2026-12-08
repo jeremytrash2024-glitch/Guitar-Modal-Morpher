@@ -7,8 +7,12 @@
   (c'est elle qu'on modifie, qu'on publie en artefact et qu'on télécharge pour
   jouer sans réseau).
 - index.html   : la version GitHub Pages, légère ; chaque banque de sons
-  (window.XXX_ECH_YYY = {...}) part dans sons/XXX_ECH_YYY.js, chargé par une
-  balise <script src> à la même place, donc dans le même ordre qu'avant.
+  (window.XXX_ECH_YYY = {...}) part dans sons/XXX_ECH_YYY.js.
+  v1646 : les banques ne se chargent plus à l'ouverture. À la place de la 1re
+  banque, un petit chargeur pose window._SONS (nom -> adresse) et
+  window._sonsCharger(nom) ; l'app demande chaque banque quand une grille en a
+  besoin (voir _sonsBanque dans complet.html). Un repère <!--son:NOM--> reste à
+  la place de chaque banque, pour l'aller-retour.
 - ?v=<empreinte> : change dès que le contenu d'une banque change, pour que le
   navigateur ne garde pas un vieux son en mémoire.
 
@@ -40,10 +44,26 @@ for m in BANQUE.finditer(html):
     empreinte = hashlib.sha256(corps.encode('utf-8')).hexdigest()[:10]
     banques.append((nom, corps, empreinte))
     morceaux.append(html[pos:m.start()])
-    morceaux.append('<script src="%s/%s.js?v=%s"></script>' % (dossier, nom, empreinte))
+    morceaux.append('<!--son:%s-->' % nom)
     pos = m.end()
 morceaux.append(html[pos:])
 leger = ''.join(morceaux)
+
+# Le chargeur, posé juste avant le repère de la 1re banque (avant tout le code de l'app).
+import json
+adresses = {nom: '%s/%s.js?v=%s' % (dossier, nom, empreinte) for nom, corps, empreinte in banques}
+CHARGEUR = ('<script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */\n'
+    'window._SONS=' + json.dumps(adresses, separators=(',', ':')) + ';\n'
+    'window._sonsCharger=(function(){ var vol={}; return function(nom){\n'
+    '  if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];\n'
+    '  return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;\n'
+    '    s.onload=function(){ delete vol[nom]; res(!!window[nom]); };\n'
+    '    s.onerror=function(){ delete vol[nom]; s.remove(); res(false); };   // réseau coupé : le synthé joue, on pourra redemander\n'
+    '    document.head.appendChild(s); }); }; })();\n'
+    '</script>')
+premier = '<!--son:%s-->' % banques[0][0] if banques else None
+if premier:
+    leger = leger.replace(premier, CHARGEUR + premier, 1)
 
 noms = [b[0] for b in banques]
 if not banques:
@@ -52,9 +72,9 @@ if len(set(noms)) != len(noms):
     sys.exit('ERREUR : banque en double : ' + ', '.join(noms))
 
 # Aller-retour : on remet chaque banque à sa place, on doit retrouver la source.
-retour = leger
+retour = leger.replace(CHARGEUR, '', 1)
 for nom, corps, empreinte in banques:
-    balise = '<script src="%s/%s.js?v=%s"></script>' % (dossier, nom, empreinte)
+    balise = '<!--son:%s-->' % nom
     if retour.count(balise) != 1:
         sys.exit('ERREUR : balise introuvable ou en double pour ' + nom)
     retour = retour.replace(balise, '<script>' + corps + '</script>')

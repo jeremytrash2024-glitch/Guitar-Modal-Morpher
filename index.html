@@ -1787,7 +1787,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1645 · 07/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1646 · 08/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2381,16 +2381,24 @@ window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenet
     <div id="magicOverviewChordsTitle" style="font-weight:700;color:#e0b0ff;font-size:.9rem;margin-bottom:10px;">Ma progression</div>
     <div id="magicOverviewChords" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
 </div>
-<script src="sons/BASS_ECH_PICK.js?v=25ec922f82"></script>
-<script src="sons/BASS_ECH_FINGER.js?v=75a8afc47a"></script>
-<script src="sons/BASS_ECH_FRETLESS.js?v=82295eb3b4"></script>
-<script src="sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5"></script>
-<script src="sons/GUIT_ECH_ACIER.js?v=b9d351698c"></script>
-<script src="sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9"></script>
-<script src="sons/GUIT_ECH_SATUREE.js?v=d94deead5a"></script>
-<script src="sons/GUIT_ECH_NYLON.js?v=78020b0082"></script>
-<script src="sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1"></script>
-<script src="sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"></script>
+<script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */
+window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
+window._sonsCharger=(function(){ var vol={}; return function(nom){
+  if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];
+  return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;
+    s.onload=function(){ delete vol[nom]; res(!!window[nom]); };
+    s.onerror=function(){ delete vol[nom]; s.remove(); res(false); };   // réseau coupé : le synthé joue, on pourra redemander
+    document.head.appendChild(s); }); }; })();
+</script><!--son:BASS_ECH_PICK-->
+<!--son:BASS_ECH_FINGER-->
+<!--son:BASS_ECH_FRETLESS-->
+<!--son:BASS_ECH_UPRIGHT-->
+<!--son:GUIT_ECH_ACIER-->
+<!--son:GUIT_ECH_CLAIRE-->
+<!--son:GUIT_ECH_SATUREE-->
+<!--son:GUIT_ECH_NYLON-->
+<!--son:CLAV_ECH_PIANO-->
+<!--son:SOUF_ECH_SAX-->
 <script>window.addEventListener("error",function(e){
 const box=document.createElement("div");
 box.style.cssText="background:#3a1414;color:#ff8080;padding:16px;margin:16px 0;border-radius:12px;font-size:13px;white-space:pre-wrap;font-family:monospace;";
@@ -4410,9 +4418,30 @@ const _driveCurve=(()=>{ const n=1024,c=new Float32Array(n); const k=4; for(let 
 // Folk → acier, électrique claire → claire, crunch et « Max » → notes enregistrées déjà saturées, nylon → nylon.
 // Tant qu'une banque se décode (les toutes premières notes), l'ancien synthé joue à sa place. Interrupteur au panneau 🎚.
 const SAX_DB_MESURE=20.3;   // v1399 — Jérémy : le sax pas assez fort par défaut dans toutes les grilles : +4 dB partout (le réglage par grille phraseDb s'ajoute) — avant : 16.3   // v1282 : mesuré dans la bande téléphone (300-3000 Hz) : à 0 dB le sax sortait 17 dB sous le Solo ; à +16,3 il est au niveau du Solo
-const GUIT_ECH={acier:()=>window.GUIT_ECH_ACIER, claire:()=>window.GUIT_ECH_CLAIRE, saturee:()=>window.GUIT_ECH_SATUREE, nylon:()=>window.GUIT_ECH_NYLON,
-  piano:()=>window.CLAV_ECH_PIANO,   // v1562 : Rhodes et clavecin enregistrés retirés (−1,5 Mo) ; _guitEchJouer rend false, le synthé joue
-  saxAlto:()=>window.SOUF_ECH_SAX};   // v1282 : le sax alto de la Phrase, même mécanique   // v1248 : claviers enregistrés, même mécanique
+// v1646 — SONS À LA DEMANDE (version GitHub : index.html + sons/). La page fabriquée par outils/build-sons-separes.py
+// ne charge plus les banques à l'ouverture : elle pose window._sonsCharger(nom). Une banque absente est demandée ici,
+// le synthé joue en attendant ; une fois arrivée, elle est décodée tout de suite. Dans complet.html les banques sont
+// déjà là et _sonsCharger n'existe pas : rien ne change.
+const _sonsVol=new Map();   // banque -> promesse « chargée puis décodée »
+let _sonsSilence=false;     // _prechaufferVoix : ne rien télécharger pendant le préchauffage muet
+function _sonsBanque(nom, apres){ const D=window[nom]; if(D || typeof window._sonsCharger!=="function" || _sonsSilence) return D||null;
+  if(!_sonsVol.has(nom)){ const p=window._sonsCharger(nom).then(ok=>(ok && apres) ? apres() : null).catch(()=>{}).then(()=>{ _sonsVol.delete(nom); }); _sonsVol.set(nom,p); }
+  return null; }
+// Après la 1re grille lancée : les autres banques arrivent une par une en arrière-plan (choix de Jérémy), sans décodage.
+let _sonsPrechargeLance=false;
+function _sonsPrecharger(){ if(_sonsPrechargeLance || typeof window._sonsCharger!=="function" || !window._SONS) return; _sonsPrechargeLance=true;
+  const noms=Object.keys(window._SONS); let i=0;
+  const suivant=()=>{ while(i<noms.length && window[noms[i]]) i++; if(i>=noms.length) return; window._sonsCharger(noms[i++]).then(()=>setTimeout(suivant,1500)); };
+  setTimeout(suivant,6000); }
+// Le message d'attente au ▶, visible en portrait comme en paysage.
+function _sonsMessage(on){ let el=document.getElementById("sonsAttente");
+  if(!on){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement("div"); el.id="sonsAttente"; el.textContent="⏳ Chargement des sons…";
+    el.style.cssText="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;background:rgba(10,14,24,.92);color:#e8eefc;border:1px solid #4d82e8;border-radius:12px;padding:12px 18px;font-size:.95rem;font-weight:600;pointer-events:none;";
+    document.body.appendChild(el); } }
+const GUIT_ECH={acier:()=>_sonsBanque("GUIT_ECH_ACIER",()=>_guitEchPrepare("acier")), claire:()=>_sonsBanque("GUIT_ECH_CLAIRE",()=>_guitEchPrepare("claire")), saturee:()=>_sonsBanque("GUIT_ECH_SATUREE",()=>_guitEchPrepare("saturee")), nylon:()=>_sonsBanque("GUIT_ECH_NYLON",()=>_guitEchPrepare("nylon")),
+  piano:()=>_sonsBanque("CLAV_ECH_PIANO",()=>_guitEchPrepare("piano")),   // v1562 : Rhodes et clavecin enregistrés retirés (−1,5 Mo) ; _guitEchJouer rend false, le synthé joue
+  saxAlto:()=>_sonsBanque("SOUF_ECH_SAX",()=>_guitEchPrepare("saxAlto"))};   // v1282 : le sax alto de la Phrase, même mécanique   // v1248 : claviers enregistrés, même mécanique
 let _clavierEnregistre=true;
 const GUIT_ECH_DB={piano:18.5, rhodes:16, clavecin:12, acier:-2, claire:4.9, saturee:13.3, nylon:3.8, saxAlto:SAX_DB_MESURE};   // calés à la mesure sur l'ancien synthé (voir v1244)
 let _guitareEnregistree=true;
@@ -14961,9 +14990,11 @@ const master=_amBus().master, trim=_outTrim();
 const niveau=master.gain.value, niveauTrim=trim.gain.value;   // on rend CES niveaux-là
 master.gain.value=0; trim.gain.value=0;
 const t0=audioCtx.currentTime+0.02, DUREE=0.06, PAS=0.12;
+_sonsSilence=true;   // v1646
 GRID_VOICES.forEach(([id],i)=>{
 try{ voiceFn(id)(48, t0+i*PAS, DUREE); }catch(e){}
 });
+_sonsSilence=false;
 const fin=0.02+GRID_VOICES.length*PAS+DUREE;
 setTimeout(()=>{ const t=audioCtx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.8, t); trim.gain.value=niveauTrim; }, Math.ceil(fin*1000)+120);   // v1096 : le niveau nominal (0,8), pas celui noté — noté pendant le fondu d'un arrêt-relance, il valait 0,058 et rendait l'app presque muette
 }
@@ -16020,10 +16051,10 @@ flat:     {label:"Flatwound",    pince:0.26, formant:0.6, fHz:420, NHmax:12, tau
 };
 const BASS_LOCAL_IDS=Object.keys(BASS_LOCAL);
 // v1240 — SONS ENREGISTRÉS : de vraies notes de basse, une par demi-ton, jouées telles quelles (rien n'est synthétisé).
-const BASS_ECH={pickReel:{label:"Médiator enregistré", donnees:()=>window.BASS_ECH_PICK, secours:"pick"},
-  fingerReel:{label:"Doigts enregistrés", donnees:()=>window.BASS_ECH_FINGER, secours:"finger"},   // v1242
-  fretlessReel:{label:"Fretless enregistrée", donnees:()=>window.BASS_ECH_FRETLESS, secours:"fretless"},
-  uprightReel:{label:"Contrebasse enregistrée", donnees:()=>window.BASS_ECH_UPRIGHT, secours:"upright"}};   // v1562 : slap enregistré retiré (−0,9 Mo), le slap calculé le remplace
+const BASS_ECH={pickReel:{label:"Médiator enregistré", donnees:()=>_sonsBanque("BASS_ECH_PICK",()=>_bassEchPrepare("pickReel")), secours:"pick"},
+  fingerReel:{label:"Doigts enregistrés", donnees:()=>_sonsBanque("BASS_ECH_FINGER",()=>_bassEchPrepare("fingerReel")), secours:"finger"},   // v1242
+  fretlessReel:{label:"Fretless enregistrée", donnees:()=>_sonsBanque("BASS_ECH_FRETLESS",()=>_bassEchPrepare("fretlessReel")), secours:"fretless"},
+  uprightReel:{label:"Contrebasse enregistrée", donnees:()=>_sonsBanque("BASS_ECH_UPRIGHT",()=>_bassEchPrepare("uprightReel")), secours:"upright"}};   // v1562 : slap enregistré retiré (−0,9 Mo), le slap calculé le remplace
 // v1242 — l'octave une sous l'écrit vaut pour les cinq : mesuré sur les anciens synthés (Basse HP tél. allumé), la sinusoïde une octave
 // sous la note était à −5 dB du fondamental en médiator, −7 en slap, +2 aux doigts, +4 en fretless, +5 en contrebasse : l'oreille l'entendait partout.
 const BASS_ECH_IDS=Object.keys(BASS_ECH);
@@ -16953,6 +16984,7 @@ if(typeof onChainChanged==="function") onChainChanged();
 if(typeof _magicLandRendre==="function" && document.body.classList.contains("magic-land")) _magicLandRendre();
 }
 function stopGridPlay(pause){
+try{ _sonsMessage(false); }catch(e){}   // v1646
 if(!pause) setTimeout(_magicRestaurer,0);
 if(!pause && typeof _magicLandSuivre==="function") setTimeout(()=>{ if(!_gridPlayOn && document.body.classList.contains("magic-land")){ _magicBoucle=null; _magicLandRendre(); } },60);   // v1093
 if(typeof _paysAfficher==="function") _paysAfficher(null);   // v1038 : à l'arrêt, le nom du pays s'efface
@@ -17072,7 +17104,8 @@ if(typeof _traceGroove==="function") _traceGroove("lancement grille");
 // enregistrée se décode, tout le premier accord part sur le synthé de secours (autre son, autre octave). On attend donc
 // que les sons enregistrés soient prêts (2 s au plus) avant de lancer la première mesure.
 const _jeton=++_gridLanceJeton;
-const _lancer=()=>{ if(!_gridPlayOn || _jeton!==_gridLanceJeton) return;
+const _lancer=()=>{ _sonsMessage(false); if(!_gridPlayOn || _jeton!==_gridLanceJeton) return;
+  try{ _sonsPrecharger(); }catch(e){}   // v1646
   _gridNextTime=audioCtx.currentTime+0.10;
   if(_gridTaikoOn && _depuisDebut && _gridCursor===0){ try{ _gridNextTime+=_taikoOroshi(gr, _gridNextTime); }catch(e){} }   // v1459 : l'oroshi, puis la grille
   _gridScheduler(gr);
@@ -17081,8 +17114,10 @@ const _lancer=()=>{ if(!_gridPlayOn || _jeton!==_gridLanceJeton) return;
 const _attente=[];
 try{ if(BASS_ECH[_bassTimbre]){ const p=_bassEchPrepare(_bassTimbre), s=_bassEch[_bassTimbre]; if(p && !(s && s.fini)) _attente.push(p); } }catch(e){}
 try{ Object.keys(_guitEch).forEach(id=>{ const s=_guitEch[id]; if(s && s.ctx===audioCtx && !s.fini && s.pret) _attente.push(s.pret); }); }catch(e){}
+// v1646 : version GitHub — les banques encore en route (téléchargement puis décodage) ; jusqu'à 15 s, message à l'écran.
+const _enRoute=Array.from(_sonsVol.values()); _enRoute.forEach(p=>_attente.push(p));
 if(!_attente.length) _lancer();
-else Promise.race([Promise.all(_attente), new Promise(r=>setTimeout(r,2000))]).then(_lancer);
+else { if(_enRoute.length) _sonsMessage(true); Promise.race([Promise.all(_attente), new Promise(r=>setTimeout(r,_enRoute.length?15000:2000))]).then(_lancer); }
 }
 let _gridLanceJeton=0;
 let _magicProg=[]; // liste d'accords {ch, voicing} ajoutés
