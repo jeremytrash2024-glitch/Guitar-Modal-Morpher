@@ -28,8 +28,8 @@ Le desktop n'a pas été testé en profondeur. Ça devrait marcher dans un navig
 
 ## Contenu du dépôt
 
-- `complet.html` : l'application complète, en un seul fichier. **C'est la version de travail** : c'est elle qu'on modifie.
-- `index.html` et `sons/` : la version en ligne, **fabriquée** à partir de `complet.html` par `python3 outils/build-sons-separes.py`. On ne les modifie pas à la main : on relance le script après chaque changement de `complet.html`.
+- `essai/complet.html` : l'application complète, en un seul fichier. **C'est la version de travail** : c'est elle qu'on modifie. Après chaque changement, `python3 outils/publier.py essai` fabrique `essai/index.html` et `essai/sons/` (la version d'essai, badge orange).
+- `complet.html`, `index.html` et `sons/` : la version stable, celle du lien ci-dessus. Elle ne change que par `python3 outils/publier.py stable`, qui recopie la version d'essai une fois écoutée et validée. On ne modifie aucun de ces fichiers à la main.
 - `README.md` : ce fichier
 - les fichiers `gmm-tests-….js` : suites de tests des versions 870 à 872
 

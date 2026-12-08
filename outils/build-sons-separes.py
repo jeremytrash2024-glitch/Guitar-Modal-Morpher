@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Sort la version « sons à part » du Morpher à partir de la version complète.
 
-    python3 outils/build-sons-separes.py [complet.html] [index.html] [sons/]
+    python3 outils/build-sons-separes.py [complet.html] [index.html] [sons/] [--essai]
+    (d'ordinaire on passe par outils/publier.py essai | stable)
 
 - complet.html : la version de travail, un seul fichier, sons enregistrés dedans
   (c'est elle qu'on modifie, qu'on publie en artefact et qu'on télécharge pour
@@ -24,9 +25,13 @@ import os
 import re
 import sys
 
-src = sys.argv[1] if len(sys.argv) > 1 else 'complet.html'
-dst = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
-dossier = sys.argv[3] if len(sys.argv) > 3 else 'sons'
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+ESSAI = '--essai' in sys.argv   # v1647 : version d'essai (essai/) — badge orange « · ESSAI »
+src = args[0] if len(args) > 0 else 'complet.html'
+dst = args[1] if len(args) > 1 else 'index.html'
+dossier = args[2] if len(args) > 2 else 'sons'
+# adresse des sons vue depuis la page (essai/index.html + essai/sons -> « sons/… »)
+url_dossier = os.path.relpath(dossier, os.path.dirname(dst) or '.').replace(os.sep, '/')
 
 html = open(src, encoding='utf-8').read()
 
@@ -51,7 +56,7 @@ leger = ''.join(morceaux)
 
 # Le chargeur, posé juste avant le repère de la 1re banque (avant tout le code de l'app).
 import json
-adresses = {nom: '%s/%s.js?v=%s' % (dossier, nom, empreinte) for nom, corps, empreinte in banques}
+adresses = {nom: '%s/%s.js?v=%s' % (url_dossier, nom, empreinte) for nom, corps, empreinte in banques}
 CHARGEUR = ('<script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */\n'
     'window._SONS=' + json.dumps(adresses, separators=(',', ':')) + ';\n'
     'window._sonsCharger=(function(){ var vol={}; return function(nom){\n'
@@ -80,6 +85,12 @@ for nom, corps, empreinte in banques:
     retour = retour.replace(balise, '<script>' + corps + '</script>')
 if retour != html:
     sys.exit('ERREUR : l\'aller-retour ne redonne pas ' + src + ' ; rien n\'est écrit')
+
+if ESSAI:
+    BADGE = re.compile(r'(<div id="versionBadge"[^>]*?)color:#4d82e8;([^>]*>)(v\d+ · [0-9/]+)(</div>)')
+    if len(BADGE.findall(leger)) != 1:
+        sys.exit('ERREUR : badge de version introuvable pour la version d\'essai')
+    leger = BADGE.sub(lambda m: m.group(1) + 'color:#ff9800;' + m.group(2) + m.group(3) + ' · ESSAI' + m.group(4), leger)
 
 os.makedirs(dossier, exist_ok=True)
 attendus = set()
