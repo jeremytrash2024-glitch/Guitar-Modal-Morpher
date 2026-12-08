@@ -1788,7 +1788,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1646 · 08/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1647 · 08/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2115,10 +2115,13 @@ body.pv-accords #ltArp{display:none !important;}
                 <select id="arpNote" class="cp-voix" aria-label="Note de l'arpège" style="flex:1 1 90px;"></select>
                 <select id="arpType" class="cp-voix" aria-label="Type d'accord" style="flex:2 1 140px;"></select>
             </div>
-            <div class="ctrl-row" style="gap:8px;flex-wrap:wrap;margin-top:10px;">
-                <button class="pill-btn" id="arpVue" type="button" style="flex:1 1 auto;">Tout le manche</button>
-                <button class="pill-btn" id="arpPrec" type="button" aria-label="Position précédente" style="flex:0 0 auto;">‹</button>
-                <button class="pill-btn" id="arpSuiv" type="button" aria-label="Position suivante" style="flex:0 0 auto;">›</button>
+            <!-- v1647 : ‹ Position › sur une ligne (Jérémy : « les flèches collées à position »), ▶ Jouer en dessous -->
+            <div class="ctrl-row" style="gap:6px;flex-wrap:nowrap;margin-top:10px;align-items:stretch;">
+                <button class="pill-btn" id="arpPrec" type="button" aria-label="Position précédente" style="flex:0 0 52px;padding-left:0;padding-right:0;">‹</button>
+                <button class="pill-btn" id="arpVue" type="button" style="flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tout le manche</button>
+                <button class="pill-btn" id="arpSuiv" type="button" aria-label="Position suivante" style="flex:0 0 52px;padding-left:0;padding-right:0;">›</button>
+            </div>
+            <div class="ctrl-row" style="margin-top:8px;">
                 <button class="pill-btn primary" id="arpJouer" type="button" style="flex:1 1 auto;">▶ Jouer</button>
             </div>
             <p class="analysis" id="arpInfo" style="margin:10px 0 6px;"></p>
