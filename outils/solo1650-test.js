@@ -30,7 +30,15 @@ const U=process.argv[2]||'essai/'; let fail=0; const ok=(c,m)=>{console.log((c?'
   r=await toucher('#npsSingle circle'); ok(r.j && r.j.some(x=>x.f==='guitare') && !r.j.some(x=>x.f==='piano'),'petit manche des arpèges : même son '+JSON.stringify((r.j||[]).slice(0,1)));
   const pl=await p.evaluate(()=>{ let n=0; const pp=playPluck; window.playPluck=function(){ n++; return pp.apply(this,arguments); }; const d=[...document.querySelectorAll('#board g')].find(e=>e.querySelector('circle')&&e.querySelector('text')); d.dispatchEvent(new MouseEvent('click',{bubbles:true})); window.playPluck=pp; return n; });
   ok(pl===0,'grand manche : plus de synthé playPluck au toucher ('+pl+')');
-  // 5. bouton ▶ Jouer de l'arpège 3nps (suit le son du manche)
+  // 5. v1652 : ▶ Gamme, quiz et note tenue jouent aussi la guitare
+  const g2=await p.evaluate(async()=>{ __j=[]; const mo=modeOf(appState.target); playScaleUp(mo); await new Promise(r=>setTimeout(r,4800)); const gam=__j.filter(x=>x.f==='guitare').length, att=mo.formula.length+1;
+    __j=[]; playPluck(60); await new Promise(r=>setTimeout(r,300)); const qz=__j.filter(x=>x.f==='guitare').length;
+    __j=[]; sustainOn=true; const d=[...document.querySelectorAll('#board g')].find(e=>e.querySelector('circle')&&e.querySelector('text')); d.dispatchEvent(new MouseEvent('click',{bubbles:true})); await new Promise(r=>setTimeout(r,300));
+    const ten=__j.filter(x=>x.f==='guitare').length; d.dispatchEvent(new MouseEvent('click',{bubbles:true})); const vide=sustainedNotes.size===0; sustainOn=false; return {gam,att,qz,ten,vide}; });
+  ok(g2.gam===g2.att,'▶ Gamme : toutes les notes à la guitare ('+g2.gam+'/'+g2.att+')');
+  ok(g2.qz===1,'quiz et notes seules : guitare');
+  ok(g2.ten===1 && g2.vide,'note tenue : guitare, et un 2e toucher la libère');
+  // 6. bouton ▶ Jouer de l'arpège 3nps (suit le son du manche)
   ok(await p.evaluate(()=>fretboardVoice==='solo'),'le son des notes du manche est réglé sur « solo »');
   ok(!err.length,'aucune erreur JS '+err.slice(0,2));
   await b.close(); console.log(fail?'ÉCHECS : '+fail:'TOUT OK'); process.exit(fail?1:0); })();

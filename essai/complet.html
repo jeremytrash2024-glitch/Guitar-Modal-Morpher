@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1651 · 09/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1652 · 09/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11586,8 +11586,11 @@ if(_TANH_CACHE.size>48){ const vieux=_TANH_CACHE.keys().next().value; _TANH_CACH
 return c;
 }
 let leadDrive=0.5;
+// v1652 — les notes seules (▶ Gamme, Étude modale, quiz…) jouent la guitare du Solo ; K mesuré : même niveau que l'ancien synthé
+let _pluckSynthe=false; const PLUCK_GUITARE_K=1.33;
 function playPluck(midi, startTime, durArg, vel){
 initAudio();
+if(!_pluckSynthe && typeof playSoloTouche==="function"){ playSoloTouche(midi, audioCtx.currentTime+(startTime||0), durArg||1.0, (vel||1)*PLUCK_GUITARE_K); return; }   // v1652
 const now=audioCtx.currentTime + (startTime||0);
 const freq=midiToFreq(midi);
 const dur=durArg||1.0;
@@ -11968,6 +11971,7 @@ let sustainOn=false;
 const sustainedNotes=new Map(); // midi -> {osc, gain}
 function startSustainedNote(midi){
 initAudio();
+if(!_pluckSynthe){ playSoloTouche(midi, audioCtx.currentTime, 6); sustainedNotes.set(midi,{guitare:true}); return; }   // v1652 : la guitare sonne et s'éteint comme une vraie corde
 const now=audioCtx.currentTime;
 const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
 osc.type="triangle";
@@ -11981,6 +11985,7 @@ sustainedNotes.set(midi,{osc,gain:g});
 function stopSustainedNote(midi){
 const n=sustainedNotes.get(midi);
 if(!n) return;
+if(n.guitare){ sustainedNotes.delete(midi); return; }   // v1652
 const now=audioCtx.currentTime;
 n.gain.gain.cancelScheduledValues(now);
 n.gain.gain.setValueAtTime(n.gain.gain.value,now);
