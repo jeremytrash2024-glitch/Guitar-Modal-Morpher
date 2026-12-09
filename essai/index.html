@@ -1428,6 +1428,10 @@ body.pv-accords #ltArp{display:none !important;}
 #tqPanel .tq-choix{display:flex;gap:8px;align-items:center;}
 #tqPanel .tq-choix select{flex:1 1 0;}
 #tqPanel .tq-ab{flex:0 0 auto;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center;}
+/* v1649 — accueil dans le flux : c'est la page qui défile (cadre de l'app Claude, texte agrandi) */
+body.home-open{overflow:visible !important;}
+body.home-open #homeScreen:not(.hidden){position:relative;inset:auto;overflow:visible;}
+body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer-events:none;overflow:hidden;}
 /* v1648 — crédits en bas de l'accueil, cachés avec les cartes */
 .home-credits{width:100%;max-width:360px;margin:30px auto 10px;font-size:.74rem;line-height:1.5;color:#8a93a6;text-align:center;}
 .home-credits a{color:#9fb6e8;}
@@ -1794,7 +1798,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1648 · 09/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1649 · 09/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -28527,6 +28531,19 @@ function brancherCarte(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancherCarte); else brancherCarte();
 })();
 
+</script>
+<script>/* v1649 — défilement : 0 à chaque écran de l'accueil, l'app retrouve sa position au retour */
+(function(){ const hs=document.getElementById("homeScreen"); if(!hs) return;
+  const accueil=()=>document.body.classList.contains("home-open") && !hs.classList.contains("hidden");
+  let appY=0, etait=accueil(), vue="";
+  const vueAccueil=()=>[...hs.children].filter(e=>e.id && !e.classList.contains("hidden")).map(e=>e.id).join(",");
+  addEventListener("scroll",()=>{ if(!accueil()) appY=scrollY; },{passive:true});
+  const voir=()=>{ const a=accueil();
+    if(a!==etait){ etait=a; vue=a?vueAccueil():""; if(a) scrollTo(0,0); else requestAnimationFrame(()=>scrollTo(0,appY)); return; }
+    if(a){ const v=vueAccueil(); if(v!==vue){ vue=v; scrollTo(0,0); } } };
+  const mo=new MutationObserver(voir); mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+  mo.observe(hs,{attributes:true,attributeFilter:["class"],subtree:true});
+  vue=vueAccueil(); })();
 </script>
 </body>
 </html>
