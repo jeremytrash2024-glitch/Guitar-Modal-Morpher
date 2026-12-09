@@ -1,0 +1,41 @@
+# État du Guitar Modal Morpher — fiche unique
+
+Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque livraison (une ou deux lignes), au lieu d'ouvrir une nouvelle passation. Les anciennes passations (`docs/passation-*.md`, et celles du projet Claude) restent comme historique : on ne s'en sert que pour retrouver un détail.
+
+## Versions en ligne (au 09/12/2026)
+
+| | Version | Où |
+|---|---|---|
+| **Stable** (le lien partagé) | v1649 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1649 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| Hors ligne (fichier complet, stable) | v1649 | …/Guitar-Modal-Morpher/complet.html |
+| Fenêtre Claude (artefact, = essai) | v1649 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
+
+Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
+
+## Les fichiers
+
+- `essai/complet.html` — **la version de travail**. On ne modifie que celle-là.
+- `essai/index.html` + `essai/sons/` — fabriqués par `python3 outils/publier.py essai`.
+- `complet.html`, `index.html`, `sons/` — la stable. Fabriqués par `python3 outils/publier.py stable`, **seulement quand Jérémy dit « passe en stable »**.
+- `outils/` — scripts de modification (`patchNNNN.py`) et tests (`*-test.js`).
+
+## Routine d'une séance
+
+1. `git pull origin Guitar`, puis `python3 outils/verifier.py` : il doit dire « TOUT EST COHÉRENT ». Sinon, on règle ça avant tout.
+2. Questions à Jérémy avant de coder (voir CLAUDE.md).
+3. Un script `outils/patchNNNN.py` modifie `essai/complet.html` (badge vNNNN · jj/mm inclus) ; chaque `<script>` passe par `vm.Script`.
+4. `python3 outils/publier.py essai`, un test `outils/xxxNNNN-test.js` rouge sur l'ancienne version et vert sur la nouvelle, plus les tests voisins.
+5. Commit + push sur Guitar ; artefact BxQFAd… = `essai/complet.html` (publish_files, shared_live public).
+6. Une ligne dans « Journal » ci-dessous.
+
+## Ce qui est en cours
+
+- Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone (le README dit « testé sur iPhone » : à confirmer avec Jérémy).
+- Idée en attente : bouton « Signaler un souci » (copie version + appareil).
+
+## Journal (le plus récent en haut)
+
+- 09/12 — v1649 en stable. Accueil qui défile avec la page (bug « figé au démarrage » dans la fenêtre Claude). v1648 crédits en bas de l'accueil. v1647 Arpèges ‹ Position ›.
+- 08/12 — essai / stable (`outils/publier.py`). v1646 sons à la demande (version GitHub).
+- Avant : voir `docs/passation-*.md` et les passations du projet Claude « Morphing ».
