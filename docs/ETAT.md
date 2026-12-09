@@ -7,9 +7,9 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1649 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1649 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1650 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1649 | …/Guitar-Modal-Morpher/complet.html |
-| Fenêtre Claude (artefact, = essai) | v1649 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
+| Fenêtre Claude (artefact, = essai) | v1650 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
 
@@ -31,11 +31,12 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone (le README dit « testé sur iPhone » : à confirmer avec Jérémy).
+- Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
 ## Journal (le plus récent en haut)
 
+- 09/12 — v1650 (essai) : les notes touchées sur un manche sonnent comme le Solo de la grille (guitare enregistrée ; sans grille, la guitare de la rythmique) au lieu du petit piano calculé. Voix "solo" (playSoloTouche), test solo1650-test.js.
 - 09/12 — v1649 en stable. Accueil qui défile avec la page (bug « figé au démarrage » dans la fenêtre Claude). v1648 crédits en bas de l'accueil. v1647 Arpèges ‹ Position ›.
 - 08/12 — essai / stable (`outils/publier.py`). v1646 sons à la demande (version GitHub).
 - Avant : voir `docs/passation-*.md` et les passations du projet Claude « Morphing ».

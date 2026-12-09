@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1649 · 09/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1650 · 09/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11212,7 +11212,7 @@ o1.connect(lp); o2.connect(lp); lp.connect(amp); amp.connect(_keysOut());
 o1.start(now); o2.start(now); o1.stop(now+dur+0.05); o2.stop(now+dur+0.05);
 _cleanupVoice([o1,o2,lp,amp], o1, now+dur+0.1);
 }
-let fretboardVoice="piano";
+let fretboardVoice="solo";   // v1650 : le son du Solo (avant : "piano" calculé)
 let chordNoteVoice="piano";
 let chordFullVoice="pad";
 const _HAMMOND_DRAWBARS=[[0.5,0.30],[1,0.55],[1.5,0.18],[2,0.28]];
@@ -11539,7 +11539,15 @@ function _shoAitake(chord, voicingMidi, gr){
   _shoPrec=best.notes; _shoDernier=best.nom;
   return best;
 }
+// v1650 — une note touchée sur le manche, au son du Solo de la grille en cours (même réglage que _leconSon)
+function playSoloTouche(midi, when, durArg, vel){
+  initAudio(); const rel=Math.max(0,(when||audioCtx.currentTime)-audioCtx.currentTime);
+  const gr=(typeof _activeGrid!=="undefined")?_activeGrid:null; const _tonR=_gridGuitarTone, _crR=_gridCrunch;
+  try{ _gridGuitarTone=_soloTon(); if(gr && gr.soloSon) _gridCrunch=(gr.soloSon==="saturee"); _pedSource="solo"; playGuitarMidi(midi, durArg||1.6, rel, (vel||1)*0.55*_soloGain()); }
+  catch(e){} finally{ _gridGuitarTone=_tonR; _gridCrunch=_crR; _pedSource="rythme"; }
+}
 function voiceFn(voice){
+if(voice==="solo") return playSoloTouche;   // v1650
 if(typeof voice==="string" && voice.indexOf("kit:")===0){
 const kitId=voice.slice(4);
 return (midi, absTime, dur, vel)=>{

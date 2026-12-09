@@ -20,7 +20,7 @@ Rien à installer, pas de compte à créer, aucun serveur derrière. L'applicati
 ## Testé sur
 
 - Android (téléphone Honor)
-- iPhone
+- iPhone : pas encore testé (un essai est en cours)
 
 Le desktop n'a pas été testé en profondeur. Ça devrait marcher dans un navigateur récent, mais sans garantie.
 
