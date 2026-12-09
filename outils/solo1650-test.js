@@ -9,10 +9,10 @@ const U=process.argv[2]||'essai/'; let fail=0; const ok=(c,m)=>{console.log((c?'
     window.playGuitarMidi=function(m,d,r,v){ __j.push({f:'guitare',ton:_gridGuitarTone,sat:_gridCrunch,ped:_pedSource}); return pg.apply(this,arguments); };
     window.playPianoNote=function(){ __j.push({f:'piano'}); return pp.apply(this,arguments); };
     window._guitEchJouer=function(id){ __j.push({f:'ech',id}); return ge.apply(this,arguments); }; });
-  const toucher=()=>p.evaluate(async()=>{ __j=[]; const avant={ton:_gridGuitarTone,sat:_gridCrunch};
-    const d=[...document.querySelectorAll('circle, g')].find(e=>e.style.cursor==='pointer'); if(!d) return {aucun:true};
+  const toucher=(sel='#board g')=>p.evaluate(async(sel)=>{ __j=[]; const avant={ton:_gridGuitarTone,sat:_gridCrunch};
+    const d=[...document.querySelectorAll(sel)].find(e=>e.querySelector('circle') && e.querySelector('text') || e.style.cursor==='pointer'); if(!d) return {aucun:true};
     d.dispatchEvent(new MouseEvent('click',{bubbles:true})); await new Promise(r=>setTimeout(r,400));
-    return {j:__j, remis:_gridGuitarTone===avant.ton && _gridCrunch===avant.sat, soloTon:_soloTon()}; });
+    return {j:__j, remis:_gridGuitarTone===avant.ton && _gridCrunch===avant.sat, soloTon:_soloTon()}; },sel);
   // 1. sans grille
   let r=await toucher();
   ok(r.j && r.j.some(x=>x.f==='guitare') && !r.j.some(x=>x.f==='piano'),'sans grille : guitare, plus de piano calculé '+JSON.stringify(r.j||r));
@@ -26,7 +26,11 @@ const U=process.argv[2]||'essai/'; let fail=0; const ok=(c,m)=>{console.log((c?'
   await grille('rock-cinq-boites-la'); r=await toucher(); const s=(r.j||[]).find(x=>x.f==='guitare')||{};
   ok(s.sat===true && s.ton===r.soloTon,'grille rock : guitare saturée, comme son Solo '+JSON.stringify(s));
   ok(r.remis,'la rythmique de la grille retrouve son propre son après le toucher');
-  // 4. bouton ▶ Jouer de l'arpège 3nps (suit le son du manche)
+  // 4. les petits manches (arpèges 3nps…) aussi
+  r=await toucher('#npsSingle circle'); ok(r.j && r.j.some(x=>x.f==='guitare') && !r.j.some(x=>x.f==='piano'),'petit manche des arpèges : même son '+JSON.stringify((r.j||[]).slice(0,1)));
+  const pl=await p.evaluate(()=>{ let n=0; const pp=playPluck; window.playPluck=function(){ n++; return pp.apply(this,arguments); }; const d=[...document.querySelectorAll('#board g')].find(e=>e.querySelector('circle')&&e.querySelector('text')); d.dispatchEvent(new MouseEvent('click',{bubbles:true})); window.playPluck=pp; return n; });
+  ok(pl===0,'grand manche : plus de synthé playPluck au toucher ('+pl+')');
+  // 5. bouton ▶ Jouer de l'arpège 3nps (suit le son du manche)
   ok(await p.evaluate(()=>fretboardVoice==='solo'),'le son des notes du manche est réglé sur « solo »');
   ok(!err.length,'aucune erreur JS '+err.slice(0,2));
   await b.close(); console.log(fail?'ÉCHECS : '+fail:'TOUT OK'); process.exit(fail?1:0); })();

@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1650 · 09/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1651 · 09/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12678,8 +12678,8 @@ startSustainedNote(midi);
 g.classList.add("held");
 }
 } else {
-playPluck(midi);
-if(_estCarac){ const d=(p<50) ? _caracResolution(src.formula, semiS) : _caracResolution(tgt.formula, semiT); if(d){ playPluck(midi+d, 0.45);   /* v1102 : playPluck prend un DÉCALAGE, pas une heure absolue — en v1101 le Mi partait des dizaines de secondes plus tard */ } }   // v1101 : la note, puis là où elle veut aller
+playSoloTouche(midi);   // v1650b (avant : playPluck)
+if(_estCarac){ const d=(p<50) ? _caracResolution(src.formula, semiS) : _caracResolution(tgt.formula, semiT); if(d){ playSoloTouche(midi+d, audioCtx.currentTime+0.45);   /* v1650b */   /* v1102 : playPluck prend un DÉCALAGE, pas une heure absolue — en v1101 le Mi partait des dizaines de secondes plus tard */ } }   // v1101 : la note, puis là où elle veut aller
 g.setAttribute("transform-origin",`${cx} ${y}`);
 g.setAttribute("transform","scale(1.25)");
 setTimeout(()=>g.removeAttribute("transform"),150);
