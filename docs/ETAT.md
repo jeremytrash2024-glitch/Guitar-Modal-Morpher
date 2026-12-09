@@ -6,10 +6,10 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1649 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1651 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1649 | …/Guitar-Modal-Morpher/complet.html |
-| Fenêtre Claude (artefact, = essai) | v1651 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
+| **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1652 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
+| Fenêtre Claude (artefact, = essai) | v1652 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 09/12 — v1652 en stable (demandé par Jérémy). ▶ Gamme, Étude modale, quiz et note tenue jouent la guitare du Solo : playPluck → playSoloTouche, PLUCK_GUITARE_K 1,33 mesuré (outils/niveau1652.js, ▶ Gamme −16,2 dB contre −16,3 avant ; une note de quiz sort ~4 dB plus bas qu'avant, au niveau d'une note touchée). Note tenue : la guitare s'éteint comme une corde.
 - 09/12 — v1651 (essai) : le GRAND manche aussi (renderFretboard appelait playPluck, synthé triangle — c'est ce que Jérémy entendait encore en v1650). Toucher = playSoloTouche ; le mode « tenu » et les ▶ Gamme / quiz gardent playPluck.
 - 09/12 — v1650 (essai) : les notes touchées sur un manche sonnent comme le Solo de la grille (guitare enregistrée ; sans grille, la guitare de la rythmique) au lieu du petit piano calculé. Voix "solo" (playSoloTouche), test solo1650-test.js.
 - 09/12 — v1649 en stable. Accueil qui défile avec la page (bug « figé au démarrage » dans la fenêtre Claude). v1648 crédits en bas de l'accueil. v1647 Arpèges ‹ Position ›.
