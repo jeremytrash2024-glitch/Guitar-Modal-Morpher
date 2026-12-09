@@ -1428,6 +1428,14 @@ body.pv-accords #ltArp{display:none !important;}
 #tqPanel .tq-choix{display:flex;gap:8px;align-items:center;}
 #tqPanel .tq-choix select{flex:1 1 0;}
 #tqPanel .tq-ab{flex:0 0 auto;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center;}
+/* v1649 — accueil dans le flux : c'est la page qui défile (cadre de l'app Claude, texte agrandi) */
+body.home-open{overflow:visible !important;}
+body.home-open #homeScreen:not(.hidden){position:relative;inset:auto;overflow:visible;}
+body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer-events:none;overflow:hidden;}
+/* v1648 — crédits en bas de l'accueil, cachés avec les cartes */
+.home-credits{width:100%;max-width:360px;margin:30px auto 10px;font-size:.74rem;line-height:1.5;color:#8a93a6;text-align:center;}
+.home-credits a{color:#9fb6e8;}
+#homeCards.hidden ~ #homeCredits{display:none;}
 </style>
 </head>
 <body>
@@ -1504,6 +1512,8 @@ body.pv-accords #ltArp{display:none !important;}
             <span class="hc-desc">Pourquoi une gamme sonne triste, sombre, lumineuse ? Choisis une émotion : entends la note qui la produit, vois où elle se joue, comprends le mécanisme.</span>
         </button>
     </div>
+    <!-- v1648 — crédits (licence CC BY 3.0 des sons : crédit visible obligatoire) -->
+    <div id="homeCredits" class="home-credits">© 2026 Jérémy Montély — tous droits réservés.<br>Sons enregistrés : FluidR3 GM © Frank Wen, rendus en MP3 par Benjamin Gleitzman (midi-js-soundfonts), licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</div>
 
     <!-- Écran de référence Penta ↔ Accords -->
     <div id="pentaMapPanel" class="hidden">
@@ -1788,7 +1798,7 @@ body.pv-accords #ltArp{display:none !important;}
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1646 · 08/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1649 · 09/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2115,10 +2125,13 @@ body.pv-accords #ltArp{display:none !important;}
                 <select id="arpNote" class="cp-voix" aria-label="Note de l'arpège" style="flex:1 1 90px;"></select>
                 <select id="arpType" class="cp-voix" aria-label="Type d'accord" style="flex:2 1 140px;"></select>
             </div>
-            <div class="ctrl-row" style="gap:8px;flex-wrap:wrap;margin-top:10px;">
-                <button class="pill-btn" id="arpVue" type="button" style="flex:1 1 auto;">Tout le manche</button>
-                <button class="pill-btn" id="arpPrec" type="button" aria-label="Position précédente" style="flex:0 0 auto;">‹</button>
-                <button class="pill-btn" id="arpSuiv" type="button" aria-label="Position suivante" style="flex:0 0 auto;">›</button>
+            <!-- v1647 : ‹ Position › sur une ligne (Jérémy : « les flèches collées à position »), ▶ Jouer en dessous -->
+            <div class="ctrl-row" style="gap:6px;flex-wrap:nowrap;margin-top:10px;align-items:stretch;">
+                <button class="pill-btn" id="arpPrec" type="button" aria-label="Position précédente" style="flex:0 0 52px;padding-left:0;padding-right:0;">‹</button>
+                <button class="pill-btn" id="arpVue" type="button" style="flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tout le manche</button>
+                <button class="pill-btn" id="arpSuiv" type="button" aria-label="Position suivante" style="flex:0 0 52px;padding-left:0;padding-right:0;">›</button>
+            </div>
+            <div class="ctrl-row" style="margin-top:8px;">
                 <button class="pill-btn primary" id="arpJouer" type="button" style="flex:1 1 auto;">▶ Jouer</button>
             </div>
             <p class="analysis" id="arpInfo" style="margin:10px 0 6px;"></p>
@@ -14614,7 +14627,7 @@ sautLigne.style.cssText="flex-basis:100%;height:0;margin:0;";
 const basseB=document.createElement("select");
 basseB.className="grid-toggle grid-feel on";
 basseB.style.cssText="padding:7px 10px;flex:0 0 auto;white-space:nowrap;";
-basseB.title="Son de la basse : cinq basses enregistrées — médiator, doigts, fretless, contrebasse, slap (FluidR3 GM, Frank Wen, CC BY 3.0) —, quatre rendus locaux et les kits portés (slap funk, upright jazz, fretless, Höfner, moog…).";
+basseB.title="Son de la basse : quatre basses enregistrées — médiator, doigts, fretless, contrebasse (FluidR3 GM, Frank Wen, CC BY 3.0) —, quatre rendus locaux et les kits portés (slap funk, upright jazz, fretless, Höfner, moog…).";
 basseB.setAttribute("aria-label","Choisir le timbre de la basse");
 (function(){
 const groupes=[["Enregistrés",BASS_ECH_IDS],["Rendus locaux",BASS_LOCAL_IDS],["Kits portés",BASS_KIT_IDS]];
@@ -20765,7 +20778,7 @@ function _couchesInit(){
       pb.addEventListener("click",e=>{ e.stopPropagation(); board.style.display=(board.style.display==="none")?"flex":"none"; paintP(); });
       tete.after(board); paintP(); queueMicrotask(()=>{ outils.appendChild(pb); _gridToggleSync.push({b:pb, paint:paintP}); }); }   /* la planche est posée tout de suite : sinon la synchro des interrupteurs l'oublie */
     { const kb=document.createElement("button"); kb.type="button"; kb.className="cp-ch"; kb.id="cpClavEch";   // v1248
-      kb.title="Piano, Rhodes et clavecin : notes enregistrées (FluidR3 GM, Frank Wen, CC BY 3.0) ou anciens synthés.";
+      kb.title="Piano : notes enregistrées (FluidR3 GM, Frank Wen, CC BY 3.0) ou ancien synthé. Rhodes et clavecin : synthés.";
       const paintK=()=>{ kb.textContent="🎹 Clavier "+(_clavierEnregistre?"enregistré":"synthé"); kb.classList.toggle("on",_clavierEnregistre); kb.setAttribute("aria-pressed",_clavierEnregistre?"true":"false"); };
       kb.addEventListener("click",e=>{ e.stopPropagation(); _clavierEnregistre=!_clavierEnregistre; paintK(); if(typeof saveConfig==="function") saveConfig(); });
       paintK(); _gridToggleSync.push({b:kb, paint:paintK}); queueMicrotask(()=>outils.appendChild(kb)); }
@@ -28520,6 +28533,19 @@ function brancherCarte(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancherCarte); else brancherCarte();
 })();
 
+</script>
+<script>/* v1649 — défilement : 0 à chaque écran de l'accueil, l'app retrouve sa position au retour */
+(function(){ const hs=document.getElementById("homeScreen"); if(!hs) return;
+  const accueil=()=>document.body.classList.contains("home-open") && !hs.classList.contains("hidden");
+  let appY=0, etait=accueil(), vue="";
+  const vueAccueil=()=>[...hs.children].filter(e=>e.id && !e.classList.contains("hidden")).map(e=>e.id).join(",");
+  addEventListener("scroll",()=>{ if(!accueil()) appY=scrollY; },{passive:true});
+  const voir=()=>{ const a=accueil();
+    if(a!==etait){ etait=a; vue=a?vueAccueil():""; if(a) scrollTo(0,0); else requestAnimationFrame(()=>scrollTo(0,appY)); return; }
+    if(a){ const v=vueAccueil(); if(v!==vue){ vue=v; scrollTo(0,0); } } };
+  const mo=new MutationObserver(voir); mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+  mo.observe(hs,{attributes:true,attributeFilter:["class"],subtree:true});
+  vue=vueAccueil(); })();
 </script>
 </body>
 </html>
