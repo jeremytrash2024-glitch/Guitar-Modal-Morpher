@@ -7,9 +7,9 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1652 · 09/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1653 · 11/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
-| Fenêtre Claude (artefact, = essai) | v1652 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
+| Fenêtre Claude (artefact, = essai) | v1653 | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 11/12 — v1653 (essai) : Couleurs modales aux doigtés des fiches d'accords de Jérémy (Djangolizer « Jazz Manouche Chords » + jazz-guitar-licks « 4 Minor 7 » et « add9, maj9, 9 »). 101/119 doigtés y étaient déjà ; 18 changés + ce qu'il faut pour garder le geste (Montée jazz : Dom(maj7)→Dom6 en case 8, le Si descend sur le La corde de Ré ; Tension altérée tout en case 7-8, La tenu corde de Ré case 7, Si7b9/7#9 avec la quinte Fa# → « emprunté » ; Fa maj7#11 → Fa maj9 ; Modale montante : Ré7 → Ré9 pour garder la fondamentale sur la corde de La). Test outils/fiches1653-test.js (rouge en v1652, vert, sabotage rouge). Les tests couleurs1615/1616/1617/1618/1619 figeaient les anciens doigtés et la règle « fondamentale en basse » : ils rougissent exprès (les 7b9 des fiches ont la quinte ou la b9 en basse). couleurs1612 rougissait déjà en v1652.
 - 09/12 — v1652 en stable (demandé par Jérémy). ▶ Gamme, Étude modale, quiz et note tenue jouent la guitare du Solo : playPluck → playSoloTouche, PLUCK_GUITARE_K 1,33 mesuré (outils/niveau1652.js, ▶ Gamme −16,2 dB contre −16,3 avant ; une note de quiz sort ~4 dB plus bas qu'avant, au niveau d'une note touchée). Note tenue : la guitare s'éteint comme une corde.
 - 09/12 — v1651 (essai) : le GRAND manche aussi (renderFretboard appelait playPluck, synthé triangle — c'est ce que Jérémy entendait encore en v1650). Toucher = playSoloTouche ; le mode « tenu » et les ▶ Gamme / quiz gardent playPluck.
 - 09/12 — v1650 (essai) : les notes touchées sur un manche sonnent comme le Solo de la grille (guitare enregistrée ; sans grille, la guitare de la rythmique) au lieu du petit piano calculé. Voix "solo" (playSoloTouche), test solo1650-test.js.
