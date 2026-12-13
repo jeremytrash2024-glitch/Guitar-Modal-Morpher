@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1670 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1671 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1671 (essai) : « Deux notes changent de pays », démêlage (Jérémy : koto/shamisen et koto/guitare se mélangent, trop de monde ; choix : registres séparés). Koto une octave plus haut (Mi5–Mi6, kotoDb 6 : en haut il sonnait −4 dB), guitare dessous (aigu La4) ; flûte seulement sur les 3 accords byzantins (Sol#, Ré#) ; shamisen en Solo écrit sur les 5 accords japonais, silence sur les byzantins. Test etages1671-test.js (rouge v1670, vert, sabotage rouge) ; niveaux1668, rythme1669, claire1670 assouplis sur kotoDb (≥ 4).
 - 13/12 — v1670 (essai) : « Deux notes changent de pays », rythmique en électrique claire (voix guitar + guitare:"electric") au lieu de la nylon, choisie par Jérémy : la nylon se confondait avec le koto. Seule −20,8 dB RMS (nylon −21,3), rythmeDb +5 gardé. Test claire1670-test.js (rouge v1669, vert, sabotage rouge).
 - 13/12 — v1669 (essai) : « Deux notes changent de pays », rythmeDb +5 (Jérémy ne distinguait pas la rythmique nylon) : seule −26,3 → −21,3 dB RMS ; le mélange complet passe de −18,7 sans elle à −16,9 avec. Test rythme1669-test.js (rouge v1668, vert, sabotage rouge).
 - 13/12 — v1668 (essai) : « Deux notes changent de pays », niveaux (Jérémy : la basse prend toute la place, flûte et cordes trop faibles). Mesuré chaque partie seule (RMS) : basse −11,3 → −26,3 dB (basseDb −21), shakuhachi −27,9 → −23,9 (phraseDb +4), koto −29,9 → −26,3 (kotoDb +4, nouveau réglage de grille), shamisen −31,4 → −28,1 (soloDb +3,5) ; rythmique −26,3, batterie −24,5, taiko −30,1. Test niveaux1668-test.js (rouge v1667, vert, sabotage rouge).
