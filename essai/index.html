@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1664 · 13/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1665 · 13/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12234,7 +12234,8 @@ if(Array.isArray(formula) && formula.length===7){
 const semi=((pc-rootPc)%12+12)%12;
 const deg=formula.indexOf(semi);
 if(deg>=0){
-const L=_LETTRES[(li+deg)%7];
+const _altSup = formula.join()==="0,1,3,4,6,8,10";   // v1664-1665 : altérée écrite en dominante (b9 #9 3 #11 b13 b7)
+const L=_LETTRES[(li+(_altSup?[0,1,1,2,3,5,6][deg]:deg))%7];
 let alt=((pc-_PC_LETTRE[L])%12+12)%12;
 if(alt>6) alt-=12;                       // -1 = bémol, +1 = dièse
 const marque=_ALTERATIONS[String(alt)];
