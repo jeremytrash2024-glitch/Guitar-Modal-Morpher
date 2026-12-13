@@ -17,14 +17,14 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(C.slice(0,4).every(c=>c.soloEcrit2.length>0) && C.slice(4).every(c=>c.soloEcrit2.length===0),'au 2e tour, la guitare ouvre (mesures 1 à 4) et se tait ensuite');
  ok(C.every(c=>c.soloEcrit2.every(([b,n,d])=>b+d<=c.beats+1e-6)),'la guitare ne déborde pas sur l\'accord suivant');
  const tout=[...gr.phrase2.map(e=>e[0]),...C.flatMap(c=>c.soloEcrit2.map(e=>e[1]))];
- ok(tout.every(n=>MM.includes(pc(n))),'2e tour : toutes les notes dans Do mineur mélodique');
+ ok(tout.filter(n=>!MM.includes(pc(n))).length<=6,'2e tour : Do mineur mélodique (v1660 : plus des approches chromatiques, vérifiées par montee1660-test.js)');
  // temps forts (temps entiers) sur une note de l'accord ou la couleur du mode (b13 sur Sol 7)
  const accA=t=>{ let k=DEB.length-1; while(DEB[k]>t+1e-6) k--; return C[k]; };
  const fortsP=gr.phrase2.filter(([n,t])=>Math.abs(t-Math.round(t))<1e-6 && Math.round(t)%2===0).filter(([n,t])=>{ const c=accA(t); return !(TONS[c.name].includes(pc(n)) || (c.name==='G7'&&pc(n)===3)); });
  ok(fortsP.length===0,'sax : les temps forts tombent sur l\'accord '+JSON.stringify(fortsP));
  ok(JSON.stringify(gr.phrase2.map(e=>e[0]))!==JSON.stringify(gr.phrase.map(e=>e[0])) && JSON.stringify(C.slice(0,4).map(c=>c.soloEcrit2.map(e=>e[1])))!==JSON.stringify(C.slice(4).map(c=>c.soloEcrit.map(e=>e[1]))),'le 2e tour ne répète pas le 1er');
  ok(gr.phrase2.some(e=>e[0]==='B4') && gr.phrase2.some(e=>e[0]==='A4') && gr.phrase2[gr.phrase2.length-1][0]==='C5','le sax garde le Si → La et finit sur Do');
- ok(C[2].soloEcrit2.some(e=>e[1]==='B4') && C[3].soloEcrit2[0][1]==='A4','la guitare aussi : Si sur Do m(maj7), La sur Do m6');
+ ok(C[2].soloEcrit2.some(e=>e[1]==='B4') && C[3].soloEcrit2.some(e=>/^A\d$/.test(e[1])),'la guitare aussi : Si sur Do m(maj7), La sur Do m6');
  ok(/seule la corde de Ré bouge/.test(gr.desc) && /au 2e, la guitare ouvre et le sax répond/.test(gr.desc),'description juste');
  ok(/v16(5[8-9]|[6-9]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1658');
 }catch(e){ ok(false,'exception '+e.message); }

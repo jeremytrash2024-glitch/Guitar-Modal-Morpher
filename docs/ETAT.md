@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1659 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1660 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1660 (essai) : Montée jazz, Solo et Phrase réécrits « plus originaux » ; Jérémy a pris les quatre idées : rythme décalé, grands intervalles, une cellule qui mute (voisine d'un demi-ton à contretemps → note de l'accord → saut d'une 6te ou plus), approches chromatiques. Règles tenues et testées (montee1660-test.js) : temps forts sur l'accord, chromatiques à contretemps résolues d'un demi-ton, rien à un demi-ton de la basse, ♭13 de Sol 7 jamais tenue sur le temps, sax sous La#5, quatre parties différentes, fin sur Do. grille1656 et montee1658 assouplis (ils figeaient les anciennes notes).
 - 13/12 — v1659 (essai) : Montée jazz, justesse avec basse, nappe et chœurs (demande de Jérémy). Mesuré : (1) sous Sol 7 la basse jouait Ré–La–La♭ (sans fondamentale:"nom", elle part de la note grave du doigté 10-x-9-10-8-x) → fondamentale:"nom" ; (2) la nappe ajoutait un La sur Do m(maj7) et Ré+Mi♭ collés sur Do m6 → nappeAccord:true ; (3) basseHarmoniques −4 faisait sonner un Mi contre le Mi♭ → −24 ; (4) rythmique −34,4 dB sous une basse à −22,9 → rythmeDb 16, basseDb 13, phraseDb 2, soloDb 9,5 : rythmique −24,1, Solo et sax −25,4, basse −28,2. Chœurs : notes de l'accord, rien à corriger. Vu aussi, non corrigé : les échantillons du sax La#5 et Do6 descendent d'environ 10 cents en tenue (Do#5 ~8). Test justesse1659-test.js.
 - 13/12 — v1658 (essai) : Montée jazz, 2e tour différent (relu à sa demande : chaque tour répétait le même, la description parlait à tort de « 1er tour / 2e tour » pour les deux moitiés). Tour 1 inchangé (sax mesures 1-4, guitare 5-8) ; tour 2 : guitare 1-4 (soloEcrit2), sax 5-8 (phrase2), autres notes, Si → La gardé, fin sur Do. Description corrigée. Test montee1658-test.js (rouge v1657, sabotage rouge).
 - 13/12 — v1657 (essai) : Montée jazz, Do m(maj7) 8-x-9-8-8-x (forme de fiche R x 7 b3 5) au lieu du barré 8-10-9-8-8-8 : mêmes cordes que Do m6, seule la corde de Ré bouge. Test montee1657-test.js ; grille1656-test.js mis à jour ; montee1654-test.js rougit exprès (il figeait l'ancien Do m(maj7)).
