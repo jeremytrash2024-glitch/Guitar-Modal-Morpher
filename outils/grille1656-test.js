@@ -1,4 +1,4 @@
-// v1656 — « Montée jazz — le Si descend sur le La » : grille de style Jazz tirée de la Couleur modale du même nom
+// v1656 — (mis à jour en v1657 : Do m(maj7) 8-x-9-8-8-x) « Montée jazz — le Si descend sur le La » : grille de style Jazz tirée de la Couleur modale du même nom
 // node outils/grille1656-test.js essai/complet.html [sabotage]
 const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
 const vc=new VirtualConsole(); vc.on('jsdomError',()=>{});
@@ -14,7 +14,7 @@ setTimeout(()=>{ const w=dom.window; try{
  const gr=fam.grids.find(g=>g.id==="jz-montee-jazz"), C=gr.chords;
  ok(gr.tempo===72 && gr.groove==="jazz" && gr.root==="C",'ballade jazz en Do à 72');
  ok(C.reduce((a,c)=>a+c.beats,0)===32,'8 mesures');
- ok(C.map(c=>c.voicing).join(' ')==='x-5-7-5-6-x 10-x-9-10-8-x 8-10-9-8-8-8 8-x-7-8-8-x x-5-7-5-6-x 10-x-9-10-8-x 8-10-9-8-8-8 8-x-7-8-8-x','les doigtés validés (fiches), les deux tours');
+ ok(C.map(c=>c.voicing).join(' ')==='x-5-7-5-6-x 10-x-9-10-8-x 8-x-9-8-8-x 8-x-7-8-8-x x-5-7-5-6-x 10-x-9-10-8-x 8-x-9-8-8-x 8-x-7-8-8-x','les doigtés validés (fiches), les deux tours');
  ok(C[2].voicing.split('-')[2]==='9' && C[3].voicing.split('-')[2]==='7','le Si (corde de Ré, case 9) descend sur le La (case 7)');
  // notes justes : Phrase et Solo dans Do mineur mélodique
  const PC={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11}, MM=[0,2,3,5,7,9,11];
@@ -33,6 +33,6 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(mene.every(Boolean),'la basse mène à l\'accord suivant ('+mene.map(x=>x?'✓':'✗').join('')+')');
  ok(C.reduce((a,c)=>a+c.basseLigne.reduce((s,e)=>Math.max(s,e[0]+e[2]),0)===c.beats?a:a+1,0)===0,'la basse remplit chaque accord');
  const N=w.eval('NOUVEAUTES'); ok(N[0][0]==='jz-montee-jazz','en tête des Nouveautés');
- ok(w.document.body.innerHTML.includes('v1656 · 13/12'),'badge v1656 · 13/12');
+ ok(/v16(5[6-9]|[6-9]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1656');   // v1657 : Do m(maj7) 8-x-9-8-8-x
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4000);
