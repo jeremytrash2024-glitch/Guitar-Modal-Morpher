@@ -1513,7 +1513,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
         </button>
     </div>
     <!-- v1648 — crédits (licence CC BY 3.0 des sons : crédit visible obligatoire) -->
-    <div id="homeCredits" class="home-credits">© 2026 Jérémy Montély — tous droits réservés.<br>Sons enregistrés : FluidR3 GM © Frank Wen, rendus en MP3 par Benjamin Gleitzman (midi-js-soundfonts), licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</div>
+    <div id="homeCredits" class="home-credits">© 2026 Jérémy Montély — tous droits réservés.<br>Sons enregistrés : FluidR3 GM © Frank Wen, rendus en MP3 par Benjamin Gleitzman (midi-js-soundfonts), licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.<br>Batterie : FluidR3 Mono © Frank Wen, Michael Cowgill, licence MIT (reprise de Drum vs Party).</div>
 
     <!-- Écran de référence Penta ↔ Accords -->
     <div id="pentaMapPanel" class="hidden">
@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1671 · 13/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1672 · 13/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2396,7 +2396,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenet
     <div id="magicOverviewChords" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
 </div>
 <script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */
-window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
+window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_ROCK":"sons/BATT_ECH_ROCK.js?v=6c105f7330","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
 window._sonsCharger=(function(){ var vol={}; return function(nom){
   if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];
   return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;
@@ -2404,7 +2404,7 @@ window._sonsCharger=(function(){ var vol={}; return function(nom){
     s.onerror=function(){ delete vol[nom]; s.remove(); res(false); };   // réseau coupé : le synthé joue, on pourra redemander
     document.head.appendChild(s); }); }; })();
 </script><!--son:BASS_ECH_PICK-->
-<!--son:BASS_ECH_FINGER-->
+<!--son:BATT_ECH_ROCK--> <!--son:BASS_ECH_FINGER-->
 <!--son:BASS_ECH_FRETLESS-->
 <!--son:BASS_ECH_UPRIGHT-->
 <!--son:GUIT_ECH_ACIER-->
@@ -4902,6 +4902,28 @@ function _frappeEnDouble(type, when){
 let _batterieVol=(()=>{ try{ const v=parseFloat(localStorage.getItem("gmmBatterieVol")); return (v>=0.25 && v<=2) ? v : 1; }catch(e){ return 1; } })();
 function _setBatterieVol(v){ _batterieVol=Math.max(0.25, Math.min(2, Math.round(v*4)/4)); try{ localStorage.setItem("gmmBatterieVol", String(_batterieVol)); }catch(e){} }
 const KIT_LIBELLES={acoustic:"Acoustique", rock:"Rock", metal:"Metal", ringo:"Ringo", progmod:"Prog moderne", jazz:"Jazz"};
+// v1672 — BATTERIE ENREGISTRÉE (Drum vs Party, kit Rock). Tant que la banque n'est pas décodée, le son calculé joue.
+let _battEchOn=true, _battEch=null;
+function _battEchPrepare(){
+  try{ if(!_battEchOn) return null; initAudio(); const ctx=audioCtx; if(_battEch && _battEch.ctx===ctx) return _battEch.pret;
+    const D=_sonsBanque("BATT_ECH_ROCK", ()=>_battEchPrepare()); if(!D) return null;
+    const st={ctx, bufs:{}, gains:{}, fini:false}; _battEch=st;
+    st.pret=Promise.all(Object.keys(D).map(k=>{ try{ const bin=atob(D[k]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      return ctx.decodeAudioData(u.buffer).then(b=>{ st.bufs[k]=b; }).catch(()=>{}); }catch(e){ return Promise.resolve(); } })).then(()=>{ st.fini=true; });
+    return st.pret; }catch(e){ return null; } }
+function _battEchNom(type, kitName){
+  const k=String(kitName||"");
+  if(type==="kick") return /jazz/.test(k) ? "kickJazz" : (/metal/.test(k) ? "kickMetal" : "kick");
+  if(type==="snare") return /jazz/.test(k) ? "snareJazz" : "snare";
+  return type; }
+function _battEchRms(b){ const d=b.getChannelData(0); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/b.sampleRate); }   // énergie de toute la frappe (mesuré : sur 250 ms, le jazz sortait +3,7 dB)
+function _battEchBuf(type, kitName){
+  if(!_battEchOn) return null; const st=_battEch;
+  if(!st || st.ctx!==audioCtx){ _battEchPrepare(); return null; }
+  const b=st.bufs[_battEchNom(type, kitName)]; if(!b) return null;
+  const key=(kitName||"")+"|"+type;
+  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(1.6, g)); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
+  return {b, g:st.gains[key]}; }
 function playDrum(type, when, vel, kitName){
 _drumBusInit();
 if(_frappeEnDouble(type, when)){
@@ -4912,9 +4934,10 @@ if(_frappeEnDouble(type, when)){
 }
 if(typeof _diag!=="undefined" && _diag.on){ _diagFrappes.push({t:when, type, vel}); if(_diagFrappes.length>96) _diagFrappes.shift(); }   // v1040
 const t=when;
-const buf=_renderDrumBuffer(type,kitName);
+const ech=_battEchBuf(type,kitName);   // v1672 : l'échantillon de Drum vs Party s'il est prêt
+const buf=ech ? ech.b : _renderDrumBuffer(type,kitName);
 const src=audioCtx.createBufferSource(); src.buffer=buf;
-const g=audioCtx.createGain(); g.gain.value=vel*_batterieVol;   // v1136
+const g=audioCtx.createGain(); g.gain.value=vel*_batterieVol*(ech ? ech.g : 1);   // v1136
 src.connect(g); g.connect(drumBus);
 src.start(t);
 src.onended=()=>{ try{g.disconnect();src.disconnect();}catch(e){} };
@@ -17141,7 +17164,8 @@ const isMetal=["gallop","metal","doom","djent16","breakdown","blast","punk"].inc
 _gridMetalTight=_grooveSerreLeChug(grv);   // serrage djent : pas tout le metal
 _effaceActif=!!(gr && gr.effacer); _effacePlages=[];   // v1495
 if(_taikoLock===null){ _gridTaikoOn=_taikoAuto(gr); }
-if(_kotoGrLock===null){ _gridKotoOn=!!(gr && Array.isArray(gr.kotoMotif)); }   // v1667 : le koto d'office sur les grilles qui ont une ligne de koto   // v1343 : d'office sur les grilles japonaises énergiques
+if(_kotoGrLock===null){ _gridKotoOn=!!(gr && Array.isArray(gr.kotoMotif)); }
+try{ _battEchPrepare(); }catch(e){}   // v1672 : la batterie enregistrée se décode au lancement   // v1667 : le koto d'office sur les grilles qui ont une ligne de koto   // v1343 : d'office sur les grilles japonaises énergiques
 try{ if(_gridTaikoOn) _taikoRendre(); _shamiPreparer(gr); }catch(e){}   // v1345 : taiko et cordes du shamisen calculés d'avance, hors du temps réel
 if(_nappeLock===null){
 _gridNappeOn=!!_nappePour(gr,
