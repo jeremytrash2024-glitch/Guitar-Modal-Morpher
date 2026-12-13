@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1665 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1666 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1666 (essai) : « Deux noms, un seul accord » (Jazz), les deux Sol m9 x-10-x-10-10-10 (Sol Fa La Ré, sans tierce) deviennent x-10-8-10-10-x (Sol Sib Fa La), choisi par Jérémy ; la grille remplace « Trois triades » en leçon 4.3 de la Méthode, et « Un arpège, six accords » remplace « Devant, sur, derrière le temps » en 4.6. Test solm91666-test.js (rouge v1665, vert, sabotage rouge).
 - 13/12 — v1665 (essai) : suite de v1664, les noms de notes de la gamme altérée suivent ses degrés de dominante (_spellPc) : Sol altéré = Sol Lab La# Si Do# Mib Fa, au lieu de … Dob Réb … (le 3 s'écrivait Dob). Autres gammes inchangées. Test altere1665-test.js (rouge v1664, vert, sabotage rouge).
 - 13/12 — v1664 (essai) : la gamme altérée écrit ses degrés en dominante, R b9 #9 3 #11 b13 b7 (avant : b2 b3 b4 b5 b6), demandé par Jérémy : la carte d'accord disait 3 et b13, le manche b4 et b6. Noms seulement, formule inchangée ; ultralocrien et phrygien b4 non touchés. Test altere1664-test.js (rouge v1663, vert, sabotage rouge). Dans la Méthode, les pastilles pleines de l'altérée sont 1-3-b7 (choix de Jérémy).
 - 13/12 — v1663 (essai) : palier 4 de la Méthode Morpher, choix de Jérémy. « La substitution tritonique » : Mi m7 x-7-9-7-8-x (même écart que celui refusé en leçon 1.1) devient x-7-5-7-8-x, la forme du Ré m7 deux cases plus haut. « La note qui frotte » : Mi m7 0-2-0-0-0-0 (cinq cordes à vide) devient 0-2-2-0-3-0. « Devant, sur, derrière le temps » garde son Mi m ouvert (la leçon porte sur le placement). Test methode1663-test.js (rouge v1662, vert, sabotage rouge).
