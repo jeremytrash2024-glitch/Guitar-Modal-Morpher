@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1662 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1663 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1663 (essai) : palier 4 de la Méthode Morpher, choix de Jérémy. « La substitution tritonique » : Mi m7 x-7-9-7-8-x (même écart que celui refusé en leçon 1.1) devient x-7-5-7-8-x, la forme du Ré m7 deux cases plus haut. « La note qui frotte » : Mi m7 0-2-0-0-0-0 (cinq cordes à vide) devient 0-2-2-0-3-0. « Devant, sur, derrière le temps » garde son Mi m ouvert (la leçon porte sur le placement). Test methode1663-test.js (rouge v1662, vert, sabotage rouge).
 - 13/12 — v1662 (essai) : « Mi phrygien dominant, détour hongrois », le Mi(b13) d'ouverture x-x-2-4-1-4 (casse-doigts) devient x-7-6-5-5-x, choisi par Jérémy pour la leçon 3.6 de la Méthode. Test hongrois1662-test.js (rouge v1661, vert, sabotage rouge).
 - 13/12 — v1661 (essai) : « Échelle des modes 4/7 · La dorien » (Funk), Mi m7 en 0-2-2-0-3-0 au lieu de x-7-9-7-8-x, demandé par Jérémy pour que la Méthode Morpher (leçon 1.1) et l'app montrent le même doigté ; la main descend avec la basse jusqu'au sillet. Description mise à jour. Test echelle1661-test.js (rouge v1660, vert, sabotage rouge). montee1655 et fiches1653 restent rouges sur leur seul badge, comme en v1660.
 - 13/12 — v1660 (essai) : Montée jazz, Solo et Phrase réécrits « plus originaux » ; Jérémy a pris les quatre idées : rythme décalé, grands intervalles, une cellule qui mute (voisine d'un demi-ton à contretemps → note de l'accord → saut d'une 6te ou plus), approches chromatiques. Règles tenues et testées (montee1660-test.js) : temps forts sur l'accord, chromatiques à contretemps résolues d'un demi-ton, rien à un demi-ton de la basse, ♭13 de Sol 7 jamais tenue sur le temps, sax sous La#5, quatre parties différentes, fin sur Do. grille1656 et montee1658 assouplis (ils figeaient les anciennes notes).
