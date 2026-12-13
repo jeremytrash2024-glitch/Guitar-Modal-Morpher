@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1673 · 13/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1674 · 13/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4928,13 +4928,14 @@ function _battEchPrepare(){
     return st.pret; }catch(e){ return null; } }
 function _battEchNom(type, kitName, grooveName){ const K=BATT_KITS[_battKitPour(kitName, grooveName)]||BATT_KITS.std; return K[type]||BATT_KITS.std[type]||null; }
 let BATT_GAIN_MAX=6;
+const BATT_KIT_DB={brush:-3};   // v1674 — réglage à l'oreille par kit (dB) : les balais sortaient trop fort en bossa
 function _battEchRms(b){ const d=b.getChannelData(0); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/b.sampleRate); }   // énergie de toute la frappe   // énergie de toute la frappe (mesuré : sur 250 ms, le jazz sortait +3,7 dB)
 function _battEchBuf(type, kitName, grooveName){
   if(!_battEchOn) return null; const st=_battEch;
   if(!st || st.ctx!==audioCtx){ _battEchPrepare(); return null; }
   const b=st.bufs[_battEchNom(type, kitName, grooveName)]; if(!b) return null;
   const key=_battKitPour(kitName, grooveName)+"|"+(kitName||"")+"|"+type;
-  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(BATT_GAIN_MAX, g)); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
+  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(BATT_GAIN_MAX, g))*Math.pow(10,(BATT_KIT_DB[_battKitPour(kitName, grooveName)]||0)/20); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
   return {b, g:st.gains[key]}; }
 function playDrum(type, when, vel, kitName, grooveName){
 _drumBusInit();
