@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1674 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1675 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1675 (essai) : « Un diminué, quatre sorties », partie B, Mi m7 x-7-9-7-8-x → x-7-5-7-8-x, choisi par Jérémy pour la leçon 5.2 de la Méthode (comme en 4.2) ; la note grave ne bouge pas, basse écrite inchangée. Test diminue1675-test.js (rouge v1674, vert, sabotage rouge) ; balais1674 passe en « badge ≥ v1674 ».
 - 13/12 — v1674 (essai) : kit Balais (bossa, manouche, valse, ballade aux balais) baissé de 3 dB sur les sons enregistrés — Jérémy trouvait la bossa trop forte et a choisi tout le kit. Réglage par kit BATT_KIT_DB. Test balais1674-test.js (rouge sur v1673, vert, sabotage rouge).
 - 13/12 — v1673 (essai) : un kit de Drum vs Party par style, groove par groove (tableau validé par Jérémy : Rock = rock, punk, ballade 80s, funk-rock, ska, psychobilly, boogie, half-time ; Metal ; Standard = funk, disco, fusion, prog-fusion, Beatles, blues, rockabilly ; Room = ballade, cinéma, atmosphérique, Prog 5/4-7/8-9/8-6/8-3/4 ; Jazz ; Balais = brosses, bossa, pompes, valse ; Cajón = Andalousie ; darbouka = Orient et Voyages). Banque BATT_ECH_KITS (26 sons, 137 Ko) à la place de BATT_ECH_ROCK. Kit forcé ou groove inconnu : équivalent du kit calculé. Niveau : énergie de chaque frappe = celle du son calculé (gain ≤ 6). Mesuré sur 8 grilles (12 s, bruit de mesure ±2 dB) : écart ≤ 1 dB sauf ballade (Room) −4 à −6, jazz et bossa +2 à +3 — à écouter. batterie1672-test.js retiré (remplacé par kits1673-test.js : rouge v1672, vert, sabotage rouge).
 - 13/12 — v1672 (essai) : batterie enregistrée pour toutes les grilles, reprise de l'app Drum vs Party de Jérémy (kit Rock) : banque BATT_ECH_ROCK (106 Ko, 18 sons Opus, FluidR3 Mono MIT + darbouka synthétisée par DvP ; source outils/batt-ech-rock-1672.txt). playDrum joue l'échantillon dès qu'il est décodé (au lancement d'une grille), sinon le son calculé. Chaque échantillon est mis à l'énergie du son calculé qu'il remplace, par kit et par frappe, gain plafonné à 1,6 : niveau de batterie mesuré avant/après sur 4 grilles à ±0,7 dB. Jazz : grosse caisse et caisse jazz ; metal : Power Kick 2. Crédit MIT ajouté à l'accueil. Attention iPhone : Safari décode-t-il l'Opus ? sinon la batterie calculée reste. Test batterie1672-test.js (rouge v1671, vert, sabotage rouge).

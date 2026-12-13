@@ -16,6 +16,6 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(Math.abs(db(g("snare","acoustic","bossa"))+3)<0.01,'bossa (balais) : −3 dB');
  ok(Math.abs(db(g("kick","acoustic","pompe"))+3)<0.01,'manouche (balais) : −3 dB');
  ok(Math.abs(db(g("snare","acoustic","prog5")))<0.01 && Math.abs(db(g("kick","jazz","jazz")))<0.01 && Math.abs(db(g("kick","rock","rock")))<0.01,'Room, Jazz, Rock : inchangés');
- ok(/v1674/.test(w.document.getElementById('versionBadge').textContent),'badge v1674');
+ ok(+(w.document.getElementById('versionBadge').textContent.match(/v(\d+)/)||[])[1]>=1674,'badge ≥ v1674');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?'ROUGE ('+fail+')':'VERT'); process.exit(fail?1:0); },1500);
