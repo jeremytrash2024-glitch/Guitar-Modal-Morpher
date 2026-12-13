@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1667 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1668 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1668 (essai) : « Deux notes changent de pays », niveaux (Jérémy : la basse prend toute la place, flûte et cordes trop faibles). Mesuré chaque partie seule (RMS) : basse −11,3 → −26,3 dB (basseDb −21), shakuhachi −27,9 → −23,9 (phraseDb +4), koto −29,9 → −26,3 (kotoDb +4, nouveau réglage de grille), shamisen −31,4 → −28,1 (soloDb +3,5) ; rythmique −26,3, batterie −24,5, taiko −30,1. Test niveaux1668-test.js (rouge v1667, vert, sabotage rouge).
 - 13/12 — v1667 (essai) : nouvelle grille Progressif « Deux notes changent de pays — Mi byzantine sous le koto » (prog-byzantin-koto, 5/4, ♩ 84, en tête des Nouveautés), demandée par Jérémy : le koto reste en Mi miyako-bushi (japanese:5), les accords ajoutent Sol# (Mi(b9), La m(maj7)) et Ré# (Mi maj7) — la gamme passe en Mi double harmonique (hungarianMinor:4). Doigtés choisis par Jérémy (x-x-2-2-0-1 → x-x-2-1-0-1, etc.). Deux outils de grille : kotoMotif/kotoMotif2 (ligne de koto au son du koto virtuel, interrupteur « Koto » sur ces grilles seulement ; niveau mesuré −30 dB RMS contre −26/−27 pour rythmique et Phrase) et taiko:true (taiko d'office même sous 100). Shamisen au Solo sur les accords japonais, guitare sur les byzantins (Auto). Test byzantin1667-test.js (rouge v1666, vert, deux sabotages rouges).
 - 13/12 — v1666 (essai) : « Deux noms, un seul accord » (Jazz), les deux Sol m9 x-10-x-10-10-10 (Sol Fa La Ré, sans tierce) deviennent x-10-8-10-10-x (Sol Sib Fa La), choisi par Jérémy ; la grille remplace « Trois triades » en leçon 4.3 de la Méthode, et « Un arpège, six accords » remplace « Devant, sur, derrière le temps » en 4.6. Test solm91666-test.js (rouge v1665, vert, sabotage rouge).
 - 13/12 — v1665 (essai) : suite de v1664, les noms de notes de la gamme altérée suivent ses degrés de dominante (_spellPc) : Sol altéré = Sol Lab La# Si Do# Mib Fa, au lieu de … Dob Réb … (le 3 s'écrivait Dob). Autres gammes inchangées. Test altere1665-test.js (rouge v1664, vert, sabotage rouge).
