@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1656 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1658 · 13/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 13/12 — v1658 (essai) : Montée jazz, 2e tour différent (relu à sa demande : chaque tour répétait le même, la description parlait à tort de « 1er tour / 2e tour » pour les deux moitiés). Tour 1 inchangé (sax mesures 1-4, guitare 5-8) ; tour 2 : guitare 1-4 (soloEcrit2), sax 5-8 (phrase2), autres notes, Si → La gardé, fin sur Do. Description corrigée. Test montee1658-test.js (rouge v1657, sabotage rouge).
+- 13/12 — v1657 (essai) : Montée jazz, Do m(maj7) 8-x-9-8-8-x (forme de fiche R x 7 b3 5) au lieu du barré 8-10-9-8-8-8 : mêmes cordes que Do m6, seule la corde de Ré bouge. Test montee1657-test.js ; grille1656-test.js mis à jour ; montee1654-test.js rougit exprès (il figeait l'ancien Do m(maj7)).
 - 13/12 — v1656 (essai) : nouvelle grille Jazz « Montée jazz — le Si descend sur le La » (jz-montee-jazz, fin de famille, en tête des Nouveautés), tirée de la Couleur modale : choix de Jérémy ballade jazz en Do à 72, 8 mesures qui se répondent (Phrase au 1er tour, Solo au 2e qui s'attarde sur Do m6), contrebasse écrite qui mène à l'accord suivant, doigtés validés (fiches). Test outils/grille1656-test.js (rouge v1655, vert, sabotage rouge).
 - 13/12 — v1655 (essai) : Montée jazz, Sol7 3-x-3-4-3-x → 10-x-9-10-8-x (forme Django « 5 x 3 b7 R x » ; Mi7 7-x-6-7-5-x en La), choisi par Jérémy : la main ne redescend plus en case 3 (en La, plus de Mi7 à vide). Quinte en basse. Test outils/montee1655-test.js.
 - 13/12 — v1654 (essai) : Montée jazz, le m7 du début devient x-R-5-b7-b3-x (Rém7 x-5-7-5-6-x ; Sim7 x-2-4-2-3-x en La), demandé par Jérémy (il proposait aussi x-x-4-4-3-5 ; gardé celui qui a la fondamentale en basse). Un seul accord. Test outils/montee1654-test.js (rouge v1653, vert, sabotage rouge).
