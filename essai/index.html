@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1672 · 13/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1673 · 13/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2396,7 +2396,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenet
     <div id="magicOverviewChords" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
 </div>
 <script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */
-window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_ROCK":"sons/BATT_ECH_ROCK.js?v=6c105f7330","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
+window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_KITS":"sons/BATT_ECH_KITS.js?v=ee9f79fdb7","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
 window._sonsCharger=(function(){ var vol={}; return function(nom){
   if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];
   return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;
@@ -2404,7 +2404,7 @@ window._sonsCharger=(function(){ var vol={}; return function(nom){
     s.onerror=function(){ delete vol[nom]; s.remove(); res(false); };   // réseau coupé : le synthé joue, on pourra redemander
     document.head.appendChild(s); }); }; })();
 </script><!--son:BASS_ECH_PICK-->
-<!--son:BATT_ECH_ROCK--> <!--son:BASS_ECH_FINGER-->
+<!--son:BATT_ECH_KITS--> <!--son:BASS_ECH_FINGER-->
 <!--son:BASS_ECH_FRETLESS-->
 <!--son:BASS_ECH_UPRIGHT-->
 <!--son:GUIT_ECH_ACIER-->
@@ -4902,29 +4902,39 @@ function _frappeEnDouble(type, when){
 let _batterieVol=(()=>{ try{ const v=parseFloat(localStorage.getItem("gmmBatterieVol")); return (v>=0.25 && v<=2) ? v : 1; }catch(e){ return 1; } })();
 function _setBatterieVol(v){ _batterieVol=Math.max(0.25, Math.min(2, Math.round(v*4)/4)); try{ localStorage.setItem("gmmBatterieVol", String(_batterieVol)); }catch(e){} }
 const KIT_LIBELLES={acoustic:"Acoustique", rock:"Rock", metal:"Metal", ringo:"Ringo", progmod:"Prog moderne", jazz:"Jazz"};
-// v1672 — BATTERIE ENREGISTRÉE (Drum vs Party, kit Rock). Tant que la banque n'est pas décodée, le son calculé joue.
+// v1672 — BATTERIE ENREGISTRÉE (Drum vs Party). Tant que la banque n'est pas décodée, le son calculé joue.
+// v1673 — un kit par style, choisi groove par groove (tableau validé par Jérémy).
+const BATT_KITS={"std": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "room": {"kick": "f8_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "power": {"kick": "f16_36", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "metal": {"kick": "f16_35", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "jazz": {"kick": "f32_36", "snare": "f32_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "brush": {"kick": "f32_36", "snare": "f40_38", "rim": "f0_37", "clap": "f40_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "cajon": {"kick": "cjb", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "cjb", "tek": "cjs", "palmas": "f0_39", "krakeb": "f0_85"}, "darbouka": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}};
+const BATT_KIT_GROOVE={};
+[["power","rock punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
+ ["metal","metal gallop doom blast djent16 breakdown"],
+ ["std","funk funkJB disco fusionDroit fusionEgrene progCycle3 progGhost progDemi ringo ringo7 shuffleBlues rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
+ ["room","ballad cinema cinema68 cinema5 cinema7 cinemaOst atmos atmos3 prog7 prog5 prog9 prog9b prog6 prog3"],
+ ["jazz","jazz swingLent"],
+ ["brush","balladeBrosses bossa pompe pompeSeche pompeSwing pompeModerne valse"],
+ ["cajon","solea alegria tientos zambra sevillanas"],
+ ["darbouka","karsilama maqsum chaabi tarentelle nouba gnaoua caravane xian doira tombak venise"]].forEach(([k,l])=>l.split(" ").forEach(g=>{ BATT_KIT_GROOVE[g]=k; }));
+const BATT_KIT_CALCULE={rock:"power", metal:"metal", jazz:"jazz"};
+function _battKitPour(kitName, grooveName){ return (grooveName && BATT_KIT_GROOVE[grooveName]) || BATT_KIT_CALCULE[kitName] || "std"; }
 let _battEchOn=true, _battEch=null;
 function _battEchPrepare(){
   try{ if(!_battEchOn) return null; initAudio(); const ctx=audioCtx; if(_battEch && _battEch.ctx===ctx) return _battEch.pret;
-    const D=_sonsBanque("BATT_ECH_ROCK", ()=>_battEchPrepare()); if(!D) return null;
+    const D=_sonsBanque("BATT_ECH_KITS", ()=>_battEchPrepare()); if(!D) return null;
     const st={ctx, bufs:{}, gains:{}, fini:false}; _battEch=st;
     st.pret=Promise.all(Object.keys(D).map(k=>{ try{ const bin=atob(D[k]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
       return ctx.decodeAudioData(u.buffer).then(b=>{ st.bufs[k]=b; }).catch(()=>{}); }catch(e){ return Promise.resolve(); } })).then(()=>{ st.fini=true; });
     return st.pret; }catch(e){ return null; } }
-function _battEchNom(type, kitName){
-  const k=String(kitName||"");
-  if(type==="kick") return /jazz/.test(k) ? "kickJazz" : (/metal/.test(k) ? "kickMetal" : "kick");
-  if(type==="snare") return /jazz/.test(k) ? "snareJazz" : "snare";
-  return type; }
-function _battEchRms(b){ const d=b.getChannelData(0); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/b.sampleRate); }   // énergie de toute la frappe (mesuré : sur 250 ms, le jazz sortait +3,7 dB)
-function _battEchBuf(type, kitName){
+function _battEchNom(type, kitName, grooveName){ const K=BATT_KITS[_battKitPour(kitName, grooveName)]||BATT_KITS.std; return K[type]||BATT_KITS.std[type]||null; }
+let BATT_GAIN_MAX=6;
+function _battEchRms(b){ const d=b.getChannelData(0); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/b.sampleRate); }   // énergie de toute la frappe   // énergie de toute la frappe (mesuré : sur 250 ms, le jazz sortait +3,7 dB)
+function _battEchBuf(type, kitName, grooveName){
   if(!_battEchOn) return null; const st=_battEch;
   if(!st || st.ctx!==audioCtx){ _battEchPrepare(); return null; }
-  const b=st.bufs[_battEchNom(type, kitName)]; if(!b) return null;
-  const key=(kitName||"")+"|"+type;
-  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(1.6, g)); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
+  const b=st.bufs[_battEchNom(type, kitName, grooveName)]; if(!b) return null;
+  const key=_battKitPour(kitName, grooveName)+"|"+(kitName||"")+"|"+type;
+  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(BATT_GAIN_MAX, g)); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
   return {b, g:st.gains[key]}; }
-function playDrum(type, when, vel, kitName){
+function playDrum(type, when, vel, kitName, grooveName){
 _drumBusInit();
 if(_frappeEnDouble(type, when)){
   if(typeof _diag!=="undefined"){ _diag.doublons=(_diag.doublons||0)+1;
@@ -4934,7 +4944,7 @@ if(_frappeEnDouble(type, when)){
 }
 if(typeof _diag!=="undefined" && _diag.on){ _diagFrappes.push({t:when, type, vel}); if(_diagFrappes.length>96) _diagFrappes.shift(); }   // v1040
 const t=when;
-const ech=_battEchBuf(type,kitName);   // v1672 : l'échantillon de Drum vs Party s'il est prêt
+const ech=_battEchBuf(type,kitName,grooveName);   // v1672-1673 : l'échantillon de Drum vs Party (kit du style) s'il est prêt
 const buf=ech ? ech.b : _renderDrumBuffer(type,kitName);
 const src=audioCtx.createBufferSource(); src.buffer=buf;
 const g=audioCtx.createGain(); g.gain.value=vel*_batterieVol*(ech ? ech.g : 1);   // v1136
@@ -9382,7 +9392,7 @@ const _lag=_pattern._lag||{};   // { snare:0.035, ... } en secondes, absolu (pas
 const hits=_sansDoublons(_frappesDansLaMesure(_pattern[type], barBeats)); if(!hits.length) return;   // v1042
 hits.forEach(([beat,vel])=>{
 const lag=(typeof _feelLagFor==="function") ? _feelLagFor(type, beat, beatSec, _ctx) : (_lag[type]||0);
-playDrum(type, _safeTime(barStartTime+beat*beatSec+lag), vel, kit);
+playDrum(type, _safeTime(barStartTime+beat*beatSec+lag), vel, kit, kitOverride==="auto" ? _gName : null);   // v1673 : le groove choisit son kit enregistré
 });
 });
 }
