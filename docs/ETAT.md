@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1676 · 14/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1677 · 14/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 14/12 — v1677 (essai) : nouvelle grille Fusion / Néo-Soul « Le Sol qui ne bouge pas — néo-soul en Do mineur » (fus-sol-immobile-neosoul, fin de famille, en tête des Nouveautés) : la grille de Gemini envoyée par Jérémy (Cm9 F13 Ebmaj9 Dm7b5 Abmaj7#11 G7alt Cm11 Bb13sus4 ; ses noms G7alt = Sol 7(♭9 ♭13) et Bb13sus4 = Si♭ 13(9) étaient faux) arrangée en néo-soul : Do m11 8-8-8-8-8-x, Fa 9 x-8-7-8-8-x, Mi♭ maj7 x-6-8-7-8-x, Fa m9 x-8-6-8-8-x (choisi par Jérémy à la place de Ré m7♭5), La♭ maj7 x-11-10-8-8-x, Sol 7♭9 x-10-9-10-9-x, Do m11, Si♭ 13sus4 6-x-6-8-8-x → Si♭ 13 6-x-6-7-8-x. Le Sol4 (corde de Si case 8) en haut des huit accords, La♭ une seule fois sur Sol 7♭9. 76, Fusion droite, feel laid-back. Sax sur les accords 1-3-5-7, guitare sur 2-4-6-8, motif du sax jamais pareil, basse qui s'anime au 2e tour. Niveaux mesurés (bande tél.) contre « La seule dominante » : rythmique −21,8, basse −25,3, Solo −29,9, sax −29,4 dB. Test solimmobile1677-test.js (rouge v1676, vert, sabotage rouge) ; byzantin1667 assoupli (« en tête des Nouveautés » → dans les 3 premières).
 - 14/12 — v1676 (essai) : la flèche ← reste affichée en portrait, comme avant v1592 (Jérémy : « ça fonctionnait très bien avant »). Depuis v1592 elle se cachait en haut de page et en descendant, et n'apparaissait jamais sur une page courte (Étude modale → onglet, où « ← Accueil » est remplacé par ce ←). Règle v1081 rétablie : elle ne se cache qu'en descendant dans Paires. outils/patch1676.py, test outils/retour1676-test.js (rouge v1675, vert, sabotage rouge). La stable v1652 a encore l'ancien comportement.
 - 13/12 — v1675 (essai) : « Un diminué, quatre sorties », partie B, Mi m7 x-7-9-7-8-x → x-7-5-7-8-x, choisi par Jérémy pour la leçon 5.2 de la Méthode (comme en 4.2) ; la note grave ne bouge pas, basse écrite inchangée. Test diminue1675-test.js (rouge v1674, vert, sabotage rouge) ; balais1674 passe en « badge ≥ v1674 ».
 - 13/12 — v1674 (essai) : kit Balais (bossa, manouche, valse, ballade aux balais) baissé de 3 dB sur les sons enregistrés — Jérémy trouvait la bossa trop forte et a choisi tout le kit. Réglage par kit BATT_KIT_DB. Test balais1674-test.js (rouge sur v1673, vert, sabotage rouge).
