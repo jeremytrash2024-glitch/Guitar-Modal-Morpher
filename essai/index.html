@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1675 · 13/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1676 · 14/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -26151,16 +26151,13 @@ let dernier=scrollY;
 addEventListener("scroll",()=>{
 const y=scrollY, j=document.getElementById("paireJouer");
 const dansPaires = typeof npsMode!=="undefined" && npsMode==="paires" && j && j.offsetParent!==null;
-const portrait = document.body.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : partout en portrait
-if(!dansPaires && !portrait){ document.body.classList.remove("fab-cache"); dernier=y; return; }
-if(y<40){ document.body.classList.toggle("fab-cache", portrait && !dansPaires); dernier=y; return; }   /* en haut, le bouton maison suffit */
+if(!dansPaires){ document.body.classList.remove("fab-cache"); dernier=y; return; }   // v1676 : comme avant v1592, le ← reste affiché (sauf en descendant dans Paires)
 if(y>dernier+6){ document.body.classList.add("fab-cache"); dernier=y; }
 else if(y<dernier-6){ document.body.classList.remove("fab-cache"); dernier=y; }
 },{passive:true});
 })();
 document.body.classList.add("home-open"); // accueil visible au lancement
-setInterval(()=>{ if(scrollY>=40) return; const B=document.body, port=B.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : tout en haut, en portrait, le 🏠 de l'en-tête suffit ; le ← rond ne cache rien
-  const paires=typeof npsMode!=="undefined" && npsMode==="paires"; B.classList.toggle("fab-cache", port && !paires); }, 600);
+/* v1676 : plus de ← caché tout en haut en portrait (v1592 retiré) */
 document.getElementById("homeStyle").addEventListener("click",()=>applyHomeChoice("style"));
 document.getElementById("homeStudy").addEventListener("click",()=>applyHomeChoice("study"));
 document.getElementById("homeBtn").addEventListener("click",showHome);
