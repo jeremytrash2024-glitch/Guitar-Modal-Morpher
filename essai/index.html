@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1679 · 16/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1680 · 16/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14409,6 +14409,7 @@ toggles.appendChild(mk("Batterie",()=>_gridDrumsOn,v=>_gridDrumsOn=v));
 toggles.appendChild(mk("Nappe",()=>_gridNappeOn,v=>{ _gridNappeOn=v; _nappeLock=v; }));
 toggles.appendChild(mk("Taiko",()=>_gridTaikoOn,v=>{ _gridTaikoOn=v; _taikoLock=v; }));   // v1343
 if(gr && Array.isArray(gr.kotoMotif)) toggles.appendChild(mk("Koto",()=>_gridKotoOn,v=>{ _gridKotoOn=v; _kotoGrLock=v; }));   // v1667
+if(window._nt && window._nt.grilleOk(gr)) toggles.appendChild(mk("Note en tête",()=>_gridNtOn,v=>{ _gridNtOn=v; }));   // v1680
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
 toggles.appendChild(mk(()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }));   // v900 — phrase-guide
 (function(){   // v1045 : niveau de la phrase
@@ -15142,6 +15143,8 @@ let _boucleChoix=null;     // en cours de choix par les cartes : {gr, a}
 let _boucleRalenti=true, _boucleSolo=true, _boucleF=1, _boucleT=0;
 function _boucleTait(gr){ return !!(_gridBoucle && _gridBoucle.gr===gr && !_boucleSolo); }
 let _gridGuitarOn=true, _gridBassOn=true, _gridDrumsOn=true, _gridSlapBass=false;
+let _gridNtOn=false;   // v1680 : « Note en tête » (formes de la carte Chaque note en tête, une par mesure)
+function _ntMesure(gr, chord, barIdx, voicingMidi){ if(!_gridNtOn || !window._nt) return voicingMidi; try{ const m=window._nt.pourAccord(chord, gr, barIdx); return m || voicingMidi; }catch(e){ return voicingMidi; } }
 let _gridBandOn=false;
 const FEEL_STYLES=[
 { id:"droit", label:"Droit", tip:"Tout sur la grille.",
@@ -16571,7 +16574,7 @@ seg.forEach((g,k)=>{
 const t=startTime+g.start*beatSec, barIdx=idx[g.bar], derniere=(k===seg.length-1);
         _decaleFin=t+g.beats*beatSec;   // v862 : fenêtre du segment
         try{
-        if(_gridGuitarOn) _scheduleGuitarBar(t+_humT(), null, null, voicingMidi, _gridGrooveName(chord, sig), barIdx, chord, g.beats, beatSec, g.bar, chordBeats);
+        if(_gridGuitarOn) _scheduleGuitarBar(t+_humT(), null, null, _ntMesure(gr, chord, barIdx, voicingMidi), _gridGrooveName(chord, sig), barIdx, chord, g.beats, beatSec, g.bar, chordBeats);
 if(_gridBassOn && !(typeof seqBassOn!=="undefined" && seqBassOn && DRUM_GROOVES.perso.bass && DRUM_GROOVES.perso.bass.hits.length)){
 const rel1=(t-audioCtx.currentTime);
 const evs=_gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:g.bar, barBeats:g.beats, fifthUp:fifthUp,
@@ -17025,7 +17028,7 @@ if(!_boucleTait(gr)) _scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBea
         if(_gridGuitarOn){
             _decaleFin=barStart+barBeats*beatSec;   // v862 : la mesure est aussi une fenêtre (motifs plus longs que la mesure : valse, 3/4…)
             const _sonSauve=_sonAccordDebut(chord);   // v916 : crunch par accord
-            try{ _scheduleGuitarBar(barStart+_humT(), null, null, voicingMidi, _gridGrooveName(chord, sig), barIdx, chord, barBeats, beatSec, bar, chordBeats);
+            try{ _scheduleGuitarBar(barStart+_humT(), null, null, _ntMesure(gr, chord, barIdx, voicingMidi), _gridGrooveName(chord, sig), barIdx, chord, barBeats, beatSec, bar, chordBeats);
                  if(bar===0) _plaqueCrunch(chord, voicingMidi, barStart, chordDur, _gridGrooveName(chord, sig)); }
             finally{ _decaleFin=null; _sonAccordFin(_sonSauve); }
         }
@@ -28788,7 +28791,35 @@ function ouvrir(){
  rendre(); scrollTo(0,0); const hs=$("homeScreen"); if(hs) hs.scrollTop=0;
 }
 function fermer(){ arreter(); $("ntPanel").classList.add("hidden"); $("homeCards").classList.remove("hidden"); }
-window._nt={ouvrir, fermer, rendre, placer, etat:NT, T, QUAL, nomAccord};
+/* v1680 — pour l'interrupteur « Note en tête » des grilles à 1 ou 2 accords */
+function qualiteDe(chord, gr){
+ const k=(typeof kvParseChord==="function") ? kvParseChord(chord && chord.name) : null; if(!k) return null;
+ const iv=new Set(k.iv.map(x=>((x%12)+12)%12)), g=(typeof _shoGamme==="function") ? _shoGamme(chord, gr) : null;
+ let q=null;
+ if(iv.has(3) && iv.has(6) && iv.has(10) && !iv.has(7)) q="m7b5";
+ else if(iv.has(3) && (iv.has(10) || iv.has(9)) && !iv.has(11)) q="m7";
+ else if(iv.has(4) && iv.has(10)) q="7";
+ else if(iv.has(4) && (iv.has(11) || iv.has(9)) && !iv.has(10)) q=(g && g.pcs.has((k.root+6)%12)) ? "lyd" : "maj7";
+ return q ? {q, root:k.root, g} : null;
+}
+function formesToutes(chord, gr){
+ const Q=qualiteDe(chord, gr); if(!Q) return null;
+ return placer(Q.q, NT.cordes, Q.root).sort((x,y)=>x.haut-y.haut).map(a=>({...a, ok:!Q.g || a.midis.every(m=>Q.g.pcs.has(m%12))}));   // ok:false = une note hors de la gamme de l'accord
+}
+function formesPour(chord, gr){ const A=formesToutes(chord, gr); if(!A) return null; const B=A.filter(a=>a.ok); return B.length>=2 ? B : null; }
+function pourAccord(chord, gr, barIdx){
+ const A=formesToutes(chord, gr); if(!A || A.filter(a=>a.ok).length<2) return null;
+ const per=12, p=(((barIdx|0)%per)+per)%per, monte=p<6;   // monte puis redescend sur les 7 degrés : 0 1 … 6 … 1
+ let i=p<7 ? p : per-p;
+ while(!A[i].ok){ i+= monte ? 1 : -1; if(i>6 || i<0){ monte ? i=6 : i=0; while(!A[i].ok) i+= monte ? -1 : 1; break; } }   // forme hors gamme : on passe à la suivante
+ return A[i].midis.slice();
+}
+function grilleOk(gr){
+ if(!gr || !Array.isArray(gr.chords) || !gr.chords.length) return false;
+ if(new Set(gr.chords.map(c=>c.name)).size>2) return false;
+ return gr.chords.some(c=>!!formesPour(c, gr));
+}
+window._nt={ouvrir, fermer, rendre, placer, etat:NT, T, QUAL, nomAccord, qualiteDe, formesPour, pourAccord, grilleOk};
 const brancher=()=>{ const c=$("homeTete"); if(c && !c.dataset.nt){ c.dataset.nt="1"; c.addEventListener("click", ouvrir); } };
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
 })();
