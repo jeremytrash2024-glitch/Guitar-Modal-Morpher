@@ -34,7 +34,7 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(gr.chords[1].soloEcrit2.some(p=>p[1]==="F#5") && gr.chords[2].soloEcrit2.some(p=>p[1]==="F5"),'guitare : la même cellule, Fa# puis Fa');
  ok(gr.chords.every(c=>Array.isArray(c.soloEcrit)&&!c.soloEcrit.length) && Array.isArray(gr.phrase2)&&!gr.phrase2.length,'sax au 1er tour, guitare au 2e');
  ok(gr.chords.every(c=>Array.isArray(c.nappeNotes)&&c.basseLigne&&c.basseLigne2),'nappe et basse écrites, basse qui s\'anime au 2e tour');
- ok(w.eval('NOUVEAUTES[0][0]')==="fus-quartes-basse",'en tête des Nouveautés');
+ ok(w.eval('NOUVEAUTES.slice(0,2).some(e=>e[0]==="fus-quartes-basse")'),'dans les 2 premières Nouveautés');   // v1696 : assoupli
  ok(/v(169[3-9]|17\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1693');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

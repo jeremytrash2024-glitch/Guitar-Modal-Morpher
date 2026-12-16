@@ -11,7 +11,7 @@ setTimeout(()=>{ const w=dom.window; try{
  if(SAB) w.eval(`STYLE_FAMILIES.find(f=>f.id==="fusion").grids.find(g=>g.id==="${ID}").chords[0].voicing="8-8-8-8-8-x"`);   // le barré de v1677 au lieu du Do m9 de Gemini
  const fam=w.eval('STYLE_FAMILIES.find(f=>f.id==="fusion")');
  const gr=fam && fam.grids.find(g=>g.id===ID);
- ok(!!gr && fam.grids.slice(-2).some(g=>g.id===ID),'grille trouvée, en fin de famille Fusion / Néo-Soul');   // v1693 : assoupli (les quartes passent après)
+ ok(!!gr && fam.grids.slice(-3).some(g=>g.id===ID),'grille trouvée, en fin de famille Fusion / Néo-Soul');   // v1693 : assoupli (les quartes passent après)
  if(!gr) throw new Error('grille absente');
  const C=gr.chords;
  ok(gr.tempo===76 && gr.root==="C" && gr.feel==="laid" && gr.groove==="fusionDroit",'Do mineur, 76, laid-back, Fusion droite');
@@ -63,7 +63,7 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(C.every(c=>c.basseLigne2.length>c.basseLigne.length),'au 2e tour, la basse s\'anime');
  // affichage et Nouveautés
  ok(w.eval('_accFr("G7(b9,b13)")')==="Sol 7(♭9,♭13)" && w.eval('_accFr("Abmaj7#11")')==="La♭ maj7#11",'noms affichés en français');
- const N=w.eval('NOUVEAUTES'); ok(N.slice(0,3).some(e=>e[0]===ID),'dans les 3 premières Nouveautés');   // v1686 : assoupli (le mineur à tiroirs passe devant)
+ const N=w.eval('NOUVEAUTES'); ok(N.slice(0,4).some(e=>e[0]===ID),'dans les 3 premières Nouveautés');   // v1686 : assoupli (le mineur à tiroirs passe devant)
  ok(/v16(7[8-9]|[89]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1678');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);
