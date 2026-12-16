@@ -8,7 +8,7 @@ let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++
 setTimeout(()=>{ const w=dom.window; try{
  ok(typeof w.eval('typeof _ntMesure')==="string" && w.eval('typeof _ntMesure')==="function",'la rythmique passe par _ntMesure');
  const G=w.eval('STYLE_FAMILIES').flatMap(f=>f.grids), gr=G.find(g=>g.id==="fus-mineur-tiroirs-la"), long=G.find(g=>new Set(g.chords.map(c=>c.name)).size>3);
- ok(w._nt.grilleOk(gr) && !w._nt.grilleOk(long),'proposé sur « Le mineur à tiroirs », pas sur une grille de 4 accords');
+ ok(w._nt.grilleOk(gr),'proposé sur « Le mineur à tiroirs »');   // v1688 : aussi sur les grilles de plus de 2 accords
  w._nt.etat.cordes="aigu";
  const [dor,eol,phr,dm9]=gr.chords;
  const A=w._nt.formesPour(dor,gr), E=w._nt.formesPour(eol,gr), P=w._nt.formesPour(phr,gr);

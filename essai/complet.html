@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1687 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1688 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -15157,7 +15157,7 @@ const fin=0.02+GRID_VOICES.length*PAS+DUREE;
 setTimeout(()=>{ const t=audioCtx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.8, t); trim.gain.value=niveauTrim; }, Math.ceil(fin*1000)+120);   // v1096 : le niveau nominal (0,8), pas celui noté — noté pendant le fondu d'un arrêt-relance, il valait 0,058 et rendait l'app presque muette
 }
 let _gridBarIndex=0;
-function _gridResetBarIndex(){ _gridBarIndex=0; if(typeof _keysResetVoicing==="function") _keysResetVoicing(); }
+function _gridResetBarIndex(){ _gridBarIndex=0; if(typeof _keysResetVoicing==="function") _keysResetVoicing(); try{ if(window._nt && window._nt.reset) window._nt.reset(); }catch(e){} }   // v1688 : la ligne de Note en tête repart
 let _gridPlayTimers=[], _gridCardByName={};
 function _gridCarteDe(chord){
 if(!chord) return null;
@@ -28842,7 +28842,29 @@ function formesToutes(chord, gr){
  return placer(Q.q, NT.cordes, Q.root, 15).sort((x,y)=>x.haut-y.haut).map(a=>({...a, q:Q.q, root:Q.root, deg:D.deg[a.top], app:NOTES[Q.root]+D.app.slice(1), ok:!Q.g || a.midis.every(m=>Q.g.pcs.has(m%12))}));   // ok:false = une note hors de la gamme de l'accord
 }
 function formesPour(chord, gr){ const A=formesToutes(chord, gr); if(!A) return null; const B=A.filter(a=>a.ok); return B.length>=2 ? B : null; }
+/* v1688 — grilles de plus de 2 accords : une ligne au plus proche */
+let ligne={bar:null, forme:null, chord:null, i:null, dir:1, haut:null};
+function reset(){ ligne={bar:null, forme:null, chord:null, i:null, dir:1, haut:null}; }
+function deuxAccords(gr){ return !!(gr && Array.isArray(gr.chords) && new Set(gr.chords.map(c=>c.name)).size<=2); }
+function formeLigne(chord, gr, barIdx){
+ if(ligne.bar===barIdx && ligne.chord===chord && ligne.forme) return ligne.forme;   // la même mesure, demandée deux fois (accords décalés)
+ const A=formesToutes(chord, gr); if(!A) return null; const ok=A.map((a,k)=>a.ok?k:-1).filter(k=>k>=0); if(ok.length<2) return null;
+ let i;
+ if(ligne.chord===chord && ligne.i!==null && ligne.bar!==null && barIdx===ligne.bar+1){   // le même accord continue : un degré de plus
+   const p=ok.indexOf(ligne.i); let q=p+ligne.dir; if(q<0 || q>=ok.length){ ligne.dir=-ligne.dir; q=p+ligne.dir; } i=ok[Math.max(0,Math.min(ok.length-1,q))];
+ } else {   // nouvel accord : la note du haut la plus proche de la précédente
+   const ref=(ligne.haut===null) ? 67 : ligne.haut; let best=null;
+   if(ref>=79) ligne.dir=-1; else if(ref<=60) ligne.dir=1;   // la ligne rebrousse chemin aux bords du registre
+   ok.forEach(k=>{ const d=A[k].haut-ref, ad=Math.abs(d);
+     const sc=(d===0 ? 2.5 : ad<=2 ? ad*0.6 : ad*1.2) + ((d!==0 && Math.sign(d)!==ligne.dir)?0.8:0);   // un pas (1 ou 2 demi-tons) dans le sens de la ligne ; rester sur place coûte
+     if(!best || sc<best.sc) best={k, sc, d}; });
+   i=best.k; if(best.d) ligne.dir=Math.sign(best.d);
+ }
+ const f=A[i]; ligne={bar:barIdx, forme:f, chord, i, dir:ligne.dir, haut:f.haut};
+ return f;
+}
 function formeAccord(chord, gr, barIdx){
+ if(!deuxAccords(gr)) return formeLigne(chord, gr, barIdx);
  const A=formesToutes(chord, gr); if(!A || A.filter(a=>a.ok).length<2) return null;
  const per=12, p=(((barIdx|0)%per)+per)%per, monte=p<6;   // monte puis redescend sur les 7 degrés : 0 1 … 6 … 1
  let i=p<7 ? p : per-p;
@@ -28892,10 +28914,9 @@ function montrer(chord, forme){
 }
 function grilleOk(gr){
  if(!gr || !Array.isArray(gr.chords) || !gr.chords.length) return false;
- if(new Set(gr.chords.map(c=>c.name)).size>2) return false;
  return gr.chords.some(c=>!!formesPour(c, gr));
 }
-window._nt={ouvrir, fermer, rendre, placer, etat:NT, T, QUAL, nomAccord, qualiteDe, formesPour, pourAccord, formeAccord, grilleOk, montrer, effacer, dessinerManche, courant:()=>courant};
+window._nt={ouvrir, fermer, rendre, placer, etat:NT, T, QUAL, nomAccord, qualiteDe, formesPour, pourAccord, formeAccord, grilleOk, montrer, effacer, dessinerManche, courant:()=>courant, reset, deuxAccords};
 const brancher=()=>{ const c=$("homeTete"); if(c && !c.dataset.nt){ c.dataset.nt="1"; c.addEventListener("click", ouvrir); } };
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
 })();

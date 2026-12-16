@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1687 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1688 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 16/12 — v1688 (essai) : Note en tête sur toutes les grilles (choix de Jérémy : « partout, ligne au plus proche »). 1-2 accords : inchangé (monte/redescend). Plus de 2 accords : sur un accord qui dure, la note du haut avance d'un degré par mesure ; au changement d'accord, la forme dont la note du haut avance d'un pas (1-2 demi-tons) dans le sens de la ligne, sinon la plus proche ; demi-tour vers Sol5 et Do4 ; la ligne repart à chaque lecture (_gridResetBarIndex → _nt.reset). Interrupteur proposé sur 300 grilles de plus de 2 accords sur 346 (+ celles à 1-2 accords). Mesuré sur ces 300 grilles, 2 tours : 3068 changements d'accord, médiane 2 demi-tons, 96 % à 2 ou moins (sans la ligne : médiane 3, 46 %). Solo/sax écrits des autres grilles non revérifiés contre la note du haut. Test partout1688-test.js (rouge v1687, vert, sabotage rouge) ; entete1680 assoupli.
 - 16/12 — v1687 (essai) : Note en tête en paysage, vue Accords (Par 6) : la forme jouée était minuscule (capture de Jérémy) — le bloc .nt-forme n'avait que sa taille naturelle quand les diagrammes de la vue paysage prennent toute la hauteur. En vue paysage, le bloc remplit le cadre, « … en tête » en surimpression en haut : même taille que les autres (mesuré 61×53 → 335×287 px, comme Ré m9). Couchée en Par 6 / Par 8 comme toutes les cartes (choix v1261). Test taille1687-test.js (rouge v1686, vert, sabotage rouge).
 - 16/12 — v1686 (essai) : « Le mineur à tiroirs » en tête des Nouveautés (demande de Jérémy). Test nouveau1686-test.js (rouge v1685, vert, sabotage rouge) ; gemini1678 assoupli (dans les 3 premières).
 - 16/12 — v1685 (essai) : la position affichée s'aligne sur ce qui est joué (Jérémy : « les deux », et avec Note en tête autour de la forme). Position automatique (_npsForme null) : avec Note en tête, celle qui contient la forme jouée ; sinon, en lecture, celle qui contient le plus de notes écrites du Solo et du sax de l'accord en cours (_npsCibles ; égalité : la plus proche du doigté) ; une position choisie à la main reste. Pastilles Solo/sax (_soloPosAffichee) : jusqu'à la case 15 quand le manche en a 15, et une octave plus haut possible en plus de plus bas. Mesuré sur Le mineur à tiroirs, 12 mesures × 2 jeux de cordes : forme 24/24 dans la position (v1684 : 3/24), notes 52/52 (v1684 : 26/52). Test aligne1685-test.js (rouge v1684, vert, sabotage rouge). solo1650-test.js plantait déjà en v1684.
