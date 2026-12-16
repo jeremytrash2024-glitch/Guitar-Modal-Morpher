@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1681 · 16/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1682 · 16/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -8277,13 +8277,15 @@ chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
 {name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
 {name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"G#:4", slip:-1},
 {name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"}]},
-{id:"fus-mineur-tiroirs-la", root:"A", scale:"A:1", feel:"droit", lecons:{immobile:2, modal:2, couleurs:2},
+{id:"fus-mineur-tiroirs-la", root:"A", scale:"A:1", feel:"droit", lecons:{immobile:2, modal:2, couleurs:2}, phraseAuto:true, soloAuto:true,   /* v1682 : nappe, basse, Solo et sax écrits — ils laissent chanter le haut */
+        phrase:[["F#4",2.5,1.5,"vib"],["E4",4,1.5],["F4",9,0.5],["E4",9.5,2],["A#4",13.5,1,"vib"],["A4",14.5,1.5],["B4",17,1.5,"vib"],["A4",18.5,1.5]],
+        phrase2:[],
         name:"Le mineur à tiroirs — dorien, éolien, phrygien", tempo:94, groove:"funk",
-        desc:"Le geste : le même La mineur 7 ouvert, sans changer de doigté, puis Ré mineur 9. En funk, le dorien joue devant le temps, l'éolien pile dessus, le phrygien traîne derrière ; le Ré mineur 9 et le retour au La arrivent une croche avant la barre. À écouter : trois couleurs sur un seul accord : dorien, puis éolien quand le Fa# devient Fa, puis phrygien quand le Si devient Sib. Plus c'est sombre, plus ça traîne. Pour improviser : La dorien, La éolien, La phrygien ; une seule note change à chaque tiroir.",
-        chords:[{name:"Am7",beats:8,decale:-0.5,feel:"pousse",voicing:"x-0-2-0-1-0",scale:"A:1"},
-                {name:"Am7",beats:4,voicing:"x-0-2-0-1-0",scale:"A:5"},
-                {name:"Am7",beats:4,feel:"laid",voicing:"x-0-2-0-1-0",scale:"A:2"},
-                {name:"Dm9",beats:8,decale:-0.5,voicing:"x-5-3-5-5-x",scale:"D:1"}]},
+        desc:"Le geste : le même La mineur 7 ouvert, sans changer de doigté, puis Ré mineur 9. En funk, le dorien joue devant le temps, l'éolien pile dessus, le phrygien traîne derrière ; le Ré mineur 9 et le retour au La arrivent une croche avant la barre. À écouter : trois couleurs sur un seul accord : dorien, puis éolien quand le Fa# devient Fa, puis phrygien quand le Si devient Sib. Plus c'est sombre, plus ça traîne. Pour improviser : La dorien, La éolien, La phrygien ; une seule note change à chaque tiroir. Le sax (1er tour) puis la guitare (2e tour) posent cette note et la font tomber d'un pas : Fa# → Mi, Fa → Mi, Sib → La, puis Si → La sur le Ré m9.",
+        chords:[{name:"Am7",beats:8,decale:-0.5,feel:"pousse",voicing:"x-0-2-0-1-0",scale:"A:1",nappeNotes:["A2","E3"],basseLigne:[[0,0,1.5],[1.5,0,0.5],[3,7,0.5],[3.5,12,0.5],[4,0,1.5],[5.5,0,0.5],[7,-2,1]],soloEcrit:[],soloEcrit2:[[5.5,"E5",0.5],[6,"F#5",1.5,"vib"],[7.5,"E5",0.5]]},
+                {name:"Am7",beats:4,voicing:"x-0-2-0-1-0",scale:"A:5",nappeNotes:["A2","E3"],basseLigne:[[0,0,1.5],[1.5,0,0.5],[3,7,1]],soloEcrit:[],soloEcrit2:[[1,"F5",0.5],[1.5,"E5",2]]},
+                {name:"Am7",beats:4,feel:"laid",voicing:"x-0-2-0-1-0",scale:"A:2",nappeNotes:["A2","E3"],basseLigne:[[0,0,2],[3,-2,1]],soloEcrit:[],soloEcrit2:[[1.5,"A#4",1,"vib"],[2.5,"A4",1.5]]},
+                {name:"Dm9",beats:8,decale:-0.5,voicing:"x-5-3-5-5-x",scale:"D:1",nappeNotes:["D3","A3"],basseLigne:[[0,0,1.5],[1.5,0,0.5],[3,7,1],[4,0,1.5],[5.5,0,0.5],[6,5,1],[7,7,1]],soloEcrit:[],soloEcrit2:[[1,"B4",1.5,"vib"],[2.5,"A4",1.5]]}]},
 {id:"fus-mmaj7-tiroirs-la", root:"A", scale:"A:melodicMinor:0", feel:"droit", lecons:{immobile:3, melodique:1, harmonique:1, exotiques:3},
         name:"Le m(maj7) à tiroirs — mélodique, harmonique, hongroise", tempo:92, groove:"funk",
         desc:"Le geste : le même La mineur maj7 ouvert trois fois, puis Mi 7. En funk, le mélodique joue devant le temps, l'harmonique pile dessus, le hongrois traîne derrière ; le Mi 7 et le retour au La arrivent une croche en avance. À écouter : trois gammes qui partagent l'accord et ne diffèrent que d'une note à chaque fois : mineur mélodique, puis harmonique quand le Fa# devient Fa, puis hongrois quand le Ré devient Ré#. Pour improviser : La mineur mélodique, La mineur harmonique, La mineur hongrois, puis Mi phrygien dominant.",
@@ -15022,11 +15024,12 @@ if(id==="sho"){
 }
 const voice=voiceFn(id);
 const kv=(gr && gr.nappeAccord) ? null : ((typeof _keysVoicingForChord==="function") ? _keysVoicingForChord(gridChord, true) : null);   // v1501 : nappeAccord:true = la nappe joue les notes du doigté, sans tensions ajoutées (Jérémy : les grilles hongroises « sonnent faux »)
-const notes=(kv ? kv.gauche.concat(kv.droite) : [...voicingMidi].sort((a,b)=>a-b)).slice(0,4);
-const t=barStart, dur=barBeats*beatSec*((gr && gr.nappeAccord)?0.97:1.1);   // v1503 : grilles à accords qui glissent par demi-tons : la nappe ne déborde plus sur l'accord suivant
+const _nn=(gridChord && Array.isArray(gridChord.nappeNotes) && typeof _phraseMidi==="function") ? gridChord.nappeNotes.map(_phraseMidi).filter(m=>typeof m==="number") : null;   // v1682 : nappe écrite (notes tenues)
+const notes=(_nn && _nn.length) ? _nn : (kv ? kv.gauche.concat(kv.droite) : [...voicingMidi].sort((a,b)=>a-b)).slice(0,4);
+const t=barStart, dur=barBeats*beatSec*((gr && (gr.nappeAccord || _nn))?0.97:1.1);   // v1503 : grilles à accords qui glissent par demi-tons : la nappe ne déborde plus sur l'accord suivant
 _routeNappe=true;
 try{ notes.forEach((m,i)=>voice(m, t+i*0.02, dur));
-  _routeNappeVoile=true; notes.slice(-2).forEach((m,i)=>voice(m+12, t+0.03+i*0.02, dur)); }   // v1153 : le voile — les deux notes du haut, à l'octave
+  if(!_nn){ _routeNappeVoile=true; notes.slice(-2).forEach((m,i)=>voice(m+12, t+0.03+i*0.02, dur)); } }   // v1153 ; v1682 : pas de voile sur une nappe écrite : le voile — les deux notes du haut, à l'octave
 finally{ _routeNappe=false; _routeNappeVoile=false; }   // finally : une voix qui jette ne doit pas laisser
 }
 // ═══ v988 — 🎤 Chœur : voix synthétisées (formants « aah » / « ooh »), 4 voix qui avancent au plus court ou nappe fondue ═══
