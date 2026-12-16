@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1688 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1689 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -10340,7 +10340,9 @@ if(!voicingMidi.length) return;
 const _isGrid = !!(overrideMidi && overrideMidi.length);
 const _isKeys = _isGrid && _gridRhythmVoice!=="guitar" && _gridRhythmVoice!=="nylon";
 // v1011 — Cinéma joué à la guitare (acier ou nylon) : la rythmique gratte au lieu d'arpéger. Le bouton Arpège rend l'arpège.
-if(_isGrid && !_isKeys && !_guitarModeOverride && g.mode==="arp" && !g.garderArp && !(typeof _gridArpOn!=="undefined" && _gridArpOn) && _grilleCinema()){
+window._ntDerniersCoups=null;
+if(_isGrid && typeof _ntSubst!=="undefined" && _ntSubst){ _ntSubst=false; if(!_isKeys){ g={mode:"strum", hits:_ntCoups(_barBeats)}; window._ntDerniersCoups=g.hits; } }   // v1689 : Note en tête — deux coups qui laissent sonner
+else if(_isGrid && !_isKeys && !_guitarModeOverride && g.mode==="arp" && !g.garderArp && !(typeof _gridArpOn!=="undefined" && _gridArpOn) && _grilleCinema()){
   g={mode:"strum", hits:_strumCine(_barBeats)}; }
 _dernierModeGuitare=g.mode;
 if(!_isKeys) _scheduleBubble(G, voicingMidi, barStartTime, _barBeats, beatSec);   // v1190 : bubble reggae
@@ -15169,10 +15171,12 @@ let _boucleChoix=null;     // en cours de choix par les cartes : {gr, a}
 let _boucleRalenti=true, _boucleSolo=true, _boucleF=1, _boucleT=0;
 function _boucleTait(gr){ return !!(_gridBoucle && _gridBoucle.gr===gr && !_boucleSolo); }
 let _gridGuitarOn=true, _gridBassOn=true, _gridDrumsOn=true, _gridSlapBass=false;
-let _gridNtOn=false;   // v1680 : « Note en tête » (formes de la carte Chaque note en tête, une par mesure)
-function _ntMesure(gr, chord, barIdx, voicingMidi, t){ if(!_gridNtOn || !window._nt) return voicingMidi; try{ const f=window._nt.formeAccord(chord, gr, barIdx); if(!f) return voicingMidi;
+let _gridNtOn=false, _ntSubst=false;   // v1689 : _ntSubst = la mesure que _scheduleGuitarBar va jouer vient de Note en tête
+function _ntCoups(B){ if(B<2) return [[0,B]]; const s2=Math.round(B*0.625*2)/2; return [[0,s2],[s2,B-s2]]; }   // v1689 : deux coups qui tiennent (4/4 : 1 et 2½)
+// v1680 : « Note en tête » (formes de la carte Chaque note en tête, une par mesure)
+function _ntMesure(gr, chord, barIdx, voicingMidi, t){ _ntSubst=false; if(!_gridNtOn || !window._nt) return voicingMidi; try{ const f=window._nt.formeAccord(chord, gr, barIdx); if(!f) return voicingMidi;
   if(typeof t==="number" && typeof audioCtx!=="undefined" && audioCtx){ const ms=Math.max(0,(t-audioCtx.currentTime)*1000); _gridPlayTimers.push(setTimeout(()=>{ if(_gridPlayOn && _gridNtOn) window._nt.montrer(chord, f); }, ms)); }   // v1681
-  return f.midis.slice(); }catch(e){ return voicingMidi; } }
+  _ntSubst=true; return f.midis.slice(); }catch(e){ return voicingMidi; } }
 let _gridBandOn=false;
 const FEEL_STYLES=[
 { id:"droit", label:"Droit", tip:"Tout sur la grille.",
