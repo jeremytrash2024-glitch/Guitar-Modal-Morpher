@@ -11,7 +11,7 @@ setTimeout(()=>{ const w=dom.window; try{
  if(SAB) w.eval(`STYLE_FAMILIES.find(f=>f.id==="fusion").grids.find(g=>g.id==="${ID}").chords[0].voicing="8-8-8-8-8-x"`);   // le barré de v1677 au lieu du Do m9 de Gemini
  const fam=w.eval('STYLE_FAMILIES.find(f=>f.id==="fusion")');
  const gr=fam && fam.grids.find(g=>g.id===ID);
- ok(!!gr && fam.grids[fam.grids.length-1].id===ID,'grille trouvée, en fin de famille Fusion / Néo-Soul');
+ ok(!!gr && fam.grids.slice(-2).some(g=>g.id===ID),'grille trouvée, en fin de famille Fusion / Néo-Soul');   // v1693 : assoupli (les quartes passent après)
  if(!gr) throw new Error('grille absente');
  const C=gr.chords;
  ok(gr.tempo===76 && gr.root==="C" && gr.feel==="laid" && gr.groove==="fusionDroit",'Do mineur, 76, laid-back, Fusion droite');
