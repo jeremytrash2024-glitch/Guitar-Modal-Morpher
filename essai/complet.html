@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1682 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1683 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -26099,8 +26099,8 @@ function _diagCoucher(svg){
 const _diagDebout=new WeakMap();
 function _diagRedresser(svg){ const o=svg && _diagDebout.get(svg); if(!o) return; svg.replaceWith(o); }
 function _accOrienter(cartes, coucher){
-  cartes.forEach(c=>{ const sv=c.querySelector(".chord-diagram-wrap svg"); if(!sv) return;
-    if(coucher && !c.classList.contains("acc-hors")) _diagCoucher(sv); else if(!coucher && sv.dataset.couche) _diagRedresser(sv); });
+  cartes.forEach(c=>{ [c.querySelector(".chord-diagram-wrap > svg"), c.querySelector(".nt-forme svg")].forEach(sv=>{ if(!sv) return;   // v1683 : le diagramme de la carte, et à part celui de la forme jouée (Note en tête)
+    if(coucher && !c.classList.contains("acc-hors")) _diagCoucher(sv); else if(!coucher && sv.dataset.couche) _diagRedresser(sv); }); });
   document.body.classList.toggle("acc-couche", !!coucher);
 }
 let _accDebMain=null, _accIdxVu=-1, _accDebVu=0;   // v1374 : page choisie à la main avec ‹ ›
@@ -28686,6 +28686,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 #ntSeq .nt-mot{font-size:.72rem;color:#f5c518;text-align:center;line-height:1.3;}
 #ntSeq .nt-couloir{font-size:.68rem;color:#7fd1a8;text-align:center;}
 #ntSeq svg{max-width:124px;cursor:pointer;}
+.chord-diagram-wrap.nt-actif > svg{display:none !important;}   /* v1683 : la forme jouée remplace le diagramme de la carte */
 </style>
 <script>/* v1679 — « Chaque note en tête » : un accord immobile, chaque note du mode devient la note du haut (Hristo Vitchev). */
 (function(){
@@ -28832,7 +28833,7 @@ let courant=null;
 function effacer(){
  courant=null;
  document.querySelectorAll(".nt-forme").forEach(e=>e.remove());
- document.querySelectorAll("[data-nt-cache]").forEach(e=>{ e.style.display=e.dataset.ntCache; e.removeAttribute("data-nt-cache"); });
+ document.querySelectorAll(".nt-actif").forEach(e=>e.classList.remove("nt-actif"));
  const L=document.getElementById("ntLayer"); if(L) L.remove();
 }
 function dessinerManche(){
@@ -28852,14 +28853,15 @@ function montrer(chord, forme){
  effacer(); courant={chord, forme};
  dessinerManche();
  const cc=(typeof _gridCarteDe==="function") ? _gridCarteDe(chord) : null; if(!cc) return;
- const orig=cc.querySelector(".chord-diagram-wrap svg")||cc.querySelector("svg"); let svg=null;
+ const wrap=cc.querySelector(".chord-diagram-wrap"), orig=wrap ? wrap.querySelector(":scope > svg") : null; let svg=null;
  try{ svg=buildChordDiagramSVG(forme.voicing,{highlightPc:(forme.root+forme.top)%12, highlightTuning:OUV, melodyOnTop:true, rolesRootPc:forme.root, nomAccord:forme.app}); }catch(e){}
  if(!svg) return;
  const box=document.createElement("div"); box.className="nt-forme"; box.style.cssText="display:flex;flex-direction:column;align-items:center;gap:2px;";
  const t=document.createElement("div"); t.style.cssText="font-size:.78rem;font-weight:800;color:#ff6fae;"; t.textContent=forme.deg+" en tête"; box.appendChild(t);
  if(orig){ svg.setAttribute("style", orig.getAttribute("style")||""); if(orig.getAttribute("class")) svg.setAttribute("class", orig.getAttribute("class")); }
  box.appendChild(svg);
- if(orig && orig.parentNode){ orig.dataset.ntCache=orig.style.display||""; orig.style.display="none"; orig.parentNode.insertBefore(box, orig); } else cc.appendChild(box);
+ if(wrap){ wrap.classList.add("nt-actif"); wrap.insertBefore(box, wrap.firstChild); } else cc.appendChild(box);
+ if(document.body.classList.contains("acc-couche") && !cc.classList.contains("acc-hors") && typeof _diagCoucher==="function") _diagCoucher(svg);   // v1683 : couchée en Par 6 / Par 8, comme les autres
 }
 function grilleOk(gr){
  if(!gr || !Array.isArray(gr.chords) || !gr.chords.length) return false;
