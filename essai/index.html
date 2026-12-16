@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1684 · 16/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1685 · 16/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12547,6 +12547,19 @@ function _npsAccordCourant(){
   if(_gridPlayOn && g.chords[i % g.chords.length] && meme(g.chords[i % g.chords.length])) return g.chords[i % g.chords.length];
   return g.chords.find(meme) || g.chords[0];
 }
+function _npsCibles(ch){   // v1685 — ce que la position doit contenir : la forme jouée (Note en tête), sinon les notes écrites du Solo et du sax de l'accord en cours
+  try{
+    if(typeof _gridNtOn!=="undefined" && _gridNtOn && window._nt){ const k=window._nt.courant(); if(k && k.forme){ const fr=k.forme.frets; return {midis:k.forme.midis.slice(), centre:fr.reduce((a,b)=>a+b,0)/fr.length}; } }
+    const g=(typeof _activeGrid!=="undefined" && _activeGrid)||null; if(!g || !_gridPlayOn || !Array.isArray(g.chords) || !g.chords.length) return null;
+    const i=((_gridAudibleIdx|0)%g.chords.length+g.chords.length)%g.chords.length, c=g.chords[i]; if(!c) return null;
+    const impair=((_gridTourAudible|0)%2)===1, out=[];
+    if(_gridSoloOn){ const L=(impair && Array.isArray(c.soloEcrit2)) ? c.soloEcrit2 : c.soloEcrit; (L||[]).forEach(x=>{ const m=_phraseMidi(x[1]); if(m!==null) out.push(m); }); }
+    if(typeof _gridPhraseOn!=="undefined" && _gridPhraseOn && Array.isArray(g.phrase)){ const P=(impair && Array.isArray(g.phrase2)) ? g.phrase2 : g.phrase;
+      let s0=0; for(let k=0;k<i;k++) s0+=_chordBeats(g.chords[k],_chordSig(g,g.chords[k])); const b=_chordBeats(c,_chordSig(g,c));
+      P.forEach(x=>{ if(x[1]>=s0-1e-6 && x[1]<s0+b-1e-6){ const m=_phraseMidi(x[0]); if(m!==null) out.push(m); } }); }
+    return out.length ? {midis:out} : null;
+  }catch(e){ return null; }
+}
 function _npsVueCases(src, inst, tgt, p){
   if(!_npsVue || !src || !src.formula) return null;
   // v1065 — MORPHING (onglet Théorie). La forme se construit sur la gamme qu'on voit : la source avant 50 %, la cible après.
@@ -12559,8 +12572,13 @@ function _npsVueCases(src, inst, tgt, p){
   if(!P || !P.length) return null;
   const moy=fr=>{ const a=fr.flat(); return a.reduce((x,y)=>x+y,0)/a.length; };
   let auto=0; const ch=_npsAccordCourant();
-  if(ch && ch.voicing){ const v=ch.voicing.split("-").filter(x=>x!=="x" && +x>0).map(Number);
-    if(v.length){ const c=v.reduce((x,y)=>x+y,0)/v.length; let best=1e9; P.forEach((p,k)=>{ const d=Math.abs(moy(p.frets)-c); if(d<best){ best=d; auto=k; } }); } }
+  const cib=(typeof _npsCibles==="function") ? _npsCibles(ch) : null;   // v1685 : la position suit ce qui est joué (forme de Note en tête, ou Solo et sax écrits)
+  let c=null; if(cib && typeof cib.centre==="number") c=cib.centre;
+  else if(ch && ch.voicing){ const v=ch.voicing.split("-").filter(x=>x!=="x" && +x>0).map(Number); if(v.length) c=v.reduce((x,y)=>x+y,0)/v.length; }
+  if(cib && cib.midis.length){ const tun=[...inst.tunings].reverse(); let bn=-1, bd=1e9;
+    P.forEach((p,k)=>{ const ms=new Set(); p.frets.forEach((fr,s)=>fr.forEach(f=>ms.add(tun[s]+f))); const n=cib.midis.filter(m=>ms.has(m)).length, d=(c===null)?0:Math.abs(moy(p.frets)-c);
+      if(n>bn || (n===bn && d<bd)){ bn=n; bd=d; auto=k; } }); }
+  else if(c!==null){ let best=1e9; P.forEach((p,k)=>{ const d=Math.abs(moy(p.frets)-c); if(d<best){ best=d; auto=k; } }); }
   const i=(_npsForme===null) ? auto : ((_npsForme % P.length)+P.length)%P.length;
   _npsDerniere={n:P.length, i, auto, par:base.formula.length>=7?3:2};
   const nStr=inst.tunings.length, set=new Set();
@@ -13439,8 +13457,9 @@ function _soloPosAffichee(midi, dern){   // v1558 : dern = la note précédente 
   if(dern===undefined) dern=_soloDernPos;   // v1553 (Jérémy : « l'arpège ne joue pas toujours comme c'est affiché ») : d'abord une pastille déjà dessinée, la plus proche de la note précédente
   try{ const svg=document.getElementById("board"); if(!svg) return null; const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8, tun=INSTRUMENTS[appState.instrument].tunings;
     const dots=[...svg.querySelectorAll("circle")].filter(c=>!c.closest("#soloLiveLayer") && +c.getAttribute("r")>=10).map(c=>[+c.getAttribute("cx"),+c.getAttribute("cy")]);
-    for(let m=Math.round(midi),k=0;k<3;k++,m-=12){ let best=null;
-      tun.forEach((o,s)=>{ const f=m-o; if(f<0||f>12) return; const cx=f===0?openW/2+4:boardX+(f-0.5)*fretW, cy=padTop+s*rowH;
+    const _fMax=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1685 : le manche a 15 cases avec Note en tête
+    for(const m of [Math.round(midi), Math.round(midi)-12, Math.round(midi)+12, Math.round(midi)-24]){ let best=null;   // v1685 : aussi une octave plus haut
+      tun.forEach((o,s)=>{ const f=m-o; if(f<0||f>_fMax) return; const cx=f===0?openW/2+4:boardX+(f-0.5)*fretW, cy=padTop+s*rowH;
         if(!dots.some(d=>Math.abs(d[0]-cx)<2 && Math.abs(d[1]-cy)<2)) return;
         const _ac=(typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.chords) ? _activeGrid.chords[((typeof _gridAudibleIdx==="number"?_gridAudibleIdx:0)%_activeGrid.chords.length+_activeGrid.chords.length)%_activeGrid.chords.length] : null;
         const sc=(_ac && typeof _ac.position==="number") ? Math.abs(f-(_ac.position+1))*2+(dern?Math.abs(f-dern.fret)*0.3:0) : dern ? Math.abs(f-dern.fret)+Math.abs(s-dern.string)*0.6 : Math.abs(f-7);   // v1554 : champ « position »
@@ -28854,7 +28873,7 @@ function dessinerManche(){
 }
 function montrer(chord, forme){
  effacer(); courant={chord, forme};
- dessinerManche();
+ if(typeof renderFretboard==="function") renderFretboard(); else dessinerManche();   // v1685 : la position suit la forme (renderFretboard redessine aussi la forme)
  const cc=(typeof _gridCarteDe==="function") ? _gridCarteDe(chord) : null; if(!cc) return;
  const wrap=cc.querySelector(".chord-diagram-wrap"), orig=wrap ? wrap.querySelector(":scope > svg") : null; let svg=null;
  try{ svg=buildChordDiagramSVG(forme.voicing,{highlightPc:(forme.root+forme.top)%12, highlightTuning:OUV, melodyOnTop:true, rolesRootPc:forme.root, nomAccord:forme.app}); }catch(e){}
