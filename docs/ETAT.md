@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1683 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1684 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 16/12 — v1684 (essai) : Note en tête, sur le grand manche la forme jouée en pastilles pleines avec leur degré (choix de Jérémy) au lieu de cercles vides — en mode Arpège le manche cache la gamme et les cercles entouraient des cases vides. Note du haut en rose, R cerclée d'or, les autres en blanc. Test pastilles1684-test.js (rouge v1683, vert, sabotage rouge).
 - 16/12 — v1683 (essai) : Note en tête, diagrammes restés couchés en portrait (captures de Jérémy). Cause : la forme jouée était glissée dans .chord-diagram-wrap ; au retour de paysage (Par 6, diagrammes couchés v1261), _accOrienter redressait le premier svg — celui de la forme — et laissait l'accord couché. Correctif : _accOrienter prend « .chord-diagram-wrap > svg » et traite à part « .nt-forme svg » ; le diagramme de la carte est masqué par la classe nt-actif du cadre ; la forme jouée est couchée en Par 6 / Par 8. Test debout1683-test.js (rouge v1682, vert, sabotage rouge).
 - 16/12 — v1682 (essai) : « Le mineur à tiroirs », nappe, basse, Solo et sax écrits (Jérémy, après essai de Note en tête : ils frottaient avec la note du haut, la cachaient, étaient génériques, ne faisaient pas entendre les tiroirs ; choix « laisser chanter le haut », toujours). Nouveau champ d'accord nappeNotes (nappe écrite, sans voile) : La2-Mi3, Ré3-La3 sur Ré m9. Basse 1-5-8, jamais la tierce. Sax au 1er tour (phrase), guitare au 2e (soloEcrit2, phrase2 vide) : une note par tiroir posée dans un trou et résolue d'un pas — Fa#→Mi, Fa→Mi (Fa bref, il s'appuie sur le Mi du haut), Sib→La, Si→La sur Ré m9. Vérifié contre la note du haut de la rythmique mesure par mesure (cordes aiguës, du milieu, et sans Note en tête) : aucune note tenue à un demi-ton, une 7M ou une ♭9. phraseAuto/soloAuto, description complétée. Niveaux non remesurés. Test tiroirs1682-test.js (rouge v1681, vert, sabotage rouge).
 - 16/12 — v1681 (essai) : « Note en tête », la forme jouée s'allume mesure après mesure (Jérémy : sur le grand manche ET dans la carte d'accord). Interrupteur ON : grand manche à 15 cases (repère case 15) et formes de l'interrupteur prises entre les cases 1 et 15, pour qu'une forme de 4 cases s'y voie toujours ; à chaque mesure, les 4 notes cerclées (blanc, la note du haut en rose, calque #ntLayer redessiné par renderFretboard) et la carte de l'accord en cours montre le diagramme de la forme jouée avec « 9 en tête » ; à l'arrêt ou à OFF tout revient. Test forme1681-test.js (Playwright ; rouge v1680, vert, sabotage rouge).

@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1683 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1684 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -28844,9 +28844,14 @@ function dessinerManche(){
  const NS="http://www.w3.org/2000/svg", openW=38, fretW=50, rowH=54, padTop=26, boardX=openW+8;
  const L=document.createElementNS(NS,"g"); L.id="ntLayer"; L.setAttribute("pointer-events","none");
  const f=courant.forme, cordes=f.voicing.map((v,i)=>v.fret===null?null:i).filter(i=>i!==null), haut=cordes[cordes.length-1];
+ const DEG=(QUAL.find(x=>x.k===f.q)||QUAL[0]).deg;
  cordes.forEach(i=>{ const fr=f.voicing[i].fret, x=boardX+(fr-0.5)*fretW, y=padTop+(5-i)*rowH, top=(i===haut);
-   const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",top?19:17);
-   c.setAttribute("fill","none"); c.setAttribute("stroke",top?"#ff6fae":"#ffffff"); c.setAttribute("stroke-width",top?"5":"3"); c.setAttribute("class","nt-cercle"+(top?" nt-haut":"")); L.appendChild(c); });
+   const midi=OUV[i]+fr, d=(((midi-f.root)%12)+12)%12, racine=(d===0), lab=racine?"R":(DEG[d]||"");   // R comme sur le reste du manche   // v1684 : pastille pleine + degré
+   const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",top?18:16);
+   c.setAttribute("fill",top?"#ff6fae":"#eef1f7"); c.setAttribute("stroke",racine?"#f5c518":"#151826"); c.setAttribute("stroke-width",racine?"3.5":"1.5");
+   c.setAttribute("class","nt-cercle"+(top?" nt-haut":"")); L.appendChild(c);
+   const t=document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y+4.5); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size",lab.length>2?"11":"13");
+   t.setAttribute("font-weight","800"); t.setAttribute("fill",top?"#2a0016":"#0a1226"); t.setAttribute("class","nt-deg-manche"); t.textContent=lab; L.appendChild(t); });
  svg.appendChild(L);
 }
 function montrer(chord, forme){
