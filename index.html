@@ -1513,7 +1513,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
         </button>
     </div>
     <!-- v1648 — crédits (licence CC BY 3.0 des sons : crédit visible obligatoire) -->
-    <div id="homeCredits" class="home-credits">© 2026 Jérémy Montély — tous droits réservés.<br>Sons enregistrés : FluidR3 GM © Frank Wen, rendus en MP3 par Benjamin Gleitzman (midi-js-soundfonts), licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</div>
+    <div id="homeCredits" class="home-credits">© 2026 Jérémy Montély — tous droits réservés.<br>Sons enregistrés : FluidR3 GM © Frank Wen, rendus en MP3 par Benjamin Gleitzman (midi-js-soundfonts), licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.<br>Batterie : FluidR3 Mono © Frank Wen, Michael Cowgill, licence MIT (reprise de Drum vs Party).</div>
 
     <!-- Écran de référence Penta ↔ Accords -->
     <div id="pentaMapPanel" class="hidden">
@@ -1798,7 +1798,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1652 · 09/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1678 · 14/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2396,7 +2396,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenet
     <div id="magicOverviewChords" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
 </div>
 <script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */
-window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
+window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_KITS":"sons/BATT_ECH_KITS.js?v=ee9f79fdb7","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=7188d1b8f9","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=78020b0082","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=6a2d8f1c23"};
 window._sonsCharger=(function(){ var vol={}; return function(nom){
   if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];
   return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;
@@ -2404,7 +2404,7 @@ window._sonsCharger=(function(){ var vol={}; return function(nom){
     s.onerror=function(){ delete vol[nom]; s.remove(); res(false); };   // réseau coupé : le synthé joue, on pourra redemander
     document.head.appendChild(s); }); }; })();
 </script><!--son:BASS_ECH_PICK-->
-<!--son:BASS_ECH_FINGER-->
+<!--son:BATT_ECH_KITS--> <!--son:BASS_ECH_FINGER-->
 <!--son:BASS_ECH_FRETLESS-->
 <!--son:BASS_ECH_UPRIGHT-->
 <!--son:GUIT_ECH_ACIER-->
@@ -2501,7 +2501,7 @@ melodicMinor: { name: "Melodic Minor", modes: [
 { name: "Lydien dominant", formula: [0,2,4,6,7,9,10], intervals: ["R","2","3","#4","5","6","b7"] },
 { name: "Mixolydien b6", formula: [0,2,4,5,7,8,10], intervals: ["R","2","3","4","5","b6","b7"] },
 { name: "Locrien #2", formula: [0,2,3,5,6,8,10], intervals: ["R","2","b3","4","b5","b6","b7"] },
-{ name: "Superlocrien (Altéré)", formula: [0,1,3,4,6,8,10], intervals: ["R","b2","b3","b4","b5","b6","b7"] }
+{ name: "Superlocrien (Altéré)", formula: [0,1,3,4,6,8,10], intervals: ["R","b9","#9","3","#11","b13","b7"] }   /* v1664 */
 ]},
 harmonicMinor: { name: "Harmonic Minor", modes: [
 { name: "Mineure harmonique", formula: [0,2,3,5,7,8,11], intervals: ["R","2","b3","4","5","b6","7"] },
@@ -2607,13 +2607,13 @@ const MODAL_COLOR_PROGS = [
 steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"10-x-10-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,9],nom:"13",mode:"Mixolydien",voicing:"3-x-3-4-5-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},{deg:3,seventh:true,mode:"Lydien",voicing:"x-8-10-9-10-x"}] },
 { name:"Tour ii-V-I", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1617
 steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,9],nom:"13",mode:"Mixolydien",voicing:"3-x-3-4-5-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{explicit:true,rootDeg:0,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-3-2-2-3-3"}] },
-{ name:"Le Si reste au cœur", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Si, corde de Ré case 9, sous les 8 accords
+{ name:"Le Si reste au cœur", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1615 : le Si, corde de Ré case 9, sous 7 accords sur 8 ; v1653 : Fa maj7#11 absent des fiches → Fa maj9 (fiche jazz-guitar-licks)
 steps:[{explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
 {explicit:true,rootDeg:1,iv:[0,3,7,9],nom:"m6",mode:"Dorien",voicing:"10-x-9-10-10-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"},
-{explicit:true,rootDeg:3,iv:[0,4,7,11,6],nom:"maj7#11",mode:"Lydien",voicing:"x-8-9-9-10-x"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},
+{explicit:true,rootDeg:3,iv:[0,4,7,11,2],nom:"maj9",mode:"Lydien",voicing:"x-8-7-9-8-x"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},
 {deg:0,seventh:true,mode:"Ionien",voicing:"8-x-9-9-8-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,2],nom:"9",mode:"Mixolydien",voicing:"x-10-9-10-10-10"}] },
-{ name:"Ascension lydienne", style:"Pop", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618 : de vrais barrés, cases 8 à 12
-steps:[{deg:0,seventh:false,mode:"Ionien",voicing:"8-10-10-9-8-8"},{deg:1,seventh:false,mode:"Dorien",voicing:"10-12-12-10-10-10"},{deg:3,seventh:false,mode:"Lydien",voicing:"x-8-10-10-10-8"},{deg:0,seventh:false,mode:"Ionien",voicing:"8-10-10-9-8-8"}] },
+{ name:"Ascension lydienne", style:"Pop", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618 : de vrais barrés, cases 8 à 12 ; v1653 : Fa en forme de La de la fiche (Mi aigu étouffé)
+steps:[{deg:0,seventh:false,mode:"Ionien",voicing:"8-10-10-9-8-8"},{deg:1,seventh:false,mode:"Dorien",voicing:"10-12-12-10-10-10"},{deg:3,seventh:false,mode:"Lydien",voicing:"x-8-10-10-10-x"},{deg:0,seventh:false,mode:"Ionien",voicing:"8-10-10-9-8-8"}] },
 { name:"Respiration dorienne", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1616 : le La, corde de Ré case 7
 steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},
 {deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},
@@ -2640,34 +2640,34 @@ steps:[{deg:0,seventh:true,mode:"Éolien",voicing:"x-3-5-3-4-x"},{deg:5,seventh:
 steps:[{deg:0,seventh:true,mode:"Phrygien",voicing:"x-3-5-3-4-x"},{deg:6,seventh:true,mode:"bVII",voicing:"6-x-6-6-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"v°",voicing:"3-x-3-3-2-x"}] },
 { name:"Andalouse flamenco", style:"Flamenco", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619 : finit sur Sol7, le Si bécarre
 steps:[{deg:0,seventh:true,mode:"Phrygien",voicing:"x-3-5-3-4-x"},{deg:6,seventh:true,mode:"bVII",voicing:"6-x-6-6-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10],mode:"V (emprunté)",borrowed:true,voicing:"3-x-3-4-3-x"}] },
-{ name:"Boucle phrygienne", style:"Metal", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619 : un barré monte d'une case et redescend
-steps:[{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"},{deg:1,seventh:false,mode:"bII",voicing:"x-4-6-6-6-4"},{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"}] },
-{ name:"Cadence classique mineure", style:"Néoclassique", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
-steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{deg:3,seventh:false,mode:"iv",voicing:"x-8-10-10-9-8"},{explicit:true,rootDeg:4,iv:[0,4,7,10,1],nom:"7b9",mode:"V7 (phrygien dom.)",voicing:"x-10-9-10-9-x"},{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"}] },
+{ name:"Boucle phrygienne", style:"Metal", parent:{family:"major",idx:2}, voicingRoot:"C",   // v1619 : un barré monte d'une case et redescend ; v1653 : Réb en forme de La de la fiche (Mi aigu étouffé)
+steps:[{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"},{deg:1,seventh:false,mode:"bII",voicing:"x-4-6-6-6-x"},{deg:0,seventh:false,mode:"Phrygien",voicing:"x-3-5-5-4-3"}] },
+{ name:"Cadence classique mineure", style:"Néoclassique", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619 ; v1653 : mMaj7 et 7b9 des fiches (la 7b9 des fiches a la quinte en basse)
+steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"},{deg:3,seventh:false,mode:"iv",voicing:"x-8-10-10-9-8"},{explicit:true,rootDeg:4,iv:[0,4,7,10,1],nom:"7b9",mode:"V7 (phrygien dom.)",voicing:"10-x-9-10-9-x"},{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"}] },
 { name:"Couleur augmentée", style:"Sombre", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
 steps:[{deg:0,seventh:false,mode:"i",voicing:"x-3-5-5-4-3"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"V7",voicing:"3-x-3-4-3-x"}] },
 { name:"Flamenco tendu", style:"Flamenco", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619 : le demi-ton Lab–Sol sous la main
 steps:[{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"}] },
-{ name:"Mineur-majeur signature", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le Mib, corde de Sol case 8
-steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
-{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
+{ name:"Mineur-majeur signature", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le Mib, corde de Sol case 8 ; v1653 : mMaj7 en barré de la fiche, le Mib reste en case 8
+steps:[{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
+{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"},
 {explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,9],nom:"13",mode:"Lydien dom. (IV7)",voicing:"x-8-x-8-10-10"},
-{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-x-9-8-8-x"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"}] },
-{ name:"Montée jazz", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1617 : à la fin un seul doigt bouge, le Si descend sur le La
-steps:[{deg:1,seventh:true,mode:"Dorien b2 (ii)",voicing:"x-5-x-5-6-5"},{deg:4,seventh:true,mode:"Mixo b13 (V)",voicing:"3-x-3-4-3-x"},{deg:0,seventh:true,mode:"i(maj7)",voicing:"x-3-x-4-4-3"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"}] },
-{ name:"Tension altérée", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1616 : le La, corde de Sol case 2 ; la tension monte (m7b5, 7b9, 7#9), retombe sur Dom6
-steps:[{deg:6,seventh:true,mode:"Altéré (VII)",voicing:"x-2-3-2-3-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},
-{explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},
-{explicit:true,rootDeg:6,iv:[0,4,10,3],nom:"7#9",mode:"Altéré (VII)",voicing:"x-2-1-2-3-x"},{explicit:true,rootDeg:6,iv:[0,4,10,1],nom:"7b9",mode:"Altéré (VII)",voicing:"x-2-1-2-1-x"},
-{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"x-3-x-2-4-3"}] },
+{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"},{explicit:true,rootDeg:3,iv:[0,4,7,10,2],nom:"9",mode:"Lydien dom. (IV7)",voicing:"x-8-7-8-8-8"}] },
+{ name:"Montée jazz", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1617 ; v1653 : le Dom6 des fiches est en case 8, le Dom(maj7) monte avec lui : le Si (corde de Ré case 9) descend sur le La (case 7)
+steps:[{deg:1,seventh:true,mode:"Dorien b2 (ii)",voicing:"x-5-7-5-6-x"},{deg:4,seventh:true,mode:"Mixo b13 (V)",voicing:"10-x-9-10-8-x"},{deg:0,seventh:true,mode:"i(maj7)",voicing:"8-10-9-8-8-8"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"}] },
+{ name:"Tension altérée", style:"Jazz", parent:{family:"melodicMinor",idx:0}, voicingRoot:"C",   // v1653 : tout en case 7-8 avec les fiches (choix de Jérémy) ; le La reste tenu, corde de Ré case 7 ; les Si7 des fiches ont la quinte Fa#, hors gamme → « emprunté »
+steps:[{deg:6,seventh:true,mode:"Altéré (VII)",voicing:"7-x-7-7-6-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"},
+{explicit:true,rootDeg:6,iv:[0,4,7,10,1],nom:"7b9",mode:"Altéré (VII)",borrowed:true,voicing:"8-x-7-8-7-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"},
+{explicit:true,rootDeg:6,iv:[0,4,7,10,3],nom:"7#9",mode:"Altéré (VII)",borrowed:true,voicing:"7-6-7-7-7-x"},{explicit:true,rootDeg:6,iv:[0,4,7,10,1],nom:"7b9",mode:"Altéré (VII)",borrowed:true,voicing:"8-x-7-8-7-x"},
+{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"},{explicit:true,rootDeg:0,iv:[0,3,7,9],nom:"m6",mode:"i",voicing:"8-x-7-8-8-x"}] },
 { name:"Cadence andalouse harmonique", style:"Flamenco", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619
 steps:[{deg:0,seventh:false,mode:"i",voicing:"x-3-5-5-4-3"},{deg:6,seventh:true,mode:"bVII°",voicing:"7-x-6-7-6-x"},{deg:5,seventh:true,mode:"bVI",voicing:"4-x-5-5-4-x"},{deg:4,seventh:true,mode:"V7 (phrygien dom.)",voicing:"3-x-3-4-3-x"}] },
 { name:"Cinq couleurs qui défilent", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618
 steps:[{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{deg:5,seventh:true,mode:"Éolien",voicing:"5-x-5-5-5-x"},{explicit:true,rootDeg:3,iv:[0,4,7,9,2],nom:"6/9",mode:"Lydien",voicing:"x-8-7-7-8-8"},{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootDeg:4,iv:[0,4,7,10,9],nom:"13",mode:"Mixolydien",voicing:"3-x-3-4-5-x"}] },
 { name:"Backdoor", style:"Jazz", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1617 : le Lab tombe sur le Sol
 steps:[{deg:1,seventh:true,mode:"Dorien",voicing:"x-5-7-5-6-x"},{explicit:true,rootPc:10,iv:[0,4,7,10],mode:"Mixo (bVII)",borrowed:true,voicing:"6-x-6-7-6-x"},{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{explicit:true,rootDeg:0,iv:[0,4,7,9,2],nom:"6/9",mode:"Ionien",voicing:"x-3-2-2-3-3"}] },
-{ name:"Modale montante", style:"Fusion", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618 : fondamentale sur la corde de La, la main monte de 2 cases à chaque accord
-steps:[{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-x-4-5-3"},{explicit:true,rootPc:2,iv:[0,4,7,10],mode:"Lydien (II7)",borrowed:true,voicing:"x-5-x-5-7-5"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},{explicit:true,rootPc:6,iv:[0,3,6,10],mode:"Lydien (#IV)",borrowed:true,voicing:"x-9-10-9-10-x"}] },
+{ name:"Modale montante", style:"Fusion", parent:{family:"major",idx:0}, voicingRoot:"C",   // v1618 : fondamentale sur la corde de La, la main monte de 2 cases à chaque accord ; v1653 : les fiches n'ont pas de 7 sur la corde de La → Ré9
+steps:[{deg:0,seventh:true,mode:"Ionien",voicing:"x-3-5-4-5-x"},{explicit:true,rootPc:2,iv:[0,4,7,10,2],nom:"9",mode:"Lydien (II7)",borrowed:true,voicing:"x-5-4-5-5-x"},{deg:2,seventh:true,mode:"Phrygien",voicing:"x-7-9-7-8-x"},{explicit:true,rootPc:6,iv:[0,3,6,10],mode:"Lydien (#IV)",borrowed:true,voicing:"x-9-10-9-10-x"}] },
 { name:"Épique cinématique", style:"Ciné", parent:{family:"harmonicMinor",idx:0}, voicingRoot:"C",   // v1619 : des barrés pleins qui montent
 steps:[{deg:0,seventh:false,mode:"Éolien",voicing:"x-3-5-5-4-3"},{deg:5,seventh:false,mode:"Lydien (bVI)",voicing:"4-6-6-5-4-4"},{explicit:true,rootPc:10,iv:[0,4,7],mode:"Mixo (bVII)",borrowed:true,voicing:"6-8-8-7-6-6"},{deg:4,seventh:true,mode:"Phrygien dom. (V7)",voicing:"3-x-3-4-3-x"},{deg:0,seventh:false,mode:"Éolien",voicing:"x-3-5-5-4-3"}] },
 ];
@@ -4902,7 +4902,40 @@ function _frappeEnDouble(type, when){
 let _batterieVol=(()=>{ try{ const v=parseFloat(localStorage.getItem("gmmBatterieVol")); return (v>=0.25 && v<=2) ? v : 1; }catch(e){ return 1; } })();
 function _setBatterieVol(v){ _batterieVol=Math.max(0.25, Math.min(2, Math.round(v*4)/4)); try{ localStorage.setItem("gmmBatterieVol", String(_batterieVol)); }catch(e){} }
 const KIT_LIBELLES={acoustic:"Acoustique", rock:"Rock", metal:"Metal", ringo:"Ringo", progmod:"Prog moderne", jazz:"Jazz"};
-function playDrum(type, when, vel, kitName){
+// v1672 — BATTERIE ENREGISTRÉE (Drum vs Party). Tant que la banque n'est pas décodée, le son calculé joue.
+// v1673 — un kit par style, choisi groove par groove (tableau validé par Jérémy).
+const BATT_KITS={"std": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "room": {"kick": "f8_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "power": {"kick": "f16_36", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "metal": {"kick": "f16_35", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "jazz": {"kick": "f32_36", "snare": "f32_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "brush": {"kick": "f32_36", "snare": "f40_38", "rim": "f0_37", "clap": "f40_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "cajon": {"kick": "cjb", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "cjb", "tek": "cjs", "palmas": "f0_39", "krakeb": "f0_85"}, "darbouka": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}};
+const BATT_KIT_GROOVE={};
+[["power","rock punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
+ ["metal","metal gallop doom blast djent16 breakdown"],
+ ["std","funk funkJB disco fusionDroit fusionEgrene progCycle3 progGhost progDemi ringo ringo7 shuffleBlues rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
+ ["room","ballad cinema cinema68 cinema5 cinema7 cinemaOst atmos atmos3 prog7 prog5 prog9 prog9b prog6 prog3"],
+ ["jazz","jazz swingLent"],
+ ["brush","balladeBrosses bossa pompe pompeSeche pompeSwing pompeModerne valse"],
+ ["cajon","solea alegria tientos zambra sevillanas"],
+ ["darbouka","karsilama maqsum chaabi tarentelle nouba gnaoua caravane xian doira tombak venise"]].forEach(([k,l])=>l.split(" ").forEach(g=>{ BATT_KIT_GROOVE[g]=k; }));
+const BATT_KIT_CALCULE={rock:"power", metal:"metal", jazz:"jazz"};
+function _battKitPour(kitName, grooveName){ return (grooveName && BATT_KIT_GROOVE[grooveName]) || BATT_KIT_CALCULE[kitName] || "std"; }
+let _battEchOn=true, _battEch=null;
+function _battEchPrepare(){
+  try{ if(!_battEchOn) return null; initAudio(); const ctx=audioCtx; if(_battEch && _battEch.ctx===ctx) return _battEch.pret;
+    const D=_sonsBanque("BATT_ECH_KITS", ()=>_battEchPrepare()); if(!D) return null;
+    const st={ctx, bufs:{}, gains:{}, fini:false}; _battEch=st;
+    st.pret=Promise.all(Object.keys(D).map(k=>{ try{ const bin=atob(D[k]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      return ctx.decodeAudioData(u.buffer).then(b=>{ st.bufs[k]=b; }).catch(()=>{}); }catch(e){ return Promise.resolve(); } })).then(()=>{ st.fini=true; });
+    return st.pret; }catch(e){ return null; } }
+function _battEchNom(type, kitName, grooveName){ const K=BATT_KITS[_battKitPour(kitName, grooveName)]||BATT_KITS.std; return K[type]||BATT_KITS.std[type]||null; }
+let BATT_GAIN_MAX=6;
+const BATT_KIT_DB={brush:-3};   // v1674 — réglage à l'oreille par kit (dB) : les balais sortaient trop fort en bossa
+function _battEchRms(b){ const d=b.getChannelData(0); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/b.sampleRate); }   // énergie de toute la frappe   // énergie de toute la frappe (mesuré : sur 250 ms, le jazz sortait +3,7 dB)
+function _battEchBuf(type, kitName, grooveName){
+  if(!_battEchOn) return null; const st=_battEch;
+  if(!st || st.ctx!==audioCtx){ _battEchPrepare(); return null; }
+  const b=st.bufs[_battEchNom(type, kitName, grooveName)]; if(!b) return null;
+  const key=_battKitPour(kitName, grooveName)+"|"+(kitName||"")+"|"+type;
+  if(st.gains[key]===undefined){ let g=1; try{ const ref=_renderDrumBuffer(type, kitName), r=_battEchRms(b); if(ref && r>0) g=_battEchRms(ref)/r; }catch(e){} st.gains[key]=Math.max(0.05, Math.min(BATT_GAIN_MAX, g))*Math.pow(10,(BATT_KIT_DB[_battKitPour(kitName, grooveName)]||0)/20); }   // au niveau du son calculé ; plafond 1,6 (mesuré : la grosse caisse jazz enregistrée, courte, poussée à ×2,3, faisait sortir le jazz +2,5 dB)
+  return {b, g:st.gains[key]}; }
+function playDrum(type, when, vel, kitName, grooveName){
 _drumBusInit();
 if(_frappeEnDouble(type, when)){
   if(typeof _diag!=="undefined"){ _diag.doublons=(_diag.doublons||0)+1;
@@ -4912,9 +4945,10 @@ if(_frappeEnDouble(type, when)){
 }
 if(typeof _diag!=="undefined" && _diag.on){ _diagFrappes.push({t:when, type, vel}); if(_diagFrappes.length>96) _diagFrappes.shift(); }   // v1040
 const t=when;
-const buf=_renderDrumBuffer(type,kitName);
+const ech=_battEchBuf(type,kitName,grooveName);   // v1672-1673 : l'échantillon de Drum vs Party (kit du style) s'il est prêt
+const buf=ech ? ech.b : _renderDrumBuffer(type,kitName);
 const src=audioCtx.createBufferSource(); src.buffer=buf;
-const g=audioCtx.createGain(); g.gain.value=vel*_batterieVol;   // v1136
+const g=audioCtx.createGain(); g.gain.value=vel*_batterieVol*(ech ? ech.g : 1);   // v1136
 src.connect(g); g.connect(drumBus);
 src.start(t);
 src.onended=()=>{ try{g.disconnect();src.disconnect();}catch(e){} };
@@ -6507,7 +6541,7 @@ chords:[{name:"Am(add9)",beats:4,sig:4,voicing:"x-0-2-4-1-0",scale:"A:5"},
 {name:"E7#9",beats:6,sig:4,tempoX:1.5,voicing:"0-x-0-1-3-3",scale:"E:melodicMinor:6"}]},
 {id:"prog-phrygien-hongrois", lecons:{exotiques:1}, basse:"chantante", root:"E", scale:"E:harmonicMinor:4", name:"Mi phrygien dominant, détour hongrois", tempo:84, groove:"cinema",
 desc:"Le geste : dix-huit accords en Mi, beaucoup avec des cordes à vide, et une section centrale qui change de gamme. À écouter : au centre, le Mi mineur hongrois remplace le phrygien dominant ; quatre notes changent, Fa, Sol#, La et Ré deviennent Fa#, Sol, La# et Ré#, puis tout revient. Pour improviser : Mi phrygien dominant, puis la gamme affichée sous la section centrale.",
-chords:[{name:"E(b13)",beats:7,sig:3.5,voicing:"x-x-2-4-1-4",scale:"E:harmonicMinor:4"},
+chords:[{name:"E(b13)",beats:7,sig:3.5,voicing:"x-7-6-5-5-x",scale:"E:harmonicMinor:4"}   /* v1662 */,
 {name:"Am(11,b13)",beats:7,sig:3.5,voicing:"x-0-0-9-6-8",scale:"E:harmonicMinor:4"},
 {name:"Fm(#11)",beats:7,sig:3.5,voicing:"x-x-3-5-0-4",scale:"E:harmonicMinor:4"},
 {name:"Bm7b5",beats:7,sig:3.5,voicing:"x-x-9-10-10-10",scale:"E:harmonicMinor:4"},
@@ -6869,7 +6903,23 @@ chords:[{name:"F#9",beats:14,voicing:"x-9-8-9-9-x",scale:"F#:major:4",pays:"Fa# 
 {name:"G#m/F#",beats:14,voicing:"x-9-9-8-9-x",scale:"F#:major:4",pays:"Fa# mixolydien · Sol#m en haut, F#13sus à l'oreille",basseLigne:[[0,0],[0.75,0],[1,12],[1.5,10],[2,0],[2.5,7],[3,12],[3.5,0],[4.25,0],[4.5,12],[5,10],[5.5,0],[6,7],[6.5,12],[7,0],[7.75,0],[8,12],[8.5,10],[9,0],[9.5,7],[10,12],[10.5,0],[11.25,0],[11.5,12],[12,10],[12.5,0],[13,7],[13.5,-2]]},
 {name:"E",beats:14,voicing:"x-7-9-9-9-x",scale:"E:major:3",pays:"Mi lydien · la basse a changé",basseLigne:[[0,0],[0.75,0],[1,12],[1.5,11],[2,0],[2.5,6],[3,7],[3.5,0],[4.25,0],[4.5,12],[5,11],[5.5,0],[6,6],[6.5,7],[7,0],[7.75,0],[8,12],[8.5,11],[9,0],[9.5,6],[10,7],[10.5,0],[11.25,0],[11.5,12],[12,11],[12.5,0],[13,6],[13.5,7]]},
 {name:"F#/E",beats:14,voicing:"x-7-8-6-7-x",scale:"E:major:3",pays:"Mi lydien · le La# brille",basseLigne:[[0,0],[0.75,0],[1,12],[1.5,11],[2,0],[2.5,6],[3,7],[3.5,0],[4.25,0],[4.5,12],[5,11],[5.5,0],[6,6],[6.5,7],[7,0],[7.75,0],[8,12],[8.5,11],[9,0],[9.5,6],[10,7],[10.5,0],[11.25,0],[11.5,12],[12,11],[12.5,0],[13,6],[13.5,7]]},
-{name:"G#m/E",beats:14,voicing:"x-7-9-8-9-x",scale:"E:major:3",pays:"Mi lydien · Sol#m sur Mi = Emaj7",basseLigne:[[0,0],[0.75,0],[1,12],[1.5,11],[2,0],[2.5,6],[3,7],[3.5,0],[4.25,0],[4.5,12],[5,11],[5.5,0],[6,6],[6.5,7],[7,0],[7.75,0],[8,12],[8.5,11],[9,0],[9.5,6],[10,7],[10.5,0],[11.25,0],[11.5,12],[12,11],[12.5,0],[13,6],[13.5,2]]}]}
+{name:"G#m/E",beats:14,voicing:"x-7-9-8-9-x",scale:"E:major:3",pays:"Mi lydien · Sol#m sur Mi = Emaj7",basseLigne:[[0,0],[0.75,0],[1,12],[1.5,11],[2,0],[2.5,6],[3,7],[3.5,0],[4.25,0],[4.5,12],[5,11],[5.5,0],[6,6],[6.5,7],[7,0],[7.75,0],[8,12],[8.5,11],[9,0],[9.5,6],[10,7],[10.5,0],[11.25,0],[11.5,12],[12,11],[12.5,0],[13,6],[13.5,2]]}]},
+{id:"prog-byzantin-koto", lecons:{exotiques:3, harmonique:3, immobile:3, metrique:2}, root:"E", sig:5, scale:"E:japanese:5", taiko:true,   // v1667 — Jérémy : Mi byzantine (double harmonique) et instruments du Japon ; le koto reste en miyako-bushi, les accords ajoutent Sol# et Ré#
+       voix:"guitar", guitare:"electric", basseSon:"fretlessReel", basseHarmoniques:-16, nappe:"sho", soloAuto:true, phraseAuto:true, phraseSon:"shakuhachi",
+       basseDb:-21, phraseDb:4, soloDb:3.5, kotoDb:6,   /* v1671 : +2, le koto en haut sonne plus court (−30,4 dB RMS au lieu de −26,3) */ rythmeDb:5,   /* v1669 — Jérémy : la rythmique ne se distinguait pas */   /* v1668 — Jérémy : la basse prenait toute la place (−11,3 dB RMS seule, contre −26,6 pour la rythmique ; −26,5 après), flûte et cordes trop faibles */
+       kotoMotif:[[0,"E5",0.9],[0.5,"B5",0.5],[1,"C6",0.6],[1.5,"B5",0.45],[2,"A5",0.55],[3,"E6",0.75],[3.5,"C6",0.45],[4,"B5",0.5],[4.5,"F5",0.45]],   // v1671 : une octave plus haut, au-dessus de la guitare et du shamisen
+       kotoMotif2:[[0,"E5",0.9],[0.5,"A5",0.5],[1,"B5",0.6],[1.5,"C6",0.45],[2,"B5",0.55],[3,"E6",0.75],[3.5,"C6",0.5],[4,"B5",0.5],[4.5,"A5",0.45]],
+       phrase:[["B4",5,0.75],["G#4",5.75,2.75],["F4",8.5,1.5],["C5",25,1],["G#4",26,3.5],["D#5",30,2.5],["B4",32.5,1],["G#4",33.5,1.5]],   // v1671 : la flûte seulement sur les accords byzantins, elle porte le Sol# et le Ré#
+name:"Deux notes changent de pays — Mi byzantine sous le koto", tempo:84, groove:"prog5",
+desc:"Le geste : un doigt descend d'une case et le La devient Sol# : sur la corde de Sol en bas du manche (Mi sus4(b9) → Mi(b9)), sur la corde de Ré en case 5 (La m → La m(maj7)) ; Mi maj7 apporte aussi le Ré#. À écouter : le koto ne quitte jamais Mi miyako-bushi (Mi, Fa, La, Si, Do) et le taiko tient le Mi ; quand le Sol# et le Ré# arrivent dans les accords, les mêmes notes du koto passent du Japon à Byzance. Chacun son étage et son moment : le koto en haut, la guitare en bas ; le shamisen répond sur les accords japonais, la flûte chante sur les accords byzantins. Pour improviser : Mi miyako-bushi sur les accords japonais, Mi byzantine (Mi, Fa, Sol#, La, Si, Do, Ré#) dès que le Sol# arrive.",
+chords:[{name:"Esus4(b9)",beats:5,voicing:"x-x-2-2-0-1",scale:"E:japanese:5",basseLigne:[[0,0,2.5],[3,0,1],[4,12,1]],soloEcrit:[[0,"E5",1],[1,"F5",0.5],[1.5,"E5",0.5],[2,"C5",1],[3,"B4",1.5,"vib"]]},
+                {name:"E(b9)",beats:5,voicing:"x-x-2-1-0-1",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2.5],[3,0,1],[4,12,1]]},
+                {name:"Fmaj7",beats:5,voicing:"x-8-10-9-10-x",scale:"E:japanese:5",basseLigne:[[0,-1,2.5],[3,-1,1],[4,11,1]],soloEcrit:[[0,"A4",0.5],[0.5,"C5",0.5],[1,"E5",1.5,"vib"],[3,"C5",0.5],[3.5,"B4",1]]},
+                {name:"Fmaj7#11",beats:5,voicing:"x-8-9-9-10-x",scale:"E:japanese:5",basseLigne:[[0,-1,2.5],[3,-1,1],[4,11,1]],soloEcrit:[[0,"B4",1.5,"vib"],[2,"A4",0.5],[2.5,"B4",0.5],[3,"C5",1.5]]},
+                {name:"Am",beats:5,voicing:"x-0-7-5-5-5",scale:"E:japanese:5",basseLigne:[[0,-5,2.5],[3,-5,1],[4,7,1]],soloEcrit:[[0,"A4",1],[1,"B4",0.5],[1.5,"C5",0.5],[2,"E5",2,"vib"]]},
+                {name:"Am(maj7)",beats:5,voicing:"x-0-6-5-5-5",scale:"E:hungarianMinor:4",basseLigne:[[0,-5,2.5],[3,-5,1],[4,7,1]]},
+                {name:"Emaj7",beats:5,voicing:"x-7-9-8-9-x",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2.5],[3,0,1],[4,12,1]]},
+                {name:"Esus4(b9)",beats:5,voicing:"x-x-2-2-0-1",scale:"E:japanese:5",basseLigne:[[0,0,2.5],[3,0,1],[4,12,1]],soloEcrit:[[0,"E5",0.5],[0.5,"C5",0.5],[1,"B4",1],[2,"A4",1],[3,"E4",2,"vib"]]}]}
 ]},   // v886 remix : 6/8 arpégé, l'unisson tient le double
 { id:"bossa", label:"🌴 Bossa", groove:"bossa",
 grids:[
@@ -7486,7 +7536,7 @@ chords:[
 {name:"C#dim7",beats:4,voicing:"x-4-5-3-5-x",scale:"C#:symmetric:0",basseLigne:[[0,12,2],[2,12,2]],soloEcrit:[[1.5,"C#4",.5],[2,"A#3",1]],soloEcrit2:[[0,"G4",.5],[.5,"F#4",.5],[1,"E4",2,"vib"],[3,"A#3",.5],[3.5,"C#4",.5]]},
 {name:"Dm7",beats:4,voicing:"x-5-7-5-6-x",scale:"D:1",basseLigne:[[0,12,2],[2,7,2]],soloEcrit:[[1.5,"A3",.5],[2,"C4",.5],[2.5,"D4",1.5]],soloEcrit2:[[0,"D4",.5],[.5,"E4",.5],[1,"F4",2.5,"vib"]]},
 {name:"D#dim7",beats:4,voicing:"x-6-7-5-7-x",scale:"D#:symmetric:0",basseLigne:[[0,12,2],[2,12,2]],soloEcrit:[[1.5,"C4",.5],[2,"A3",1]],soloEcrit2:[[0,"A4",.5],[.5,"G#4",.5],[1,"F#4",2,"vib"],[3,"C4",.5],[3.5,"D#4",.5]]},
-{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:2",basseLigne:[[0,24,2],[2,19,2]],soloEcrit:[[1.5,"B3",.5],[2,"D4",.5],[2.5,"E4",1.5]],soloEcrit2:[[0,"B3",.5],[.5,"D4",.5],[1,"G4",2.5,"vib"]]},
+{name:"Em7",beats:4,voicing:"x-7-5-7-8-x",scale:"E:2",basseLigne:[[0,24,2],[2,19,2]],soloEcrit:[[1.5,"B3",.5],[2,"D4",.5],[2.5,"E4",1.5]],soloEcrit2:[[0,"B3",.5],[.5,"D4",.5],[1,"G4",2.5,"vib"]]},
 {name:"Fmaj7",beats:4,voicing:"x-8-10-9-10-x",scale:"F:3",basseLigne:[[0,24,2],[2,19,2]],soloEcrit:[[1.5,"C4",.5],[2,"E4",1]],soloEcrit2:[[0,"F4",.5],[.5,"G4",.5],[1,"A4",2,"vib"],[3,"E4",.5],[3.5,"G4",.5]]},
 {name:"F#dim7",beats:4,voicing:"x-9-10-8-10-x",scale:"F#:symmetric:0",basseLigne:[[0,24,2],[2,24,2]],soloEcrit:[[1.5,"D#4",.5],[2,"C4",1]],soloEcrit2:[[0,"C5",.5],[.5,"B4",.5],[1,"A4",2,"vib"],[3,"D#4",.5],[3.5,"F#4",.5]]},
 {name:"G7",beats:4,voicing:"x-10-12-10-12-x",scale:"G:4",basseLigne:[[0,24,2],[2,19,2]],soloEcrit:[[1.5,"D4",.5],[2,"F4",1]],soloEcrit2:[[0,"G4",.5],[.5,"A4",.5],[1,"B4",2,"vib"],[3,"A4",.5],[3.5,"F4",.5]]}
@@ -7759,9 +7809,9 @@ name:"Deux noms, un seul accord — La m7b5 et Do m6", tempo:84, groove:"jazz",
 desc:"Le geste : le même doigté (x-x-7-8-8-8) porte deux noms, La m7b5 puis Do m6 ; seule la basse change. Pour improviser : La locrien, Ré altéré, Sol dorien, puis Do mineur mélodique sur le Do m6 ; la phrase est la même sur les deux noms.",
 chords:[{name:"Am7b5",beats:8,voicing:"x-x-7-8-8-8",scale:"A:6",basseLigne:[[0,0,4],[4,3,2],[6,6,2]],soloEcrit:[[0,"G4",1],[1,"A4",.5],[1.5,"C5",.5],[2,"D#5",2,"vib"],[4,"C5",1],[5,"A4",1],[6,"G4",2]],soloEcrit2:[]},
 {name:"D7alt",beats:8,voicing:"10-x-10-11-11-11",scale:"D:melodicMinor:6",basseLigne:[[0,12,2],[2,8,2],[4,10,2],[6,6,2]],soloEcrit:[],soloEcrit2:[[0,"A#4",1,"vib"],[1,"G#4",.5],[1.5,"F#4",.5],[2,"D#5",1,"vib"],[3,"C5",1],[4,"A#4",.5],[4.5,"C5",.5],[5,"D#5",1],[6,"F#5",2,"vib"]]},
-{name:"Gm9",beats:8,voicing:"x-10-x-10-10-10",scale:"G:1",basseLigne:[[0,0,4],[4,3,2],[6,7,2]],soloEcrit:[[0,"D5",1.5,"vib"],[1.5,"C5",.5],[2,"A#4",1],[3,"A4",1],[4,"F4",1],[5,"G4",1],[6,"A4",2]],soloEcrit2:[]},
+{name:"Gm9",beats:8,voicing:"x-10-8-10-10-x",scale:"G:1",basseLigne:[[0,0,4],[4,3,2],[6,7,2]],soloEcrit:[[0,"D5",1.5,"vib"],[1.5,"C5",.5],[2,"A#4",1],[3,"A4",1],[4,"F4",1],[5,"G4",1],[6,"A4",2]],soloEcrit2:[]},
 {name:"Cm6",beats:8,voicing:"x-x-7-8-8-8",scale:"C:melodicMinor:0",basseLigne:[[0,3,4],[4,6,2],[6,0,2]],soloEcrit:[],soloEcrit2:[[0,"G4",1],[1,"A4",.5],[1.5,"C5",.5],[2,"D#5",2,"vib"],[4,"C5",1],[5,"A4",1],[6,"G4",2]]},
-{name:"Gm9",beats:8,voicing:"x-10-x-10-10-10",scale:"G:1",basseLigne:[[0,0,4],[4,7,2],[6,3,2]],soloEcrit:[[0,"A#4",2,"vib"],[2,"A4",1],[3,"F4",1],[4,"G4",4,"vib"]],soloEcrit2:[]}]},
+{name:"Gm9",beats:8,voicing:"x-10-8-10-10-x",scale:"G:1",basseLigne:[[0,0,4],[4,7,2],[6,3,2]],soloEcrit:[[0,"A#4",2,"vib"],[2,"A4",1],[3,"F4",1],[4,"G4",4,"vib"]],soloEcrit2:[]}]},
 {id:"jz-triades-superieures", /* v1522 : shuffle gardé par Jérémy (« on les garde toutes ») */ feel:"shuffle", soloAuto:true, phrase:[["G4",0,.5],["A4",.5,.5],["A#4",1,2.5],["C5",4,.5],["A#4",4.5,.5],["G4",5,1],["E4",6,1.5],["F4",8,.5],["G4",8.5,.5],["A#4",9,2.5],["C5",12,.5],["A#4",12.5,.5],["F4",13,1],["D4",14,1.5],["F#4",16,.5],["E4",16.5,.5],["D4",17,2.5],["F#4",20,.5],["A4",20.5,.5],["C5",21,1],["F#4",22,1.5],["A#4",24,.5],["G#4",24.5,.5],["F#4",25,2.5],["A#4",28,.5],["C#5",28.5,.5],["A#4",29,1],["E4",30,1.5],["F4",32,.5],["G4",32.5,.5],["A4",33,2.5],["C5",36,.5],["G4",36.5,.5],["A4",37,1],["G4",38,1.5],["G4",40,2],["D#4",42.5,.5],["A#4",43,.5],["F4",43.5,.5],["G4",44,2],["D4",46.5,.5],["B4",47,.5],["G4",47.5,.5],["A4",48,.5],["G#4",48.5,.5],["B4",49,2.5],["A4",52,.5],["F#4",52.5,.5],["D#4",53,1],["C#4",54,1.5],["D4",56,.5],["F4",56.5,.5],["A4",57,2.5],["G4",60,.5],["F4",60.5,.5],["D4",61,1],["C4",62,1.5]], phrase2:[["E4",1.5,.5],["D4",2,.5],["E4",2.5,1.5],["G4",6.5,.5],["A#4",7,1],["D4",9.5,.5],["F4",10,.5],["D4",10.5,1.5],["F4",14.5,.5],["G4",15,1],["F#4",17.5,.5],["A4",18,.5],["F#4",18.5,1.5],["A4",22.5,.5],["D4",23,1],["C#4",25.5,.5],["A#3",26,.5],["C#4",26.5,1.5],["A#3",30.5,.5],["C#4",31,1],["C4",33.5,.5],["E4",34,.5],["F4",34.5,1.5],["E4",38.5,.5],["C4",39,1],["A#3",40.5,.5],["D#4",41,.5],["A#3",41.5,1],["B3",44.5,.5],["D4",45,.5],["B3",45.5,1],["D#4",49.5,.5],["F#4",50,.5],["D#4",50.5,1.5],["B3",54.5,.5],["A3",55,1],["F4",57.5,.5],["D4",58,.5],["F4",58.5,1.5],["A3",62.5,.5],["C4",63,1]],   /* v1446 : ballade à 70 bpm, 16 mesures ; triades sur les trois cordes aiguës, une note reste et deux glissent d'un demi-ton ; A sur la pédale de Do, B le même jeu sur Fa puis Sib maj7 ; contrebasse */ phraseAuto:true, phraseDb:-1, soloDb:5, basseSon:"uprightReel", basseDb:13, basseHarmoniques:-4, rythmeDb:14.5 /* v1522 : rythmique à ≈ −23,5 dB (Jérémy : « vraiment trop faible ») */, preset:"ballade", root:"C", scale:"C:4", lecons:{voicings:2, dominantes:3, couleurs:3},
 name:"Trois triades sur une seule basse — les structures supérieures", tempo:70, groove:"jazz",
 desc:"Le geste : une basse qui ne bouge pas, et des triades de trois notes sur les cordes aiguës ; d'une triade à l'autre, une note reste et les deux autres glissent d'un demi-ton. En A, sur Do : Sib, Ré, puis Fa# ; en B, le même jeu sur Fa, plus vite, puis Sib maj7 qui ramène au Do. Pour improviser : Do mixolydien, Do lydien dominant sur D/C, Do altéré sur F#/C ; en B, Fa majeur, Fa lydien dominant sur G/F, Fa altéré sur B/F.",
@@ -7788,13 +7838,13 @@ chords:[
 {name:"Db9",beats:4,voicing:"x-4-3-4-4-x",scale:"C#:melodicMinor:3",basseLigne:[[0,0,2],[2,-5,1],[3,-3,1]],soloEcrit:[[1,"B3",.5],[1.5,"D#4",.5],[2,"G#3",1]],soloEcrit2:[[0,"F4",3,"vib"],[3,"G4",.5],[3.5,"F4",.5]]},
 {name:"Cmaj9",beats:4,voicing:"x-3-2-4-3-x",scale:"C:bebop:1",basseLigne:[[0,0,2],[2,-5,1],[3,2,1]],soloEcrit:[[1,"G3",.5],[1.5,"C4",.5]],soloEcrit2:[[0,"E4",2,"vib"],[2,"G4",.5],[2.5,"B4",.5],[3,"D5",1]]},
 {name:"C6/9",beats:4,voicing:"x-3-2-2-3-3",scale:"C:bebop:1",basseLigne:[[0,0,2],[2,-5,1],[3,2,1]],soloEcrit:[[1,"E4",.5],[1.5,"G4",.5]],soloEcrit2:[[0,"C5",2,"vib"],[2,"B4",.5],[2.5,"A4",.5],[3,"A4",1]]},
-{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:2",basseLigne:[[0,0,2],[2,-5,1],[3,1,1]],soloEcrit:[[2.5,"E4",.5],[3,"D4",.5],[3.5,"B3",.5]],soloEcrit2:[[0,"B4",1],[1,"A4",.5],[1.5,"E4",.5],[2,"G4",2,"vib"]]},
+{name:"Em7",beats:4,voicing:"x-7-5-7-8-x",scale:"E:2",basseLigne:[[0,0,2],[2,-5,1],[3,1,1]],soloEcrit:[[2.5,"E4",.5],[3,"D4",.5],[3.5,"B3",.5]],soloEcrit2:[[0,"B4",1],[1,"A4",.5],[1.5,"E4",.5],[2,"G4",2,"vib"]]},
 {name:"Eb9",beats:4,voicing:"x-6-5-6-6-x",scale:"D#:melodicMinor:3",basseLigne:[[0,0,2],[2,-5,1],[3,-3,1]],soloEcrit:[[1,"A#3",.5],[1.5,"C#4",.5],[2,"D#4",1]],soloEcrit2:[[0,"G4",3,"vib"],[3,"A4",.5],[3.5,"G4",.5]]},
 {name:"Dm7",beats:4,voicing:"x-5-3-5-6-x",scale:"D:bebop:2",basseLigne:[[0,0,2],[2,-5,1],[3,0,1]],soloEcrit:[[2.5,"D4",.5],[3,"C4",.5],[3.5,"A3",.5]],soloEcrit2:[[0,"A4",1],[1,"G4",.5],[1.5,"E4",.5],[2,"F4",2,"vib"]]},
 {name:"Db9",beats:4,voicing:"x-4-3-4-4-x",scale:"C#:melodicMinor:3",basseLigne:[[0,0,2],[2,-5,1],[3,-3,1]],soloEcrit:[[1,"B3",.5],[1.5,"D#4",.5],[2,"G#3",1]],soloEcrit2:[[0,"F4",3,"vib"],[3,"G4",.5],[3.5,"F4",.5]]},
 {name:"Cmaj9",beats:4,voicing:"x-3-2-4-3-x",scale:"C:bebop:1",basseLigne:[[0,0,2],[2,-5,1],[3,2,1]],soloEcrit:[[1,"G3",.5],[1.5,"C4",.5]],soloEcrit2:[[0,"E4",2,"vib"],[2,"G4",.5],[2.5,"B4",.5],[3,"D5",1]]},
 {name:"C6/9",beats:4,voicing:"x-3-2-2-3-3",scale:"C:bebop:1",basseLigne:[[0,0,2],[2,-5,1],[3,2,1]],soloEcrit:[[1,"E4",.5],[1.5,"G4",.5]],soloEcrit2:[[0,"C5",2,"vib"],[2,"B4",.5],[2.5,"A4",.5],[3,"A4",1]]},
-{name:"Em7",beats:4,voicing:"x-7-9-7-8-x",scale:"E:2",basseLigne:[[0,0,2],[2,-5,1],[3,1,1]],soloEcrit:[[2.5,"E4",.5],[3,"D4",.5],[3.5,"B3",.5]],soloEcrit2:[[0,"B4",1],[1,"A4",.5],[1.5,"E4",.5],[2,"G4",2,"vib"]]},
+{name:"Em7",beats:4,voicing:"x-7-5-7-8-x",scale:"E:2",basseLigne:[[0,0,2],[2,-5,1],[3,1,1]],soloEcrit:[[2.5,"E4",.5],[3,"D4",.5],[3.5,"B3",.5]],soloEcrit2:[[0,"B4",1],[1,"A4",.5],[1.5,"E4",.5],[2,"G4",2,"vib"]]},
 {name:"Eb9",beats:4,voicing:"x-6-5-6-6-x",scale:"D#:melodicMinor:3",basseLigne:[[0,0,2],[2,-5,1],[3,-3,1]],soloEcrit:[[1,"A#3",.5],[1.5,"C#4",.5],[2,"D#4",1]],soloEcrit2:[[0,"G4",3,"vib"],[3,"A4",.5],[3.5,"G4",.5]]}
 ]},
 {id:"jz-notes-qui-frottent", /* v1522 : shuffle gardé par Jérémy (« on les garde toutes ») */ feel:"shuffle", soloAuto:true, phrase:[["A4",8,2],["G4",10,1],["B4",11,1],["C5",12,2],["E4",14,2],["D4",24,2],["F4",26,1],["A4",27,.5],["C5",27.5,.5],["B4",28,2],["G4",30,2],["B3",40,2],["D4",42,1],["E4",43,.5],["F4",43.5,.5],["G4",44,1.5],["A4",45.5,.5],["B4",46,2]], phrase2:[["D4",0,2],["F4",2,1],["A4",3,1],["C5",4,2],["A4",6,2],["E4",16,2],["G4",18,1],["F4",19,.5],["E4",19.5,.5],["D4",20,1],["B3",21,1],["C4",22,2],["C5",32,2],["B4",34,1],["A4",35,1],["G4",36,.5],["F4",36.5,.5],["E4",37,1],["A4",38,2],["E4",48,2],["F#4",50,1],["G4",51,1],["B4",52,2],["G4",54,2]],   /* v1400 : sax écrit (Jérémy) — questions/réponses accord par accord ; les notes qui frottent ne sont que traversées */ phraseAuto:true, phraseDb:-1, soloDb:5, basseDb:-3, rythmeDb:11.5 /* v1522 : rythmique à ≈ −23,5 dB (Jérémy : « vraiment trop faible ») */, root:"C", scale:"C:0", lecons:{frottements:1, couleurs:2, modal:3},
@@ -7805,7 +7855,7 @@ chords:[{name:"Dm7",beats:8,voicing:"x-x-0-2-1-1",scale:"D:1",basseLigne:[[0,0,4
 {name:"Cmaj7",beats:8,voicing:"x-3-2-0-0-0",scale:"C:0",basseLigne:[[0,12,4],[4,7,2],[6,9,2]],soloEcrit:[[0,"G4",2,"vib"],[2,"E5",1],[3,"F5",.5],[3.5,"E5",.5],[4,"D5",1],[5,"B4",1],[6,"C5",2,"vib"]],soloEcrit2:[]},
 {name:"G7",beats:8,voicing:"3-5-3-4-3-3",scale:"G:4",basseLigne:[[0,12,4],[4,19,2],[6,16,2]],soloEcrit:[],soloEcrit2:[[0,"B4",2,"vib"],[2,"D5",.5],[2.5,"C5",.5],[3,"B4",1],[4,"F5",2,"vib"],[6,"D5",2]]},
 {name:"Am7",beats:8,voicing:"x-0-2-0-1-0",scale:"A:5",basseLigne:[[0,12,4],[4,10,2],[6,5,2]],soloEcrit:[[0,"E5",2,"vib"],[2,"D5",.5],[2.5,"C5",.5],[3,"B4",1],[4,"A4",.5],[4.5,"F4",.5],[5,"E4",1],[6,"G4",2,"vib"]],soloEcrit2:[]},
-{name:"Em7",beats:8,voicing:"0-2-0-0-0-0",scale:"E:2",basseLigne:[[0,12,4],[4,15,2],[6,10,2]],soloEcrit:[],soloEcrit2:[[0,"G4",2,"vib"],[2,"A4",.5],[2.5,"C5",.5],[3,"B4",1],[4,"E5",.5],[4.5,"F5",.5],[5,"E5",1],[6,"D5",2,"vib"]]},
+{name:"Em7",beats:8,voicing:"0-2-2-0-3-0",scale:"E:2",basseLigne:[[0,12,4],[4,15,2],[6,10,2]],soloEcrit:[],soloEcrit2:[[0,"G4",2,"vib"],[2,"A4",.5],[2.5,"C5",.5],[3,"B4",1],[4,"E5",.5],[4.5,"F5",.5],[5,"E5",1],[6,"D5",2,"vib"]]},
 {name:"Cmaj7#11",beats:8,voicing:"x-3-2-0-0-2",scale:"C:3",basseLigne:[[0,0,4],[4,7,2],[6,9,2]],soloEcrit:[[0,"F#5",2,"vib"],[2,"E5",1],[3,"D5",.5],[3.5,"C5",.5],[4,"B4",2,"vib"],[6,"G4",2]],soloEcrit2:[]}]},
 {id:"jz-blues-gamme-mineure", /* v1522 : shuffle gardé par Jérémy (« on les garde toutes ») */ feel:"shuffle", soloAuto:true, phrase:[["G4",8,.5],["F4",8.5,.5],["F#4",9,.5],["G4",9.5,1.5],["D#4",11,.5],["C4",11.5,.5],["A#3",12,1],["C4",13,.5],["D#4",13.5,.5],["F4",14,.5],["F#4",14.5,.5],["G4",15,1],["C5",24,1],["A#4",25,.5],["G4",25.5,.5],["F#4",26,.5],["F4",26.5,.5],["D#4",27,1],["C4",28,1.5],["D#4",29.5,.5],["F4",30,.5],["G4",30.5,1.5],["C4",40,.5],["D#4",40.5,.5],["F4",41,.5],["F#4",41.5,.5],["G4",42,2],["A#4",44,.5],["G4",44.5,.5],["F4",45,.5],["D#4",45.5,.5],["C4",46,2]], phrase2:[["G4",0,1.5],["F#4",1.5,.5],["F4",2,.5],["D#4",2.5,.5],["C4",3,1],["D#4",4,.5],["F4",4.5,.5],["F#4",5,.5],["G4",5.5,.5],["A#4",6,2],["F4",16,.5],["G#4",16.5,.5],["A#4",17,.5],["B4",17.5,.5],["C5",18,1.5],["G#4",19.5,.5],["F4",20,1],["D#4",21,.5],["F4",21.5,.5],["G#4",22,2],["D4",32,.5],["F4",32.5,.5],["G4",33,.5],["A#4",33.5,.5],["C5",34,.5],["C#5",34.5,.5],["D5",35,1],["C5",36,1],["B4",37,.5],["A#4",37.5,.5],["G#4",38,1],["F4",39,1]],   /* v1398 : sax écrit (Jérémy) — questions/réponses sur deux tours, la blue note qui change de place */ phraseAuto:true, phraseDb:-1, soloDb:5, basseDb:-3, rythmeDb:12 /* v1522 : rythmique à ≈ −23,5 dB (Jérémy : « vraiment trop faible ») */, root:"C", scale:"C:blues:0", lecons:{modal:2, couleurs:3},
 name:"Blues mineur intégral — douze mesures, une seule gamme", tempo:84, groove:"jazz",
@@ -7932,7 +7982,20 @@ chords:[{name:"G6",beats:4,voicing:"3-x-2-4-3-x",scale:"G:0"},
         chords:[{name:"Am7b5",beats:8,voicing:"5-x-5-5-4-x",scale:"A:harmonicMajor:1"},
                 {name:"Gmaj7",beats:8,voicing:"3-x-4-4-3-x",scale:"A:harmonicMajor:1"},
                 {name:"F#dim7",beats:8,voicing:"2-x-1-2-1-x",scale:"A:harmonicMajor:1"},
-                {name:"Ebaug",beats:8,voicing:"x-6-5-4-4-x",scale:"A:harmonicMajor:1"}]}
+                {name:"Ebaug",beats:8,voicing:"x-6-5-4-4-x",scale:"A:harmonicMajor:1"}]},
+{id:"jz-montee-jazz", fondamentale:"nom", nappeAccord:true, soloAuto:true, phraseAuto:true, phraseDb:2, soloDb:9.5, basseSon:"uprightReel", basseDb:13, basseHarmoniques:-24, rythmeDb:16,   /* v1659 : justesse (basse de Sol 7, nappe sans tensions, harmoniques de basse) ; niveaux mesurés : rythmique devant, Solo et sax juste dessous, basse en dessous */ preset:"ballade", lecons:{couleurs:2, voicings:2}, root:"C", scale:"C:melodicMinor:0",   /* v1656 : tirée de la Couleur modale « Montée jazz » ; ballade à 72 en Do, 8 mesures : la Phrase au 1er tour, le Solo répond au 2e */
+phrase:[["E4",0.5,0.5],["F4",1,0.5],["D5",1.5,1.5,"vib"],["C5",3,0.5],["B4",3.5,1],["F#4",4.5,0.5],["G4",5,0.5],["F5",5.5,1.5,"vib"],["D#5",7,0.5],["F5",7.5,0.5],["D#5",8,0.5],["A#4",8.5,0.5],["B4",9,1],["G5",10,1.5,"vib"],["G#5",11.5,0.5],["A5",12,2.5,"vib"],["G5",14.5,0.5],["D#5",15,1]],   /* v1660 : réécrite (rythme décalé, grands sauts, cellule qui mute, approches chromatiques) */
+phrase2:[["F4",16,0.5],["D5",16.5,0.5],["C5",17,0.5],["F#4",17.5,0.5],["G4",18,0.5],["F5",18.5,1,"vib"],["D#5",19.5,0.5],["D#5",20,0.5],["A#4",20.5,0.5],["B4",21,1],["G5",22,1.5,"vib"],["D5",23.5,0.5],["D#5",24,1],["C5",25,0.5],["G#4",25.5,0.5],["A4",26,1.5,"vib"],["C5",27.5,0.5],["G5",28,1],["D#5",29,0.5],["D5",29.5,0.5],["C5",30,2,"vib"]],   /* v1658 : au 2e tour le sax répond (mesures 5-8), finit sur Do */
+name:"Montée jazz — le Si descend sur le La", tempo:72, groove:"jazz",
+desc:"Le geste : Ré m7, Sol 7, puis Do m(maj7) et Do m6 en case 8 : seule la corde de Ré bouge, le Si (case 9) descend sur le La (case 7). Au 1er tour, le sax pose la question et la guitare répond ; au 2e, la guitare ouvre et le sax répond, avec d'autres notes. Pour improviser : Do mineur mélodique du début à la fin.",
+chords:[{name:"Dm7",beats:4,voicing:"x-5-7-5-6-x",scale:"D:melodicMinor:1",basseLigne:[[0,0,2],[2,3,1],[3,6,1]],soloEcrit2:[[1.5,"G#4",0.5],[2,"A4",1],[3,"F5",1,"vib"]],soloEcrit:[]},
+{name:"G7",beats:4,voicing:"10-x-9-10-8-x",scale:"G:melodicMinor:4",basseLigne:[[0,0,2],[2,-5,1],[3,-6,1]],soloEcrit2:[[0.5,"A#4",0.5],[1,"B4",1],[2,"G5",1],[3,"D#5",0.5],[3.5,"F5",0.5]],soloEcrit:[]},
+{name:"CmMaj7",beats:4,voicing:"8-x-9-8-8-x",scale:"C:melodicMinor:0",basseLigne:[[0,0,2],[2,3,1],[3,2,1]],soloEcrit2:[[0,"D#5",1.5,"vib"],[1.5,"D5",0.5],[2,"B4",1],[3,"G5",0.5],[3.5,"G#5",0.5]],soloEcrit:[]},
+{name:"Cm6",beats:4,voicing:"8-x-7-8-8-x",scale:"C:melodicMinor:0",basseLigne:[[0,0,2],[2,9,1],[3,1,1]],soloEcrit2:[[0,"A5",1.5,"vib"],[1.5,"D#5",0.5],[2,"C5",1],[3,"D#5",1]],soloEcrit:[]},
+{name:"Dm7",beats:2,voicing:"x-5-7-5-6-x",scale:"D:melodicMinor:1",basseLigne:[[0,0,1],[1,6,1]],soloEcrit2:[],soloEcrit:[[0,"A5",0.5],[0.5,"F5",0.5],[1,"C5",0.5],[1.5,"F#4",0.5]]},
+{name:"G7",beats:2,voicing:"10-x-9-10-8-x",scale:"G:melodicMinor:4",basseLigne:[[0,0,1],[1,-6,1]],soloEcrit2:[],soloEcrit:[[0,"G4",0.5],[0.5,"F5",1,"vib"],[1.5,"D#5",0.5]]},
+{name:"CmMaj7",beats:4,voicing:"8-x-9-8-8-x",scale:"C:melodicMinor:0",basseLigne:[[0,0,2],[2,-1,2]],soloEcrit2:[],soloEcrit:[[0,"D5",0.5],[0.5,"A#4",0.5],[1,"B4",1],[2,"G5",1.5,"vib"],[3.5,"D5",0.5]]},
+{name:"Cm6",beats:8,voicing:"8-x-7-8-8-x",scale:"C:melodicMinor:0",basseLigne:[[0,-3,2],[2,0,2],[4,7,2],[6,0,2]],soloEcrit2:[],soloEcrit:[[0,"D#5",1.5,"vib"],[1.5,"C5",0.5],[2,"A4",1.5],[3.5,"B4",0.5],[4,"C5",0.5],[4.5,"G4",0.5],[5,"D#5",0.5],[5.5,"D5",0.5],[6,"C5",2,"vib"]]}]}
 ]},
 { id:"funk", label:"🕶 Funk", groove:"funkJB",
 grids:[
@@ -7992,11 +8055,11 @@ chords:[{name:"Am9",beats:8,voicing:"x-0-5-5-5-7",scale:"A:1"},
       // v1023, v1024 (5e degré choisi selon l'effet) — Échelle des modes 4/7 : La dorien. Charpente commune (basse La puis degrés 7-6-5), un mode = une note de différence avec son voisin
       {id:"fk-echelle-dorien", lecons:{modal:3, voicings:2, basses:1}, fondamentale:"nom", root:"A", scale:"A:1", voix:"guitar",
         name:"Échelle des modes 4/7 · La dorien — Fa#, la sixte majeure", tempo:100, groove:"funkJB",
-        desc:"Échelle des modes, 4/7 : les sept modes sur la même tonique La, du plus clair (lydien) au plus sombre (locrien). Les sept grilles ont la même charpente : la basse descend La, puis les degrés 7, 6 et 5 du mode, ici La – Sol – Fa# – Mi. Chaque mode ne diffère de son voisin que d'une note : vers le plus clair, La mixolydien (Do devient Do#) ; vers le plus sombre, La éolien (Fa# devient Fa). Le geste : quatre formes fermées, basse sur la grosse corde puis sur la corde de La, et la main descend le manche avec la basse : Am7 (5-x-5-5-5-x), Gmaj7 (3-x-4-4-3-x), F#m7b5 (2-x-2-2-1-x), Em7 (x-7-9-7-8-x). L'Em7 est la forme compacte de quatre cordes, sans corde étouffée au milieu, pour que le scratch du funk reste propre. À écouter : la note qui fait La dorien, c'est Fa#, la sixte majeure. Écoute les grilles voisines l'une après l'autre : les mêmes formes de main, une case qui bouge, et toute la lumière change. Pour improviser : appuie sur Fa# au-dessus de l'accord de La, c'est la couleur du mode.",
+        desc:"Échelle des modes, 4/7 : les sept modes sur la même tonique La, du plus clair (lydien) au plus sombre (locrien). Les sept grilles ont la même charpente : la basse descend La, puis les degrés 7, 6 et 5 du mode, ici La – Sol – Fa# – Mi. Chaque mode ne diffère de son voisin que d'une note : vers le plus clair, La mixolydien (Do devient Do#) ; vers le plus sombre, La éolien (Fa# devient Fa). Le geste : la main descend le manche avec la basse, de la case 5 jusqu'au sillet : trois formes fermées, basse sur la grosse corde, puis Mi m7 ouvert : Am7 (5-x-5-5-5-x), Gmaj7 (3-x-4-4-3-x), F#m7b5 (2-x-2-2-1-x), Em7 (0-2-2-0-3-0). À écouter : la note qui fait La dorien, c'est Fa#, la sixte majeure. Écoute les grilles voisines l'une après l'autre : les mêmes formes de main, une case qui bouge, et toute la lumière change. Pour improviser : appuie sur Fa# au-dessus de l'accord de La, c'est la couleur du mode.",
         chords:[{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:1"},
                 {name:"Gmaj7",beats:8,voicing:"3-x-4-4-3-x",scale:"A:1"},
                 {name:"F#m7b5",beats:8,voicing:"2-x-2-2-1-x",scale:"A:1"},
-                {name:"Em7",beats:8,voicing:"x-7-9-7-8-x",scale:"A:1"}]},
+                {name:"Em7",beats:8,voicing:"0-2-2-0-3-0",scale:"A:1"}   /* v1661 */]},
 // v1278 — Funk : Mi m9 ↔ Mi 7#9 (v1280 : Phrase en contre-chant tenu ; v1281 : doigtés de Jérémy 0-7-5-7-7-7 et x-7-6-7-8-x), un seul doigt bouge sur la corde de Ré (Fa# ↔ Sol#), pédale de Mi grave à vide ; guitare claire, Rhodes en nappe, basse aux doigts ; Solo, basse et Phrase écrits
 {id:"fk-tierce-qui-mord", basseSon:"fingerReel", nappe:"rhodes", guitare:"electric", lecons:{voicings:3, dominantes:2, "cordes-vides":1}, fondamentale:"nom", root:"E", scale:"E:1",
 name:"La tierce qui mord — Mi m9 et Mi 7#9", tempo:98, groove:"funkJB",
@@ -8898,7 +8961,20 @@ chords:[{name:"Dbmaj7",beats:4,voicing:"x-4-3-1-1-1",scale:"C#:3",basseLigne:[[0
 {name:"C7",beats:4,voicing:"x-3-2-3-1-x",scale:"C:harmonicMinor:4",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,10,1],[3,7,0.5],[3.5,4,0.5]],soloEcrit:[[0,"G5",0.5],[0.5,"E5",0.5],[1,"C#5",0.5],[1.5,"E5",0.5],[2,"G5",1],[3,"A#5",1]]},
 {name:"Fm",beats:4,voicing:"x-x-3-1-1-1",scale:"F:5",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,12,1],[3,7,0.5],[3.5,3,0.5]]},
 {name:"Ebm7",beats:2,voicing:"x-x-1-3-2-2",scale:"D#:1",basseLigne:[[0,0,1],[1,10,0.5],[1.5,7,0.5]],soloEcrit:[[0,"F#5",0.5],[0.5,"F5",0.5],[1,"C#5",1]]},
-{name:"Ab7",beats:2,voicing:"x-x-1-1-1-2",scale:"G#:4",basseLigne:[[0,0,1],[1,7,0.5],[1.5,6,0.5]],soloEcrit:[[0,"C5",0.5],[0.5,"D#5",0.5],[1,"F5",0.5],[1.5,"F#5",0.5]]}]}
+{name:"Ab7",beats:2,voicing:"x-x-1-1-1-2",scale:"G#:4",basseLigne:[[0,0,1],[1,7,0.5],[1.5,6,0.5]],soloEcrit:[[0,"C5",0.5],[0.5,"D#5",0.5],[1,"F5",0.5],[1.5,"F#5",0.5]]}]},
+{id:"fus-sol-immobile-neosoul", lecons:{couleurs:2}, nappeAccord:true, fondamentale:"nom", root:"C", scale:"C:1", voix:"guitar", guitare:"electric", feel:"laid", soloAuto:true, phraseAuto:true, phraseSon:"sax", phraseDb:3, soloDb:3, rythmeDb:13, basseSon:"fingerReel", basseHauteurReelle:true, basseDb:-2, basseHarmoniques:-16,   // v1677 — grille de Gemini arrangée en néo-soul ; v1678 : retour aux doigtés de Gemini, noms corrigés (Jérémy)
+name:"La grille de Gemini — néo-soul en Do mineur", tempo:76, groove:"fusionDroit",
+desc:"Le geste : huit accords riches de Gemini, entre les cases 1 et 8, sans corde à vide. Do m9 et Fa 13 en bas du manche, puis la main monte : Mi♭ maj9, Ré m7♭5, La♭ maj7#11, redescend pour Sol 7(♭9,♭13), et finit en case 6-8 sur Do m11 et Si♭ 13. Entre deux accords, glisse d'une case par en dessous. Pour improviser : Do dorien sur Do m9 et Fa 13 ; Mi♭ majeur de Mi♭ maj9 à Ré m7♭5 ; La♭ lydien ; Do mineur harmonique sur Sol 7 ; Do dorien et Si♭ mixolydien à la fin.",
+phrase:[["C5",0.5,0.5],["D#5",1,0.5],["F5",1.5,0.5],["G5",2,1.5,"vib"],["A#5",9,0.5],["G#5",9.5,0.5],["G5",10,2,"vib"],["C5",16,1],["D#5",17,1],["G5",18,2,"vib"],["C5",25,0.5],["D#5",25.5,0.5],["F5",26,0.5],["G5",26.5,1.5,"vib"]],
+phrase2:[["G5",0,1.5,"vib"],["F5",1.5,0.5],["D#5",2,0.5],["C5",2.5,1.5],["A#4",8,1],["D5",9,1],["D#5",10,1],["G5",11,1],["D#5",16,0.5],["D5",16.5,0.5],["C5",17,1],["G5",18,2,"vib"],["G5",24.5,3.5,"vib"]],
+chords:[{name:"Cm9",beats:4,voicing:"x-3-1-3-3-3",scale:"C:1",basseLigne:[[0,0,2.5],[2.5,7,1],[3.5,4,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,7,0.5],[2,0,"x"],[2.5,10,0.5],[3,7,0.5],[3.5,4,0.5]]},
+{name:"F13",beats:4,voicing:"1-x-1-2-3-3",scale:"F:4",basseLigne:[[0,0,2.5],[2.5,7,1],[3.5,-1,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,10,0.5],[2,7,1],[3,4,0.5],[3.5,-1,0.5]],soloEcrit:[[0.5,"F5",0.5],[1,"D#5",0.5],[1.5,"C5",0.5],[2,"A4",1,"vib"],[3,"G4",1]],soloEcrit2:[[0,"A4",0.5],[0.5,"C5",0.5],[1,"D#5",0.5],[1.5,"F5",0.5],[2,"G5",2,"vib"]]},
+{name:"Ebmaj9",beats:4,voicing:"x-6-5-7-6-x",scale:"D#:0",basseLigne:[[0,0,2.5],[2.5,7,1],[3.5,0,0.5]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,11,0.5],[2,12,1],[3,7,0.5],[3.5,12,0.5]]},
+{name:"Dm7b5",beats:4,voicing:"x-5-6-5-6-x",scale:"D:6",basseLigne:[[0,0,2.5],[2.5,3,1],[3.5,5,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,10,0.5],[2,6,0.5],[2.5,0,"x"],[3,3,0.5],[3.5,5,0.5]],soloEcrit:[[0.5,"G#4",0.5],[1,"C5",0.5],[1.5,"A#4",0.25],[1.75,"C5",0.25],[2,"F5",1],[3,"G#4",1]],soloEcrit2:[[0.5,"G5",0.5],[1,"F5",0.5],[1.5,"D#5",0.5],[2,"C5",0.5],[2.5,"A#4",0.5],[3,"G#4",1]]},
+{name:"Abmaj7#11",beats:4,voicing:"4-x-5-5-3-x",scale:"G#:3",basseLigne:[[0,0,2.5],[2.5,4,1],[3.5,0,0.5]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,12,0.5],[2,11,1],[3,4,0.5],[3.5,0,0.5]]},
+{name:"G7(b9,b13)",beats:4,voicing:"3-x-3-4-4-4",scale:"G:harmonicMinor:4",basseLigne:[[0,0,2.5],[2.5,10,1],[3.5,4,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,10,0.5],[2,8,0.5],[2.5,10,0.5],[3,8,0.5],[3.5,4,0.5]],soloEcrit:[[0.5,"B4",0.5],[1,"F5",0.5],[1.5,"D#5",0.5],[2,"G#5",1,"vib"],[3,"G5",1]],soloEcrit2:[[0,"G4",0.5],[0.5,"B4",0.5],[1,"F5",0.5],[1.5,"D#5",0.5],[2,"G#5",0.5],[2.5,"G5",0.5],[3,"F5",0.5],[3.5,"D#5",0.5]]},
+{name:"Cm11",beats:4,voicing:"8-x-8-8-6-8",scale:"C:1",basseLigne:[[0,0,2.5],[2.5,7,1],[3.5,-1,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,7,0.5],[2,0,"x"],[2.5,10,0.5],[3,7,0.5],[3.5,-1,0.5]]},
+{name:"Bb13",beats:4,voicing:"6-x-6-7-8-8",scale:"A#:4",basseLigne:[[0,0,2.5],[2.5,7,1],[3.5,1,0.5]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,12,0.5],[2,4,1],[3,7,0.5],[3.5,1,0.5]],soloEcrit:[[0.5,"D#5",0.5],[1,"F5",1],[2,"D5",1],[3,"G4",1]],soloEcrit2:[[0,"G#4",0.5],[0.5,"C5",0.5],[1,"D5",1],[2,"F5",1],[3,"G5",1,"vib"]]}]}
     ]},
 { id:"beatles", label:"🍎 Beatles", groove:"ringo",   // v923 — un accord emprunté par grille, et la case 3 de la corde de Si qui ne bouge pas
 grids:[
@@ -9330,7 +9406,7 @@ const _lag=_pattern._lag||{};   // { snare:0.035, ... } en secondes, absolu (pas
 const hits=_sansDoublons(_frappesDansLaMesure(_pattern[type], barBeats)); if(!hits.length) return;   // v1042
 hits.forEach(([beat,vel])=>{
 const lag=(typeof _feelLagFor==="function") ? _feelLagFor(type, beat, beatSec, _ctx) : (_lag[type]||0);
-playDrum(type, _safeTime(barStartTime+beat*beatSec+lag), vel, kit);
+playDrum(type, _safeTime(barStartTime+beat*beatSec+lag), vel, kit, kitOverride==="auto" ? _gName : null);   // v1673 : le groove choisit son kit enregistré
 });
 });
 }
@@ -12221,7 +12297,8 @@ if(Array.isArray(formula) && formula.length===7){
 const semi=((pc-rootPc)%12+12)%12;
 const deg=formula.indexOf(semi);
 if(deg>=0){
-const L=_LETTRES[(li+deg)%7];
+const _altSup = formula.join()==="0,1,3,4,6,8,10";   // v1664-1665 : altérée écrite en dominante (b9 #9 3 #11 b13 b7)
+const L=_LETTRES[(li+(_altSup?[0,1,1,2,3,5,6][deg]:deg))%7];
 let alt=((pc-_PC_LETTRE[L])%12+12)%12;
 if(alt>6) alt-=12;                       // -1 = bémol, +1 = dièse
 const marque=_ALTERATIONS[String(alt)];
@@ -12915,6 +12992,7 @@ function _effaceNote(t0,t1){ if(!_effaceActif) return; _effacePlages.push([t0-0.
 function _effaceTic(){ const now=audioCtx.currentTime; _effacePlages=_effacePlages.filter(p=>p[1]>now-0.5); const bas=_effaceActif && _gridPlayOn && _effacePlages.some(p=>p[0]<=now && now<p[1]); _effaceNoeuds.forEach(n=>{ const c=bas?EFFACE_BAS:1; if(n.cible!==c){ n.cible=c; try{ n.g.gain.cancelScheduledValues(now); n.g.gain.setTargetAtTime(c, now, bas?0.03:0.25); }catch(e){} } }); if(!bas && !_effacePlages.some(p=>p[1]>now)){ clearInterval(_effaceTimer); _effaceTimer=null; } }
 function _taikoAuto(gr){
   if(!gr || !Array.isArray(gr.chords)) return false;
+  if(gr.taiko===true) return true;   // v1667 : la grille demande le taiko, quel que soit le tempo
   const jap=gr.chords.some(c=>{ try{ return _shoJaponais(c,gr); }catch(e){ return false; } }); if(!jap) return false;
   const METAL=["gallop","metal","doom","djent16","breakdown","blast","punk"];
   return (gr.tempo>=100) || METAL.includes(gr.groove) || gr.chords.some(c=>METAL.includes(c.groove));
@@ -13053,6 +13131,26 @@ function _taikoOroshi(gr, t0){
   coups.forEach(c=>{ const t=t0+c[0]*beatSec, att=Math.max(0,(t-audioCtx.currentTime-0.15)*1000);
     _gridPlayTimers.push(setTimeout(()=>{ if(_gridPlayOn) _taikoCoup(c[1], t, c[2]); }, att)); });
   return total*beatSec;
+}
+// v1667 — LIGNE DE KOTO : sur les grilles qui ont un kotoMotif ([temps, note, force]), le koto du koto virtuel
+// joue ce motif à chaque mesure (kotoMotif2, s'il existe, une mesure sur deux). Ce sont les accords qui changent dessous.
+let _gridKotoOn=false, _kotoGrLock=null;
+const KOTO_GRILLE_GAIN=1.1;   // mesuré : à 0,42 le koto sortait à −38,8 dB RMS contre −27 pour la rythmique et la Phrase ; 1,1 le met vers −30, juste sous la Phrase
+function _kotoNoteGrille(midi, t, vel){
+  try{ const {b,rate}=_kotoBuffer(midi), src=audioCtx.createBufferSource(); src.buffer=b;
+    const g=audioCtx.createGain(), kdb=(typeof _activeGrid!=="undefined" && _activeGrid && typeof _activeGrid.kotoDb==="number") ? _activeGrid.kotoDb : 0; g.gain.value=KOTO_GRILLE_GAIN*(vel||0.7)*Math.pow(10,kdb/20);   // v1668 : kotoDb, réglage par grille
+    const t0=Math.max(t, audioCtx.currentTime), pr=src.playbackRate;
+    pr.setValueAtTime(rate*Math.pow(2,0.12/12),t0); pr.exponentialRampToValueAtTime(rate,t0+0.06);   // la corde se tend sous l'onglet, comme au koto virtuel
+    src.connect(g); g.connect(_kotoSortie()); src.start(t0); }catch(e){}
+}
+function _scheduleKotoBar(barStart, barBeats, beatSec, gr, barIdx){
+  if(!_gridKotoOn || !gr || !Array.isArray(gr.kotoMotif)) return 0;
+  const M=(Array.isArray(gr.kotoMotif2) && typeof barIdx==="number" && barIdx%2===1) ? gr.kotoMotif2 : gr.kotoMotif;
+  let n=0;
+  M.forEach(c=>{ if(c[0]>=barBeats) return; const midi=_phraseMidi(c[1]); if(midi===null) return;
+    const t=barStart+c[0]*beatSec+(Math.random()-0.5)*0.008, att=Math.max(0,(t-audioCtx.currentTime-0.15)*1000);
+    _gridPlayTimers.push(setTimeout(()=>{ if(_gridPlayOn) _kotoNoteGrille(midi, t, c[2]); }, att)); n++; });
+  return n;
 }
 function _scheduleTaikoBar(barStart, barBeats, beatSec, derniere, chord, pos){
   if(!_gridTaikoOn) return;
@@ -14305,6 +14403,7 @@ toggles.appendChild(mk("Basse",()=>_gridBassOn,v=>_gridBassOn=v));
 toggles.appendChild(mk("Batterie",()=>_gridDrumsOn,v=>_gridDrumsOn=v));
 toggles.appendChild(mk("Nappe",()=>_gridNappeOn,v=>{ _gridNappeOn=v; _nappeLock=v; }));
 toggles.appendChild(mk("Taiko",()=>_gridTaikoOn,v=>{ _gridTaikoOn=v; _taikoLock=v; }));   // v1343
+if(gr && Array.isArray(gr.kotoMotif)) toggles.appendChild(mk("Koto",()=>_gridKotoOn,v=>{ _gridKotoOn=v; _kotoGrLock=v; }));   // v1667
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
 toggles.appendChild(mk(()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }));   // v900 — phrase-guide
 (function(){   // v1045 : niveau de la phrase
@@ -16445,6 +16544,7 @@ const barStart=startTime+plan[bar].start*beatSec, barBeats=plan[bar].beats, barI
 idx.push(barIdx);
 if(!_boucleTait(gr)) _scheduleSoloBar(barStart, chord, gr, chordIdx, bar, barBeats, beatSec, plan[bar].start);   // v1039 : début de la mesure dans l'accord (mesures inégales)
 if(_gridDrumsOn) _scheduleDrumBar(barStart+_humT(), chord, _gridGrooveName(chord, sig), barIdx, barBeats, beatSec, {toms:gr && gr.toms, finDeGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});
+if(typeof _scheduleKotoBar==="function") _scheduleKotoBar(barStart, barBeats, beatSec, gr, barIdx);   // v1667 : ligne de koto
 if(typeof _scheduleTaikoBar==="function") _scheduleTaikoBar(barStart, barBeats, beatSec, bar===nBars-1, chord, {barIdx:barIdx, finGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});   // v1343 : taiko (grooves décalés aussi) ; v1447 : l'accord choisit le motif ; v1448 : appel, réponse, fin de phrase
 if(typeof _scheduleMetroBar==="function"){
 _scheduleMetroBar(barStart, gr, _gridGrooveName(chord, sig), beatSec, chord);
@@ -16961,6 +17061,7 @@ _scheduleSeqBassBar(barStart, chord, beatSec);
 if(_gridDrumsOn){
 _scheduleDrumBar(barStart+_humT(), chord, _gridGrooveName(chord, sig), barIdx, barBeats, beatSec, {toms:gr && gr.toms, finDeGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});   // l'accord voyage → la basse suit
 }
+if(typeof _scheduleKotoBar==="function") _scheduleKotoBar(barStart, barBeats, beatSec, gr, barIdx);   // v1667 : ligne de koto
 if(typeof _scheduleTaikoBar==="function") _scheduleTaikoBar(barStart, barBeats, beatSec, bar===nBars-1, chord, {barIdx:barIdx, finGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});   // v1343 : taiko ; v1447 : l'accord choisit le motif ; v1448 : appel, réponse, fin de phrase
 if(typeof _scheduleChoeurBar==="function") _scheduleChoeurBar(barStart, chord, voicingMidi, barBeats, beatSec, gr);   // v988
 if(typeof _scheduleNappeBar==="function"){
@@ -17086,7 +17187,9 @@ const cs=document.getElementById("chugToneSelect"); if(cs) cs.value=gr.chug;
 const isMetal=["gallop","metal","doom","djent16","breakdown","blast","punk"].includes(grv);
 _gridMetalTight=_grooveSerreLeChug(grv);   // serrage djent : pas tout le metal
 _effaceActif=!!(gr && gr.effacer); _effacePlages=[];   // v1495
-if(_taikoLock===null){ _gridTaikoOn=_taikoAuto(gr); }   // v1343 : d'office sur les grilles japonaises énergiques
+if(_taikoLock===null){ _gridTaikoOn=_taikoAuto(gr); }
+if(_kotoGrLock===null){ _gridKotoOn=!!(gr && Array.isArray(gr.kotoMotif)); }
+try{ _battEchPrepare(); }catch(e){}   // v1672 : la batterie enregistrée se décode au lancement   // v1667 : le koto d'office sur les grilles qui ont une ligne de koto   // v1343 : d'office sur les grilles japonaises énergiques
 try{ if(_gridTaikoOn) _taikoRendre(); _shamiPreparer(gr); }catch(e){}   // v1345 : taiko et cordes du shamisen calculés d'avance, hors du temps réel
 if(_nappeLock===null){
 _gridNappeOn=!!_nappePour(gr,
@@ -22087,6 +22190,9 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-sol-immobile-neosoul","v1678 : la grille de Gemini, néo-soul en Do mineur (ses accords, noms corrigés)"],   // v1677 ; v1678 : accords de Gemini
+["prog-byzantin-koto","nouvelle v1667 : deux notes changent de pays, Mi byzantine sous le koto (Progressif, 5/4)"],   // v1667
+["jz-montee-jazz","nouvelle v1656 : Montée jazz, le Si descend sur le La (la Couleur modale devient une grille)"],   // v1656
 ["jz-basse-marche","v1637 : l'arpège qui marche reçoit un Solo et une Phrase qui se répondent (nouvelle v1584)"],   // v1584
 ["fus-accent-glisse","v1638 : l'accent qui glisse, le sax répond en passant (nouvelle v1582)"],   // v1582
 ["jz-basse-immobile","nouvelle v1579 : la basse ne bouge pas, La dorien qui monte (leçon d'arpèges)"],   // v1579
@@ -26059,16 +26165,13 @@ let dernier=scrollY;
 addEventListener("scroll",()=>{
 const y=scrollY, j=document.getElementById("paireJouer");
 const dansPaires = typeof npsMode!=="undefined" && npsMode==="paires" && j && j.offsetParent!==null;
-const portrait = document.body.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : partout en portrait
-if(!dansPaires && !portrait){ document.body.classList.remove("fab-cache"); dernier=y; return; }
-if(y<40){ document.body.classList.toggle("fab-cache", portrait && !dansPaires); dernier=y; return; }   /* en haut, le bouton maison suffit */
+if(!dansPaires){ document.body.classList.remove("fab-cache"); dernier=y; return; }   // v1676 : comme avant v1592, le ← reste affiché (sauf en descendant dans Paires)
 if(y>dernier+6){ document.body.classList.add("fab-cache"); dernier=y; }
 else if(y<dernier-6){ document.body.classList.remove("fab-cache"); dernier=y; }
 },{passive:true});
 })();
 document.body.classList.add("home-open"); // accueil visible au lancement
-setInterval(()=>{ if(scrollY>=40) return; const B=document.body, port=B.classList.contains("in-app") && innerHeight>innerWidth;   // v1592 : tout en haut, en portrait, le 🏠 de l'en-tête suffit ; le ← rond ne cache rien
-  const paires=typeof npsMode!=="undefined" && npsMode==="paires"; B.classList.toggle("fab-cache", port && !paires); }, 600);
+/* v1676 : plus de ← caché tout en haut en portrait (v1592 retiré) */
 document.getElementById("homeStyle").addEventListener("click",()=>applyHomeChoice("style"));
 document.getElementById("homeStudy").addEventListener("click",()=>applyHomeChoice("study"));
 document.getElementById("homeBtn").addEventListener("click",showHome);

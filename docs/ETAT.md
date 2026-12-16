@@ -2,13 +2,13 @@
 
 Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque livraison (une ou deux lignes), au lieu d'ouvrir une nouvelle passation. Les anciennes passations (`docs/passation-*.md`, et celles du projet Claude) restent comme historique : on ne s'en sert que pour retrouver un détail.
 
-## Versions en ligne (au 09/12/2026)
+## Versions en ligne (au 16/12/2026)
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1652 · 09/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1678 · 14/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1652 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 16/12 — v1678 en stable (demandé par Jérémy) : tout depuis v1652 — batterie enregistrée par kit (v1672-1674), grilles byzantine/koto, Montée jazz, doigtés de la Méthode, flèche ← toujours affichée (v1676), néo-soul « Le Sol qui ne bouge pas » (v1677-1678).
 - 14/12 — v1678 (essai) : la grille v1677 reprend les doigtés de Gemini, que Jérémy préfère (« ça commence par un barré comme j'aime pas trop, et vu que ça part de là le reste suit »), Ré m7♭5 compris (son choix) : Do m9 x-3-1-3-3-3, Fa 13 1-x-1-2-3-3, Mi♭ maj9 x-6-5-7-6-x, Ré m7♭5 x-5-6-5-6-x, La♭ maj7#11 4-x-5-5-3-x, Sol 7(♭9,♭13) 3-x-3-4-4-4, Do m11 8-x-8-8-6-8, Si♭ 13 6-x-6-7-8-8 (une mesure). Noms corrigés (G7alt → G7(b9,b13), seul nom que l'app sait lire ; Bb13sus4 → Bb13). Nouveau nom : « La grille de Gemini — néo-soul en Do mineur » (id inchangé). Solo et basse retouchés là où ils ne collaient plus (Ré m7♭5, Si♭ 13 ; plus de Ré à la basse sous Sol 7, il frottait contre le Mi♭). Niveaux remesurés : rythmique −20,4, basse −24,7, Solo −30,3, sax −29,3 dB. Test gemini1678-test.js (rouge v1677, vert, sabotage rouge) ; solimmobile1677 rougit exprès (il figeait les doigtés de v1677).
 - 14/12 — v1677 (essai) : nouvelle grille Fusion / Néo-Soul « Le Sol qui ne bouge pas — néo-soul en Do mineur » (fus-sol-immobile-neosoul, fin de famille, en tête des Nouveautés) : la grille de Gemini envoyée par Jérémy (Cm9 F13 Ebmaj9 Dm7b5 Abmaj7#11 G7alt Cm11 Bb13sus4 ; ses noms G7alt = Sol 7(♭9 ♭13) et Bb13sus4 = Si♭ 13(9) étaient faux) arrangée en néo-soul : Do m11 8-8-8-8-8-x, Fa 9 x-8-7-8-8-x, Mi♭ maj7 x-6-8-7-8-x, Fa m9 x-8-6-8-8-x (choisi par Jérémy à la place de Ré m7♭5), La♭ maj7 x-11-10-8-8-x, Sol 7♭9 x-10-9-10-9-x, Do m11, Si♭ 13sus4 6-x-6-8-8-x → Si♭ 13 6-x-6-7-8-x. Le Sol4 (corde de Si case 8) en haut des huit accords, La♭ une seule fois sur Sol 7♭9. 76, Fusion droite, feel laid-back. Sax sur les accords 1-3-5-7, guitare sur 2-4-6-8, motif du sax jamais pareil, basse qui s'anime au 2e tour. Niveaux mesurés (bande tél.) contre « La seule dominante » : rythmique −21,8, basse −25,3, Solo −29,9, sax −29,4 dB. Test solimmobile1677-test.js (rouge v1676, vert, sabotage rouge) ; byzantin1667 assoupli (« en tête des Nouveautés » → dans les 3 premières).
 - 14/12 — v1676 (essai) : la flèche ← reste affichée en portrait, comme avant v1592 (Jérémy : « ça fonctionnait très bien avant »). Depuis v1592 elle se cachait en haut de page et en descendant, et n'apparaissait jamais sur une page courte (Étude modale → onglet, où « ← Accueil » est remplacé par ce ←). Règle v1081 rétablie : elle ne se cache qu'en descendant dans Paires. outils/patch1676.py, test outils/retour1676-test.js (rouge v1675, vert, sabotage rouge). La stable v1652 a encore l'ancien comportement.
