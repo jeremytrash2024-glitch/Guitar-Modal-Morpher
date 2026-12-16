@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1696 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1697 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13350,6 +13350,26 @@ function _gesteAppliquer(pr, base, t, tenue){
     }
   }catch(e){}
 }
+/* v1697 — ⚡ Rafales sur une grille : la cible = une note de l'accord (3, sinon 7, 5, 1) près du Si4 ;
+   la rafale = n notes de la gamme de l'accord en cours qui mènent à la cible, en double-croches, collées à la barre. */
+function _rafCible(c){
+  const k=(typeof kvParseChord==="function") ? kvParseChord(c && c.name) : null; if(!k) return null;
+  const iv=new Set(k.iv.map(x=>((x%12)+12)%12)); const pref=[4,3,11,10,7,6,8,0].find(x=>iv.has(x)); const pc=(k.root+(pref===undefined?0:pref))%12;
+  let best=null; for(let m=64;m<=79;m++) if(m%12===pc && (best===null || Math.abs(m-71)<Math.abs(best-71))) best=m; return best;
+}
+function _rafApproche(cible, pcs, n, sens){
+  const P=new Set(pcs), out=[]; let m=cible;
+  while(out.length<n){ m+= (sens>0 ? -1 : 1); if(P.has(((m%12)+12)%12)) out.push(m); if(Math.abs(m-cible)>36) break; }
+  return out.reverse();
+}
+function _rafBar(ch, gr, chordIdx, debut, barBeats){
+  const RF=(window._raf && window._raf.etat) || {palier:1, sens:1}, n=((window._raf && window._raf.PALIERS)||[3,5,7])[(RF.palier||1)-1]||3;
+  const L=gr.chords.length, i=((chordIdx%L)+L)%L, nx=gr.chords[(i+1)%L], out=[];
+  const dernier=debut+barBeats >= (ch.beats||barBeats)-1e-6, depart=Math.max(0, barBeats-n*0.25);
+  if(debut<1e-6){ const a=_rafCible(ch); if(a!==null) out.push({beat:0, dur:Math.max(0.5, Math.min(2, (dernier?depart:barBeats)-0.25)), vel:0.62, midi:a, anchor:true, approach:false, raf:"arrivee"}); }
+  if(dernier){ const c=_rafCible(nx); if(c!==null) _rafApproche(c, _soloScalePcs(ch,gr), n, RF.sens||1).forEach((m,k)=>out.push({beat:depart+k*0.25, dur:0.27, vel:0.5, midi:m, anchor:false, approach:false, raf:"rafale"})); }
+  return out;
+}
 function _soloEcritBar(ch,barBeats,barDansAccord,debut){
   const d=(typeof debut==="number")?debut:barDansAccord*barBeats, f=d+barBeats;   // v1039 : mesures inégales (6 temps = 4 + 2) : on prend le vrai début
   const out=[];
@@ -13522,13 +13542,14 @@ g.appendChild(c);g.appendChild(tx);layer.appendChild(g);const ph=layer.querySele
 }
 function _scheduleSoloBar(barStart,ch,gr,chordIdx,barDansAccord,barBeats,beatSec,debutDansAccord){
 try{ if(!barDansAccord && gr && gr.chords && gr.chords.some(c=>c.wah)){ const w=!!(ch&&ch.wah); setTimeout(()=>{ if(_wahGrilleCur!==w){ _wahGrilleCur=w; _planchesAppliquer(); } }, Math.max(0,(barStart-audioCtx.currentTime)*1000-20)); } }catch(e){}   // v1358 : la wah écrite s'allume pile au début de l'accord
-if(!_gridSoloOn||!ch)return;
+if((!_gridSoloOn && !_gridRafOn)||!ch)return;
 const _tourI=(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0;   // v1485 — intro:N = N tours de rythmique seule avant le Solo (Jérémy : « il faut d'abord écouter la rythmique »)
 if(_tourI<0) return;
 let evs;
 const _cyc3=!!(gr && gr.phrase3), _tour3=_cyc3 && _tourI%3===2;   // v1644 : grille à trois tours (phrase3) : au 3e, la guitare se tait, le sax chante seul
 const _tour2=!!(gr && gr.chords && gr.chords.length && (_cyc3 ? _tourI%3===1 : _tourI%2===1) && (Array.isArray(ch.soloEcrit2) || gr.soloTour2Muet));   // v1557 : soloTour2Muet = la guitare se tait aux tours impairs (le sax y joue)   // v1367 : un tour sur deux, le Solo écrit joue sa variante (soloEcrit2), à la guitare
-if(_soloMode==="ecrit" && _tour3) evs=[];
+if(_gridRafOn && gr && Array.isArray(gr.chords) && gr.chords.length) evs=_rafBar(ch, gr, chordIdx, (typeof debutDansAccord==="number")?debutDansAccord:barDansAccord*barBeats, barBeats);   // v1697 : ⚡ Rafales
+else if(_soloMode==="ecrit" && _tour3) evs=[];
 else if(_soloMode==="ecrit" && _tour2) evs=_soloEcritBar(Object.assign({},ch,{soloEcrit:ch.soloEcrit2||[]}),barBeats,barDansAccord,debutDansAccord);
 else if(_soloMode==="ecrit" && Array.isArray(ch.soloEcrit) && ch.soloEcrit.length) evs=_soloEcritBar(ch,barBeats,barDansAccord,debutDansAccord);
 else if(_soloMode==="ecrit" && _soloEcritDispo(gr)) evs=[];   // v1046 : sur une grille à thème, l'accord sans thème laisse respirer (pas d'impro glissée au milieu)
@@ -14468,6 +14489,7 @@ if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteu
   const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle nt-rose"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr));   // v1690 : le guide des formes
   toggles.insertBefore(bg, toggles.firstChild); toggles.insertBefore(bn, toggles.firstChild); }
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
+{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant (palier et sens : carte Rafales)"; toggles.appendChild(br); }   // v1697
 toggles.appendChild(mk(()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }));   // v900 — phrase-guide
 (function(){   // v1045 : niveau de la phrase
 const b=document.createElement("button"); b.type="button";
@@ -15201,7 +15223,8 @@ let _boucleChoix=null;     // en cours de choix par les cartes : {gr, a}
 let _boucleRalenti=true, _boucleSolo=true, _boucleF=1, _boucleT=0;
 function _boucleTait(gr){ return !!(_gridBoucle && _gridBoucle.gr===gr && !_boucleSolo); }
 let _gridGuitarOn=true, _gridBassOn=true, _gridDrumsOn=true, _gridSlapBass=false;
-let _gridNtOn=false, _ntSubst=false;   // v1689 : _ntSubst = la mesure que _scheduleGuitarBar va jouer vient de Note en tête
+let _gridNtOn=false, _ntSubst=false, _gridRafOn=false;   // v1697 : _gridRafOn = interrupteur ⚡ Rafales
+   // v1689 : _ntSubst = la mesure que _scheduleGuitarBar va jouer vient de Note en tête
 function _ntCoups(B){ if(B<2) return [[0,B]]; const s2=Math.round(B*0.625*2)/2; return [[0,s2],[s2,B-s2]]; }   // v1689 : deux coups qui tiennent (4/4 : 1 et 2½)
 // v1680 : « Note en tête » (formes de la carte Chaque note en tête, une par mesure)
 function _ntMesure(gr, chord, barIdx, voicingMidi, t){ _ntSubst=false; if(!_gridNtOn || !window._nt) return voicingMidi; try{ const f=window._nt.formeAccord(chord, gr, barIdx); if(!f) return voicingMidi;
@@ -20921,6 +20944,10 @@ function _couchesInit(){
       const paintD=()=>{ db.classList.toggle("on",!!(_diag&&_diag.on)); };
       db.addEventListener("click",e=>{ e.stopPropagation(); _diagSon(!_diag.on); paintD(); const p=document.getElementById("diagSonB"); if(p) p.classList.toggle("on",_diag.on); });
       paintD(); _gridToggleSync.push({b:db, paint:paintD}); queueMicrotask(()=>outils.appendChild(db)); }
+    { const rb=document.createElement("button"); rb.type="button"; rb.className="cp-ch"; rb.id="cpRafales"; rb.textContent="⚡ Rafales";   // v1697
+      const paintR=()=>{ rb.classList.toggle("on", !!_gridRafOn); rb.setAttribute("aria-pressed", _gridRafOn?"true":"false"); };
+      rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); });
+      paintR(); queueMicrotask(()=>{ outils.insertBefore(rb, outils.firstChild); _gridToggleSync.push({b:rb, paint:paintR}); paintR(); }); }
     { const okG=()=>!!(window._nt && typeof _activeGrid!=="undefined" && _activeGrid && window._nt.grilleOk(_activeGrid));   // v1692 : Note en tête et Formes, en tête du panneau, en rose
       const nb=document.createElement("button"); nb.type="button"; nb.className="cp-ch nt-rose"; nb.id="cpNoteTete"; nb.textContent="Note en tête";
       const fb=document.createElement("button"); fb.type="button"; fb.className="cp-ch nt-rose"; fb.id="cpFormes"; fb.textContent="📖 Formes";
