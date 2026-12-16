@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1691 · 16/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1692 · 16/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -20892,6 +20892,13 @@ function _couchesInit(){
       const paintD=()=>{ db.classList.toggle("on",!!(_diag&&_diag.on)); };
       db.addEventListener("click",e=>{ e.stopPropagation(); _diagSon(!_diag.on); paintD(); const p=document.getElementById("diagSonB"); if(p) p.classList.toggle("on",_diag.on); });
       paintD(); _gridToggleSync.push({b:db, paint:paintD}); queueMicrotask(()=>outils.appendChild(db)); }
+    { const okG=()=>!!(window._nt && typeof _activeGrid!=="undefined" && _activeGrid && window._nt.grilleOk(_activeGrid));   // v1692 : Note en tête et Formes, en tête du panneau, en rose
+      const nb=document.createElement("button"); nb.type="button"; nb.className="cp-ch nt-rose"; nb.id="cpNoteTete"; nb.textContent="Note en tête";
+      const fb=document.createElement("button"); fb.type="button"; fb.className="cp-ch nt-rose"; fb.id="cpFormes"; fb.textContent="📖 Formes";
+      const paintN=()=>{ const v=okG(); nb.style.display=fb.style.display=v?"":"none"; nb.classList.toggle("on", !!_gridNtOn); nb.setAttribute("aria-pressed", _gridNtOn?"true":"false"); };
+      nb.addEventListener("click",e=>{ e.stopPropagation(); _gridNtOn=!_gridNtOn; if(!_gridNtOn && window._nt) window._nt.effacer(); if(typeof renderFretboard==="function") renderFretboard(); paintN(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); });
+      fb.addEventListener("click",e=>{ e.stopPropagation(); if(okG()) window._nt.guide(_activeGrid); });
+      paintN(); queueMicrotask(()=>{ rangee.insertBefore(fb, rangee.firstChild); rangee.insertBefore(nb, rangee.firstChild); _gridToggleSync.push({b:nb, paint:paintN}); paintN(); }); }   // inscrit une fois posé (le tri des boutons débranchés l'enlèverait sinon)
     { const sb=document.createElement("button"); sb.type="button"; sb.className="cp-ch cp-ouvre cp-ouvre1"; sb.textContent="📖 Solfège"; sb.title="Lire cette grille en partition dans le Solfège";   // v1167
       sb.addEventListener("click",e=>{ e.stopPropagation(); _gmmOuvrirSolfege(_gmmSolfegeGrille()); });
       queueMicrotask(()=>outils.appendChild(sb)); }
@@ -28735,7 +28742,8 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   body.nt-imprime #ntGuide .ng-ligne, body.nt-imprime #ntGuide .ng-grand, body.nt-imprime #ntGuide .back-fab{display:none !important;}
   body.nt-imprime #ntGuide .ng-liste{grid-template-columns:repeat(4,1fr);} body.nt-imprime #ntGuide .ng-carte{break-inside:avoid;background:#fff;border-color:#bbb;}
   body.nt-imprime #ntGuide .ng-dim, body.nt-imprime #ntGuide .ng-mes, body.nt-imprime #ntGuide .ng-g{color:#444;} body.nt-imprime #ntGuide .ng-nom{color:#4a2a8a;} body.nt-imprime #ntGuide h2{color:#000;} }
-.grid-toggle.nt-rose{border-color:#ff6fae !important;color:#ff6fae !important;font-weight:700;}
+.grid-toggle.nt-rose,#couchesPanel .cp-ch.nt-rose{border-color:#ff6fae !important;color:#ff6fae !important;font-weight:700;}
+#couchesPanel .cp-ch.nt-rose.on{background:#ff6fae !important;color:#2a0016 !important;}
 .grid-toggle.nt-rose.on{background:#ff6fae !important;color:#2a0016 !important;}
 .chord-diagram-wrap.nt-actif > svg{display:none !important;}   /* v1683 : la forme jouée remplace le diagramme de la carte */
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .chord-diagram-wrap > .nt-forme{width:100%;height:100%;min-height:0;position:relative;justify-content:center;}   /* v1687 : même taille que les autres diagrammes */

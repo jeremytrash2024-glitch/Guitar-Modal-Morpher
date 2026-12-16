@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1691 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1692 · 16/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 16/12 — v1692 (essai) : panneau 🎚 du paysage : « Note en tête » et « 📖 Formes » en tête des interrupteurs, en rose (plein quand allumé), seulement sur les grilles où Note en tête est proposé ; état partagé avec le bouton du portrait. Test paysage1692-test.js (rouge sur v1691, vert, rouge sabotée).
 - 16/12 — v1691 (essai) : « Note en tête » et « 📖 Formes » plus visibles (Jérémy : roses, comme la note du haut) : en tête des interrupteurs de la grille, côte à côte, bordure et texte roses (classe nt-rose, gardée par paint) ; Note en tête rose plein sur oui. Test rose1691-test.js (rouge v1690, vert, sabotage rouge).
 - 16/12 — v1690 (essai) : Note en tête, guide « Les formes, une par une » (Jérémy : un guide pour jouer les formes une par une ; choix : dans l'app et à imprimer, dans l'ordre joué). Bouton « 📖 Formes » à côté de l'interrupteur : la forme de la mesure en grand (‹ ›, toucher pour l'entendre), puis les mesures du 1er tour en petit ; jeu de cordes au choix ; « 🖨️ Imprimer » = la liste seule sur fond blanc. sequence(gr) calcule le 1er tour sans déranger la ligne de la lecture. Accords non changés : forme de la grille, « inchangé ». Degrés alignés sur ceux des diagrammes (maj7 : 11 et 13 au lieu de 4 et 6 ; 7 : 11 au lieu de 4), sur la carte aussi. PDF de la grille de Gemini envoyé (cordes du milieu + aiguës). Test guide1690-test.js (rouge v1689, vert, sabotage rouge).
 - 16/12 — v1689 (essai) : Note en tête, la rythmique laisse sonner (Jérémy : « laisser plus sonner » ; choix : deux coups qui tiennent). Une mesure dont la forme vient de Note en tête ne joue plus le motif du groove : mode strum, coups sur le 1 et le 2½ en 4/4 (_ntCoups : 1 et ~5/8 de la mesure), chacun tenu jusqu'au suivant. Drapeau _ntSubst posé par _ntMesure, lu une fois par _scheduleGuitarBar. Accords non changés : motif de la grille. Test sonne1689-test.js (rouge v1688, vert, sabotage rouge).
