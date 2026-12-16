@@ -1803,7 +1803,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1690 · 16/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1691 · 16/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14420,7 +14420,7 @@ toggles.className="grid-toggles";
 const mk=(label,on,setter)=>{
 const b=document.createElement("button");
 const paint=()=>{
-b.className="grid-toggle"+(on()?" on":"");
+b.className="grid-toggle"+(on()?" on":"")+(b.classList.contains("nt-rose")?" nt-rose":"");   // v1691 : la couleur rose reste
 b.textContent=(typeof label==="function"?label():label)+" : "+(on()?"ON":"OFF");
 };
 paint();
@@ -14434,8 +14434,10 @@ toggles.appendChild(mk("Batterie",()=>_gridDrumsOn,v=>_gridDrumsOn=v));
 toggles.appendChild(mk("Nappe",()=>_gridNappeOn,v=>{ _gridNappeOn=v; _nappeLock=v; }));
 toggles.appendChild(mk("Taiko",()=>_gridTaikoOn,v=>{ _gridTaikoOn=v; _taikoLock=v; }));   // v1343
 if(gr && Array.isArray(gr.kotoMotif)) toggles.appendChild(mk("Koto",()=>_gridKotoOn,v=>{ _gridKotoOn=v; _kotoGrLock=v; }));   // v1667
-if(window._nt && window._nt.grilleOk(gr)){ const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr)); toggles.appendChild(bg); }   // v1690 : le guide des formes
-if(window._nt && window._nt.grilleOk(gr)) toggles.appendChild(mk("Note en tête",()=>_gridNtOn,v=>{ _gridNtOn=v; if(!v) window._nt.effacer(); if(typeof renderFretboard==="function") renderFretboard(); }));   // v1680 ; v1681 : manche 15 cases
+if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteurs, en rose
+  const bn=mk("Note en tête",()=>_gridNtOn,v=>{ _gridNtOn=v; if(!v) window._nt.effacer(); if(typeof renderFretboard==="function") renderFretboard(); }); bn.classList.add("nt-rose");   // v1680 ; v1681 : manche 15 cases
+  const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle nt-rose"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr));   // v1690 : le guide des formes
+  toggles.insertBefore(bg, toggles.firstChild); toggles.insertBefore(bn, toggles.firstChild); }
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
 toggles.appendChild(mk(()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }));   // v900 — phrase-guide
 (function(){   // v1045 : niveau de la phrase
@@ -28733,6 +28735,8 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   body.nt-imprime #ntGuide .ng-ligne, body.nt-imprime #ntGuide .ng-grand, body.nt-imprime #ntGuide .back-fab{display:none !important;}
   body.nt-imprime #ntGuide .ng-liste{grid-template-columns:repeat(4,1fr);} body.nt-imprime #ntGuide .ng-carte{break-inside:avoid;background:#fff;border-color:#bbb;}
   body.nt-imprime #ntGuide .ng-dim, body.nt-imprime #ntGuide .ng-mes, body.nt-imprime #ntGuide .ng-g{color:#444;} body.nt-imprime #ntGuide .ng-nom{color:#4a2a8a;} body.nt-imprime #ntGuide h2{color:#000;} }
+.grid-toggle.nt-rose{border-color:#ff6fae !important;color:#ff6fae !important;font-weight:700;}
+.grid-toggle.nt-rose.on{background:#ff6fae !important;color:#2a0016 !important;}
 .chord-diagram-wrap.nt-actif > svg{display:none !important;}   /* v1683 : la forme jouée remplace le diagramme de la carte */
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .chord-diagram-wrap > .nt-forme{width:100%;height:100%;min-height:0;position:relative;justify-content:center;}   /* v1687 : même taille que les autres diagrammes */
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .chord-diagram-wrap > .nt-forme > div{position:absolute;top:2px;left:0;right:0;text-align:center;z-index:1;pointer-events:none;}
