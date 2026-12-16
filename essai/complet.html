@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1694 · 16/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1695 · 16/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -29039,7 +29039,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 #rfPanel .rf-choix{min-height:40px;background:#151826;color:#c9cdd6;border:1px solid #2c3247;border-radius:10px;padding:6px 10px;font-size:.82rem;}
 #rfPanel .rf-choix.on{background:#2a3350;color:#fff;border-color:#6b7cff;}
 #rfPanel .rf-fl{min-width:44px;min-height:44px;font-size:1.3rem;background:#151826;color:#f5c518;border:1px solid #3a4052;border-radius:10px;}
-#rfManche{background:#000;border-radius:12px;padding:6px 2px;overflow-x:auto;}
+#rfManche{background:#000;border-radius:12px;padding:6px 2px;overflow:hidden;}
 #rfManche svg{display:block;margin:0 auto;}
 #rfManche .rf-pt{transition:stroke .05s;}
 #rfManche .rf-pt.rf-joue{stroke:#fff;stroke-width:3.5;}
@@ -29061,6 +29061,12 @@ const PALIERS=[3,5,7];
 const RF={ton:"A", mode:1, corde:1, pos:0, palier:1, tempo:80, sens:1, clic:true};
 try{ Object.assign(RF, JSON.parse(localStorage.getItem("gmmRF")||"{}")); }catch(e){}
 const sauver=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RF)); }catch(e){} };
+const LET=["Do","Ré","Mi","Fa","Sol","La","Si"], LETPC=[0,2,4,5,7,9,11];
+function epeler(pc, k, o){   // v1695 : le degré k porte la lettre de la tonique + k (comme une gamme écrite)
+ const t=NOMS[NOTES.indexOf(o.ton)], l0=LET.findIndex(x=>t.startsWith(x)), L=(l0+k)%7;
+ let d=((pc-LETPC[L])%12+12)%12; if(d>6) d-=12;
+ return d===0?LET[L]: d===1?LET[L]+"#": d===-1?LET[L]+"♭": NOMS[pc];
+}
 function modeIv(m){ return MAJ.map((x,k)=>((MAJ[(m+k)%7]-MAJ[m])%12+12)%12); }
 function degNom(iv, m){ return {0:"1",1:"b2",2:"2",3:"b3",4:"3",5:"4",6:(m===3?"#4":"b5"),7:"5",8:"b6",9:"6",10:"b7",11:"7"}[iv]; }
 /* 9 notes du mode, 3 par corde, sur 3 cordes voisines ; départ sur le degré « pos », case 1 à 12 de la corde du bas (jamais à vide) */
@@ -29071,7 +29077,7 @@ function bloc(o){
  const out=[]; let midi=OUV[s]+f, k=o.pos;
  for(let i=0;i<9;i++){
    const c=s+Math.floor(i/3);
-   out.push({midi, corde:c, fret:midi-OUV[c], deg:k, iv:iv[k], nom:NOMS[midi%12], lab:degNom(iv[k], o.mode)});
+   out.push({midi, corde:c, fret:midi-OUV[c], deg:k, iv:iv[k], nom:epeler(midi%12, k, o), lab:degNom(iv[k], o.mode)});
    const nk=(k+1)%7; midi+=((iv[nk]-iv[k])%12+12)%12 || 12; k=nk;
  }
  return out;
@@ -29112,7 +29118,7 @@ function manche(){
  const B=bloc(), R=rafale(), dans=new Set(R.map(x=>x.midi)), ordre=new Map(R.map((x,i)=>[x.midi,i]));
  const fMin=Math.max(1,Math.min(...B.map(x=>x.fret))-1), fMax=Math.max(...B.map(x=>x.fret))+1;
  const W=40, H=24, X0=26, Y0=14, larg=X0+(fMax-fMin+1)*W+10, haut=Y0+5*H+30;
- let g=`<svg xmlns="http://www.w3.org/2000/svg" width="${larg}" height="${haut}" viewBox="0 0 ${larg} ${haut}">`;
+ let g=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${larg} ${haut}" preserveAspectRatio="xMidYMid meet" style="max-width:${Math.round(larg*1.25)}px">`;   // v1695 : tout le manche dans l'écran, sans défilement
  for(let f=fMin; f<=fMax+1; f++){ const x=X0+(f-fMin)*W; g+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y0+5*H}" stroke="#3a4152" stroke-width="1.5"/>`; }
  for(let f=fMin; f<=fMax; f++){ const x=X0+(f-fMin+0.5)*W; g+=`<text x="${x}" y="${Y0+5*H+20}" fill="#7d8597" font-size="11" text-anchor="middle">${f}</text>`;
    if([3,5,7,9,15,17].includes(f)) g+=`<circle cx="${x}" cy="${Y0+2.5*H}" r="3" fill="#2a2f3d"/>`; if(f===12){ g+=`<circle cx="${x}" cy="${Y0+1.5*H}" r="3" fill="#2a2f3d"/><circle cx="${x}" cy="${Y0+3.5*H}" r="3" fill="#2a2f3d"/>`; } }
@@ -29128,7 +29134,7 @@ function rendre(){
  document.querySelectorAll("#rfModes .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.m===RF.mode));
  document.querySelectorAll("#rfCordes .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.c===RF.corde));
  document.querySelectorAll("#rfPaliers .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.p===RF.palier));
- $("rfPos").textContent="Départ sur le "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+NOMS[(tonPc+modeIv(RF.mode)[RF.pos])%12];
+ $("rfPos").textContent="Départ sur le "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+epeler((tonPc+modeIv(RF.mode)[RF.pos])%12, RF.pos, RF);
  $("rfSens").textContent=RF.sens>0?"↗ Elle monte":"↘ Elle descend";
  $("rfTempo").textContent="♩ "+RF.tempo; $("rfClic").textContent="Clic : "+(RF.clic?"oui":"non");
  $("rfManche").innerHTML=manche();
