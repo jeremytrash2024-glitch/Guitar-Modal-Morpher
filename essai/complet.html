@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1716 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1717 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12370,9 +12370,15 @@ const _ARP_QUAL={   // demi-tons → degré écrit
  "maj":{0:"R",4:"3",7:"5"}, "maj7":{0:"R",4:"3",7:"5",11:"7"}, "maj9":{0:"R",4:"3",7:"5",11:"7",2:"9"}, "maj7#11":{0:"R",4:"3",7:"5",11:"7",6:"#11"}, "6/9":{0:"R",4:"3",7:"5",9:"6",2:"9"},
  "7":{0:"R",4:"3",7:"5",10:"b7"}, "9":{0:"R",4:"3",7:"5",10:"b7",2:"9"}, "13":{0:"R",4:"3",10:"b7",2:"9",9:"13"}, "7sus4":{0:"R",5:"4",7:"5",10:"b7"},
  "7alt":{0:"R",4:"3",10:"b7",1:"b9",3:"#9",6:"b5",8:"b13"}, "m7b5":{0:"R",3:"b3",6:"b5",10:"b7"}, "dim7":{0:"R",3:"b3",6:"b5",9:"bb7"} };
+/* v1717 — les arpèges ★ faits dans l'outil Arpèges, aussi dans « Qualité » */
+function _arpQualPerso(){ const LAB={0:"R",1:"b9",2:"9",3:"b3",4:"3",5:"11",6:"#11",7:"5",8:"b13",9:"13",10:"b7",11:"7"}, out={};
+ try{ (JSON.parse(localStorage.getItem("gmmArpPerso")||"[]")||[]).forEach(pp=>{ if(pp && pp.k && Array.isArray(pp.iv) && pp.iv.length){ const L={}; pp.iv.forEach(x=>{ x=((+x%12)+12)%12; L[x]=LAB[x]; }); L[0]="R"; out[pp.k]={nom:String(pp.nom||"★"), labels:L}; } }); }catch(e){}
+ return out; }
 function _arpConstruire(chord){
  const k=(typeof kvParseChord==="function") ? kvParseChord(chord && chord.name) : null; if(!k) return null;
  const rc=((k.root%12)+12)%12, NN=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+ { const P=/^p\d/.test(String(_fbArpQual)) ? _arpQualPerso()[_fbArpQual] : null;   // v1717 : un ★ de l'outil Arpèges
+   if(P) return {pcs:new Set(Object.keys(P.labels).map(x=>(rc+(+x))%12)), rootPc:rc, labels:P.labels, nom:NN[rc]+P.nom+" sur "+chord.name, centre:_arpCentre(chord)}; }
  if(_fbArpQual && _fbArpQual!=="auto" && _ARP_QUAL[_fbArpQual]){   // qualité choisie, sur la fondamentale de l'accord
    const L=_ARP_QUAL[_fbArpQual];
    return {pcs:new Set(Object.keys(L).map(x=>(rc+(+x))%12)), rootPc:rc, labels:L, nom:NN[rc]+(_fbArpQual==="maj"?"":_fbArpQual)+" sur "+chord.name, centre:_arpCentre(chord)};
@@ -12439,6 +12445,9 @@ function _syncArpBtn(){
     if(q){ q.style.display=_fbArpMode>0?"":"none"; q.style.border="2px solid #19e0ff"; q.style.color="#19e0ff"; q.style.background="#151826"; q.style.fontWeight="700";
       if(!q.dataset.br){ q.dataset.br="1"; [["auto","Qualité : auto"]].concat(Object.keys(_ARP_QUAL).map(x=>[x,"Qualité : "+x.replace("b5","♭5")])).forEach(([v,t])=>q.appendChild(new Option(t,v)));
         q.addEventListener("change",()=>{ _fbArpQual=q.value; try{ localStorage.setItem("gmmArpQual",_fbArpQual); }catch(x){} _syncArpBtn(); if(typeof renderFretboard==="function") renderFretboard(); }); }
+      { [...q.querySelectorAll("option[data-perso]")].forEach(o=>o.remove()); const P=_arpQualPerso();   // v1717 : les ★ suivent l'outil Arpèges
+        Object.keys(P).forEach(k=>{ const o=new Option("Qualité : ★ "+P[k].nom,k); o.dataset.perso="1"; q.appendChild(o); });
+        if(/^p\d/.test(String(_fbArpQual)) && !P[_fbArpQual]){ _fbArpQual="auto"; try{ localStorage.setItem("gmmArpQual","auto"); }catch(x){} } }
       q.value=_fbArpQual; }
     d.style.display=(_fbArpMode>0 && auto)?"":"none"; }
   if(!d.dataset.br){ d.dataset.br="1"; d.addEventListener("click",()=>{ _fbArpDepuis=({0:2,2:4,4:6,6:0})[_fbArpDepuis]; try{ localStorage.setItem("gmmArpDepuis",String(_fbArpDepuis)); }catch(e){} _syncArpBtn(); if(typeof renderFretboard==="function") renderFretboard(); }); } } }   // v1705

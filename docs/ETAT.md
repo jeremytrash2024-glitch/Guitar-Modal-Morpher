@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1716 · 17/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1717 · 17/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 17/12 — v1717 (essai) : les arpèges ★ gardés dans l'outil Arpèges apparaissent aussi dans « Qualité » du manche de la grille (« Qualité : ★ m9 »…), posés sur la fondamentale de l'accord en cours (Sol m11 + ★ m9 → « Arpège de Sol m9 sur Sol m11 : Sol · La · Si♭ · Ré · Fa ») ; le menu suit l'outil (un ★ ajouté arrive, un ★ effacé disparaît et repasse en « auto »). Test qualperso1717-test.js (rouge v1716, vert, sabotage rouge).
 - 17/12 — v1716 (essai) : outil Arpèges, noms des notes — une lettre par degré depuis la fondamentale (Sol m9 : Sol La Si♭ Ré Fa, plus « La# » ; Mi maj7 : Ré# ; Do dim7 : Sol♭ Si♭♭ ; #11 de Sol = Do#), fondamentales du menu en Mi♭ La♭ Si♭ (au lieu de Ré# Sol# La#). Test epeler1716-test.js (rouge v1715, vert, sabotage rouge).
 - 17/12 — v1715 (essai) : outil Arpèges (onglet Manche), mode ✎ Éditer (Jérémy : « choisir les qualités qu'on veut pour en faire des arpèges, au tap » ; choix : boutons de degrés ET tap sur le manche, gardés dans la liste des types, outil seulement pour l'instant — pas dans « Qualité » de la grille). ✎ Éditer part de l'arpège choisi ; 12 boutons R b9 9 b3 3 11 #11 5 b13 13 b7 7 (R toujours) ; sur le manche, les autres demi-tons en pastilles pâles à toucher pour les ajouter, toucher une pastille allumée l'enlève ; nom et ▶ Jouer suivent. ★ Garder : ajouté au menu des types « ★ nom » (nom automatique : m9, m11, 13, maj9, m7(11), m(9)…), gardé sur le téléphone (gmmArpPerso) ; un ★ choisi : « ✎ Retoucher cet arpège » (réécrit le même) et 🗑. Test arpedit1715-test.js (rouge v1714, vert, sabotage rouge).
 - 17/12 — v1714 (essai) : le nom sous le manche dit l'arpège montré (Jérémy : « Sol min11 ? » — « Arpège de Sol m11 · 7e » alors que le manche montrait Sol m7). « Arpège de Sol m7 sur Sol m11 » (7e), « Sol m9 sur Sol m11 » (9e), « Sol m11 » (11e, l'arpège = l'accord), « Sol m sur Sol m11 » (triade), « Mi maj9(#11) sur Mi maj7#11 »… ; nom de qualité tiré des degrés de l'arpège (m, dim, aug, m7, 7, maj7, m7b5, dim7, m(maj7), 9/11/13 et altérations) ; noms d'accords écrits en français à l'affichage (_accFr). Test nom1714-test.js (rouge v1713, vert, sabotage rouge).
