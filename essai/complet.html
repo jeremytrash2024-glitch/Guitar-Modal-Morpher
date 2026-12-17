@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1699 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1700 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14505,7 +14505,16 @@ if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteu
   const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle nt-rose"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr));   // v1690 : le guide des formes
   toggles.insertBefore(bg, toggles.firstChild); toggles.insertBefore(bn, toggles.firstChild); }
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
-{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant (palier et sens : carte Rafales)"; toggles.appendChild(br); }   // v1697
+{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
+  // v1700 : les réglages de la carte Rafales, ici, visibles quand ⚡ Rafales est sur oui
+  const RFo=()=>(window._raf && window._raf.etat) || {}, sauveRF=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RFo())); }catch(e){} };
+  const MAT=[["gamme","⚡ Gamme"],["triade","⚡ Arpège triade"],["7e","⚡ Arpège 7e"]];
+  const reg=(id, texte, clic)=>{ const b=document.createElement("button"); b.type="button"; b.className="grid-toggle rf-reglage"; b.id=id;
+    const paint=()=>{ b.textContent=texte(); b.style.display=_gridRafOn?"":"none"; };
+    b.addEventListener("click",()=>{ clic(); sauveRF(); paint(); }); paint(); _gridToggleSync.push({b, paint}); toggles.appendChild(b); };
+  reg("rfgMat", ()=>(MAT.find(m=>m[0]===(RFo().matiere||"gamme"))||MAT[0])[1], ()=>{ const R=RFo(); const i=MAT.findIndex(m=>m[0]===(R.matiere||"gamme")); R.matiere=MAT[(i+1)%3][0]; });
+  reg("rfgPal", ()=>"⚡ Palier "+(RFo().palier||1)+" · "+[3,5,7][(RFo().palier||1)-1]+" notes", ()=>{ const R=RFo(); R.palier=((R.palier||1)%3)+1; });
+  reg("rfgSens", ()=>(RFo().sens||1)>0?"⚡ Elle monte ↗":"⚡ Elle descend ↘", ()=>{ const R=RFo(); R.sens=-(R.sens||1); }); }
 toggles.appendChild(mk(()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }));   // v900 — phrase-guide
 (function(){   // v1045 : niveau de la phrase
 const b=document.createElement("button"); b.type="button";
@@ -29087,6 +29096,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 })();
 </script>
 <style>/* v1694 — Rafales (Chris Brooks) */
+.grid-toggle.rf-reglage{border-color:#6b7cff;color:#c9d1ff;}
 #rfPanel{width:100%;max-width:460px;box-sizing:border-box;padding:4px 0 96px;display:flex;flex-direction:column;gap:12px;text-align:left;}
 #rfPanel.hidden{display:none;}
 #rfPanel h1{margin:0;font-size:1.3rem;color:#fff;text-align:center;}
