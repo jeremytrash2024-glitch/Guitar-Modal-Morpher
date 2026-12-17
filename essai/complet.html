@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1715 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1716 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2172,7 +2172,13 @@ function _accFr(nom){ nom=String(nom||""); const m=nom.match(/^([A-G])([#b]?)(.*
 </script>
 <script>
 (function(){
-const ARP_FR=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
+const ARP_FR=["Do","Do#","Ré","Mi♭","Mi","Fa","Fa#","Sol","La♭","La","Si♭","Si"];   /* v1716 : les fondamentales comme on les lit sur une grille */
+const ARP_LET=["Do","Do","Ré","Mi","Mi","Fa","Fa","Sol","La","La","Si","Si"], ARP_L7=["Do","Ré","Mi","Fa","Sol","La","Si"], ARP_NAT=[0,2,4,5,7,9,11];
+const ARP_DL={R:0,b9:1,"9":1,"2":1,b3:2,"3":2,"4":3,"11":3,"#11":3,b5:4,"5":4,"#5":4,b13:5,"6":5,"13":5,bb7:6,b7:6,"7":6};
+function epeler(s){   /* v1716 : une lettre par degré depuis la fondamentale (Sol m9 : Sol La Si♭ Ré Fa) */
+  const L0=ARP_L7.indexOf(ARP_LET[note]), dl=ARP_DL[degre(s)]; if(dl===undefined) return ARP_FR[(note+s)%12];
+  const L=(L0+dl)%7, d=((((note+s)%12)-ARP_NAT[L])%12+12)%12, acc=d===0?"":d===1?"#":d===11?"♭":d===2?"##":d===10?"♭♭":null;
+  return acc===null ? ARP_FR[(note+s)%12] : ARP_L7[L]+acc; }
 const ARP_TYPES=[["maj","majeur",[0,4,7]],["m","m",[0,3,7]],["7","7",[0,4,7,10]],["maj7","maj7",[0,4,7,11]],["m7","m7",[0,3,7,10]],["m7b5","m7b5",[0,3,6,10]],
   ["dim7","dim7",[0,3,6,9]],["aug","aug",[0,4,8]],["sus2","sus2",[0,2,7]],["sus4","sus4",[0,5,7]],["6","6",[0,4,7,9]],["m6","m6",[0,3,7,9]],["mmaj7","m(maj7)",[0,3,7,11]]];
 const DEG={0:"R",2:"2",3:"b3",4:"3",5:"4",6:"b5",7:"5",8:"#5",9:"6",10:"b7",11:"7"};
@@ -2220,7 +2226,7 @@ function dessiner(){
   svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML=h;
   const t=edit ? [null, nomAuto(iv())] : (ARP_TYPES.find(x=>x[0]===type)||ARP_TYPES[0]), nom=ARP_FR[note]+(type==="maj"&&!edit?"":" "+t[1]);
   peindreEdit();
-  document.getElementById("arpInfo").textContent=nom+" : "+iv().map(s=>ARP_FR[(note+s)%12]+" ("+degre(s)+")").join(" · ");
+  document.getElementById("arpInfo").textContent=nom+" : "+iv().map(s=>epeler(s)+" ("+degre(s)+")").join(" · ");
   const P=positions(); document.getElementById("arpVue").textContent=vue==="manche"?"Tout le manche":"Position "+(pos+1)+" / "+P.length+" (cases "+p0+"-"+p1+")";
   garder();
 }
