@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1706 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1707 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12744,6 +12744,18 @@ function _boardZoom(){
  svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H+(nomT?24:22)}`); svg.classList.add("board-zoom");
 }
 window._boardZoom=_boardZoom;
+/* v1707 — une lettre par degré depuis la fondamentale de l'arpège (Sol m11 : Si♭, pas La#) */
+function _arpEpeler(an, o, s){
+ try{ const m=/^([A-G])([b#]?)/.exec(String(an.nom||"")); if(!m) return null;
+   const LET="CDEFGAB", NAT=[0,2,4,5,7,9,11], FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
+   const r0=(NAT[LET.indexOf(m[1])]+(m[2]==="#"?1:m[2]==="b"?-1:0)+12)%12; if(r0!==o) return null;   // le nom doit bien nommer la note de départ
+   const S=new Set([...an.pcs].map(pc=>((pc-o)%12+12)%12));
+   const nm=String(an.nom||""), d6=/#11|♯11/.test(nm)?3:/b5|dim|°|ø/.test(nm)?4:(S.has(7)?3:4), d8=/#5|aug|[+]/.test(nm)?4:/b13|b6/.test(nm)?5:(S.has(7)?5:4);
+   const deg={0:0,1:1,2:1,3:2,4:2,5:3,6:d6,7:4,8:d8,9:5,10:6,11:6}[s];
+   const L=(LET.indexOf(m[1])+deg)%7, d=((((o+s)%12)-NAT[L])%12+12)%12, acc=d===0?"":d===1?"#":d===11?"♭":d===2?"##":d===10?"♭♭":null;
+   return acc===null ? null : FR[LET[L]]+acc;
+ }catch(e){ return null; }
+}
 function renderFretboard(){
 try{ _iiviApercuMaj(); }catch(x){}   // v1130 : l'aperçu des cadences suit le ton et le mode
 const svg=document.getElementById("board");
@@ -12764,7 +12776,7 @@ svg.appendChild(el("rect",{x:boardX,y:8,width:boardW,height:H-16,rx:14,fill:"#33
 try{ const _an=_fbArpMode>0 ? _fbArpCourant() : null;   // v1548 : le nom de l'arpège affiché, en jaune sous le manche (Jérémy)
   if(_an && _an.pcs){ const FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"}, bem=/^[A-G]b/.test(_an.nom||""), D=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], Bm=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
     const fr=pc=>{ const n=(bem?Bm:D)[pc]; return FR[n[0]]+(n.length>1?n[1]:""); };
-    const _o=(typeof _an.ordrePc==="number")?_an.ordrePc:_an.rootPc, ordre=[..._an.pcs].map(pc=>((pc-_o)%12+12)%12).sort((a,b)=>a-b).map(s=>fr((_o+s)%12));   // v1553
+    const _o=(typeof _an.ordrePc==="number")?_an.ordrePc:_an.rootPc, ordre=[..._an.pcs].map(pc=>((pc-_o)%12+12)%12).sort((a,b)=>a-b).map(s=>_arpEpeler(_an, _o, s) || fr((_o+s)%12));   // v1553 ; v1707 : une lettre par degré
     const nom=(_an.nom==="arpège du mode") ? "Arpège du mode" : "Arpège de "+String(_an.nom).split("/")[0];
     svg.setAttribute("viewBox",`0 0 ${W} ${H+44}`);
     const tx=el("text",{x:boardX+boardW/2,y:H+30,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#f5c518"}); tx.textContent=nom+" : "+ordre.join(" · "); svg.appendChild(tx); } }catch(e){}
