@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1713 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1714 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12324,7 +12324,15 @@ function _arpConstruire(chord){
  if(n<=4 && d0===0){ if(labels[9]==="13") labels[9]="6"; }   // 7e : rien au-delà de la 7
  const base=L[d0], iv=[0,2,4,6].map(j=>((L[(d0+j)%7]-base)%12+12)%12).join();
  const Q={"0,4,7,11":"maj7","0,4,7,10":"7","0,3,7,10":"m7","0,3,6,10":"m7b5","0,3,7,11":"m(maj7)","0,4,8,11":"maj7#5","0,3,6,9":"dim7"}[iv]||"";
- const nom = d0>0 ? NN[(rc+base)%12]+Q+" depuis la "+({2:"3",4:"5",6:"7"}[d0]) : chord.name.split("/")[0]+" · "+_ARP_EXT_NOM[n];
+ const has=x=>Object.values(labels).includes(x);   // v1714 : le nom de l'arpège montré
+ let qn; if(n===3) qn = has("b3")&&has("b5") ? "dim" : has("#5") ? "aug" : has("b3") ? "m" : "";
+ else { const b7=has("b3")&&has("b5")&&has("b7") ? "m7b5" : has("b3")&&has("bb7") ? "dim7" : has("b3")&&has("7") ? "m(maj7)" : has("b3")&&has("b7") ? "m7" : has("3")&&has("7") ? "maj7" : has("3")&&has("b7") ? "7" : "";
+   const ext=({5:"9",6:"11",7:"13"})[n]; let e2=ext;
+   const alts=["b9","#9","#11","b13"].filter(a=>has(a)); if(ext==="11" && has("#11")) e2="9";
+   qn = !ext ? b7 : b7==="m7" ? "m"+e2 : b7==="7" ? e2 : b7==="maj7" ? "maj"+e2 : b7==="m7b5" ? "m"+e2+"b5" : b7+"("+ext+")";
+   if(ext && alts.length) qn+="("+alts.join(",")+")"; }
+ const accN=chord.name.split("/")[0], arpN=NN[rc]+qn;
+ const nom = d0>0 ? NN[(rc+base)%12]+Q+" depuis la "+({2:"3",4:"5",6:"7"}[d0]) : (arpN===accN ? arpN : arpN+" sur "+accN);
  return {pcs:new Set(pcs), rootPc:rc, ordrePc:(rc+base)%12, labels, nom, centre:_arpCentre(chord)};
 }
 function _fbArpDepuisAccord(chord){
@@ -12824,7 +12832,7 @@ try{ const _an=_fbArpMode>0 ? _fbArpCourant() : null;   // v1548 : le nom de l'a
   if(_an && _an.pcs){ const FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"}, bem=/^[A-G]b/.test(_an.nom||""), D=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], Bm=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
     const fr=pc=>{ const n=(bem?Bm:D)[pc]; return FR[n[0]]+(n.length>1?n[1]:""); };
     const _o=(typeof _an.ordrePc==="number")?_an.ordrePc:_an.rootPc, ordre=[..._an.pcs].map(pc=>((pc-_o)%12+12)%12).sort((a,b)=>a-b).map(s=>_arpEpeler(_an, _o, s) || fr((_o+s)%12));   // v1553 ; v1707 : une lettre par degré
-    const nom=(_an.nom==="arpège du mode") ? "Arpège du mode" : "Arpège de "+String(_an.nom).split("/")[0];
+    const nom=(_an.nom==="arpège du mode") ? "Arpège du mode" : "Arpège de "+String(_an.nom).split("/")[0].split(" ").map(t=>(/^[A-G][#b]?/.test(t) && typeof _accFr==="function") ? _accFr(t) : t).join(" ");   // v1714 : en français
     svg.setAttribute("viewBox",`0 0 ${W} ${H+44}`);
     const tx=el("text",{x:boardX+boardW/2,y:H+30,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#f5c518"}); tx.textContent=nom+" : "+ordre.join(" · "); svg.appendChild(tx); } }catch(e){}
 for(let f=0;f<=frets;f++){

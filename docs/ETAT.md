@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1713 · 17/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1714 · 17/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 17/12 — v1714 (essai) : le nom sous le manche dit l'arpège montré (Jérémy : « Sol min11 ? » — « Arpège de Sol m11 · 7e » alors que le manche montrait Sol m7). « Arpège de Sol m7 sur Sol m11 » (7e), « Sol m9 sur Sol m11 » (9e), « Sol m11 » (11e, l'arpège = l'accord), « Sol m sur Sol m11 » (triade), « Mi maj9(#11) sur Mi maj7#11 »… ; nom de qualité tiré des degrés de l'arpège (m, dim, aug, m7, 7, maj7, m7b5, dim7, m(maj7), 9/11/13 et altérations) ; noms d'accords écrits en français à l'affichage (_accFr). Test nom1714-test.js (rouge v1713, vert, sabotage rouge).
 - 17/12 — v1713 (essai) : « gamme + arpège », les pastilles pâles (reste de la gamme) comptées depuis la fondamentale de l'accord comme l'arpège (Jérémy : « comment c'est possible qu'il y ait plusieurs 5 et plusieurs b7 ? » — les pâles étaient comptées depuis la tonique du mode ; choix : tout compter depuis l'accord). Tensions écrites b9 9 #9 (si tierce majeure) 11 #11 (si quinte juste, sinon b5) b13 (sinon #5) 13 ; un même chiffre = une seule note. Partout (portrait et paysage), en mode Degrés. Test pales1713-test.js (rouge v1712, vert, sabotage rouge).
 - 17/12 — v1712 (essai) : manche cadré du portrait, « arpège seul » : toutes les cases de l'arpège dans les 5 cases montrées, comme l'outil Arpèges (Jérémy : « mais il en manque » — Mi m11 7e : la règle v1575 « une case par hauteur, la plus proche de l'accord » choisie sur tout le manche laissait des cordes vides dans le cadre). _arpGarde désactivé quand _FW=80 ; manche entier (paysage, sans grille) : inchangé. Vérifié : 3 grilles × triade/7e/9e × chaque accord, aucune case de l'arpège manquante dans le cadre. Test arpcomplet1712-test.js (rouge v1711, vert, sabotage rouge).
 - 17/12 — v1711 (essai) : manche cadré du portrait dessiné comme l'outil Arpèges (Jérémy : « trop de cases et pastilles trop grosses ; regarde l'outil, il est clean à côté »). Même géométrie que l'outil : 5 cases, cases de 80 au lieu de 50 (variable _FW, choisie au début de renderFretboard : 80 en portrait avec une grille, 50 sinon ; partagée par l'arpège, le Solo/sax en direct, les leçons, Note en tête, la rafale), pastilles r 17 et chiffres 14 ; pleine largeur (max 380 px), hauteur automatique (≈ 320 px à 393 px). Paysage et sans grille : inchangés. Test clean1711-test.js (rouge v1710, vert, sabotage rouge) ; zoom1704, zoomsuit1706, cadre1709, taille1710 ajustés (5 cases, hauteur auto).
