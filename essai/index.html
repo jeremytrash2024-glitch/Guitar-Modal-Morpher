@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1714 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1715 · 17/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2138,6 +2138,18 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
                 <select id="arpNote" class="cp-voix" aria-label="Note de l'arpège" style="flex:1 1 90px;"></select>
                 <select id="arpType" class="cp-voix" aria-label="Type d'accord" style="flex:2 1 140px;"></select>
             </div>
+            <div class="ctrl-row" style="gap:6px;flex-wrap:wrap;margin-top:8px;">   <!-- v1715 : mode édition -->
+                <button class="pill-btn" id="arpEditer" type="button" style="flex:1 1 auto;">✎ Éditer</button>
+                <button class="pill-btn" id="arpSuppr" type="button" style="flex:0 0 auto;display:none;" aria-label="Supprimer cet arpège">🗑</button>
+            </div>
+            <div id="arpEdit" style="display:none;margin-top:8px;">
+                <div id="arpDegres" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;"></div>
+                <p class="analysis" style="margin:8px 0 4px;font-size:.82rem;">Touche les degrés, ou les pastilles pâles du manche, pour les ajouter ou les enlever. La fondamentale reste.</p>
+                <div class="ctrl-row" style="gap:6px;margin-top:6px;">
+                    <button class="pill-btn primary" id="arpGarder" type="button" style="flex:1 1 auto;">★ Garder</button>
+                    <button class="pill-btn" id="arpAnnuler" type="button" style="flex:0 0 auto;">Annuler</button>
+                </div>
+            </div>
             <!-- v1647 : ‹ Position › sur une ligne (Jérémy : « les flèches collées à position »), ▶ Jouer en dessous -->
             <div class="ctrl-row" style="gap:6px;flex-wrap:nowrap;margin-top:10px;align-items:stretch;">
                 <button class="pill-btn" id="arpPrec" type="button" aria-label="Position précédente" style="flex:0 0 52px;padding-left:0;padding-right:0;">‹</button>
@@ -2166,10 +2178,24 @@ const ARP_TYPES=[["maj","majeur",[0,4,7]],["m","m",[0,3,7]],["7","7",[0,4,7,10]]
 const DEG={0:"R",2:"2",3:"b3",4:"3",5:"4",6:"b5",7:"5",8:"#5",9:"6",10:"b7",11:"7"};
 const TUN=[64,59,55,50,45,40];   // Mi aigu en haut, comme le manche principal
 let note=0, type="maj7", vue="manche", pos=0, timers=[], joue=false;
-try{ const s=JSON.parse(localStorage.getItem("gmmArpOutil")||"{}"); if(s.note>=0&&s.note<12) note=s.note; if(ARP_TYPES.some(t=>t[0]===s.type)) type=s.type; if(s.vue==="position") vue="position"; if(s.pos>=0) pos=s.pos; }catch(e){}
+const LAB12={0:"R",1:"b9",2:"9",3:"b3",4:"3",5:"11",6:"#11",7:"5",8:"b13",9:"13",10:"b7",11:"7"};   // v1715 : degrés des arpèges faits main
+let edit=false, editIv=new Set([0,4,7]), editDe=null;   // editDe : la clé de l'arpège perso qu'on retouche (null = nouveau)
+let PERSO=[]; try{ PERSO=JSON.parse(localStorage.getItem("gmmArpPerso")||"[]").filter(p=>p && p.k && Array.isArray(p.iv)); }catch(e){ PERSO=[]; }
+PERSO.forEach(p=>ARP_TYPES.push([p.k,"★ "+p.nom,p.iv]));
+const garderPerso=()=>{ try{ localStorage.setItem("gmmArpPerso",JSON.stringify(PERSO)); }catch(e){} };
+const estPerso=k=>/^p\d/.test(String(k));
+function nomAuto(I){ const S=new Set(I), h=x=>S.has(x);
+  const base = h(3)&&h(6)&&h(10) ? "m7♭5" : h(3)&&h(7)&&h(10) ? "m7" : h(3)&&h(7)&&h(11) ? "m(maj7)" : h(4)&&h(7)&&h(10) ? "7" : h(4)&&h(7)&&h(11) ? "maj7" : h(3)&&h(7) ? "m" : h(4)&&h(7) ? "" : null;
+  if(base===null) return [...S].sort((a,b)=>a-b).map(x=>LAB12[x]).join(" ");
+  let nom=(base===""?"maj":base), pris=new Set();
+  if(["m7","7","maj7"].includes(base) && h(2)){ let ext=9; pris.add(2); if(h(5)){ ext=11; pris.add(5); if(h(9)){ ext=13; pris.add(9); } }   // m7+9 = m9, +11 = m11, +13 = m13
+    nom = base==="m7" ? "m"+ext : base==="7" ? String(ext) : "maj"+ext; }
+  const add=[1,2,5,6,8,9].filter(x=>h(x) && !pris.has(x)).map(x=>LAB12[x]);
+  return nom+(add.length?"("+add.join(",")+")":""); }
+try{ const s=JSON.parse(localStorage.getItem("gmmArpOutil")||"{}"); if(s.note>=0&&s.note<12) note=s.note; if(ARP_TYPES.some(t=>t[0]===s.type) || (/^p\d/.test(String(s.type)) && (JSON.parse(localStorage.getItem("gmmArpPerso")||"[]")).some(p=>p.k===s.type))) type=s.type; if(s.vue==="position") vue="position"; if(s.pos>=0) pos=s.pos; }catch(e){}
 const garder=()=>{ try{ localStorage.setItem("gmmArpOutil",JSON.stringify({note,type,vue,pos})); }catch(e){} };
-const iv=()=>ARP_TYPES.find(t=>t[0]===type)[2];
-const degre=s=>(type==="dim7" && s===9) ? "bb7" : DEG[s];
+const iv=()=>edit ? [...editIv].sort((a,b)=>a-b) : (ARP_TYPES.find(t=>t[0]===type)||ARP_TYPES[0])[2];
+const degre=s=>(edit || estPerso(type)) ? LAB12[s] : (type==="dim7" && s===9) ? "bb7" : DEG[s];
 function positions(){   // une fenêtre de 5 cases par fondamentale sur les cordes 6 à 2 (les formes « CAGED »)
   const S=[]; [5,4,3,2,1].forEach(c=>{ for(let f=0;f<=12;f++) if((TUN[c]+f)%12===note) S.push(Math.max(0,f-1)); });
   S.sort((a,b)=>a-b); const out=[]; S.forEach(s=>{ if(s<=11 && !out.some(x=>Math.abs(x-s)<2)) out.push(s); }); return out.length ? out : [0];
@@ -2189,12 +2215,35 @@ function dessiner(){
   if(vue==="manche"){ const [q0,q1]=[p0,p1]; h+='<rect x="'+(q0===0?2:bx+(q0-x0)*fw)+'" y="4" width="'+((q1-Math.max(q0,1)+1)*fw+(q0===0?bx-2:0))+'" height="'+(bas-4)+'" rx="10" fill="none" stroke="#f5c518" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5"/>'; }
   montrer.forEach(n=>{ if(n.f===0 && de>0) return; const cx=X(n.f), cy=top+n.c*rowH, r=n.s===0;
     h+='<g data-midi="'+n.midi+'" data-c="'+n.c+'" data-f="'+n.f+'"><circle cx="'+cx+'" cy="'+cy+'" r="17" fill="#4d82e8" stroke="'+(r?"#f5c518":"#6f9cf0")+'" stroke-width="'+(r?3.5:2)+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+degre(n.s)+'</text></g>'; });
+  if(edit){ const I=new Set(iv()); TUN.forEach((o,c)=>{ for(let f=(vue==="manche"?0:p0);f<=(vue==="manche"?12:p1);f++){ if(f===0 && de>0) continue; const s=((o+f-note)%12+12)%12; if(I.has(s)) continue;   // v1715
+      const cx=X(f), cy=top+c*rowH; h+='<g class="arp-ajout" data-s="'+s+'" style="cursor:pointer"><circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#4d82e8" fill-opacity=".18" stroke="#6f9cf0" stroke-opacity=".45" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="12" fill="#9fb6e8" fill-opacity=".7">'+LAB12[s]+'</text></g>'; } }); }
   svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML=h;
-  const t=ARP_TYPES.find(x=>x[0]===type), nom=ARP_FR[note]+(type==="maj"?"":" "+t[1]);
+  const t=edit ? [null, nomAuto(iv())] : (ARP_TYPES.find(x=>x[0]===type)||ARP_TYPES[0]), nom=ARP_FR[note]+(type==="maj"&&!edit?"":" "+t[1]);
+  peindreEdit();
   document.getElementById("arpInfo").textContent=nom+" : "+iv().map(s=>ARP_FR[(note+s)%12]+" ("+degre(s)+")").join(" · ");
   const P=positions(); document.getElementById("arpVue").textContent=vue==="manche"?"Tout le manche":"Position "+(pos+1)+" / "+P.length+" (cases "+p0+"-"+p1+")";
   garder();
 }
+/* v1715 — mode édition */
+function peindreEdit(){
+  const box=document.getElementById("arpEdit"), bt=document.getElementById("arpEditer"), sup=document.getElementById("arpSuppr"), dg=document.getElementById("arpDegres"); if(!box) return;
+  box.style.display=edit?"":"none"; bt.textContent=edit?"✎ Édition en cours…":(estPerso(type)?"✎ Retoucher cet arpège":"✎ Éditer"); bt.classList.toggle("on",edit);
+  sup.style.display=(!edit && estPerso(type))?"":"none";
+  if(dg && !dg.childElementCount) for(let s=0;s<12;s++){ const b=document.createElement("button"); b.type="button"; b.className="pill-btn arp-deg"; b.dataset.s=s; b.textContent=LAB12[s]; b.style.padding="8px 0";
+    b.addEventListener("click",()=>basculer(s)); dg.appendChild(b); }
+  if(dg) dg.querySelectorAll(".arp-deg").forEach(b=>{ const on=editIv.has(+b.dataset.s); b.classList.toggle("on",on); b.style.background=on?"#4d82e8":""; b.style.color=on?"#fff":""; b.style.borderColor=on?"#6f9cf0":""; b.disabled=(+b.dataset.s===0); });
+}
+function basculer(s){ if(s===0) return; arreter(); if(editIv.has(s)) editIv.delete(s); else editIv.add(s); dessiner(); }
+function editer(){ arreter(); if(edit) return; editIv=new Set(iv()); editIv.add(0); editDe=estPerso(type)?type:null; edit=true; dessiner(); }
+function annuler(){ arreter(); edit=false; editDe=null; dessiner(); }
+function remplirTypes(){ const st=document.getElementById("arpType"); if(!st) return; st.innerHTML=""; ARP_TYPES.forEach(([v,l])=>{ const o=document.createElement("option"); o.value=v; o.textContent=l; st.appendChild(o); }); st.value=type; }
+function garderArp(){ arreter(); const I=[...editIv].sort((a,b)=>a-b); if(I.length<2){ return; }
+  let p=editDe ? PERSO.find(x=>x.k===editDe) : null;
+  if(p){ p.iv=I; p.nom=nomAuto(I); const t=ARP_TYPES.find(x=>x[0]===p.k); t[1]="★ "+p.nom; t[2]=I; }
+  else { p={k:"p"+Date.now(), nom:nomAuto(I), iv:I}; PERSO.push(p); ARP_TYPES.push([p.k,"★ "+p.nom,I]); }
+  garderPerso(); type=p.k; edit=false; editDe=null; remplirTypes(); dessiner(); }
+function supprimer(){ arreter(); if(!estPerso(type)) return; PERSO=PERSO.filter(x=>x.k!==type); const i=ARP_TYPES.findIndex(x=>x[0]===type); if(i>=0) ARP_TYPES.splice(i,1);
+  garderPerso(); type="maj7"; remplirTypes(); dessiner(); }
 function arreter(){ timers.forEach(clearTimeout); timers=[]; joue=false; const b=document.getElementById("arpJouer"); if(b) b.textContent="▶ Jouer";
   document.querySelectorAll("#arpBoard g[data-midi] circle").forEach(c=>c.setAttribute("fill","#4d82e8")); document.querySelectorAll("#arpBoard g[data-midi] text").forEach(t=>t.setAttribute("fill","#fff")); }
 function jouer(){
@@ -2215,15 +2264,21 @@ function init(){
   ARP_TYPES.forEach(([v,l])=>{ const o=document.createElement("option"); o.value=v; o.textContent=l; st.appendChild(o); });
   sn.value=note; st.value=type;
   sn.addEventListener("change",()=>{ arreter(); note=+sn.value; pos=0; dessiner(); });
-  st.addEventListener("change",()=>{ arreter(); type=st.value; dessiner(); });
+  st.addEventListener("change",()=>{ arreter(); type=st.value; edit=false; editDe=null; dessiner(); });
   document.getElementById("arpVue").addEventListener("click",()=>{ arreter(); vue=vue==="manche"?"position":"manche"; dessiner(); });
   document.getElementById("arpPrec").addEventListener("click",()=>{ arreter(); pos--; if(vue==="manche") vue="position"; dessiner(); });
   document.getElementById("arpSuiv").addEventListener("click",()=>{ arreter(); pos++; if(vue==="manche") vue="position"; dessiner(); });
   document.getElementById("arpJouer").addEventListener("click",jouer);
+  document.getElementById("arpEditer").addEventListener("click",editer);   // v1715
+  document.getElementById("arpAnnuler").addEventListener("click",annuler);
+  document.getElementById("arpGarder").addEventListener("click",garderArp);
+  document.getElementById("arpSuppr").addEventListener("click",supprimer);
+  document.getElementById("arpBoard").addEventListener("click",e=>{ if(!edit) return; const g=e.target.closest && e.target.closest("g[data-midi], g.arp-ajout"); if(!g) return;
+    const s=g.classList.contains("arp-ajout") ? +g.dataset.s : ((+g.dataset.midi-note)%12+12)%12; basculer(s); });
   dessiner();
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
-window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenetre()});
+window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenetre(),edit,editIv:[...editIv],perso:PERSO.map(p=>({...p}))});
 })();
 </script>
 
