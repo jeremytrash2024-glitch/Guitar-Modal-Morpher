@@ -11,9 +11,9 @@ if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('svg#board.boar
     const vb=s.getAttribute('viewBox').split(' ').map(Number);
     return {d:c.width, h:s.getBoundingClientRect().height, yb, nums, nomY:nom?+nom.getAttribute('y'):0, vbH:vb[3]}; });
   ok(r.d>=27,'pastilles de ~30 px de diamètre, comme l\'outil Arpèges ('+r.d.toFixed(1)+' px)');
-  ok(r.nums.length===7 && r.nums.every(y=>y>r.yb+10),'numéros de case sous la dernière corde');
+  ok(r.nums.length===5 && r.nums.every(y=>y>r.yb+10),'numéros de case sous la dernière corde');
   ok(r.nomY>Math.max(...r.nums) && r.nomY<=r.vbH,'nom de l\'arpège sous les numéros, dans le cadre');
-  ok(Math.abs(r.h-270)<2,'270 px de haut');
+  ok(r.h<=340,'pas plus haut que l\'outil Arpèges (v1711)');
   const badge=await p.evaluate(()=>+(document.getElementById('versionBadge').textContent.match(/v(\d+)/)||[])[1]); ok(badge>=1710,'badge ≥ v1710');
   ok(!errs.length,'pas d\'erreur JS '+errs.slice(0,1));
  }catch(e){ ok(false,'exception '+e.message); }

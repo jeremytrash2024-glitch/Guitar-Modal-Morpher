@@ -15,8 +15,8 @@ if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('const vus=fort
           const cx=gg=>+gg.querySelector('circle').getAttribute('cx'), pc=gg=>((+gg.getAttribute('data-midi'))%12+12)%12;
           const dedans=L.filter(gg=>cx(gg)>=x0 && cx(gg)<=x0+w);
           if(zoom && L.length && !dedans.length && !vide) vide=id+' #'+i+' mode '+mode+' vue '+vue;
-          const span=L.length ? (Math.max(...L.map(cx))-Math.min(...L.map(cx)))/50 : 0;
-          if(zoom && span<=6 && dedans.length<L.length && !manque) manque=id+' #'+i+' mode '+mode+' vue '+vue+' : '+(L.length-dedans.length)+' pastilles coupées'; }
+          const span=L.length ? (Math.max(...L.map(cx))-Math.min(...L.map(cx)))/(window._FW||50) : 0;
+          if(zoom && span<=4 && dedans.length<L.length && !manque) manque=id+' #'+i+' mode '+mode+' vue '+vue+' : '+(L.length-dedans.length)+' pastilles coupées'; }
         if(vue && vueBtn) vueBtn.click(); } }
     return {cas, vide, manque, zooms}; });
   ok(r.zooms===r.cas,'le manche est cadré à chaque fois ('+r.zooms+'/'+r.cas+')');

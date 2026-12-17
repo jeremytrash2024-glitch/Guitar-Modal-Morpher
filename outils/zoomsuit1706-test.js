@@ -19,7 +19,7 @@ if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('const sc=ob*10
     const R=s.getBoundingClientRect(); return {pire, n:res.length, raf, h:R.height, w:R.width}; });
   ok(r.n>30 && !r.pire,'4 grilles, chaque accord, gamme + arpège et arpège seul : chaque note de l\'arpège au moins une fois dans le cadre '+(r.pire||''));
   ok(r.raf,'⚡ rafale ailleurs sur le manche : la rafale reste entière dans le cadre');
-  ok(Math.abs(r.h-270)<2 && r.w<=393,'270 px de haut, comme l\'outil Arpèges ('+Math.round(r.w)+'×'+Math.round(r.h)+')');
+  ok(r.h<=340 && r.w<=393,'la taille de l\'outil Arpèges (v1711 : pleine largeur, hauteur auto) ('+Math.round(r.w)+'×'+Math.round(r.h)+')');
   const badge=await p.evaluate(()=>+(document.getElementById('versionBadge').textContent.match(/v(\d+)/)||[])[1]); ok(badge>=1706,'badge ≥ v1706');
   ok(!errs.length,'pas d\'erreur JS '+errs.slice(0,1));
  }catch(e){ ok(false,'exception '+e.message); }

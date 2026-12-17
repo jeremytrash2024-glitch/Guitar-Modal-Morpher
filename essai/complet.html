@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1710 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1711 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12598,7 +12598,7 @@ function buildFullScaleFretboardSVG(rootName, formula, intervals){
 const inst=INSTRUMENTS[appState.instrument];
 const nStr=inst.tunings.length;
 const frets=12;
-const openW=38, fretW=50, rowH=54, padTop=26, padBottom=26;
+const openW=38, fretW=(window._FW||50), rowH=54, padTop=26, padBottom=26;
 const boardX=openW+8, boardW=frets*fretW;
 const W=boardX+boardW+16, H=padTop+(nStr-1)*rowH+padBottom;
 const rootIdx=NOTES.indexOf(rootName);
@@ -12741,7 +12741,7 @@ function _caracResolution(formula, semi){
 /* v1704 — en portrait, avec une grille : le manche cadré sur 5 cases (la rafale si ⚡ est allumé, sinon le doigté de l'accord en cours) */
 function _boardZoomFenetre(svg){   // v1709 : sur ce qui est dessiné, dans tous les modes
  const g0=(typeof _activeGrid!=="undefined" && _activeGrid) || null; if(!svg || !g0 || !Array.isArray(g0.chords) || !g0.chords.length) return null;
- const caseDe=cx=>Math.max(0, Math.round((cx-46)/50+0.5)), N=7, max=(typeof _gridNtOn!=="undefined" && _gridNtOn)?15:12;
+ const caseDe=cx=>Math.max(0, Math.round((cx-46)/(window._FW||50)+0.5)), N=5, max=(typeof _gridNtOn!=="undefined" && _gridNtOn)?15:12;
  const tous=[], forts=[];
  svg.querySelectorAll("g.note-hit").forEach(gg=>{ const c=gg.querySelector("circle"); if(!c) return; const m=+gg.getAttribute("data-midi"), o=parseFloat(gg.getAttribute("opacity")||"1");
    const x={f:caseDe(+c.getAttribute("cx")), pc:((m%12)+12)%12}; tous.push(x); if(o>=0.9) forts.push(x); });
@@ -12773,7 +12773,7 @@ function _boardZoom(){
  const full=(svg.classList.contains("board-zoom") && svg.dataset.vbFull) ? svg.dataset.vbFull : svg.getAttribute("viewBox"); if(!full) return; svg.dataset.vbFull=full;   // recadrage sans redessin : on repart du manche entier
  let paysage=false; try{ paysage=window.matchMedia("(orientation: landscape)").matches; }catch(e){}
  const w=paysage ? null : _boardZoomFenetre(svg); if(!w){ if(svg.classList.contains("board-zoom")) svg.setAttribute("viewBox", full); svg.classList.remove("board-zoom"); svg.querySelectorAll(".bz-num").forEach(e=>e.remove()); return; }
- const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=50;
+ const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=(window._FW||50);
  const x0=(w.a===1) ? 0 : boardX+(w.a-1)*fretW-3, x1=boardX+(w.a-1+w.n)*fretW+3;
  const nomT=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>H-60);   // le nom de l'arpège, sous le manche
  const NS="http://www.w3.org/2000/svg";
@@ -12801,7 +12801,9 @@ function _arpEpeler(an, o, s){
    return acc===null ? null : FR[LET[L]]+acc;
  }catch(e){ return null; }
 }
+var _FW=50;   // v1711 : largeur d'une case du manche (80 quand le portrait est cadré)
 function renderFretboard(){
+try{ let p=false; try{ p=window.matchMedia("(orientation: landscape)").matches; }catch(e){} window._FW=(!p && typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.chords) && _activeGrid.chords.length) ? 80 : 50; }catch(e){ window._FW=50; }
 try{ _iiviApercuMaj(); }catch(x){}   // v1130 : l'aperçu des cadences suit le ton et le mode
 const svg=document.getElementById("board");
 svg.innerHTML="";
@@ -12809,7 +12811,7 @@ const inst=INSTRUMENTS[appState.instrument];
 const nStr=inst.tunings.length;
 const frets=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1681 : Note en tête — une forme de 4 cases tient toujours entre 1 et 15
 const openW=38;              // zone des cordes à vide, hors manche
-const fretW=50;
+const fretW=(window._FW||50);   // v1711 : 80 quand le portrait est cadré (comme l'outil Arpèges)
 const rowH=54;
 const padTop=26, padBottom=26;
 const boardX=openW+8;
@@ -13646,7 +13648,7 @@ return layer;
 var _soloDernPos=null;
 function _soloPosAffichee(midi, dern){   // v1558 : dern = la note précédente de CETTE voix (Solo ou sax)
   if(dern===undefined) dern=_soloDernPos;   // v1553 (Jérémy : « l'arpège ne joue pas toujours comme c'est affiché ») : d'abord une pastille déjà dessinée, la plus proche de la note précédente
-  try{ const svg=document.getElementById("board"); if(!svg) return null; const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8, tun=INSTRUMENTS[appState.instrument].tunings;
+  try{ const svg=document.getElementById("board"); if(!svg) return null; const openW=38,fretW=(window._FW||50),rowH=54,padTop=26,boardX=openW+8, tun=INSTRUMENTS[appState.instrument].tunings;
     const dots=[...svg.querySelectorAll("circle")].filter(c=>!c.closest("#soloLiveLayer") && +c.getAttribute("r")>=10).map(c=>[+c.getAttribute("cx"),+c.getAttribute("cy")]);
     const _fMax=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1685 : le manche a 15 cases avec Note en tête
     for(const m of [Math.round(midi), Math.round(midi)-12, Math.round(midi)+12, Math.round(midi)-24]){ let best=null;   // v1685 : aussi une octave plus haut
@@ -13660,7 +13662,7 @@ function _soloPosAffichee(midi, dern){   // v1558 : dern = la note précédente 
 }
 function _soloShowFret(midi){
 const pos=_soloPosAffichee(midi)||_soloFretPosition(midi),svg=document.getElementById("board"),layer=_soloLiveLayer(); if(!pos||!svg||!layer)return; _soloDernPos=pos;
-const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8;
+const openW=38,fretW=(window._FW||50),rowH=54,padTop=26,boardX=openW+8;
 const cx=pos.fret===0?openW/2+4:boardX+(pos.fret-0.5)*fretW,cy=padTop+pos.string*rowH;
 layer.querySelectorAll(".solo-live-note").forEach(n=>{n.setAttribute("opacity","0.18");n.setAttribute("r","9");});
 const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.classList.add("solo-live-note");
@@ -13671,7 +13673,7 @@ g.appendChild(c);g.appendChild(t);layer.appendChild(g);while(layer.querySelector
 var _phraseDernPos=null;
 function _phraseShowFret(midi){   // v1558 — le sax (la Phrase) s'allume en rose, à côté du Solo en jaune (Jérémy)
 const pos=_soloPosAffichee(midi,_phraseDernPos)||_soloFretPosition(midi),svg=document.getElementById("board"),layer=_soloLiveLayer(); if(!pos||!svg||!layer)return; _phraseDernPos=pos;
-const openW=38,fretW=50,rowH=54,padTop=26,boardX=openW+8;
+const openW=38,fretW=(window._FW||50),rowH=54,padTop=26,boardX=openW+8;
 const cx=pos.fret===0?openW/2+4:boardX+(pos.fret-0.5)*fretW,cy=padTop+pos.string*rowH;
 layer.querySelectorAll(".phrase-live-note").forEach(n=>{n.setAttribute("opacity","0.18");});
 const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.classList.add("phrase-live-note");
@@ -13919,7 +13921,7 @@ const svg=document.getElementById("board"); if(!svg) return;
 let L=svg.querySelector("#leconLayer"); if(L) L.remove();
 if(!_lecon) return;
 const pos=_leconPositions(); if(!pos.length) return;
-const NS="http://www.w3.org/2000/svg", openW=38, fretW=50, rowH=54, padTop=26, boardX=openW+8;
+const NS="http://www.w3.org/2000/svg", openW=38, fretW=(window._FW||50), rowH=54, padTop=26, boardX=openW+8;
 const xy=p=>[p.fret===0?openW/2+4:boardX+(p.fret-0.5)*fretW, padTop+p.string*rowH];
 L=document.createElementNS(NS,"g"); L.id="leconLayer"; L.setAttribute("pointer-events","none");
 const pts=pos.filter(Boolean).map(p=>xy(p).join(",")).join(" ");
@@ -29137,7 +29139,7 @@ function dessinerManche(){
  const old=svg.querySelector("#ntLayer"); if(old) old.remove();
  if(!courant || typeof _gridNtOn==="undefined" || !_gridNtOn) return;
  const inst=(typeof INSTRUMENTS!=="undefined" && typeof appState!=="undefined") ? INSTRUMENTS[appState.instrument] : null; if(!inst || inst.tunings.length!==6) return;
- const NS="http://www.w3.org/2000/svg", openW=38, fretW=50, rowH=54, padTop=26, boardX=openW+8;
+ const NS="http://www.w3.org/2000/svg", openW=38, fretW=(window._FW||50), rowH=54, padTop=26, boardX=openW+8;
  const L=document.createElementNS(NS,"g"); L.id="ntLayer"; L.setAttribute("pointer-events","none");
  const f=courant.forme, cordes=f.voicing.map((v,i)=>v.fret===null?null:i).filter(i=>i!==null), haut=cordes[cordes.length-1];
  const DEG=(QUAL.find(x=>x.k===f.q)||QUAL[0]).deg;
@@ -29227,9 +29229,9 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 <style>/* v1694 — Rafales (Chris Brooks) */
 .grid-toggle.rf-reglage{border-color:#6b7cff;color:#c9d1ff;}
 @media (orientation: landscape) and (max-height: 600px){ body.in-app.onglet-sans-manche #accRafales:not(.tab-hidden){display:block !important;} }   /* v1701 : en paysage, l onglet Entraîn. montre au moins les Rafales */
-svg#board.board-zoom g.note-hit circle{r:19px;}   /* v1710 : la taille des pastilles de l'outil Arpèges */
-svg#board.board-zoom g.note-hit text{font-size:15px;font-weight:800;}
-svg#board.board-zoom{min-width:0 !important;width:auto !important;max-width:100%;height:270px !important;max-height:270px;margin:0 auto;}
+svg#board.board-zoom g.note-hit circle{r:17px;}   /* v1710 : la taille des pastilles de l'outil Arpèges */
+svg#board.board-zoom g.note-hit text{font-size:14px;font-weight:700;}
+svg#board.board-zoom{min-width:0 !important;width:100% !important;max-width:380px;height:auto !important;max-height:none;margin:0 auto;}
 #rfPanel.rf-onglet{max-width:none;padding:4px 0 16px;}
 #rfPanel.rf-onglet h1{display:none;}
 body.in-app #rfPanel.rf-onglet #rfManche svg{max-height:46vh;}
@@ -29495,7 +29497,7 @@ function dessinerGrand(){
  const old=svg.querySelector("#rfgLayer"); if(old) old.remove();
  if(!cur || typeof _gridRafOn==="undefined" || !_gridRafOn) return;
  const inst=(typeof INSTRUMENTS!=="undefined" && typeof appState!=="undefined") ? INSTRUMENTS[appState.instrument] : null; if(!inst || inst.tunings.length!==6) return;
- const openW=38, fretW=50, rowH=54, padTop=26, boardX=openW+8;
+ const openW=38, fretW=(window._FW||50), rowH=54, padTop=26, boardX=openW+8;
  const L=document.createElementNS(NS,"g"); L.id="rfgLayer"; L.setAttribute("pointer-events","none");
  cur.notes.forEach(x=>{ const cx=boardX+(x.fret-0.5)*fretW, cy=padTop+(5-x.corde)*rowH;
    const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",cx); c.setAttribute("cy",cy); c.setAttribute("r","19"); c.setAttribute("class","rfg-pt");
