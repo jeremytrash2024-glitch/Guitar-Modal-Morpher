@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1711 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1712 · 17/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12856,7 +12856,7 @@ const _npsGarde = _npsVueCases(src, inst, tgt, p);
 const _caracS = _caracSemis(src && src.formula), _caracT = _caracSemis(tgt && tgt.formula);   // v1104 : anneau violet partout (Styles, Étude, Magic) — celui de la gamme qui sonne
 const _arpSeul = (_fbArpMode===2) ? _fbArpCourant() : null;   // v1574 : arpège seul = toutes les notes de l'accord, même hors gamme / hors penta (Jérémy)
 const _arpZone = (_arpSeul && _npsGarde && _npsGarde.size) ? (()=>{ const F=[..._npsGarde].map(k=>+k.split(":")[1]); return [Math.min(...F)-1, Math.max(...F)+1]; })() : null;   // en vue position, on reste dans les cases de la forme
-const _arpGarde = (_arpSeul && _arpSeul.pcs) ? (()=>{   // v1575 : pas de doublons — une seule case par hauteur, la plus proche de l'accord (Jérémy)
+const _arpGarde = (_arpSeul && _arpSeul.pcs && (window._FW||50)!==80) ? (()=>{   // v1712 : cadré (portrait), toutes les cases — v1575 : pas de doublons — une seule case par hauteur, la plus proche de l'accord (Jérémy)
   const c = (typeof _arpSeul.centre==="number") ? _arpSeul.centre : (_arpZone ? (_arpZone[0]+_arpZone[1])/2 : 5), best={};
   for(let s=0;s<nStr;s++) for(let f=0;f<=frets;f++){ const m=inst.tunings[s]+f; if(!_arpSeul.pcs.has(((m%12)+12)%12)) continue;
     if(_arpZone && (f<_arpZone[0] || f>_arpZone[1])) continue;
