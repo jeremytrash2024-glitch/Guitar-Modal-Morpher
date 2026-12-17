@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1703 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1704 · 17/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12681,6 +12681,35 @@ function _caracResolution(formula, semi){
   C.sort((a,b)=>(triade.includes(b.x)-triade.includes(a.x)) || Math.abs(a.d)-Math.abs(b.d) || a.d-b.d);
   return C.length ? C[0].d : 0;
 }
+/* v1704 — en portrait, avec une grille : le manche cadré sur 5 cases (la rafale si ⚡ est allumé, sinon le doigté de l'accord en cours) */
+function _boardZoomFenetre(){
+ const g=(typeof _activeGrid!=="undefined" && _activeGrid) || null; if(!g || !Array.isArray(g.chords) || !g.chords.length) return null;
+ let fr=[];
+ const cur=(typeof _gridRafOn!=="undefined" && _gridRafOn && window._rafG) ? window._rafG.etat() : null;
+ if(cur && cur.notes && cur.notes.length) fr=cur.notes.map(n=>n.fret);
+ else { const i=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx:0, ch=g.chords[((i%g.chords.length)+g.chords.length)%g.chords.length];
+   try{ fr=_parseVoicing(ch.voicing||"").map(v=>v.fret).filter(f=>f!==null); }catch(e){ fr=[]; } }
+ const pos=fr.filter(f=>f>0); if(!pos.length) return {a:1, n:5};
+ const lo=Math.min(...pos), hi=Math.max(...pos), n=Math.max(5, hi-lo+1);
+ let a=lo-Math.floor((n-(hi-lo+1))/2); const max=(typeof _gridNtOn!=="undefined" && _gridNtOn)?15:12; a=Math.max(1, Math.min(a, max-n+1));
+ return {a, n};
+}
+function _boardZoom(){
+ const svg=document.getElementById("board"); if(!svg) return;
+ const full=(svg.classList.contains("board-zoom") && svg.dataset.vbFull) ? svg.dataset.vbFull : svg.getAttribute("viewBox"); if(!full) return; svg.dataset.vbFull=full;   // recadrage sans redessin : on repart du manche entier
+ let paysage=false; try{ paysage=window.matchMedia("(orientation: landscape)").matches; }catch(e){}
+ const w=paysage ? null : _boardZoomFenetre(); if(!w){ if(svg.classList.contains("board-zoom")) svg.setAttribute("viewBox", full); svg.classList.remove("board-zoom"); svg.querySelectorAll(".bz-num").forEach(e=>e.remove()); return; }
+ const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=50;
+ const x0=(w.a===1) ? 0 : boardX+(w.a-1)*fretW-3, x1=boardX+(w.a-1+w.n)*fretW+3;
+ const nomT=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>H-60);   // le nom de l'arpège, sous le manche
+ const H0=nomT ? H-44 : H, NS="http://www.w3.org/2000/svg";
+ svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
+ for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+12);
+   t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","15"); t.setAttribute("fill","#9aa0ab"); t.textContent=f; svg.appendChild(t); }   // numéros de case, comme l'outil Arpèges
+ if(nomT){ const larg=x1-x0, txt=nomT.textContent||""; nomT.setAttribute("x", x0+larg/2); nomT.setAttribute("y", H0+44); nomT.setAttribute("font-size", Math.max(11, Math.min(22, larg/(txt.length*0.56)))); }
+ svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H+(nomT?24:22)}`); svg.classList.add("board-zoom");
+}
+window._boardZoom=_boardZoom;
 function renderFretboard(){
 try{ _iiviApercuMaj(); }catch(x){}   // v1130 : l'aperçu des cadences suit le ton et le mode
 const svg=document.getElementById("board");
@@ -12847,7 +12876,8 @@ const visibleMidis=new Set(Array.from(svg.querySelectorAll(".note-hit")).map(g=>
 Array.from(sustainedNotes.keys()).forEach(m=>{ if(!visibleMidis.has(m)) stopSustainedNote(m); });
 }
 if(typeof _leconDessiner==="function") _leconDessiner();   // v1635
-if(window._nt && window._nt.dessinerManche) window._nt.dessinerManche(); if(window._rafG) window._rafG.dessinerGrand();   // v1702   // v1681 : la forme de « Note en tête » : le chemin du lick reste par-dessus le manche
+if(window._nt && window._nt.dessinerManche) window._nt.dessinerManche(); if(window._rafG) window._rafG.dessinerGrand();   // v1702
+try{ _boardZoom(); }catch(e){}   // v1704   // v1681 : la forme de « Note en tête » : le chemin du lick reste par-dessus le manche
 const _bsn=document.getElementById("boardScaleNow");
 if(typeof _magicSyncPicker==="function") _magicSyncPicker();   // v1091
 if(_bsn){
@@ -29106,6 +29136,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 <style>/* v1694 — Rafales (Chris Brooks) */
 .grid-toggle.rf-reglage{border-color:#6b7cff;color:#c9d1ff;}
 @media (orientation: landscape) and (max-height: 600px){ body.in-app.onglet-sans-manche #accRafales:not(.tab-hidden){display:block !important;} }   /* v1701 : en paysage, l onglet Entraîn. montre au moins les Rafales */
+svg#board.board-zoom{min-width:0 !important;max-height:62vh;}
 #rfPanel.rf-onglet{max-width:none;padding:4px 0 16px;}
 #rfPanel.rf-onglet h1{display:none;}
 body.in-app #rfPanel.rf-onglet #rfManche svg{max-height:46vh;}
@@ -29342,7 +29373,7 @@ function programmer(evs, relBase, beatSec, ch, gr, chordIdx){
    const cible=_rafCible(nx), midis=raf.map(e=>e.midi).concat(cible!==null?[cible]:[]), pos=placer(midis);
    if(pos){ const r0=rootOf(ch), r1=rootOf(nx);
      const notes=midis.map((m,k)=>{ const a=(k===midis.length-1 && cible!==null), r=a?r1:r0; return {midi:m, corde:pos[k].c, fret:pos[k].f, arr:a, lab:r===null?"":LAB[((m-r)%12+12)%12]}; });
-     at(raf[0].beat-0.5, ()=>{ cur={notes}; dessinerPetit(); dessinerGrand(); });
+     at(raf[0].beat-0.5, ()=>{ cur={notes}; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} });
      raf.forEach(e=>at(e.beat, ()=>allumer(e.midi))); }
  }
  arr.forEach(e=>at(e.beat, ()=>allumer(e.midi, true)));
