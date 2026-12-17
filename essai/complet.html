@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1700 · 17/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1701 · 17/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2223,6 +2223,11 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 window._arpOutilEtat=()=>({note,type,vue,pos,positions:positions(),fenetre:fenetre()});
 })();
 </script>
+
+    <details class="acc" id="accRafales" data-tab="entrainement">
+        <summary aria-label="Rafales" title="Rafales">⚡ <span class="acc-lbl">Rafales — la vitesse à la Chris Brooks</span></summary>
+        <div class="acc-body" id="rfAccBody"></div>
+    </details>
 
     <details class="acc" id="accMemOreille" data-tab="entrainement">
         <summary aria-label="Mémoire d'oreille" title="Mémoire d'oreille">🧠 <span class="acc-lbl">Mémoire d'oreille</span></summary>
@@ -29097,6 +29102,10 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 </script>
 <style>/* v1694 — Rafales (Chris Brooks) */
 .grid-toggle.rf-reglage{border-color:#6b7cff;color:#c9d1ff;}
+@media (orientation: landscape) and (max-height: 600px){ body.in-app.onglet-sans-manche #accRafales:not(.tab-hidden){display:block !important;} }   /* v1701 : en paysage, l onglet Entraîn. montre au moins les Rafales */
+#rfPanel.rf-onglet{max-width:none;padding:4px 0 16px;}
+#rfPanel.rf-onglet h1{display:none;}
+body.in-app #rfPanel.rf-onglet #rfManche svg{max-height:46vh;}
 #rfPanel{width:100%;max-width:460px;box-sizing:border-box;padding:4px 0 96px;display:flex;flex-direction:column;gap:12px;text-align:left;}
 #rfPanel.hidden{display:none;}
 #rfPanel h1{margin:0;font-size:1.3rem;color:#fff;text-align:center;}
@@ -29269,13 +29278,24 @@ function construire(){
  $("rfBackBtn").addEventListener("click", fermer);
 }
 function ouvrir(){
- construire();
+ construire(); rapatrier();
  ["pentaMapPanel","modalColorPanel","chordMelodyPanel","voiceLeadingPanel","emotionsPanel","playPanel","tqPanel","ntPanel"].forEach(id=>{ const e=$(id); if(e) e.classList.add("hidden"); });
  $("homeCards").classList.add("hidden"); $("rfPanel").classList.remove("hidden");
  rendre(); scrollTo(0,0); const hs=$("homeScreen"); if(hs) hs.scrollTop=0;
 }
 function fermer(){ arreter(); $("rfPanel").classList.add("hidden"); $("homeCards").classList.remove("hidden"); }
-window._raf={ouvrir, fermer, rendre, etat:RF, bloc, rafale, calendrier, modeIv, PALIERS, arreter, nomAccord};
+/* v1701 — la même carte, dépliée dans l'onglet 🎓 Entraîn. : on y déplace le panneau, sans la flèche de retour ; replié = arrêt */
+let maison=null;
+function rapatrier(){ const p=$("rfPanel"); if(p && maison && p.parentNode!==maison.parent){ maison.parent.insertBefore(p, maison.next); } const b=$("rfBackBtn"); if(b) b.style.display=""; if(p) p.classList.remove("rf-onglet"); }
+function deplier(){
+ construire(); const p=$("rfPanel"), corps=$("rfAccBody"); if(!p || !corps) return;
+ if(!maison) maison={parent:p.parentNode, next:p.nextSibling};
+ corps.appendChild(p); p.classList.remove("hidden"); p.classList.add("rf-onglet"); const b=$("rfBackBtn"); if(b) b.style.display="none"; rendre();
+}
+function brancherOnglet(){ const a=$("accRafales"); if(!a || a.dataset.rf) return; a.dataset.rf="1";
+ a.addEventListener("toggle",()=>{ if(a.open) deplier(); else arreter(); }); if(a.open) deplier(); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancherOnglet); else brancherOnglet();
+window._raf={ouvrir, fermer, rendre, etat:RF, bloc, rafale, calendrier, modeIv, PALIERS, arreter, nomAccord, deplier};
 const brancher=()=>{ const c=$("homeRafales"); if(c && !c.dataset.rf){ c.dataset.rf="1"; c.addEventListener("click", ouvrir); } };
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
 })();
