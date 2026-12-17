@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1712 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1713 · 17/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12926,6 +12926,9 @@ fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2; dash=""; textOpacity=1;
 if(_semi===0){ stroke="#f5c518"; strokeW=3.5; }
 } else {
 _arpFade=true;                        // gamme + arpège : le fond recule
+if(_labelMode==="deg"){   // v1713 : comptée depuis la fondamentale de l'accord, comme l'arpège (tensions : b9 9 #9 11 #11 b13 13)
+  const _sp=((_pc-_fbA.rootPc)%12+12)%12, _a=x=>_fbA.pcs.has((_fbA.rootPc+x)%12), _maj=_a(4), _q=_a(7);
+  label=({0:"R",1:"b9",2:"9",3:(_maj?"#9":"b3"),4:"3",5:"11",6:(_q?"#11":"b5"),7:"5",8:(_q?"b13":"#5"),9:"13",10:"b7",11:"7"})[_sp]; }
 }
 }
 if(_arpSeul && (label===null || label===undefined)) label = _labelMode==="fret" ? String(f) : (/^[A-G]b/.test(_arpSeul.nom||"") ? _NOTES_BEMOL : NOTES)[((midi%12)+12)%12];   // v1574 : note hors gamme
