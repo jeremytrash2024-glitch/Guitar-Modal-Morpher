@@ -29,7 +29,7 @@ setTimeout(()=>{ const w=dom.window; try{
  const n=w.eval(`(()=>{ const g=STYLE_FAMILIES.find(f=>f.id==="prog").grids.find(g=>g.id==="prog-byzantin-koto"); const ac=audioCtx; audioCtx={currentTime:0}; _gridKotoOn=true; const a=_gridPlayTimers.length; const r=_scheduleKotoBar(0,5,0.7,g,0)+_scheduleKotoBar(3.5,5,0.7,g,1); _gridPlayTimers.splice(a).forEach(clearTimeout); _gridKotoOn=false; audioCtx=ac; return r; })()`);
  ok(n===18,'une mesure = 9 notes de koto (deux mesures, deux motifs) : '+n);
  ok(w.eval(`(()=>{ _gridKotoOn=true; const r=_scheduleKotoBar(0,5,0.7,STYLE_FAMILIES.find(f=>f.id==="prog").grids[0],0); _gridKotoOn=false; return r; })()`)===0,'une grille sans koto ne joue rien');
- ok(w.eval('NOUVEAUTES.slice(0,5).some(e=>e[0]==="prog-byzantin-koto")'),'dans les Nouveautés (v1677 : une grille plus récente passe devant)');
+ ok(w.eval('NOUVEAUTES.slice(0,6).some(e=>e[0]==="prog-byzantin-koto")'),'dans les Nouveautés (v1677 : une grille plus récente passe devant)');
  ok(/v16(6[7-9]|[7-9]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1667');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

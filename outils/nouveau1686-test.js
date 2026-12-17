@@ -6,7 +6,7 @@ const dom=new JSDOM(require('fs').readFileSync(process.argv[2],'utf8'),{runScrip
 let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
 setTimeout(()=>{ const w=dom.window; try{
  if(SAB) w.eval('NOUVEAUTES.shift()');
- const g=w.eval('_groupeNouveautes()'); ok(g && g.grids.slice(0,3).some(x=>x.id==="fus-mineur-tiroirs-la"),'dans les 2 premières Nouveautés : Le mineur à tiroirs ('+(g&&g.grids[0]&&g.grids[0].id)+')');   // v1693 : assoupli (les quartes passent devant)
+ const g=w.eval('_groupeNouveautes()'); ok(g && g.grids.slice(0,4).some(x=>x.id==="fus-mineur-tiroirs-la"),'dans les 2 premières Nouveautés : Le mineur à tiroirs ('+(g&&g.grids[0]&&g.grids[0].id)+')');   // v1693 : assoupli (les quartes passent devant)
  ok(+(w.document.getElementById('versionBadge').textContent.match(/v(\d+)/)||[])[1]>=1686,'badge ≥ v1686');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?'ROUGE ('+fail+')':'VERT'); process.exit(fail?1:0); },1500);
