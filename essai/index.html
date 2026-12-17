@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1698 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1699 · 17/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13379,7 +13379,9 @@ function _rafBar(ch, gr, chordIdx, debut, barBeats){
   const L=gr.chords.length, i=((chordIdx%L)+L)%L, nx=gr.chords[(i+1)%L], out=[];
   const dernier=debut+barBeats >= (ch.beats||barBeats)-1e-6, depart=Math.max(0, barBeats-n*0.25);
   if(debut<1e-6){ const a=_rafCible(ch); if(a!==null) out.push({beat:0, dur:Math.max(0.5, Math.min(2, (dernier?depart:barBeats)-0.25)), vel:0.62, midi:a, anchor:true, approach:false, raf:"arrivee"}); }
-  if(dernier){ const c=_rafCible(nx); if(c!==null) _rafApproche(c, _soloScalePcs(ch,gr), n, RF.sens||1).forEach((m,k)=>out.push({beat:depart+k*0.25, dur:0.27, vel:0.5, midi:m, anchor:false, approach:false, raf:"rafale"})); }
+  const _arp=(RF.matiere==="triade"||RF.matiere==="7e"), _k=_arp && typeof kvParseChord==="function" ? kvParseChord(ch.name) : null;   // v1699 : en arpège, les notes de l'accord en cours
+  const _pcs=_k ? [...new Set(_k.iv.map(x=>((x%12)+12)%12).filter(x=>x===0||x===3||x===4||x===6||x===7||x===8||(RF.matiere==="7e"&&(x===9||x===10||x===11))))].map(x=>(_k.root+x)%12) : _soloScalePcs(ch,gr);
+  if(dernier){ const c=_rafCible(nx); if(c!==null) _rafApproche(c, _pcs, n, RF.sens||1).forEach((m,k)=>out.push({beat:depart+k*0.25, dur:0.27, vel:0.5, midi:m, anchor:false, approach:false, raf:"rafale"})); }
   return out;
 }
 function _soloEcritBar(ch,barBeats,barDansAccord,debut){
@@ -29112,7 +29114,7 @@ const CORDE=["Mi grave","La","Ré","Sol","Si","Mi aigu"];
 const MAJ=[0,2,4,5,7,9,11];
 const MODES=["ionien","dorien","phrygien","lydien","mixolydien","éolien","locrien"];
 const PALIERS=[3,5,7];
-const RF={ton:"A", mode:1, corde:1, pos:0, palier:1, tempo:80, sens:1, clic:true};
+const RF={ton:"A", mode:1, corde:1, pos:0, palier:1, tempo:80, sens:1, clic:true, matiere:"gamme"};   // v1699 : matiere = gamme | triade | 7e
 try{ Object.assign(RF, JSON.parse(localStorage.getItem("gmmRF")||"{}")); }catch(e){}
 const sauver=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RF)); }catch(e){} };
 const LET=["Do","Ré","Mi","Fa","Sol","La","Si"], LETPC=[0,2,4,5,7,9,11];
@@ -29124,8 +29126,29 @@ function epeler(pc, k, o){   // v1695 : le degré k porte la lettre de la toniqu
 function modeIv(m){ return MAJ.map((x,k)=>((MAJ[(m+k)%7]-MAJ[m])%12+12)%12); }
 function degNom(iv, m){ return {0:"1",1:"b2",2:"2",3:"b3",4:"3",5:"4",6:(m===3?"#4":"b5"),7:"5",8:"b6",9:"6",10:"b7",11:"7"}[iv]; }
 /* 9 notes du mode, 3 par corde, sur 3 cordes voisines ; départ sur le degré « pos », case 1 à 12 de la corde du bas (jamais à vide) */
+/* v1699 — l'arpège de l'accord bâti sur le degré « pos » du mode : fondamentale sur la corde de La (case 3 à 14),
+   une note par corde jusqu'au Mi aigu (R 5 R|7 3 5), puis un hammer sur le Mi aigu (R|7 à l'octave) */
+function arpIntervalles(o){
+ const iv=modeIv(o.mode), at=k=>((iv[(o.pos+k)%7]-iv[o.pos])%12+12)%12;
+ return {tierce:at(2), quinte:at(4), septieme:at(6)};
+}
+function nomAccord(o){
+ const {tierce:t, quinte:q, septieme:s7}=arpIntervalles(o), base=NOMS[(NOTES.indexOf(o.ton)+modeIv(o.mode)[o.pos])%12];
+ if(o.matiere==="7e") return base+({"4,7,11":" maj7","4,7,10":" 7","3,7,10":" m7","3,6,10":" m7♭5","3,7,11":" m(maj7)","4,8,11":" maj7♯5","3,6,9":" dim7"}[[t,q,s7].join()]||"");
+ return base+({"4,7":"","3,7":" m","3,6":" dim","4,8":" aug"}[[t,q].join()]||"");
+}
+function arpBloc(o){
+ const tonPc=NOTES.indexOf(o.ton), iv=modeIv(o.mode), r=(tonPc+iv[o.pos])%12;
+ const {tierce:t, quinte:q, septieme:s7}=arpIntervalles(o), sept=o.matiere==="7e";
+ let f=((r-OUV[1])%12+12)%12; if(f<2) f+=12;
+ const racine=OUV[1]+f;
+ const pas=[[1,0,0],[2,q,4],[3,sept?s7:12,sept?6:0],[4,12+t,2],[5,12+q,4],[5,sept?12+s7:24,sept?6:0]];   // [corde, intervalle, décalage de degré]
+ return pas.map(([c,i,dk])=>{ const midi=racine+i, k=(o.pos+dk)%7, rel=((i%12)+12)%12;
+   return {midi, corde:c, fret:midi-OUV[c], deg:k, iv:rel, nom:epeler(midi%12, k, o), lab:degNom(rel, rel===6&&q===6?6:-1).replace("#4","b5")}; });
+}
 function bloc(o){
  o=Object.assign({}, RF, o||{});
+ if(o.matiere==="triade" || o.matiere==="7e") return arpBloc(o);
  const tonPc=NOTES.indexOf(o.ton), iv=modeIv(o.mode), s=Math.max(0,Math.min(3,o.corde));
  const pc0=(tonPc+iv[o.pos])%12; let f=((pc0-OUV[s])%12+12)%12; if(f===0) f=12;
  const out=[]; let midi=OUV[s]+f, k=o.pos;
@@ -29140,6 +29163,8 @@ function bloc(o){
 function rafale(o){
  o=Object.assign({}, RF, o||{});
  const B=bloc(o), n=PALIERS[o.palier-1]||3;
+ if(B.length===6){   // v1699 : arpège — 6 notes à l'aller ; au palier 3, on redescend de deux (pull-off, puis la corde de Si)
+   const al=o.sens>0 ? B : B.slice().reverse(); return n+1<=6 ? al.slice(0,n+1) : al.concat([al[4],al[3]]); }
  return o.sens>0 ? B.slice(0,n+1) : B.slice(9-(n+1)).reverse();
 }
 /* le calendrier d'un cycle : mesure 1 = rafale (double-croches) + arrivée tenue jusqu'à la barre, mesure 2 = silence */
@@ -29161,7 +29186,7 @@ function cycle(){
  if(!jeu) return; initAudio();
  const C=calendrier(), t0=audioCtx.currentTime+0.08;
  C.notes.forEach(x=>{ try{ playSoloTouche(x.midi, t0+x.t, x.d, x.arrivee?1:0.9); }catch(e){}
-   jeu.to.push(setTimeout(()=>{ document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")); const p=document.querySelector('#rfManche .rf-pt[data-i="'+x.i+'"]'); if(p) p.classList.add("rf-joue"); }, (0.08+x.t)*1000));
+   jeu.to.push(setTimeout(()=>{ document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")); const p=document.querySelector('#rfManche .rf-pt[data-m="'+x.midi+'"]'); if(p) p.classList.add("rf-joue"); }, (0.08+x.t)*1000));
  });
  C.clics.forEach(c=>clic(t0+c.t, c.accent));
  jeu.to.push(setTimeout(()=>document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")), (0.08+4*60/RF.tempo)*1000));
@@ -29179,7 +29204,7 @@ function manche(){
  for(let c=0;c<6;c++){ const y=Y0+(5-c)*H; g+=`<line x1="${X0}" y1="${y}" x2="${X0+(fMax-fMin+1)*W}" y2="${y}" stroke="#8a93a6" stroke-width="${1+(5-c)*0.0+(c<3?0.6:0)}"/><text x="${X0-8}" y="${y+4}" fill="#7d8597" font-size="10" text-anchor="end">${CORDE[c].split(" ")[0]}</text>`; }
  B.forEach(x=>{ const cx=X0+(x.fret-fMin+0.5)*W, cy=Y0+(5-x.corde)*H, on=dans.has(x.midi);
    const tonique=x.iv===0, i=on?ordre.get(x.midi):-1;
-   g+=`<circle class="rf-pt" data-i="${i}" cx="${cx}" cy="${cy}" r="10.5" fill="${on?"#2f7df6":"#2f7df633"}" stroke="${tonique?"#f5c518":(on?"#2f7df6":"#2f7df655")}" stroke-width="${tonique?3:1.5}"/>`;
+   g+=`<circle class="rf-pt" data-i="${i}" data-m="${x.midi}" cx="${cx}" cy="${cy}" r="10.5" fill="${on?"#2f7df6":"#2f7df633"}" stroke="${tonique?"#f5c518":(on?"#2f7df6":"#2f7df655")}" stroke-width="${tonique?3:1.5}"/>`;
    g+=`<text x="${cx}" y="${cy+4}" fill="${on?"#fff":"#9fc3ff88"}" font-size="10.5" font-weight="700" text-anchor="middle" pointer-events="none">${x.lab}</text>`; });
  return g+"</svg>";
 }
@@ -29187,13 +29212,15 @@ function rendre(){
  const tonPc=NOTES.indexOf(RF.ton), B=bloc(), R=rafale(), n=R.length-1;
  document.querySelectorAll("#rfModes .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.m===RF.mode));
  document.querySelectorAll("#rfCordes .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.c===RF.corde));
+ const arp=RF.matiere==="triade"||RF.matiere==="7e";
+ document.querySelectorAll("#rfMat .rf-choix").forEach(b=>b.classList.toggle("on", b.dataset.x===RF.matiere)); $("rfCordes").style.display=arp?"none":"";
  document.querySelectorAll("#rfPaliers .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.p===RF.palier));
- $("rfPos").textContent="Départ sur le "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+epeler((tonPc+modeIv(RF.mode)[RF.pos])%12, RF.pos, RF);
+ $("rfPos").textContent=arp ? "Arpège du "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+nomAccord(RF) : "Départ sur le "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+epeler((tonPc+modeIv(RF.mode)[RF.pos])%12, RF.pos, RF);
  $("rfSens").textContent=RF.sens>0?"↗ Elle monte":"↘ Elle descend";
  $("rfTempo").textContent="♩ "+RF.tempo; $("rfClic").textContent="Clic : "+(RF.clic?"oui":"non");
  $("rfManche").innerHTML=manche();
- const parC=[RF.corde,RF.corde+1,RF.corde+2].map(c=>CORDE[c]+" : "+B.filter(x=>x.corde===c).map(x=>x.fret).join("-")).join(" · ");
- $("rfRafale").innerHTML=`${NOMS[tonPc]} ${MODES[RF.mode]} · <b>${R.slice(0,n).map(x=>x.nom).join(" ")}</b> → <span class="rf-arr">${R[n].nom}</span><br><span class="rf-dim">${parC}</span>`;
+ const parC=[...new Set(B.map(x=>x.corde))].map(c=>CORDE[c]+" : "+B.filter(x=>x.corde===c).map(x=>x.fret).join("-")).join(" · ");
+ $("rfRafale").innerHTML=`${NOMS[tonPc]} ${MODES[RF.mode]}${arp?" · arpège de "+nomAccord(RF):""} · <b>${R.slice(0,n).map(x=>x.nom).join(" ")}</b> → <span class="rf-arr">${R[n].nom}</span><br><span class="rf-dim">${parC}</span>`;
 }
 function construire(){
  if($("rfPanel")) return;
@@ -29202,6 +29229,7 @@ function construire(){
  <p class="rf-p">La méthode de Chris Brooks : on ne monte pas le métronome. On joue un petit morceau du mode <b>à pleine vitesse</b>, on s'arrête sur une note longue, on se tait une mesure. Quand c'est propre, palier suivant : la rafale s'allonge, la vitesse reste.</p>
  <div class="rf-ligne"><label class="rf-dim">Tonique <select id="rfTon"></select></label></div>
  <div class="rf-ligne" id="rfModes"></div>
+ <div class="rf-ligne" id="rfMat"></div>
  <div class="rf-ligne" id="rfCordes"></div>
  <div class="rf-ligne"><button class="rf-fl" id="rfPosM" aria-label="Position précédente">‹</button><span class="rf-dim" id="rfPos"></span><button class="rf-fl" id="rfPosP" aria-label="Position suivante">›</button></div>
  <div id="rfManche"></div>
@@ -29218,6 +29246,7 @@ function construire(){
  MODES.forEach((m,i)=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.m=i; b.textContent=m; b.addEventListener("click",()=>{ RF.mode=i; sauver(); rendre(); }); $("rfModes").appendChild(b); });
  [0,1,2,3].forEach(c=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.c=c; b.textContent=[CORDE[c],CORDE[c+1],CORDE[c+2]].map(x=>x.split(" ")[0]).join(" · "); b.addEventListener("click",()=>{ RF.corde=c; sauver(); rendre(); }); $("rfCordes").appendChild(b); });
  PALIERS.forEach((n,i)=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.p=i+1; b.textContent="Palier "+(i+1)+" · "+n+" notes"; b.addEventListener("click",()=>{ RF.palier=i+1; sauver(); rendre(); }); $("rfPaliers").appendChild(b); });
+ [["gamme","Gamme"],["triade","Arpège · triade"],["7e","Arpège · 7e"]].forEach(([x,t])=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.x=x; b.textContent=t; b.addEventListener("click",()=>{ RF.matiere=x; sauver(); rendre(); }); $("rfMat").appendChild(b); });   // v1699
  $("rfPosM").addEventListener("click",()=>{ RF.pos=(RF.pos+6)%7; sauver(); rendre(); });
  $("rfPosP").addEventListener("click",()=>{ RF.pos=(RF.pos+1)%7; sauver(); rendre(); });
  $("rfSens").addEventListener("click",()=>{ RF.sens=-RF.sens; sauver(); rendre(); });
@@ -29234,7 +29263,7 @@ function ouvrir(){
  rendre(); scrollTo(0,0); const hs=$("homeScreen"); if(hs) hs.scrollTop=0;
 }
 function fermer(){ arreter(); $("rfPanel").classList.add("hidden"); $("homeCards").classList.remove("hidden"); }
-window._raf={ouvrir, fermer, rendre, etat:RF, bloc, rafale, calendrier, modeIv, PALIERS, arreter};
+window._raf={ouvrir, fermer, rendre, etat:RF, bloc, rafale, calendrier, modeIv, PALIERS, arreter, nomAccord};
 const brancher=()=>{ const c=$("homeRafales"); if(c && !c.dataset.rf){ c.dataset.rf="1"; c.addEventListener("click", ouvrir); } };
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
 })();
