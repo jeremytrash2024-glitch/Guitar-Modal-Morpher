@@ -15,7 +15,7 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  btn.click(); ok(pcs()==="B C E G",'depuis la 7 : Do Mi Sol Si (b7 9 11 13)');
  const labs=[...d.querySelectorAll('#board g.note-hit text')].map(t=>t.textContent); ok(labs.length && labs.every(l=>["b7","9","11","13"].includes(l)),'étiquettes : b7 9 11 13 ('+[...new Set(labs)].join(' ')+')');
  ok(/(Do maj7|Cmaj7) depuis la 7/.test(d.getElementById('board').textContent),'nom sous le manche : « Arpège de Do maj7 depuis la 7 »');
- btn.click(); ok(pcs()==="A C D F G" && /depuis : R/.test(btn.textContent),'un 4e toucher revient à l\'accord');
+ btn.click(); ok(pcs()==="A C D F" && /depuis : R/.test(btn.textContent),'un 4e toucher revient à l\'accord (v1708 : son arpège de 7e, Ré Fa La Do)');
  // toutes les grilles : un arpège de 4 notes de la gamme de l'accord, empilé en tierces
  let n=0, faux=[]; w.eval('STYLE_FAMILIES.flatMap(f=>f.grids)').forEach(g=>{ w._activeGrid_tmp=g; w.eval('_activeGrid=_activeGrid_tmp'); (g.chords||[]).forEach(c=>{ [2,4,6].forEach(k=>{ w.eval('_fbArpDepuis='+k); const a=w._arpSuperpose(c); if(!a) return; n++;
    const sc=new Set(w._soloScalePcs(c,g)); if(a.pcs.size!==4 || ![...a.pcs].every(p=>sc.has(p))) { if(faux.length<3) faux.push(g.id+' '+c.name+' '+k); } }); }); });
