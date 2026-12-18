@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1727 · 18/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1728 · 18/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4335,7 +4335,7 @@ half_shuffle:{family:'rootfifth', label:'Half-time shuffle', desc:'Fondamentale,
 const BASS_PATTERN_PAR_GROOVE={
 shuffleBlues:"boogie_shuffle", boogieShuffle:"boogie_shuffle", shuffleHalf:"half_shuffle", swingLent:"r5_basic",   // v1386
 cinema:"pedale_relance", cinemaOst:"ostinato_15",
-bossa:"bossa", disco:"oct_disco", funk:"funk_jb", funkJB:"funk_jb",
+bossa:"bossa", disco:"oct_disco", funk:"funk_jb", funkJB:"funk_jb", funkFusion:"funk_jb",
 funkrock:"oct_funk",
 jazz:"walk_modal", pompeSwing:"walk_asc",
 gallop:"gallop", djent16:"djent", metal:"thrash", doom:"doom",
@@ -5037,7 +5037,7 @@ const BATT_KITS={"std": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "cla
 const BATT_KIT_GROOVE={};
 [["power","rock punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
  ["metal","metal gallop doom blast djent16 breakdown"],
- ["std","funk funkJB disco fusionDroit fusionEgrene progCycle3 progGhost progDemi ringo ringo7 shuffleBlues rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
+ ["std","funk funkJB funkFusion disco fusionDroit fusionEgrene progCycle3 progGhost progDemi ringo ringo7 shuffleBlues rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
  ["room","ballad cinema cinema68 cinema5 cinema7 cinemaOst atmos atmos3 prog7 prog5 prog9 prog9b prog6 prog3"],
  ["jazz","jazz swingLent"],
  ["brush","balladeBrosses bossa pompe pompeSeche pompeSwing pompeModerne valse"],
@@ -5217,7 +5217,9 @@ guitar:{mode:"djent",hits:[[0,1],[1.5,2],[2.75,1],[3.25,0]]}},
 funkJB:{label:"Funk (The One)", kit:"acoustic",
 drum:{kick:[[0,1],[1.75,.7],[2.5,.85]],snare:[[1,1],[3,1],[3.75,.3]],clap:[[1,0.45],[3,0.45]],
 hihat:[[0,.55],[.5,.4],[1,.5],[1.75,.35],[2,.55],[2.5,.4],[3,.5],[3.5,.35]]},
-guitar:{mode:"scratch",hits:[[0,1],[.25,0],[.5,0],[.75,1],[1.25,0],[1.5,1],[1.75,0],[2,1],[2.5,0],[2.75,1],[3.25,0],[3.5,1],[3.75,0]]}},
+guitar:{mode:"scratch",hits:[[0,1],[.25,0],[.5,0],[.75,1],[1.25,0],[1.5,1],[1.75,0],[2,1],[2.5,0],[2.75,1],[3.25,0],[3.5,1],[3.75,0]]}}, funkFusion:{label:"Funk (The One) · kit fusion", kit:"rock",   // v1728 — Jérémy (So What en quartes) : la batterie du Funk The One, le kit des grilles fusion ; la guitare pique des coups courts entre les coups de grosse caisse (0, 1¾, 2½), avec la caisse sur 2 et 4, sans étouffés
+drum:{kick:[[0,1],[1.75,.7],[2.5,.85]],snare:[[1,1],[3,1],[3.75,.3]],clap:[[1,0.45],[3,0.45]],
+hihat:[[0,.55],[.5,.4],[1,.5],[1.75,.35],[2,.55],[2.5,.4],[3,.5],[3.5,.35]]}, guitar:{mode:"strum",hits:[[0.75,0.22],[1,0.25],[1.5,0.22,"u"],[2.25,0.22],[3,0.25],[3.5,0.22,"u"]]}}, 
 disco:{label:"Disco (octaves)", kit:"rock",
 drum:{kick:[[0,1],[1,1],[2,1],[3,1]],snare:[[1,.9],[3,.9]],
 hihat:[[.5,.6],[1.5,.6],[2.5,.6],[3.5,.6],[0,.3],[1,.3],[2,.3],[3,.3]]},
@@ -9128,20 +9130,20 @@ chords:[{name:"Cm9",beats:4,voicing:"x-3-1-3-3-3",scale:"C:1",basseLigne:[[0,0,2
                 {name:"Emaj13(#11)",beats:4,voicing:"x-13-13-13-14-x",scale:"E:3",nappeNotes:["E2","B2"],basseLigne:[[0,0,2.5],[2.5,0,0.5],[3,12,1]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,0,0.5],[2,0,1],[3,12,0.5],[3.5,0,0.5]],soloEcrit:[],soloEcrit2:[[1,"A#5",0.5],[1.5,"G#5",2]]},
                 {name:"E6/9",beats:4,voicing:"x-11-11-11-12-x",scale:"E:3",nappeNotes:["E2","B2"],basseLigne:[[0,0,2.5],[2.5,0,0.5],[3,12,1]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,0,0.5],[2,0,1],[3,12,0.5],[3.5,0,0.5]],soloEcrit:[],soloEcrit2:[[1,"F#5",0.5],[1.5,"E5",0.5],[2,"D#5",2]]},
                 {name:"Eadd9(#11)",beats:4,voicing:"x-9-9-9-11-x",scale:"E:3",nappeNotes:["E2","B2"],basseLigne:[[0,0,2.5],[2.5,0,0.5],[3,12,1]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,0,0.5],[2,0,1],[3,12,0.5],[3.5,0,0.5]],soloEcrit:[],soloEcrit2:[[1,"E5",0.5],[1.5,"C#5",2.5,"vib"]]}]},
-{id:"fus-quartes-sowhat", root:"D", scale:"D:1", feel:"droit", fondamentale:"nom", phraseAuto:true, soloAuto:true,   /* v1698 — So What, l'accord et son voisin, puis une quarte plus haut (Jérémy) */
-        name:"So What en quartes — Ré dorien, puis une quarte plus haut", tempo:96, groove:"fusionDroit",
+{id:"fus-quartes-sowhat", root:"D", scale:"D:1", feel:"droit", fondamentale:"nom", voix:"nylon", phraseAuto:true, soloAuto:true, rythmeDb:12, basseDbSynth:4.5, soloDb:9, phraseDb:4, soloTour1Muet:true,   /* v1698 — So What, l'accord et son voisin, puis une quarte plus haut (Jérémy) ; v1728 : nylon, funk « The One » au kit fusion, basse sur la grosse caisse */
+        name:"So What en quartes — Ré dorien, puis une quarte plus haut", tempo:96, groove:"funkFusion",
         desc:"Le geste : une seule forme, trois quartes et une tierce en haut ; elle glisse d'un ton et revient, puis saute d'une quarte (case 5 → case 10) et recommence. Pour improviser : Ré dorien, puis Sol dorien. Le motif du sax monte d'une quarte avec la main ; au 2e tour, la guitare répond plus haut.",
         phrase:[["D5",1,0.5],["F5",1.5,0.5],["G5",2,1.5,"vib"],["E5",5,1],["D5",6,1.5],["C5",9,0.5],["D5",9.5,0.5],["F5",10,1.5,"vib"],["G5",13,0.5],["E5",13.5,0.5],["D5",14,1.5],
                 ["G4",17,0.5],["A#4",17.5,0.5],["C5",18,1.5,"vib"],["A4",21,1],["G4",22,1.5],["F4",25,0.5],["G4",25.5,0.5],["A#4",26,1.5,"vib"],["C5",29,0.5],["A4",29.5,0.5],["G4",30,1.5]],
         phrase2:[],
-        chords:[{name:"Dm11",beats:4,voicing:"x-5-5-5-6-5",scale:"D:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A5",0.5],[1,"G5",0.5],[1.5,"F5",0.5],[2,"D5",2,"vib"]]},
-                {name:"Em11",beats:4,voicing:"x-7-7-7-8-7",scale:"D:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[1,"E5",0.5],[1.5,"G5",0.5],[2,"A5",2,"vib"]]},
-                {name:"Dm11",beats:4,voicing:"x-5-5-5-6-5",scale:"D:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1,"D5",0.5],[1.5,"F5",0.5],[2,"A5",2,"vib"]]},
-                {name:"Em11",beats:4,voicing:"x-7-7-7-8-7",scale:"D:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,2,0.5]],soloEcrit:[],soloEcrit2:[[1,"G5",0.5],[1.5,"E5",0.5],[2,"B4",2]]},
-                {name:"Gm11",beats:4,voicing:"x-10-10-10-11-10",scale:"G:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"D6",0.5],[1,"C6",0.5],[1.5,"A#5",0.5],[2,"G5",2,"vib"]]},
-                {name:"Am11",beats:4,voicing:"x-12-12-12-13-12",scale:"G:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[1,"A5",0.5],[1.5,"C6",0.5],[2,"D6",2,"vib"]]},
-                {name:"Gm11",beats:4,voicing:"x-10-10-10-11-10",scale:"G:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F5",0.5],[1,"G5",0.5],[1.5,"A#5",0.5],[2,"D6",2,"vib"]]},
-                {name:"Am11",beats:4,voicing:"x-12-12-12-13-12",scale:"G:1",basseLigne:[[0,0,1.5],[1.5,7,0.5],[2,0,1],[3,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,7,0.5],[3.5,4,0.5]],soloEcrit:[],soloEcrit2:[[1,"C6",0.5],[1.5,"A5",0.5],[2,"E5",2]]}]}
+        chords:[{name:"Dm11",beats:4,voicing:"x-5-5-5-6-5",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A5",0.5],[1,"G5",0.5],[1.5,"F5",0.5],[2,"D5",2,"vib"]]},
+                {name:"Em11",beats:4,voicing:"x-7-7-7-8-7",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[1,"E5",0.5],[1.5,"G5",0.5],[2,"A5",2,"vib"]]},
+                {name:"Dm11",beats:4,voicing:"x-5-5-5-6-5",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1,"D5",0.5],[1.5,"F5",0.5],[2,"A5",2,"vib"]]},
+                {name:"Em11",beats:4,voicing:"x-7-7-7-8-7",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,2,0.5]],soloEcrit:[],soloEcrit2:[[1,"G5",0.5],[1.5,"E5",0.5],[2,"B4",2]]},
+                {name:"Gm11",beats:4,voicing:"x-10-10-10-11-10",scale:"G:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"D6",0.5],[1,"C6",0.5],[1.5,"A#5",0.5],[2,"G5",2,"vib"]]},
+                {name:"Am11",beats:4,voicing:"x-12-12-12-13-12",scale:"G:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[1,"A5",0.5],[1.5,"C6",0.5],[2,"D6",2,"vib"]]},
+                {name:"Gm11",beats:4,voicing:"x-10-10-10-11-10",scale:"G:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F5",0.5],[1,"G5",0.5],[1.5,"A#5",0.5],[2,"D6",2,"vib"]]},
+                {name:"Am11",beats:4,voicing:"x-12-12-12-13-12",scale:"G:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,4,0.5]],soloEcrit:[],soloEcrit2:[[1,"C6",0.5],[1.5,"A5",0.5],[2,"E5",2]]}]}
     ]},
 { id:"beatles", label:"🍎 Beatles", groove:"ringo",   // v923 — un accord emprunté par grille, et la case 3 de la corde de Si qui ne bouge pas
 grids:[
@@ -13825,7 +13827,8 @@ if(_gridRafOn && gr && Array.isArray(gr.chords) && gr.chords.length) evs=_rafBar
 else if(_soloMode==="ecrit" && _tour3) evs=[];
 else if(_soloMode==="ecrit" && _tour2) evs=_soloEcritBar(Object.assign({},ch,{soloEcrit:ch.soloEcrit2||[]}),barBeats,barDansAccord,debutDansAccord);
 else if(_soloMode==="ecrit" && Array.isArray(ch.soloEcrit) && ch.soloEcrit.length) evs=_soloEcritBar(ch,barBeats,barDansAccord,debutDansAccord);
-else if(_soloMode==="ecrit" && _soloEcritDispo(gr)) evs=[];   // v1046 : sur une grille à thème, l'accord sans thème laisse respirer (pas d'impro glissée au milieu)
+else if(_soloMode==="ecrit" && _soloEcritDispo(gr)) evs=[];
+else if(_soloMode==="ecrit" && gr && gr.soloTour1Muet && !_tour2) evs=[];   // v1728 : grille dont le Solo n'est écrit qu'au 2e tour — au 1er, le sax chante seul (So What : la guitare improvisait sous le sax)   // v1046 : sur une grille à thème, l'accord sans thème laisse respirer (pas d'impro glissée au milieu)
 else {
   evs=_soloGenerateBar(ch,gr,barBeats,chordIdx,barDansAccord);
   const cle=ch.cle || (barDansAccord===0 ? _soloNoteArrivee(gr,chordIdx) : null);   // v1039 : sans « cle » écrite, on la calcule
@@ -15927,7 +15930,7 @@ const GROOVE_CHORD_VOICE={
 rock:"guitar", none:"guitar", perso:"guitar",
 metal:"guitar", gallop:"guitar", doom:"guitar", blast:"guitar", punk:"guitar",
 djent16:"guitar", breakdown:"guitar",
-funk:"guitar", funkJB:"guitar", funkrock:"guitar", disco:"guitar",
+funk:"guitar", funkJB:"guitar", funkFusion:"guitar", funkrock:"guitar", disco:"guitar",
 pompe:"guitar", pompeSeche:"guitar", pompeSwing:"guitar", pompeModerne:"guitar",
 valse:"guitar", rockabilly:"guitar", psychobilly:"guitar",
 shuffleBlues:"guitar", shuffleHalf:"guitar", boogieShuffle:"guitar", swingLent:"guitar",   // v1386
