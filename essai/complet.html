@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1725 · 18/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1726 · 18/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2251,8 +2251,10 @@ function dessiner(){
   for(let f=x0;f<=a;f++) h+='<text x="'+(bx+(f-x0+0.5)*fw)+'" y="'+(H-8)+'" text-anchor="middle" font-size="15" fill="#8a8f9c">'+f+'</text>';
   if(vue==="manche"){ const [q0,q1]=[p0,p1]; h+='<rect x="'+(q0===0?2:bx+(q0-x0)*fw)+'" y="4" width="'+((q1-Math.max(q0,1)+1)*fw+(q0===0?bx-2:0))+'" height="'+(bas-4)+'" rx="10" fill="none" stroke="#f5c518" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5"/>'; }
   montrer.forEach(n=>{ if(n.f===0 && de>0) return; const cx=X(n.f), cy=top+n.c*rowH, r=n.s===0, dp=depOn() && n.s===depart() && !r;   // v1719 : la note de départ cerclée de cyan
-    const fl=n.b?"#4d82e8":"#f08a24", moit=(n.b&&n.o) ? '<path class="arp-moitie" d="M'+cx+' '+(cy-17)+' A17 17 0 0 1 '+cx+' '+(cy+17)+' Z" fill="#f08a24"/>' : '';   // v1725
-    h+='<g data-midi="'+n.midi+'" data-c="'+n.c+'" data-f="'+n.f+'" data-fill="'+fl+'"'+(n.o?' data-sup="1"':'')+(n.b?' data-base="1"':'')+(dp?' data-depart="1"':'')+'><circle cx="'+cx+'" cy="'+cy+'" r="17" fill="'+fl+'" stroke="'+(r?"#f5c518":dp?"#19e0ff":n.b?"#6f9cf0":"#f7b267")+'" stroke-width="'+((r||dp)?3.5:2)+'"/>'+moit+'<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+lab(n.s)+'</text></g>'; });
+    /* v1726 (Jérémy : « il faut que ça affiche un arpège ») : posé, l'arpège orange en pastilles pleines, notes communes comprises ;
+       les notes de la base seule en petits cercles bleus pâles, comme repère */
+    const pale=pose() && n.b && !n.o, fl=n.o?"#f08a24":"#4d82e8", op=pale?".18":"1", tc=pale?"#9fb6e8":"#fff";
+    h+='<g data-midi="'+n.midi+'" data-c="'+n.c+'" data-f="'+n.f+'" data-fill="'+fl+'" data-op="'+op+'" data-tc="'+tc+'"'+(n.o?' data-sup="1"':'')+(n.b?' data-base="1"':'')+(pale?' data-pale="1"':'')+(dp?' data-depart="1"':'')+'><circle cx="'+cx+'" cy="'+cy+'" r="'+(pale?14:17)+'" fill="'+fl+'" fill-opacity="'+op+'" stroke="'+(r?"#f5c518":dp?"#19e0ff":n.o?"#f7b267":"#6f9cf0")+'" stroke-opacity="'+(pale?".55":"1")+'" stroke-width="'+((r||dp)?(pale?2.5:3.5):pale?1.5:2)+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="'+(pale?12:14)+'" font-weight="'+(pale?400:700)+'" fill="'+tc+'"'+(pale?' fill-opacity=".8"':'')+'>'+lab(n.s)+'</text></g>'; });
   if(edit){ const I=new Set(iv()); TUN.forEach((o,c)=>{ for(let f=(vue==="manche"?0:p0);f<=(vue==="manche"?12:p1);f++){ if(f===0 && de>0) continue; const s=((o+f-note)%12+12)%12; if(I.has(s)) continue;   // v1715
       const cx=X(f), cy=top+c*rowH; h+='<g class="arp-ajout" data-s="'+s+'" style="cursor:pointer"><circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#4d82e8" fill-opacity=".18" stroke="#6f9cf0" stroke-opacity=".45" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="12" fill="#9fb6e8" fill-opacity=".7">'+LAB12[s]+'</text></g>'; } }); }
   svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML=h;
@@ -2286,8 +2288,9 @@ function garderArp(){ arreter(); const I=[...editIv].sort((a,b)=>a-b); if(I.leng
   garderPerso(); type=p.k; edit=false; editDe=null; remplirTypes(); dessiner(); }
 function supprimer(){ arreter(); if(!estPerso(type)) return; PERSO=PERSO.filter(x=>x.k!==type); const i=ARP_TYPES.findIndex(x=>x[0]===type); if(i>=0) ARP_TYPES.splice(i,1);
   garderPerso(); type="maj7"; remplirTypes(); dessiner(); }
-function arpPeint(g,on){ g.querySelector("circle").setAttribute("fill", on?"#ffd84d":(g.dataset.fill||"#4d82e8")); g.querySelector("text").setAttribute("fill", on?"#182234":"#fff");   // v1725 : chaque pastille retrouve sa couleur
-  const m=g.querySelector(".arp-moitie"); if(m) m.style.opacity=on?"0":""; }
+function arpPeint(g,on){ const c=g.querySelector("circle"), t=g.querySelector("text");   // v1725 : chaque pastille retrouve sa couleur ; v1726 : les pâles s'allument aussi
+  c.setAttribute("fill", on?"#ffd84d":(g.dataset.fill||"#4d82e8")); c.setAttribute("fill-opacity", on?"1":(g.dataset.op||"1"));
+  t.setAttribute("fill", on?"#182234":(g.dataset.tc||"#fff")); if(g.dataset.pale) t.setAttribute("fill-opacity", on?"1":".8"); }
 function arreter(){ timers.forEach(clearTimeout); timers=[]; joue=false; const b=document.getElementById("arpJouer"); if(b) b.textContent="▶ Jouer";
   document.querySelectorAll("#arpBoard g[data-midi]").forEach(g=>arpPeint(g,false)); }
 function jouer(){
