@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1720 · 18/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1721 · 18/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2212,8 +2212,11 @@ function decal(){ const I=new Set(iv()), h=x=>I.has(x);   // v1719 : où poser l
   return dep==="3" ? (h(3)&&!h(4)?3:4) : dep==="5" ? (h(7)?7:h(6)?6:h(8)?8:7) : dep==="6" ? (h(9)?9:h(8)?8:9) : dep==="7" ? (h(11)?11:h(10)?10:(h(9)&&h(6))?9:(h(3)&&!h(4))?10:11) : 0; }
 const pose=()=>depOn() && depMode==="pose";
 const ARP_EMP={0:0,2:1,4:2,6:3,1:4,3:5,5:6};   // v1720 : ordre d'empilement en tierces (R 3 5 7, puis 9 11 13)
-const ivAff=()=>{ if(!pose()) return iv(); const o=decal(), k=x=>{ const d=ARP_DL[degre(x)]; return d===undefined?9:ARP_EMP[d]; };
-  const B=iv().slice().sort((a,b)=>k(a)-k(b)).slice(0,4);   // v1720 : posé sur un degré, un arpège de 4 notes au plus (Jérémy : « trop de notes pour un arpège »)
+const coeur=()=>{ const k=x=>{ const d=ARP_DL[degre(x)]; return d===undefined?9:ARP_EMP[d]; }; return iv().slice().sort((a,b)=>k(a)-k(b)).slice(0,4).sort((a,b)=>a-b); };   // v1721
+function qual4(B){ const j=B.join(); const F={"0,3,6,9":"dim7","0,3,6":"dim","0,4,8":"aug","0,4,7":""}[j]; if(F!==undefined) return F ? " "+F : "";   // v1721 : le nom des 4 notes gardées
+  const q=nomAuto(B); return q==="maj" ? "" : " "+q; }
+const ivAff=()=>{ if(!pose()) return iv(); const o=decal();
+  const B=coeur();   // v1720 : posé sur un degré, un arpège de 4 notes au plus (Jérémy : « trop de notes pour un arpège »)
   return B.map(x=>(x+o)%12).sort((a,b)=>a-b); };
 function depart(){ if(!depOn()) return 0; if(pose()) return decal();   // la note d'où l'on part
   const W={"3":2,"5":4,"6":5,"7":6}[dep], I=iv(), t=I.find(x=>ARP_DL[degre(x)]===W); if(t!==undefined) return t;
@@ -2242,10 +2245,10 @@ function dessiner(){
   if(edit){ const I=new Set(iv()); TUN.forEach((o,c)=>{ for(let f=(vue==="manche"?0:p0);f<=(vue==="manche"?12:p1);f++){ if(f===0 && de>0) continue; const s=((o+f-note)%12+12)%12; if(I.has(s)) continue;   // v1715
       const cx=X(f), cy=top+c*rowH; h+='<g class="arp-ajout" data-s="'+s+'" style="cursor:pointer"><circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#4d82e8" fill-opacity=".18" stroke="#6f9cf0" stroke-opacity=".45" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="12" fill="#9fb6e8" fill-opacity=".7">'+LAB12[s]+'</text></g>'; } }); }
   svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML=h;
-  const t=edit ? [null, nomAuto(iv())] : (ARP_TYPES.find(x=>x[0]===type)||ARP_TYPES[0]), nom=ARP_FR[note]+(type==="maj"&&!edit?"":" "+t[1]);
+  const t=edit ? [null, nomAuto(iv())] : (ARP_TYPES.find(x=>x[0]===type)||ARP_TYPES[0]), nom=ARP_FR[note]+(type==="maj"&&!edit?"":" "+String(t[1]).replace(/^★ /,""));   /* v1721 : pas de ★ dans le nom */
   peindreEdit();
-  { const d0=depart(), L=ivAff().slice().sort((a,b)=>((a-d0+12)%12)-((b-d0+12)%12)), tn=(type==="maj"&&!edit)?"":" "+t[1];   // v1719
-    const nm = pose() ? epeler(d0,"lab")+tn+" sur "+ARP_FR[note] : depOn() ? nom+" depuis la "+dep : nom;
+  { const d0=depart(), L=ivAff().slice().sort((a,b)=>((a-d0+12)%12)-((b-d0+12)%12)), tn=(type==="maj"&&!edit)?"":" "+String(t[1]).replace(/^★ /,"");   // v1719
+    const nm = pose() ? epeler(d0,"lab")+(estPerso(type)?qual4(coeur()):tn)+" sur "+ARP_FR[note] : depOn() ? nom+" depuis la "+dep : nom;
     document.getElementById("arpInfo").textContent=nm+" : "+L.map(s=>epeler(s,lab(s))+" ("+lab(s)+")").join(" · "); }
   { const dr=document.getElementById("arpDepRow"), dm=document.getElementById("arpDepMode"), ds=document.getElementById("arpDepuis");
     if(dr) dr.style.display=edit?"none":""; if(ds) ds.value=dep; if(dm){ dm.textContent=depMode==="pose"?"Posé sur le degré":"Part du degré"; dm.disabled=(dep==="R"); dm.style.opacity=dep==="R"?".5":""; } }
