@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1717 · 17/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1718 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 18/12 — v1718 (essai) : « Arpège depuis » de la grille devient un menu R / 3 / 5 / 6 / 7 (Jérémy : « commencer les arpèges par la sixte » ; choix : un menu où l'on touche directement). Depuis la 6 : l'arpège de 4 notes bâti sur la 6 de la gamme de l'accord (Ré m11 en Ré dorien : Si m7♭5 = Si Ré Fa La, lu 13 R b3 5 ; Mi lydien : Do# m7). Gardé (gmmArpDepuis = 5). Test sixte1718-test.js (rouge v1717, vert, sabotage rouge) ; gardiner1705 et arpvrai1708 passent par le menu. À suivre : « depuis » dans l'outil Arpèges, avec un interrupteur entre « même type posé sur le degré » et « partir du degré en jouant ».
 - 17/12 — v1717 (essai) : les arpèges ★ gardés dans l'outil Arpèges apparaissent aussi dans « Qualité » du manche de la grille (« Qualité : ★ m9 »…), posés sur la fondamentale de l'accord en cours (Sol m11 + ★ m9 → « Arpège de Sol m9 sur Sol m11 : Sol · La · Si♭ · Ré · Fa ») ; le menu suit l'outil (un ★ ajouté arrive, un ★ effacé disparaît et repasse en « auto »). Test qualperso1717-test.js (rouge v1716, vert, sabotage rouge).
 - 17/12 — v1716 (essai) : outil Arpèges, noms des notes — une lettre par degré depuis la fondamentale (Sol m9 : Sol La Si♭ Ré Fa, plus « La# » ; Mi maj7 : Ré# ; Do dim7 : Sol♭ Si♭♭ ; #11 de Sol = Do#), fondamentales du menu en Mi♭ La♭ Si♭ (au lieu de Ré# Sol# La#). Test epeler1716-test.js (rouge v1715, vert, sabotage rouge).
 - 17/12 — v1715 (essai) : outil Arpèges (onglet Manche), mode ✎ Éditer (Jérémy : « choisir les qualités qu'on veut pour en faire des arpèges, au tap » ; choix : boutons de degrés ET tap sur le manche, gardés dans la liste des types, outil seulement pour l'instant — pas dans « Qualité » de la grille). ✎ Éditer part de l'arpège choisi ; 12 boutons R b9 9 b3 3 11 #11 5 b13 13 b7 7 (R toujours) ; sur le manche, les autres demi-tons en pastilles pâles à toucher pour les ajouter, toucher une pastille allumée l'enlève ; nom et ▶ Jouer suivent. ★ Garder : ajouté au menu des types « ★ nom » (nom automatique : m9, m11, 13, maj9, m7(11), m(9)…), gardé sur le téléphone (gmmArpPerso) ; un ★ choisi : « ✎ Retoucher cet arpège » (réécrit le même) et 🗑. Test arpedit1715-test.js (rouge v1714, vert, sabotage rouge).

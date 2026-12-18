@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1717 · 17/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1718 · 18/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -1829,7 +1829,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
         <button class="pill-btn" id="boardArpBtn" aria-pressed="false" title="Manche : gamme, gamme + arpège de l'accord, ou arpège seul">Manche : gamme</button>
         <button class="pill-btn" id="boardExtBtn" type="button" title="Arpège par tierces : triade, 7e, 9e, 11e, 13e" style="display:none">Arpège : 7e</button>
         <select class="pill-btn" id="boardQualSel" title="Qualité de l'arpège, posée sur la fondamentale de l'accord en cours (auto = par tierces dans la gamme)" style="display:none"></select>
-        <button class="pill-btn" id="boardDepuisBtn" type="button" title="Arpèges superposés (Jack Gardiner) : l'arpège bâti sur la 3, la 5 ou la 7 de l'accord fait sonner 9, 11, 13" style="display:none">Arpège depuis : R</button>
+        <select class="pill-btn" id="boardDepuisBtn" title="Arpèges superposés (Jack Gardiner) : l'arpège bâti sur la 3, la 5, la 6 ou la 7 de l'accord fait sonner 9, 11, 13" style="display:none"></select>
         <span class="nps-vue" id="npsVueP"><button class="pill-btn nv-btn" type="button" title="Gamme complète ou une seule forme 3 notes par corde (2 pour une pentatonique)">▦ Complète</button><button class="pill-btn nv-prev" type="button" aria-label="Forme précédente">‹</button><button class="pill-btn nv-next" type="button" aria-label="Forme suivante">›</button></span>
         <button class="pill-btn aide-btn" id="aideBoutonsBtn" type="button" aria-expanded="false" title="À quoi servent ces boutons ?">?</button>
     </div>
@@ -12347,14 +12347,14 @@ function _repereCerclee(semi, formula){
 }
 function _arpCentre(chord){ try{ const F=_parseVoicing(String(chord.voicing||"")).map(v=>v.fret).filter(f=>f!==null && f>0); return F.length ? F.reduce((a,b)=>a+b,0)/F.length : null; }catch(e){ return null; } }   // v1575 : où la main joue l'accord
 /* v1705 — arpèges superposés (Jack Gardiner) : 0 = l'accord, 2 = depuis la 3, 4 = depuis la 5, 6 = depuis la 7 */
-var _fbArpDepuis=0; try{ _fbArpDepuis=+(localStorage.getItem("gmmArpDepuis")||0)||0; if(![0,2,4,6].includes(_fbArpDepuis)) _fbArpDepuis=0; }catch(e){}
+var _fbArpDepuis=0; try{ _fbArpDepuis=+(localStorage.getItem("gmmArpDepuis")||0)||0; if(![0,2,4,5,6].includes(_fbArpDepuis)) _fbArpDepuis=0;   /* v1718 : 5 = depuis la 6 */ }catch(e){}
 function _arpSuperpose(chord){
  const k=(typeof kvParseChord==="function") ? kvParseChord(chord && chord.name) : null; if(!k) return null;
  const rc=((k.root%12)+12)%12, g=(typeof _activeGrid!=="undefined" && _activeGrid) || null;
  const P=new Set(_soloScalePcs(chord, g)); const L=[...P].map(p=>((p-rc)%12+12)%12).sort((a,b)=>a-b); if(L.length!==7 || L[0]!==0) return null;
  const ton=[0,2,4,6].map(j=>L[(_fbArpDepuis+j)%7]), base=ton[0], iv=ton.map(t=>((t-base)%12+12)%12).join();
  const Q={"0,4,7,11":"maj7","0,4,7,10":"7","0,3,7,10":"m7","0,3,6,10":"m7b5","0,3,7,11":"m(maj7)","0,4,8,11":"maj7#5","0,3,6,9":"dim7"}[iv]||"";
- const N=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"], deg={2:"3",4:"5",6:"7"}[_fbArpDepuis];
+ const N=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"], deg={2:"3",4:"5",5:"6",6:"7"}[_fbArpDepuis];
  const b5=k.iv.some(x=>((x%12)+12)%12===6);
  return {pcs:new Set(ton.map(t=>(rc+t)%12)), rootPc:rc, ordrePc:(rc+base)%12, joue:true, gardiner:true, b5, nom:N[(rc+base)%12]+Q+" depuis la "+deg, centre:_arpCentre(chord)};
 }
@@ -12383,7 +12383,7 @@ function _arpConstruire(chord){
  }
  const g=(typeof _activeGrid!=="undefined" && _activeGrid) || null;
  const L=[...new Set(_soloScalePcs(chord, g))].map(p=>((p-rc)%12+12)%12).sort((a,b)=>a-b); if(L.length!==7 || L[0]!==0) return null;   // gamme à 7 notes sur la fondamentale
- const d0=[0,2,4,6].includes(_fbArpDepuis)?_fbArpDepuis:0, n=(d0>0)?4:_fbArpExt;   // depuis la 3/5/7 : l'arpège de 4 notes (Gardiner)
+ const d0=[0,2,4,5,6].includes(_fbArpDepuis)?_fbArpDepuis:0, n=(d0>0)?4:_fbArpExt;   // depuis la 3/5/7 : l'arpège de 4 notes (Gardiner)
  const DEG={0:{0:"R"},1:{1:"b9",2:"9",3:"#9"},2:{3:"b3",4:"3"},3:{5:"11",6:"#11"},4:{6:"b5",7:"5",8:"#5"},5:{8:"b13",9:"13"},6:{9:"bb7",10:"b7",11:"7"}};
  const labels={}, pcs=[]; for(let j=0;j<n;j++){ const deg=(d0+2*j)%7, sm=L[deg]; pcs.push((rc+sm)%12); labels[sm]=(DEG[deg]||{})[sm]||SEMITONE_DEGREE_LABELS[sm]; }
  if(n<=4 && d0===0){ if(labels[9]==="13") labels[9]="6"; }   // 7e : rien au-delà de la 7
@@ -12397,7 +12397,7 @@ function _arpConstruire(chord){
    qn = !ext ? b7 : b7==="m7" ? "m"+e2 : b7==="7" ? e2 : b7==="maj7" ? "maj"+e2 : b7==="m7b5" ? "m"+e2+"b5" : b7+"("+ext+")";
    if(ext && alts.length) qn+="("+alts.join(",")+")"; }
  const accN=chord.name.split("/")[0], arpN=NN[rc]+qn;
- const nom = d0>0 ? NN[(rc+base)%12]+Q+" depuis la "+({2:"3",4:"5",6:"7"}[d0]) : (arpN===accN ? arpN : arpN+" sur "+accN);
+ const nom = d0>0 ? NN[(rc+base)%12]+Q+" depuis la "+({2:"3",4:"5",5:"6",6:"7"}[d0]) : (arpN===accN ? arpN : arpN+" sur "+accN);
  return {pcs:new Set(pcs), rootPc:rc, ordrePc:(rc+base)%12, labels, nom, centre:_arpCentre(chord)};
 }
 function _fbArpDepuisAccord(chord){
@@ -12435,7 +12435,9 @@ return _fbArpMode===0 ? "Manche : gamme" : _fbArpMode===1 ? "Manche : gamme + ar
 }
 function _syncArpBtn(){
 { const l=document.getElementById("ltArp"); if(l){ l.textContent=_fbArpMode===0?"Gamme":_fbArpMode===1?"Gamme + arp.":"Arpège"; l.classList.toggle("on",_fbArpMode>0); l.setAttribute("aria-pressed",_fbArpMode>0?"true":"false"); } }   // v1572 : le bouton du paysage
-{ const d=document.getElementById("boardDepuisBtn"); if(d){ d.style.display=_fbArpMode>0?"":"none"; d.textContent="Arpège depuis : "+({0:"R",2:"3",4:"5",6:"7"}[_fbArpDepuis]); d.setAttribute("aria-pressed",_fbArpDepuis>0?"true":"false");
+{ const d=document.getElementById("boardDepuisBtn"); if(d){ d.style.display=_fbArpMode>0?"":"none";   /* v1718 : un menu R 3 5 6 7 */
+  if(!d.options.length) [[0,"R"],[2,"3"],[4,"5"],[5,"6"],[6,"7"]].forEach(([v,t])=>d.appendChild(new Option("Arpège depuis : "+t,String(v))));
+  d.value=String(_fbArpDepuis); d.setAttribute("aria-pressed",_fbArpDepuis>0?"true":"false");
   d.style.border="2px solid #19e0ff"; d.style.color=_fbArpDepuis>0?"#00222b":"#19e0ff"; d.style.background=_fbArpDepuis>0?"#19e0ff":"transparent"; d.style.fontWeight="700";
   { const e=document.getElementById("boardExtBtn"), q=document.getElementById("boardQualSel"), auto=(_fbArpQual==="auto");   // v1708
     if(e){ e.style.display=(_fbArpMode>0 && auto && _fbArpDepuis===0)?"":"none"; e.textContent="Arpège : "+_ARP_EXT_NOM[_fbArpExt]; e.style.border="2px solid #19e0ff"; e.style.color="#19e0ff"; e.style.background="transparent"; e.style.fontWeight="700";
@@ -12448,7 +12450,7 @@ function _syncArpBtn(){
         if(/^p\d/.test(String(_fbArpQual)) && !P[_fbArpQual]){ _fbArpQual="auto"; try{ localStorage.setItem("gmmArpQual","auto"); }catch(x){} } }
       q.value=_fbArpQual; }
     d.style.display=(_fbArpMode>0 && auto)?"":"none"; }
-  if(!d.dataset.br){ d.dataset.br="1"; d.addEventListener("click",()=>{ _fbArpDepuis=({0:2,2:4,4:6,6:0})[_fbArpDepuis]; try{ localStorage.setItem("gmmArpDepuis",String(_fbArpDepuis)); }catch(e){} _syncArpBtn(); if(typeof renderFretboard==="function") renderFretboard(); }); } } }   // v1705
+  if(!d.dataset.br){ d.dataset.br="1"; d.addEventListener("change",()=>{ _fbArpDepuis=+d.value||0; if(![0,2,4,5,6].includes(_fbArpDepuis)) _fbArpDepuis=0; try{ localStorage.setItem("gmmArpDepuis",String(_fbArpDepuis)); }catch(e){} _syncArpBtn(); if(typeof renderFretboard==="function") renderFretboard(); }); } } }   // v1705
 const b=document.getElementById("boardArpBtn"); if(!b) return;
 b.textContent=_arpBtnText();
 b.setAttribute("aria-pressed", _fbArpMode===0 ? "false" : "true");

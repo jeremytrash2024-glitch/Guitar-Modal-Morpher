@@ -17,10 +17,10 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  e.click(); ok(/7e/.test(e.textContent),'retour à la 7e');
  // le réglage « depuis » s'applique tout de suite, même avec l'arpège gardé de la lecture (_fbArp)
  w.eval('_fbArp=_fbArpDepuisAccord(__g.chords[0]); _fbArp._ch=__g.chords[0];');
- d.getElementById('boardDepuisBtn').click(); d.getElementById('boardDepuisBtn').click(); d.getElementById('boardDepuisBtn').click();
+ { const D=d.getElementById('boardDepuisBtn'); D.value='6'; D.dispatchEvent(new w.Event('change')); }  /* v1718 : menu */
  ok(pcs()==="C E G B" && labs()==="11 13 9 b7",'« Arpège depuis : 7 » change bien le manche pendant la lecture : Do Mi Sol Si (b7 9 11 13)');
  ok(e.style.display==="none",'avec « depuis », le bouton 7e/9e… s\'efface (l\'arpège Gardiner fait 4 notes)');
- d.getElementById('boardDepuisBtn').click();
+ { const D=d.getElementById('boardDepuisBtn'); D.value='0'; D.dispatchEvent(new w.Event('change')); }
  const q=d.getElementById('boardQualSel'); ok(q && q.options.length===19 && q.style.display==="",'choix de la qualité (auto + 18)');
  q.value="m7b5"; q.dispatchEvent(new w.Event('change')); ok(pcs()==="D F G# C" && labs().includes("b5"),'Qualité m7♭5 sur Ré : Ré Fa La♭ Do');
  q.value="13"; q.dispatchEvent(new w.Event('change')); ok(pcs().split(' ').sort().join(' ')==="B C D E F#" && labs().includes("13"),'Qualité 13 sur Ré : Ré Fa# Do Mi Si');
