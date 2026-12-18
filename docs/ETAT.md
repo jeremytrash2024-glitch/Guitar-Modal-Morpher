@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1719 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1720 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 18/12 — v1720 (essai) : outil Arpèges, « Posé sur le degré » : 4 notes au plus (Jérémy, capture de ★ m9 de Sol posé sur la 6 : « trop de notes pour un arpège »). On garde R 3 5 7 du type (ordre en tierces, puis 9 11 13), posés sur le degré : ★ m9 de Sol sur la 6 = Mi m7 (Mi Sol Si Ré) ; ★ 13 de Do sur la 5 = Sol 7. Depuis R et « Part du degré » : inchangés. Vu, pas corrigé : le nom écrit « Mi ★ m9 sur Sol ». Test quatre1720-test.js (rouge v1719, vert, sabotage rouge).
 - 18/12 — v1719 (essai) : outil Arpèges, menu « Depuis : R / 3 / 5 / 6 / 7 » et interrupteur (choix de Jérémy : un toggle entre les deux sens). « Posé sur le degré » : le même type bâti sur la 3/5/6/7 de la note, degrés comptés depuis la note (Sol m7 depuis la 6 = « Mi m7 sur Sol : Mi (13) · Sol (R) · Si (3) · Ré (5) » ; Sol maj7 sur la 3 = Si maj7, 3 #5 7 #9). « Part du degré » : mêmes notes, ▶ Jouer et la liste partent de ce degré (Sol m6 depuis la 6 : Mi · Sol · Si♭ · Ré ; degré absent → la note suivante de l'arpège). Note de départ cerclée de cyan ; réglage caché en ✎ Édition ; gardé (gmmArpOutil). Test depuis1719-test.js (rouge v1718, vert, sabotage rouge).
 - 18/12 — v1718 (essai) : « Arpège depuis » de la grille devient un menu R / 3 / 5 / 6 / 7 (Jérémy : « commencer les arpèges par la sixte » ; choix : un menu où l'on touche directement). Depuis la 6 : l'arpège de 4 notes bâti sur la 6 de la gamme de l'accord (Ré m11 en Ré dorien : Si m7♭5 = Si Ré Fa La, lu 13 R b3 5 ; Mi lydien : Do# m7). Gardé (gmmArpDepuis = 5). Test sixte1718-test.js (rouge v1717, vert, sabotage rouge) ; gardiner1705 et arpvrai1708 passent par le menu.
 - 17/12 — v1717 (essai) : les arpèges ★ gardés dans l'outil Arpèges apparaissent aussi dans « Qualité » du manche de la grille (« Qualité : ★ m9 »…), posés sur la fondamentale de l'accord en cours (Sol m11 + ★ m9 → « Arpège de Sol m9 sur Sol m11 : Sol · La · Si♭ · Ré · Fa ») ; le menu suit l'outil (un ★ ajouté arrive, un ★ effacé disparaît et repasse en « auto »). Test qualperso1717-test.js (rouge v1716, vert, sabotage rouge).

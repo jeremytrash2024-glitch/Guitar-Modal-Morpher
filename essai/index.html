@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1719 · 18/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1720 · 18/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2211,7 +2211,10 @@ const depOn=()=>!edit && dep!=="R";
 function decal(){ const I=new Set(iv()), h=x=>I.has(x);   // v1719 : où poser l'arpège (demi-tons au-dessus de la note)
   return dep==="3" ? (h(3)&&!h(4)?3:4) : dep==="5" ? (h(7)?7:h(6)?6:h(8)?8:7) : dep==="6" ? (h(9)?9:h(8)?8:9) : dep==="7" ? (h(11)?11:h(10)?10:(h(9)&&h(6))?9:(h(3)&&!h(4))?10:11) : 0; }
 const pose=()=>depOn() && depMode==="pose";
-const ivAff=()=>{ if(!pose()) return iv(); const o=decal(); return iv().map(x=>(x+o)%12).sort((a,b)=>a-b); };
+const ARP_EMP={0:0,2:1,4:2,6:3,1:4,3:5,5:6};   // v1720 : ordre d'empilement en tierces (R 3 5 7, puis 9 11 13)
+const ivAff=()=>{ if(!pose()) return iv(); const o=decal(), k=x=>{ const d=ARP_DL[degre(x)]; return d===undefined?9:ARP_EMP[d]; };
+  const B=iv().slice().sort((a,b)=>k(a)-k(b)).slice(0,4);   // v1720 : posé sur un degré, un arpège de 4 notes au plus (Jérémy : « trop de notes pour un arpège »)
+  return B.map(x=>(x+o)%12).sort((a,b)=>a-b); };
 function depart(){ if(!depOn()) return 0; if(pose()) return decal();   // la note d'où l'on part
   const W={"3":2,"5":4,"6":5,"7":6}[dep], I=iv(), t=I.find(x=>ARP_DL[degre(x)]===W); if(t!==undefined) return t;
   const nom={"3":4,"5":7,"6":9,"7":11}[dep]; return I.find(x=>x>=nom) ?? 0; }
