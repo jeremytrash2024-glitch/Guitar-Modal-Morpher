@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1723 · 18/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1724 · 18/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2160,9 +2160,6 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
                 <button class="pill-btn" id="arpVue" type="button" style="flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tout le manche</button>
                 <button class="pill-btn" id="arpSuiv" type="button" aria-label="Position suivante" style="flex:0 0 52px;padding-left:0;padding-right:0;">›</button>
             </div>
-            <div class="ctrl-row" style="margin-top:8px;">   <!-- v1723 : générateur de séquences -->
-                <select id="arpMotif" class="cp-voix" aria-label="Motif" style="flex:1 1 auto;"><option value="simple">Motif : l'arpège tel quel</option><option value="g3">Motif : groupes de 3</option><option value="g4">Motif : groupes de 4</option><option value="g5">Motif : groupes de 5</option><option value="g7">Motif : groupes de 7</option><option value="1324">Motif : 1·3·2·4</option><option value="t13">Motif : sauts 1·3, 2·4…</option></select>
-            </div>
             <div class="ctrl-row" style="margin-top:8px;">
                 <button class="pill-btn primary" id="arpJouer" type="button" style="flex:1 1 auto;">▶ Jouer</button>
                 <button class="pill-btn" id="arpSens" type="button" aria-label="Sens de lecture" style="flex:0 0 auto;min-width:86px;">↗↘</button>   <!-- v1722 : sens de lecture -->
@@ -2193,10 +2190,8 @@ const DEG={0:"R",2:"2",3:"b3",4:"3",5:"4",6:"b5",7:"5",8:"#5",9:"6",10:"b7",11:"
 const TUN=[64,59,55,50,45,40];   // Mi aigu en haut, comme le manche principal
 let note=0, type="maj7", vue="manche", pos=0, timers=[], joue=false;
 const LAB12={0:"R",1:"b9",2:"9",3:"b3",4:"3",5:"11",6:"#11",7:"5",8:"b13",9:"13",10:"b7",11:"7"};   // v1715 : degrés des arpèges faits main
-let sens="ar";   /* v1722 : sens de ▶ Jouer — m (monte), d (descend), ar (monte puis redescend) */
-const SENS=["ar","m","d"], SENS_TXT={m:"↗",d:"↘",ar:"↗↘"};
-let motif="simple";   /* v1723 : motif joué sur les notes de l'arpège (groupes de 3/4/5/7, 1·3·2·4, sauts 1·3) */
-const MOTIFS=["simple","g3","g4","g5","g7","1324","t13"];
+let sens="ar";   /* v1722 : sens de ▶ Jouer — m (monte), d (descend), ar (monte puis redescend), s1324 (1·3·2·4 qui monte) */
+const SENS=["ar","m","d","s1324"], SENS_TXT={m:"↗",d:"↘",ar:"↗↘",s1324:"1·3·2·4"};
 let dep="R", depMode="pose";   /* v1719 : depuis R/3/5/6/7 ; pose = le même type posé sur le degré, part = on part du degré en jouant */
 let edit=false, editIv=new Set([0,4,7]), editDe=null;   // editDe : la clé de l'arpège perso qu'on retouche (null = nouveau)
 let PERSO=[]; try{ PERSO=JSON.parse(localStorage.getItem("gmmArpPerso")||"[]").filter(p=>p && p.k && Array.isArray(p.iv)); }catch(e){ PERSO=[]; }
@@ -2211,8 +2206,8 @@ function nomAuto(I){ const S=new Set(I), h=x=>S.has(x);
     nom = base==="m7" ? "m"+ext : base==="7" ? String(ext) : "maj"+ext; }
   const add=[1,2,5,6,8,9].filter(x=>h(x) && !pris.has(x)).map(x=>LAB12[x]);
   return nom+(add.length?"("+add.join(",")+")":""); }
-try{ const s=JSON.parse(localStorage.getItem("gmmArpOutil")||"{}"); if(s.note>=0&&s.note<12) note=s.note; if(ARP_TYPES.some(t=>t[0]===s.type) || (/^p\d/.test(String(s.type)) && (JSON.parse(localStorage.getItem("gmmArpPerso")||"[]")).some(p=>p.k===s.type))) type=s.type; if(s.vue==="position") vue="position"; if(s.pos>=0) pos=s.pos; if(["R","3","5","6","7"].includes(s.dep)) dep=s.dep; if(s.depMode==="part") depMode="part"; if(SENS.includes(s.sens)) sens=s.sens; if(s.sens==="s1324"){ sens="m"; motif="1324"; } if(MOTIFS.includes(s.motif)) motif=s.motif; }catch(e){}
-const garder=()=>{ try{ localStorage.setItem("gmmArpOutil",JSON.stringify({note,type,vue,pos,dep,depMode,sens,motif})); }catch(e){} };
+try{ const s=JSON.parse(localStorage.getItem("gmmArpOutil")||"{}"); if(s.note>=0&&s.note<12) note=s.note; if(ARP_TYPES.some(t=>t[0]===s.type) || (/^p\d/.test(String(s.type)) && (JSON.parse(localStorage.getItem("gmmArpPerso")||"[]")).some(p=>p.k===s.type))) type=s.type; if(s.vue==="position") vue="position"; if(s.pos>=0) pos=s.pos; if(["R","3","5","6","7"].includes(s.dep)) dep=s.dep; if(s.depMode==="part") depMode="part"; if(SENS.includes(s.sens)) sens=s.sens; }catch(e){}
+const garder=()=>{ try{ localStorage.setItem("gmmArpOutil",JSON.stringify({note,type,vue,pos,dep,depMode,sens})); }catch(e){} };
 const iv=()=>edit ? [...editIv].sort((a,b)=>a-b) : (ARP_TYPES.find(t=>t[0]===type)||ARP_TYPES[0])[2];
 const degre=s=>(edit || estPerso(type)) ? LAB12[s] : (type==="dim7" && s===9) ? "bb7" : DEG[s];
 const depOn=()=>!edit && dep!=="R";
@@ -2290,20 +2285,14 @@ function jouer(){
   try{ initAudio(); if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){}
   const [p0,p1]=fenetre(), vus=new Map(); notes(p0,p1).sort((x,y)=>x.midi-y.midi || y.c-x.c).forEach(n=>{ if(!vus.has(n.midi)) vus.set(n.midi,n); });
   const tous=[...vus.values()]; let monte=tous; if(depOn()){ const d0=depart(), i=monte.findIndex(n=>n.s===d0); if(i>0) monte=monte.slice(i); }   // v1719 : on part du degré choisi
-  // v1722 : sens de lecture ; v1723 : motif posé sur la ligne (groupes, 1·3·2·4, sauts 1·3), 1re note de chaque groupe accentuée
-  let j=tous.length-1; if(depOn()){ const d0=depart(); for(let k=tous.length-1;k>=0;k--) if(tous[k].s===d0){ j=k; break; } }
-  const desc=tous.slice(0,j+1).reverse();   // ↘ : du plus haut dans la position
-  const grp=L=>{ const G=[], k={g3:3,g4:4,g5:5,g7:7}[motif];
-    if(k){ for(let i=0;i+k<=L.length;i++) G.push(L.slice(i,i+k)); }
-    else if(motif==="1324"){ for(let i=0;i+3<L.length;i++) G.push([L[i],L[i+2],L[i+1],L[i+3]]); }
-    else if(motif==="t13"){ for(let i=0;i+2<L.length;i++) G.push([L[i],L[i+2]]); }
-    if(!G.length) G.push(L); return G; };
-  const ligne = motif==="simple" ? (sens==="m" ? [monte] : sens==="d" ? [desc] : [monte.concat(monte.slice(0,-1).reverse())])
-              : (sens==="m" ? grp(monte) : sens==="d" ? grp(desc) : grp(monte).concat(grp(monte.slice().reverse())));
-  const seq=[], acc=[]; ligne.forEach(G=>G.forEach((n,i)=>{ seq.push(n); acc.push(motif!=="simple" && i===0); }));
-  const bpm=+((document.getElementById("tempoSlider")||{}).value||80), pas=(motif==="simple"?30:15)/Math.max(40,bpm);   // croches ; double-croches avec un motif (v1723)
+  let seq;   // v1722 : sens de lecture
+  if(sens==="m") seq=monte;
+  else if(sens==="d"){ let j=tous.length-1; if(depOn()){ const d0=depart(); for(let k=tous.length-1;k>=0;k--) if(tous[k].s===d0){ j=k; break; } } seq=tous.slice(0,j+1).reverse(); }   // du plus haut dans la position
+  else if(sens==="s1324"){ seq=[]; for(let i=0;i+3<monte.length;i++) seq.push(monte[i],monte[i+2],monte[i+1],monte[i+3]); if(!seq.length) seq=monte; }
+  else seq=monte.concat(monte.slice(0,-1).reverse());
+  const bpm=+((document.getElementById("tempoSlider")||{}).value||80), pas=30/Math.max(40,bpm);   // croches
   joue=true; document.getElementById("arpJouer").textContent="■ Arrêter";
-  seq.forEach((n,i)=>{ try{ playGuitarMidi(n.midi, pas*0.95, 0.1+i*pas, motif==="simple" ? 0.55 : acc[i] ? 0.8 : 0.42); }catch(e){}
+  seq.forEach((n,i)=>{ try{ playGuitarMidi(n.midi, pas*0.95, 0.1+i*pas, 0.55); }catch(e){}
     timers.push(setTimeout(()=>{ document.querySelectorAll("#arpBoard g[data-midi]").forEach(g=>{ const on=(+g.dataset.c===n.c && +g.dataset.f===n.f);
       g.querySelector("circle").setAttribute("fill", on?"#ffd84d":"#4d82e8"); g.querySelector("text").setAttribute("fill", on?"#182234":"#fff"); }); }, (0.1+i*pas)*1000)); });
   timers.push(setTimeout(arreter,(0.1+seq.length*pas)*1000+200));
@@ -2320,8 +2309,6 @@ function init(){
   document.getElementById("arpSuiv").addEventListener("click",()=>{ arreter(); pos++; if(vue==="manche") vue="position"; dessiner(); });
   document.getElementById("arpJouer").addEventListener("click",jouer);
   const sensB=document.getElementById("arpSens"); sensB.textContent=SENS_TXT[sens];   // v1722
-  const motB=document.getElementById("arpMotif"); motB.value=motif;   // v1723
-  motB.addEventListener("change",e=>{ arreter(); motif=e.target.value; garder(); });
   sensB.addEventListener("click",()=>{ arreter(); sens=SENS[(SENS.indexOf(sens)+1)%SENS.length]; sensB.textContent=SENS_TXT[sens]; garder(); });
   document.getElementById("arpDepuis").addEventListener("change",e=>{ arreter(); dep=e.target.value; dessiner(); });   // v1719
   document.getElementById("arpDepMode").addEventListener("click",()=>{ arreter(); depMode=depMode==="pose"?"part":"pose"; dessiner(); });

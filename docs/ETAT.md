@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1723 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1724 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 18/12 — v1724 (essai) : retour à la v1722, demandé par Jérémy (« la dernière version inutile, je préfère celle d'avant » : les groupes de 3/4/5/7 ne lui servent pas, les deux 1·3·2·4 lui paraissent identiques et le 1·3·2·4 « était très bien » dans le bouton sens). essai/complet.html = v1722 avec le badge v1724 ; menu Motif retiré. Test retour1724-test.js (rouge v1723, vert, sabotage rouge) ; sens1722 de nouveau vert, motif1723 rougit exprès.
 - 18/12 — v1723 (essai) : outil Arpèges, générateur de séquences (2e étape Modern Fusion ; choix de Jérémy : groupes de 3 et 4, groupes de 5 et 7 décalés, sauts d'intervalle ; un menu « Motif » + le bouton sens ; accent sur la 1re note de chaque groupe). Menu au-dessus de ▶ Jouer : tel quel (comme avant), groupes de 3/4/5/7 (1234 2345…), 1·3·2·4 (sorti du bouton sens), sauts 1·3, 2·4… ; ↗ groupes qui montent, ↘ depuis le haut de la position, ↗↘ montée puis descente en motif. Avec un motif : double-croches au tempo (les groupes de 5 et 7 tombent ailleurs à chaque temps), 1re note du groupe à 0,8, les autres à 0,42 ; tel quel : croches à 0,55 comme avant. Bouton sens : ↗↘ → ↗ → ↘ ; un ancien réglage 1·3·2·4 est repris en motif + ↗. Gardé (gmmArpOutil.motif). Test motif1723-test.js (rouge v1722, vert, sabotage rouge) ; sens1722 rougit exprès (le 1·3·2·4 n'est plus dans le bouton) ; depuis1719, quatre1720, arpedit1715 verts.
 - 18/12 — v1722 (essai) : outil Arpèges, bouton du sens de ▶ Jouer à côté du bouton (1re étape du plan « Modern Fusion » tiré du message ChatGPT de Jérémy : sens → générateur de séquences → deux arpèges en couleurs → garder un exercice ; tout dans l'outil Arpèges, deux arpèges au plus, Govan/Gardiner/Ostro en réglages tout prêts). Un toucher fait défiler ↗↘ (par défaut, comme avant) → ↗ → ↘ → 1·3·2·4 (groupes 1 3 2 4, 2 4 3 5… qui montent) ; ↘ part du degré choisi le plus aigu de la position (choix de Jérémy), ou de la note la plus haute depuis R. Gardé (gmmArpOutil.sens). Test sens1722-test.js (rouge v1721, vert, sabotage rouge) ; depuis1719, quatre1720, arpedit1715, epeler1716 verts.
 - 18/12 — v1721 (essai) : outil Arpèges, le nom dit l'arpège montré (Jérémy : oui à la correction de « Mi ★ m9 sur Sol »). Posé sur un degré, un ★ prend le nom de ses 4 notes gardées (« Mi m7 sur Sol », « Sol 7 sur Do ») ; plus de ★ dans le nom affiché (« Sol m9 : … ») — le ★ reste dans le menu des types. Test quatre1720-test.js complété (rouge v1720, vert, deux sabotages rouges).
