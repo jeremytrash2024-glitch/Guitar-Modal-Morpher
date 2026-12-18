@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1721 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1722 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 18/12 — v1722 (essai) : outil Arpèges, bouton du sens de ▶ Jouer à côté du bouton (1re étape du plan « Modern Fusion » tiré du message ChatGPT de Jérémy : sens → générateur de séquences → deux arpèges en couleurs → garder un exercice ; tout dans l'outil Arpèges, deux arpèges au plus, Govan/Gardiner/Ostro en réglages tout prêts). Un toucher fait défiler ↗↘ (par défaut, comme avant) → ↗ → ↘ → 1·3·2·4 (groupes 1 3 2 4, 2 4 3 5… qui montent) ; ↘ part du degré choisi le plus aigu de la position (choix de Jérémy), ou de la note la plus haute depuis R. Gardé (gmmArpOutil.sens). Test sens1722-test.js (rouge v1721, vert, sabotage rouge) ; depuis1719, quatre1720, arpedit1715, epeler1716 verts.
 - 18/12 — v1721 (essai) : outil Arpèges, le nom dit l'arpège montré (Jérémy : oui à la correction de « Mi ★ m9 sur Sol »). Posé sur un degré, un ★ prend le nom de ses 4 notes gardées (« Mi m7 sur Sol », « Sol 7 sur Do ») ; plus de ★ dans le nom affiché (« Sol m9 : … ») — le ★ reste dans le menu des types. Test quatre1720-test.js complété (rouge v1720, vert, deux sabotages rouges).
 - 18/12 — v1720 (essai) : outil Arpèges, « Posé sur le degré » : 4 notes au plus (Jérémy, capture de ★ m9 de Sol posé sur la 6 : « trop de notes pour un arpège »). On garde R 3 5 7 du type (ordre en tierces, puis 9 11 13), posés sur le degré : ★ m9 de Sol sur la 6 = Mi m7 (Mi Sol Si Ré) ; ★ 13 de Do sur la 5 = Sol 7. Depuis R et « Part du degré » : inchangés. Test quatre1720-test.js (rouge v1719, vert, sabotage rouge).
 - 18/12 — v1719 (essai) : outil Arpèges, menu « Depuis : R / 3 / 5 / 6 / 7 » et interrupteur (choix de Jérémy : un toggle entre les deux sens). « Posé sur le degré » : le même type bâti sur la 3/5/6/7 de la note, degrés comptés depuis la note (Sol m7 depuis la 6 = « Mi m7 sur Sol : Mi (13) · Sol (R) · Si (3) · Ré (5) » ; Sol maj7 sur la 3 = Si maj7, 3 #5 7 #9). « Part du degré » : mêmes notes, ▶ Jouer et la liste partent de ce degré (Sol m6 depuis la 6 : Mi · Sol · Si♭ · Ré ; degré absent → la note suivante de l'arpège). Note de départ cerclée de cyan ; réglage caché en ✎ Édition ; gardé (gmmArpOutil). Test depuis1719-test.js (rouge v1718, vert, sabotage rouge).
