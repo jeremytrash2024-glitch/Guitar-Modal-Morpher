@@ -2,13 +2,13 @@
 
 Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque livraison (une ou deux lignes), au lieu d'ouvrir une nouvelle passation. Les anciennes passations (`docs/passation-*.md`, et celles du projet Claude) restent comme historique : on ne s'en sert que pour retrouver un détail.
 
-## Versions en ligne (au 16/12/2026)
+## Versions en ligne (au 19/12/2026)
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1678 · 14/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1729 · 18/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1678 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 19/12 — v1729 en stable (demandé par Jérémy : « très bien, tu peux passer en stable ») : tout depuis v1678 — Chaque note en tête et Note en tête (v1679-1692), grilles en quartes (v1693, 1696, 1698), Rafales (v1694-1703), manche cadré du portrait et vrais arpèges sur la grille (v1704-1714), outil Arpèges (✎ Éditer, ★, Depuis, sens ↗ ↘ ↗↘ 1·3·2·4, arpège posé pris dans la gamme ; v1715-1727), So What en quartes en nylon funk au kit fusion, shō, niveaux (v1728-1729).
 - 18/12 — v1729 (essai) : « So What en quartes », après écoute de Jérémy : shō en nappe par défaut (nappe:"sho", en Auto) ; basse « à 175 % c'est encore mieux » → basseDbSynth 4,5 → 9,4 (×1,75 = +4,9 dB ; Jérémy doit remettre son volume de basse à 100 %) ; « Solo et sax beaucoup trop forts, surtout Solo » → soloDb 9 → 1, phraseDb 4 → −1. Mesuré (bande 300-3000 Hz) : rythmique −23,4, basse −26,4, batterie −28,6, sax −30,1, Solo −33,2, nappe shō + chœurs −27,2 dB. Test sho1729-test.js (rouge v1728, vert, sabotage rouge) ; sowhat1728 rougit exprès sur sa ligne de niveaux.
 - 18/12 — v1728 (essai) : « So What en quartes » (fus-quartes-sowhat), demandes de Jérémy : rythmique en guitare nylon (voix:"nylon"), rythme funk accordé aux autres, sons équilibrés. Choix : Funk (The One) avec le kit des grilles fusion → nouveau groove funkFusion (batterie de funkJB, kit rock, kit enregistré std, bus de batterie par défaut comme la fusion) ; guitare en coups courts syncopés sans étouffés, jamais sur la grosse caisse (0,75 · 1 · 1,5↑ · 2,25 · 3 · 3,5↑, 0,22-0,25 temps) ; basse sur la grosse caisse (1er tour 0 · 1¾ · 2½ ; 2e tour + octave sur le 0,75, b7 sur le 3, approche d'un demi-ton gardée sur le 3½). Trouvé en mesurant : au 1er tour le Solo improvisait sous le sax (tout son Solo est en soloEcrit2) → nouveau champ de grille soloTour1Muet (seulement ici ; même cas non corrigé sur fus-mineur-tiroirs-la, fus-quartes-basse, fus-quartes-glissent). Niveaux mesurés partie par partie, bande 300-3000 Hz (outils/mesure-grille1728.js), avant → après : rythmique −41,3 → −23,6, Solo −34,3 → −25,1, sax −29,1 → −25,1, batterie −35,7 → −29,2, basse −29,5 → −28,8, nappe + chœurs −26,3 (rythmeDb 12, basseDbSynth 4,5, soloDb 9, phraseDb 4). Test sowhat1728-test.js (rouge v1727, vert, sabotage rouge) ; sowhat1698, seul1727, sens1722 verts.
 - 18/12 — v1727 (essai) : outil Arpèges, plus de superposition (Jérémy : « je ne comprends pas l'ajout ; revenir à un nombre de notes raisonnable, un arpège pas une gamme »). « Posé sur le degré » affiche et joue l'arpège posé seul, 4 notes en bleu, comme avant v1725 ; gardé de v1725 : il est pris dans la gamme tirée du type (Ré m7 sur la 3 = Fa maj7, plus Fa m7 avec La♭ Mi♭ ; Sol m7 sur la 6 = Mi m7♭5). Nom « Fa maj7 sur Ré m7 : Fa (b3) · La (5) · Do (b7) · Mi (9) ». Test seul1727-test.js (rouge v1726, vert, sabotage rouge) ; deux1725 et pale1726 rougissent exprès ; sens1722, arpedit1715, epeler1716 verts.
