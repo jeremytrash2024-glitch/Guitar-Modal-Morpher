@@ -34,6 +34,14 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
+## La fiche 📋 accord · arpège · gamme (v1733 → v1745), en bref
+
+- Bouton 📋 à côté de 🖨️, sur toutes les grilles. L'écran montre les pages du PDF (toucher une page = agrandie, encore = remise) ; 📄 PDF en A4 portrait.
+- En tête : nom de la grille, sous-titre, famille · tempo, la grille entière, et d'où viennent les arpèges (« choisis par la grille » ou « 4 notes depuis la … »). Pages suivantes : « Nom (suite) ».
+- Une rangée par accord (un accord + doigté + gamme n'est montré qu'une fois) : l'accord (6 cordes, cases carrées), l'arpège et la gamme dans le même cadre de 5 cases ; en bas du manche, cordes à vide à gauche du sillet ; chaque note une seule fois, sur le chemin le plus confortable (_sfChemin).
+- Arpège : celui de la grille (arpJoue, 14 grilles), sinon le réglage « Arpège depuis » (R/3/5/6/7) ; gamme de 5, 6 ou 8 notes : l'arpège de l'accord. Pastilles en degrés sur l'accord (13 · R · b3 · 5), couleurs de rôle de l'accord. Lignes : « La m7 : une tierce mineure en dessous » puis « bâti sur la 6 (13) → 13 · R · b3 · 5 ».
+- Code : fonctions _sf* (_sfPropose, _sfGroupes, _sfArpAuto, _sfAcc, _sfCadre, _sfChemin, _sfLignes, _sfPages, _sfOuvrir). Tests : fiche1733 → fiche1745, bouton1741, chemin1743.
+
 ## Journal (le plus récent en haut)
 
 - 20/12 — v1745 (essai) : fiche 📋, les pastilles de l'arpège disent les degrés sur l'accord de la rangée (Jérémy : « et pour les arpèges ? » ; choix : « degrés sur l'accord »). Fa# m7♭5 sur La m7 = 13 · R · b3 · 5 (avant : 1 · b3 · b5 · b7 de l'arpège). Couleurs de rôle de l'accord : R or, 3/b3 bleu, 5 vert, 7/b7 rouge, tensions (9, 11, 13, b13…) en encre ; légende « sur l'accord », sous-titre « mêmes cases · degrés sur La m7 ». Vérifié sur 23333 pastilles (2371 rangées) : pastilles et ligne « → … » disent les mêmes degrés. Test fiche1745-test.js (rouge v1744, vert, sabotage rouge) ; fiche1733 lit les degrés sur l'accord ; fiche1734/1735/1738/1742/1744, chemin1743 verts.
