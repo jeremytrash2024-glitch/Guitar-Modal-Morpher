@@ -1213,7 +1213,7 @@ body.paire-land #paireLand{display:flex;}
 #grilleFiche .sf-cols{display:grid;grid-template-columns:1fr;gap:8px;}
 #grilleFiche .sf-cel{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px #0008;}
 #grilleFiche .sf-cel svg{display:block;width:100%;height:auto;}
-#grilleFiche .sf-cel-acc{justify-self:center;width:64%;}
+#grilleFiche .sf-cel-acc{justify-self:center;width:78%;}
 #grilleFiche .sf-aide{font-size:.82rem;color:var(--text-dim);margin:2px 2px 0;}
 @media (orientation:landscape){ #grilleFiche .sf-cols{grid-template-columns:52fr 64fr 64fr;align-items:start;} #grilleFiche .sf-cel-acc{width:auto;justify-self:stretch;} #grilleFiche .sf-aide{display:none;} }
 #magicFiche{margin:10px 0;}
@@ -1816,7 +1816,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1734 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1735 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19235,7 +19235,7 @@ ov.appendChild(pages);
 /* v1733 — Fiche « accord · arpège · gamme » côte à côte (Jérémy), sur les grilles qui ont ficheArp (So What d'abord).
    Une rangée par groupe d'accords qui partagent arpège (arpJoue) et gamme ; les trois dans le même cadre de cases.
    Écran : en portrait l'arpège au-dessus de la gamme, cases alignées ; en paysage et sur le PDF, les trois côte à côte. */
-const SF_W_ACC=52, SF_W_MAN=64, SF_GAP=3, SF_H_ACC=60;
+const SF_W_ACC=52, SF_W_MAN=64, SF_GAP=3, SF_H_ACC=46;
 function _sfTun(){ return [...INSTRUMENTS[appState.instrument].tunings].reverse(); }   // grave → aigu, comme les voicings
 function _sfGroupes(gr){
 const G=[];
@@ -19276,12 +19276,18 @@ return {m, noms:best.L, ton:best.L[0], nom:best.L[0]+" "+m.name.toLowerCase(), l
 function _sfDegSur(semi, iv, nom){   // le degré d'une note de l'arpège, lu sur l'accord joué (b7, 9, 11, 13…)
 const S=new Set((iv||[]).map(x=>((x%12)+12)%12)), a7=S.has(10)||S.has(11), a5=S.has(7), maj3=S.has(4)&&!S.has(3);
 return {0:"R",1:"b9",2:"9",3:maj3?"#9":"b3",4:"3",5:"11",6:(a5||!S.has(3))?"#11":"b5",7:"5",8:(nom && /aug|\+|#5/.test(nom))?"#5":"b13",9:a7?"13":"6",10:"b7",11:"7"}[((semi%12)+12)%12]; }
+function _sfRelation(d, ivA, rootA, q){   // v1735 : où l'arpège est bâti, vu de l'accord
+if(d===0){ const C=new Set(q.iv.map(x=>((x%12)+12)%12)); return ivA.every(x=>C.has(x)) && ivA.length>=Math.min(4, C.size) ? "l'arpège de l'accord" : "sur la même fondamentale"; }
+return ["","un demi-ton au-dessus","un ton au-dessus","une tierce mineure au-dessus","une tierce majeure au-dessus","une quarte au-dessus","un triton plus loin",
+"une quinte au-dessus","une tierce majeure en dessous","une tierce mineure en dessous","un ton en dessous","un demi-ton en dessous"][d]; }
 function _sfMode(sc){ try{ return SCALES[sc.family].modes[sc.idx]; }catch(e){ return null; } }
 function _sfLignes(g){   // les légendes sous l'arpège et sous la gamme (pour connaître la hauteur avant de dessiner)
 const p=kvParseChord(g.arp)||{root:0, iv:[0,4,7]}, rn=NOTES[p.root], ivA=p.iv.map(x=>((x%12)+12)%12);
 const arp=[_sfEpeler(g.arp, ivA).join(" · ")];
 g.accords.forEach(a=>{ const q=kvParseChord(a.name); if(!q) return;
-arp.push("sur "+_accFr(a.name)+" : "+ivA.map(x=>_sfDegSur(p.root+x-q.root, q.iv, a.name)).join(" · ")); });
+const d=((p.root-q.root)%12+12)%12, degs=ivA.map(x=>_sfDegSur(p.root+x-q.root, q.iv, a.name));
+arp.push({t:_accFr(a.name)+" : "+_sfRelation(d, ivA, p.root, q), rel:true});
+arp.push({t:(d===0?"":"bâti sur la "+_sfDegSur(d, q.iv, a.name)+" ")+"→ "+degs.join(" · ")}); });
 const m=_sfMode(g.sc), gam=[];
 const GS=_sfGamme(g);
 if(m && GS){ gam.push(GS.noms.join(" · "));
@@ -19303,7 +19309,8 @@ for(let i=0;i<cad.n;i++) _ficheTexte(svg, x0+(i+0.5)*fw, cy(0)+rh/2+3.6, String(
 notes.forEach(n=>{ const c=_ficheEl("circle",{cx:cx(n.f), cy:cy(n.s), r:2.55, fill:n.fill, stroke:n.stroke||"none", "stroke-width":n.stroke?0.9:0}, svg);
 c.classList.add("sf-note"); c.dataset.s=String(n.s); c.dataset.f=String(n.f); c.dataset.pc=String(n.pc); c.dataset.lab=n.lab;
 _ficheTexte(svg, cx(n.f), cy(n.s)+0.9, n.lab, n.lab.length>1?2.1:2.5, {ancre:"middle", fill:n.txt||"#ffffff", gras:true}); });
-lignes.forEach((t,i)=>_ficheTexte(svg, 3, 58+i*4.4, t, i===0?3:2.8, {fill:i===0?FICHE_ENCRE:"#5b6270", gras:i===0}).classList.add("sf-ligne"));
+lignes.forEach((t,i)=>{ const o=typeof t==="string" ? {t} : t, gr=i===0||o.rel;   // v1735 : la ligne « où est bâti l'arpège » en encre
+const e=_ficheTexte(svg, 3, 58+i*4.4, o.t, i===0?3:2.75, {fill:gr?FICHE_ENCRE:"#5b6270", gras:i===0}); e.classList.add("sf-ligne"); if(o.rel) e.classList.add("sf-rel"); });
 return svg; }
 function _sfCelArp(g, cad, h){
 const L=_sfLignes(g), p=L.p, tun=_sfTun(), ivA=p.iv.map(x=>((x%12)+12)%12), N=[];
@@ -19317,14 +19324,14 @@ for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f+
 N.push({s:st, f, pc, lab:semi===0?"1":_degLabelFromScale(semi, m), fill:car.has(semi)?"#7a3fd9":FICHE_BLEU, stroke:semi===0?FICHE_OR:null}); }
 const GS=_sfGamme(g); return _sfManche("La gamme : "+(GS?GS.nom:_grNomGamme(g.sc)), "le mode de ces accords", cad, N, L.gam, h, "sf-gamme"); }
 function _sfCelAccords(g, cad, h){
-const W=SF_W_ACC, svg=_sfSvg(W, SF_H_ACC, "sf-accords"), tun=_sfTun(), k=g.accords.length, cw=(W-2)/k, dw=Math.min(24, cw-1);
+const W=SF_W_ACC, tun=_sfTun(), k=g.accords.length, cw=(W-2)/k, dw=Math.min(34, cw-1), hA=Math.min(30, dw*(0.88-0.2)/0.8), svg=_sfSvg(W, 17+hA+3, "sf-accords"); svg.dataset.h=String(17+hA+3);   // v1735 : la hauteur suit les diagrammes
 _ficheTexte(svg, 3, 5.2, k>1?"Les accords":"L'accord", 3.6, {gras:true}).classList.add("sf-titre-cel");
 _ficheTexte(svg, 3, 9.4, (cad.vide?"à vide et ":"")+"cases "+cad.f0+" à "+(cad.f0+cad.n-1), 2.7, {fill:"#5b6270"});
 g.accords.forEach((a,i)=>{ const x=1+i*cw, q=kvParseChord(a.name)||{root:0, iv:[0]}, nom=_accFr(a.name);
 const ca=_ficheEl("g",{class:"sf-accord"}, svg); ca.dataset.nom=a.name; ca.dataset.voicing=a.voicing||"";
 _ficheTexte(ca, x+cw/2, 15.5, nom, Math.min(3.4, (cw-1)/(nom.length*0.6)), {ancre:"middle", gras:true});
-const V=a.voicing ? _grVoicing(a.voicing) : null, I=V ? V.map((v,i)=>v.fret!=null ? i : -1).filter(i=>i>=0) : [], i0=I.length ? I[0] : 0, i1=I.length ? I[I.length-1] : tun.length-1;   // seulement les cordes jouées : des pastilles plus grosses
-_ficheDiag(ca, x+(cw-dw)/2, 17, dw, 41, V ? V.slice(i0, i1+1) : null, q.root, tun.slice(i0, i1+1), {semis:q.iv, chiffres:true, gros:true, taille:3, fond:"#f7f2e6", gauche:0.22}); });
+const V=a.voicing ? _grVoicing(a.voicing) : null, gch=0.2;   // v1735 : les 6 cordes, cases carrées
+_ficheDiag(ca, x+(cw-dw)/2, 17, dw, hA, V, q.root, tun, {semis:q.iv, chiffres:true, gros:true, taille:2.8, fond:"#f7f2e6", gauche:gch}); });
 return svg; }
 function _sfBloc(g){   // les trois cellules d'un groupe, même hauteur, même cadre
 const cad=_sfCadre(g.accords), h=_sfHauteur(g);
@@ -19349,9 +19356,9 @@ _sfGroupes(gr).forEach(g=>{ const b=_sfBloc(g);
 if(y+8+b.h>H-M) nouvelle();
 const blk=_ficheEl("g",{class:"sf-bloc-pdf"}, svg);
 _ficheTexte(blk, M, y+3, b.titre, 4, {gras:true});
-let x=M; b.cels.forEach((c,i)=>{ const w=i===0?SF_W_ACC:SF_W_MAN; c.setAttribute("x",x); c.setAttribute("y",y+6); c.setAttribute("width",w); c.setAttribute("height",i===0?SF_H_ACC:b.h); blk.appendChild(c);
+let x=M; b.cels.forEach((c,i)=>{ const w=i===0?SF_W_ACC:SF_W_MAN; c.setAttribute("x",x); c.setAttribute("y",y+6); c.setAttribute("width",w); c.setAttribute("height",i===0?+c.dataset.h:b.h); blk.appendChild(c);
 _ficheEl("rect",{x, y:y+6, width:w, height:b.h, rx:1.5, fill:"none", stroke:"#d5d9df", "stroke-width":0.3}, blk); x+=w+SF_GAP; });
-y+=6+b.h+9; });
+y+=6+b.h+6; });   // v1735 : trois rangées par page malgré les lignes en plus
 return pages; }
 function _sfNomFichier(gr){ return ("fiche arpeges "+gr.name.split(" — ")[0]).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/#/g,"diese").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+".pdf"; }
 /* L'écran. */

@@ -31,8 +31,8 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
    if(r.absent){ ok(false,vue+' : pas de bouton 📋 Fiche sur So What'); continue; }
    ok(!r.autre, vue+' : pas de bouton sur une grille sans arpège fixé (Le Mi ne bouge pas, v1734)');
    ok(r.blocs.length===2, vue+' : deux rangées (les accords qui partagent arpège et gamme sont regroupés) : '+r.blocs.map(x=>x.titre).join(' | '));
-   const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/Ré m11 · Mi m11.*Do maj7.*Ré dorien/, l:['sur Ré m11 : b7 · 9 · 11 · 13','sur Mi m11 : b13 · R · b3 · 5'], car:11},
-              {arp:[5,9,0,4], ton:7, f0:10, t:/Sol m11 · La m11.*Fa maj7.*Sol dorien/, l:['sur Sol m11 : b7 · 9 · 11 · 13','sur La m11 : b13 · R · b3 · 5'], car:4}];
+   const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/Ré m11 · Mi m11.*Do maj7.*Ré dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13','bâti sur la b13 → b13 · R · b3 · 5'], car:11},
+              {arp:[5,9,0,4], ton:7, f0:10, t:/Sol m11 · La m11.*Fa maj7.*Sol dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13','bâti sur la b13 → b13 · R · b3 · 5'], car:4}];
    att.forEach((a,i)=>{ const bl=r.blocs[i]; if(!bl) return;
     ok(a.t.test(bl.titre), vue+' rangée '+(i+1)+' : titre « '+bl.titre+' »');
     const fr=bl.accords.flatMap(v=>v.split('-').filter(x=>x!=='x').map(Number));

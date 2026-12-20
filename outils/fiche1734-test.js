@@ -42,9 +42,9 @@ const ATT=["jz-arpege-tierce","jz-tierce-trois-positions","jz-saut-quarte","jz-c
   const TR=(R.grilles["jz-triton-change-de-nom"]||{rg:[]}).rg.find(x=>/Sol♭ maj7/.test(x.titre));
   ok(TR && /Sol♭ lydien/.test(TR.titre) && TR.lignes.includes('Sol♭ · La♭ · Si♭ · Do · Ré♭ · Mi♭ · Fa'), 'Sol♭ maj7 : Sol♭ lydien en bémols');
   const DT=(R.grilles["jz-dominante-trompeuse"]||{rg:[]}).rg[0];
-  ok(DT && DT.lignes.includes('sur Si m7♭5 : b7 · b9 · 11 · b13'), 'La m7 sur Si m7♭5 : b7 · b9 · 11 · b13 ('+(DT?DT.lignes[1]:'')+')');
+  ok(DT && DT.lignes.includes('bâti sur la b7 → b7 · b9 · 11 · b13'), 'La m7 sur Si m7♭5 : b7 · b9 · 11 · b13 ('+(DT?DT.lignes[1]:'')+')');
   const AL=(R.grilles["jz-sol-change-de-role"]||{rg:[]}).rg.find(x=>/7alt/.test(x.titre));
-  ok(AL && AL.lignes.includes('Fa · La♭ · Do♭ · Mi♭') && AL.lignes.includes('sur Sol 7alt : b7 · b9 · 3 · b13'), 'Fa m7♭5 sur Sol 7alt : Fa · La♭ · Do♭ · Mi♭ = b7 · b9 · 3 · b13');
+  ok(AL && AL.lignes.includes('Fa · La♭ · Do♭ · Mi♭') && AL.lignes.includes('bâti sur la b7 → b7 · b9 · 3 · b13'), 'Fa m7♭5 sur Sol 7alt : Fa · La♭ · Do♭ · Mi♭ = b7 · b9 · 3 · b13');
   ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync('essai/_sab1734.html'); }catch(e){}
