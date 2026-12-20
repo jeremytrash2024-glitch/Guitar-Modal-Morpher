@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1744 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1745 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19354,8 +19354,11 @@ return out; }
 function _sfCelArp(g, cad, h){
 const L=_sfLignes(g), p=L.p, tun=_sfTun(), ivA=p.iv.map(x=>((x%12)+12)%12), N=[];
 for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, iv=(pc-p.root+12)%12; if(!ivA.includes(iv)) continue;
-const r=_ficheRole(iv, ivA); N.push({s:st, f, pc, lab:r.lab, fill:r.coul}); }
-return _sfManche("L'arpège : "+_accFr(g.arp), "les mêmes cases que l'accord", cad, _sfChemin(N), L.arp, h, "sf-arp"); }
+const a0=g.accords[0], q=a0 ? _sfAcc(a0) : null;   // v1745 : degrés lus sur l'accord de la rangée
+if(q){ const ivC=((pc-q.root)%12+12)%12, lb=_sfDegSur(ivC, q.iv, a0.name), rc={coul:({R:FICHE_ROLES.un,"3":FICHE_ROLES.tierce,b3:FICHE_ROLES.tierce,"5":FICHE_ROLES.quinte,b5:FICHE_ROLES.quinte,"#5":FICHE_ROLES.quinte,"7":FICHE_ROLES.sept,b7:FICHE_ROLES.sept})[lb]||FICHE_ENCRE};   // tensions (9, 11, 13, b13…) en encre
+N.push({s:st, f, pc, lab:lb, fill:rc.coul}); }
+else { const r=_ficheRole(iv, ivA); N.push({s:st, f, pc, lab:r.lab, fill:r.coul}); } }
+return _sfManche("L'arpège : "+_accFr(g.arp), "mêmes cases · degrés sur "+(g.accords[0]?_accFr(g.accords[0].name):"l'accord"), cad, _sfChemin(N), L.arp, h, "sf-arp"); }
 function _sfCelGamme(g, cad, h){
 const L=_sfLignes(g), m=L.m, tun=_sfTun(), N=[]; if(!m) return _sfManche("La gamme", "", cad, [], [], h, "sf-gamme");
 const ton=NOTES.indexOf(g.sc.root), F=new Set(m.formula), car=new Set(_caracSemis(m.formula)||[]);
@@ -19402,7 +19405,7 @@ const Ly=yy-M-13;
 const lg=_ficheEl("g",{class:"sf-legende"}, svg); let xl=M;
 lg.setAttribute("transform", `translate(0 ${Ly})`);
 [["1",FICHE_ROLES.un],["3",FICHE_ROLES.tierce],["5",FICHE_ROLES.quinte],["7",FICHE_ROLES.sept]].forEach(([t,c])=>{ _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:c}, lg); _ficheTexte(lg, xl+3.8, M+18, t, 3, {fill:"#5b6270", gras:true}); xl+=9; });
-_ficheTexte(lg, xl, M+18, "arpège", 3, {fill:"#5b6270"}); xl+=16;
+_ficheTexte(lg, xl, M+18, "sur l'accord", 3, {fill:"#5b6270"}); xl+=20;   // v1745
 _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:FICHE_BLEU, stroke:FICHE_OR, "stroke-width":0.6}, lg); _ficheTexte(lg, xl+3.8, M+18, "tonique", 3, {fill:"#5b6270"}); xl+=18;
 _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:"#7a3fd9"}, lg); _ficheTexte(lg, xl+3.8, M+18, "la note du mode", 3, {fill:"#5b6270"});
 _ficheEl("line",{x1:M, y1:M+21+Ly, x2:W-M, y2:M+21+Ly, stroke:"#d5d9df", "stroke-width":0.3}, svg);

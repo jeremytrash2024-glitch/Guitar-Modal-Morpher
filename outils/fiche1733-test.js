@@ -46,7 +46,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
     ok(k(bl.arp)===u(attA), vue+' rangée '+(i+1)+' : l\'arpège montre chacune de ses notes du cadre, une fois ('+bl.arp.length+')');
     ok(k(bl.gam)===u(attG), vue+' rangée '+(i+1)+' : la gamme montre chacune de ses notes du cadre, une fois ('+bl.gam.length+')');
     ok(bl.gam.filter(n=>n.fill==='#7a3fd9').every(n=>n.pc===a.car) && bl.gam.some(n=>n.fill==='#7a3fd9'), vue+' rangée '+(i+1)+' : la note du mode (la 6) en violet');
-    ok(bl.arp.every(n=>({0:'1',4:'3',7:'5',11:'7'})[(n.pc-a.arp[0]+12)%12]===n.lab), vue+' rangée '+(i+1)+' : pastilles de l\'arpège 1 3 5 7');
+    ok(bl.arp.every(n=>a.l[0].split('→ ')[1].split(' · ').includes(n.lab)), vue+' rangée '+(i+1)+' : pastilles de l\'arpège en degrés sur l\'accord (v1745 : '+[...new Set(bl.arp.map(n=>n.lab))].join(' ')+')');
     ok(a.l.every(x=>bl.lignes.includes(x)), vue+' rangée '+(i+1)+' : degrés lus sur chaque accord : '+bl.lignes.slice(1).join(' / '));
     if(vue==='paysage') ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'paysage rangée '+(i+1)+' : accord, arpège, gamme côte à côte');
     else ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'portrait rangée '+(i+1)+' : la page du PDF, les trois côte à côte (v1737)');
