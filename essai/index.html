@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1738 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1739 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19381,6 +19381,7 @@ if(E.sous) _ficheLignes(E.sous, W-2*M, 4, false).forEach(l=>{ _ficheTexte(svg, M
 if(E.info){ _ficheTexte(svg, M, yy-1, E.info, 3.2, {fill:"#5b6270"}).classList.add("sf-info-page"); yy+=4.6; }
 _ficheLignes(E.grille, W-2*M, 3.3, false).forEach(l=>{ _ficheTexte(svg, M, yy, l, 3.3, {}).classList.add("sf-grille-page"); yy+=4.6; });
 _ficheTexte(svg, M, yy+0.6, "Fiche : accord · arpège · gamme, côte à côte, dans les mêmes cases", 3, {fill:"#5b6270"}); yy+=4.4;
+if(_sfArpFixe(gr)){ _ficheTexte(svg, M, yy+0.6, "Arpèges choisis par la grille (le réglage « Arpège depuis » du manche ne s'applique pas ici)", 3, {fill:"#5b6270"}).classList.add("sf-depuis"); yy+=4.4; }   // v1739
 if(!_sfArpFixe(gr)){ const d=[0,2,4,5,6].includes(typeof _fbArpDepuis==="number"?_fbArpDepuis:0)?_fbArpDepuis:0;   // v1738
 _ficheTexte(svg, M, yy+0.6, "Arpèges : 4 notes depuis la "+({0:"fondamentale",2:"3",4:"5",5:"6",6:"7"})[d]+" de chaque accord, dans sa gamme (réglage « Arpège depuis » du manche)", 3, {fill:"#5b6270"}).classList.add("sf-depuis"); yy+=4.4;
 if(gr.chords.some(c=>{ const m=_sfMode(c.scale||gr.scale); return !m || m.formula.length!==7; })){ _ficheTexte(svg, M, yy+0.6, "Sur une gamme de 5, 6 ou 8 notes : l'arpège de l'accord lui-même", 3, {fill:"#5b6270"}).classList.add("sf-depuis"); yy+=4.4; } }
