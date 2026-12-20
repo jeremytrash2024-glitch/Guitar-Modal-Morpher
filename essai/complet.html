@@ -1215,6 +1215,11 @@ body.paire-land #paireLand{display:flex;}
 #grilleFiche .sf-cel svg{display:block;width:100%;height:auto;}
 #grilleFiche .sf-cel-acc{justify-self:center;width:78%;}
 #grilleFiche .sf-aide{font-size:.82rem;color:var(--text-dim);margin:2px 2px 0;}
+#grilleFiche .sf-entete{margin:6px 2px 10px;padding:10px 12px;border-radius:8px;background:#1b1f27;border:1px solid #2c323d;}   /* v1736 */
+#grilleFiche .sf-nom{font-size:1.25rem;font-weight:700;color:var(--text);line-height:1.25;}
+#grilleFiche .sf-sous{font-size:.98rem;color:var(--text);opacity:.85;margin-top:3px;line-height:1.3;}
+#grilleFiche .sf-info{font-size:.82rem;color:var(--text-dim);margin-top:4px;}
+#grilleFiche .sf-grille{font-size:.9rem;color:var(--text);margin-top:6px;line-height:1.35;}
 @media (orientation:landscape){ #grilleFiche .sf-cols{grid-template-columns:52fr 64fr 64fr;align-items:start;} #grilleFiche .sf-cel-acc{width:auto;justify-self:stretch;} #grilleFiche .sf-aide{display:none;} }
 #magicFiche{margin:10px 0;}
 #magicFiche .fiche-sections{flex-wrap:wrap;margin-top:6px;}
@@ -1816,7 +1821,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1735 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1736 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19338,19 +19343,32 @@ const cad=_sfCadre(g.accords), h=_sfHauteur(g);
 return {titre:g.accords.map(a=>_accFr(a.name)).join(" · ")+"  →  "+_accFr(g.arp)+"  →  "+((_sfGamme(g)||{}).nom||_grNomGamme(g.sc)), cad, h,
 cels:[_sfCelAccords(g, cad, h), _sfCelArp(g, cad, h), _sfCelGamme(g, cad, h)]}; }
 /* Le PDF : A4 portrait, une rangée par groupe, les trois côte à côte. */
+function _sfEntete(gr){   // v1736 : ce qui dit de quelle progression il s'agit
+const fr=t=>{ try{ return typeof window._frTraduire==="function" ? window._frTraduire(t) : t; }catch(e){ return t; } };   // comme à l'écran : Am6 = D9 → La m6 = Ré 9
+const [titre, ...sous]=String(gr.name||"").split(" — ").map(fr), fam=_grFamille(gr);
+return {titre, sous:sous.join(" — "), info:[fam?fam.label:"", gr.tempo?("tempo "+gr.tempo):""].filter(Boolean).join("  ·  "),
+grille:"La grille : "+gr.chords.map(c=>_accFr(c.name)).join(" · ")}; }
 function _sfPages(gr){
 const W=210, H=297, M=12, pages=[]; let svg=null, y=0;
 const nouvelle=()=>{ svg=_ficheEl("svg",{xmlns:"http://www.w3.org/2000/svg", viewBox:`0 0 ${W} ${H}`, width:W+"mm", height:H+"mm", class:"fiche-page sfiche-page", "data-orient":"portrait"});
 _ficheEl("rect",{x:0,y:0,width:W,height:H,fill:"#ffffff"}, svg);
-_ficheTexte(svg, M, M+6, gr.name.split(" — ")[0], 6.5, {gras:true}).classList.add("sf-titre-page");
-_ficheTexte(svg, M, M+12, "Accord · arpège · gamme, côte à côte — dans les mêmes cases", 3.4, {fill:"#5b6270"});
+const E=_sfEntete(gr), suite=pages.length>0; let yy=M+6;   // v1736 : nom complet, famille, tempo, suite des accords (pages suivantes : le nom seul)
+_ficheLignes(E.titre+(suite?" (suite)":""), W-2*M, suite?5:6.5, true).forEach(l=>{ _ficheTexte(svg, M, yy, l, suite?5:6.5, {gras:true}).classList.add("sf-titre-page"); yy+=suite?6:7.5; });
+if(!suite){
+if(E.sous) _ficheLignes(E.sous, W-2*M, 4, false).forEach(l=>{ _ficheTexte(svg, M, yy-1.5, l, 4, {fill:"#3a404c"}).classList.add("sf-sous-page"); yy+=5.2; });
+if(E.info){ _ficheTexte(svg, M, yy-1, E.info, 3.2, {fill:"#5b6270"}); yy+=4.6; }
+_ficheLignes(E.grille, W-2*M, 3.3, false).forEach(l=>{ _ficheTexte(svg, M, yy, l, 3.3, {}).classList.add("sf-grille-page"); yy+=4.6; });
+_ficheTexte(svg, M, yy+0.6, "Fiche : accord · arpège · gamme, côte à côte, dans les mêmes cases", 3, {fill:"#5b6270"}); yy+=4.4;
+}
+const Ly=yy-M-13;
 const lg=_ficheEl("g",{class:"sf-legende"}, svg); let xl=M;
+lg.setAttribute("transform", `translate(0 ${Ly})`);
 [["1",FICHE_ROLES.un],["3",FICHE_ROLES.tierce],["5",FICHE_ROLES.quinte],["7",FICHE_ROLES.sept]].forEach(([t,c])=>{ _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:c}, lg); _ficheTexte(lg, xl+3.8, M+18, t, 3, {fill:"#5b6270", gras:true}); xl+=9; });
 _ficheTexte(lg, xl, M+18, "arpège", 3, {fill:"#5b6270"}); xl+=16;
 _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:FICHE_BLEU, stroke:FICHE_OR, "stroke-width":0.6}, lg); _ficheTexte(lg, xl+3.8, M+18, "tonique", 3, {fill:"#5b6270"}); xl+=18;
 _ficheEl("circle",{cx:xl+1.5, cy:M+17, r:1.5, fill:"#7a3fd9"}, lg); _ficheTexte(lg, xl+3.8, M+18, "la note du mode", 3, {fill:"#5b6270"});
-_ficheEl("line",{x1:M, y1:M+21, x2:W-M, y2:M+21, stroke:"#d5d9df", "stroke-width":0.3}, svg);
-y=M+28; pages.push(svg); };
+_ficheEl("line",{x1:M, y1:M+21+Ly, x2:W-M, y2:M+21+Ly, stroke:"#d5d9df", "stroke-width":0.3}, svg);
+y=M+28+Ly; pages.push(svg); };
 nouvelle();
 _sfGroupes(gr).forEach(g=>{ const b=_sfBloc(g);
 if(y+8+b.h>H-M) nouvelle();
@@ -19367,12 +19385,17 @@ let ov=document.getElementById("grilleFiche");
 if(!ov){ ov=document.createElement("div"); ov.id="grilleFiche"; document.body.appendChild(ov); }
 ov.innerHTML=""; ov.style.display="block"; ov.scrollTop=0; ov.dataset.vue="sf";
 const bar=document.createElement("div"); bar.className="gfiche-barre";
-const t=document.createElement("span"); t.className="gfiche-titre-barre"; t.textContent="📋 "+gr.name.split(" — ")[0]+" · accord, arpège, gamme";
+const t=document.createElement("span"); t.className="gfiche-titre-barre"; t.textContent="📋 Fiche · accord, arpège, gamme";
 const x=document.createElement("button"); x.className="pill-btn gfiche-fermer"; x.textContent="✕ Fermer"; x.addEventListener("click",()=>{ ov.style.display="none"; });
 const pdf=document.createElement("button"); pdf.className="grid-toggle sf-pdf"; pdf.textContent="📄 PDF";
 const info=document.createElement("div"); info.className="gfiche-info-pdf";
 pdf.addEventListener("click",()=>_ficheEnregistrerPdf(pdf, info, ()=>_pdfDePages(_sfPages(gr)), _sfNomFichier(gr)));
 bar.appendChild(t); bar.appendChild(x); bar.appendChild(pdf); bar.appendChild(info); ov.appendChild(bar);
+{ const E=_sfEntete(gr), en=document.createElement("div"); en.className="sf-entete";   // v1736 : de quelle progression il s'agit
+const t1=document.createElement("div"); t1.className="sf-nom"; t1.textContent=E.titre; en.appendChild(t1);
+if(E.sous){ const t2=document.createElement("div"); t2.className="sf-sous"; t2.textContent=E.sous; en.appendChild(t2); }
+if(E.info){ const t3=document.createElement("div"); t3.className="sf-info"; t3.textContent=E.info; en.appendChild(t3); }
+const t4=document.createElement("div"); t4.className="sf-grille"; t4.textContent=E.grille; en.appendChild(t4); ov.appendChild(en); }
 const aide=document.createElement("div"); aide.className="sf-aide"; aide.textContent="Tourne le téléphone : les trois côte à côte."; ov.appendChild(aide);
 _sfGroupes(gr).forEach(g=>{ const b=_sfBloc(g), d=document.createElement("div"); d.className="sf-bloc";
 const h=document.createElement("div"); h.className="sf-titre"; h.textContent=b.titre; d.appendChild(h);
