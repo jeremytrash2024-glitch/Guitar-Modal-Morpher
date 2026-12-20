@@ -1378,7 +1378,17 @@ body.in-app.grid-mode.pv-accords #chordGrid > .chord-card{container-type:inline-
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .sym{flex:0 0 auto;font-size:clamp(.72rem, calc(var(--acc-h,120px) * .11), 1.25rem) !important;font-size:min(clamp(.72rem, calc(var(--acc-h,120px) * .11), 1.25rem), calc(92cqw / (var(--nch,4) * .8))) !important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 2px !important;}
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .chord-diagram-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;}
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .chord-diagram-wrap svg{height:100% !important;width:auto !important;max-width:100%;max-height:100% !important;}
-body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .deg-ghost{padding:0 !important;white-space:nowrap;}   /* v1158 : taille posée par _accFantomes (tient entier dans la carte) */
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card .deg-ghost{padding:0 !important;white-space:nowrap;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .chord-diagram-wrap,body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .fn{display:none !important;}   /* v1746 : le panneau des drops prend la place */
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel{flex:1 1 auto;min-height:0;margin-top:2px !important;padding:4px !important;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel{display:grid !important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:4px;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > *{grid-column:1 / -1;margin-bottom:3px !important;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > .mg-dr-nav{grid-column:1;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > .mg-dr-aj{grid-column:2;grid-row:3;align-self:center;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > .mg-dr-aj button{white-space:nowrap;padding:2px 2px !important;font-size:.62rem !important;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > .mg-dr-nav{gap:2px !important;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > .mg-dr-nav > button{padding:2px 4px !important;}
+body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .magic-drop-panel > svg{min-height:0;height:100% !important;width:auto !important;max-width:100% !important;margin:0 auto !important;}   /* v1158 : taille posée par _accFantomes (tient entier dans la carte) */
 body.in-app.grid-mode #paysLabel{top:auto !important;bottom:3px;left:calc(64px + env(safe-area-inset-left, 0px));right:calc(64px + env(safe-area-inset-right, 0px));transform:none !important;
   padding:0 6px;border-radius:0;background:transparent;font-size:.86rem !important;font-weight:700;letter-spacing:0;text-align:center;text-shadow:none;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1 !important;transition:none !important;height:auto;line-height:1.3;}   /* v1157 : hauteur selon le texte */
@@ -1823,7 +1833,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1745 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1746 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -17749,7 +17759,8 @@ switchRow.appendChild(b);
 }
 else ["drop2","drop3"].forEach(dt=>{
 const b=document.createElement("button");
-b.textContent=dt==="drop2"?"D2":"D3";
+b.textContent=dt==="drop2"?"Drop 2":"Drop 3";
+b.setAttribute("data-nofr","");   // v1746 : « D2 » était traduit en « Ré 2 »
 b.className="grid-toggle"+(dropType===dt?" on":"");
 b.style.cssText="font-size:.72rem;padding:4px 6px;min-width:0;flex:1;";
 b.title=dt==="drop2"?"Drop 2":"Drop 3";
@@ -17789,6 +17800,7 @@ return;
 if(inv>=drops.length) inv=0;
 const cur=drops[inv];
 const navRow=document.createElement("div");
+navRow.className="mg-dr-nav";   // v1746
 navRow.style.cssText="display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:4px;";
 const prevB=document.createElement("button");
 prevB.innerHTML="&#8249;"; prevB.style.cssText="padding:2px 6px;background:var(--ctrl-bg);color:var(--text);border:1px solid var(--panel-line);border-radius:6px;cursor:pointer;flex:0 0 auto;";
@@ -17804,6 +17816,7 @@ panel.appendChild(navRow);
 let addBtn=null;
 if(allowAdd){
 const addRow=document.createElement("div");
+addRow.className="mg-dr-aj";   // v1746 : en paysage, à droite de ‹ basse ›
 addRow.style.cssText="display:flex;justify-content:center;margin-bottom:2px;";
 addBtn=document.createElement("button");
 addBtn.textContent="+ ajouter";
@@ -17823,6 +17836,13 @@ panel.appendChild(diag);
 };
 render();
 panel._redraw=render;   // permet de réétiqueter sans reconstruire
+}
+// v1746 : Magic en paysage — panneaux des drops fermés en arrivant, un seul ouvert à la fois
+function _magicDropPaysage(){ return document.body.classList.contains("pv-accords") && _paysageActif(); }
+function _magicDropFermer(sauf){
+document.querySelectorAll("#chordGrid .chord-card").forEach(c=>{ if(c===sauf) return;
+  const pn=c.querySelector(":scope > .magic-drop-panel"), cv=c.querySelector(":scope > .magic-drop-chev");
+  if(pn) pn.style.display="none"; if(cv) cv.textContent="▽"; c.classList.remove("mg-drop-ouvert"); });
 }
 function _magicFlashAdd(card, n){
 if(!card) return;
@@ -19560,8 +19580,10 @@ dropPanel.style.cssText="display:none;margin-top:6px;padding:8px 4px;border:1px 
 chev.addEventListener("click",(e)=>{
 e.stopPropagation();
 const open=dropPanel.style.display==="none";
+if(open && _magicDropPaysage()) _magicDropFermer(card);   // v1746 : en paysage, un seul panneau ouvert
 dropPanel.style.display=open?"block":"none";
 chev.textContent=open?"△":"▽";
+card.classList.toggle("mg-drop-ouvert", open);
 if(open && !dropPanel.dataset.built){ _magicBuildDropSelector(dropPanel, ch); dropPanel.dataset.built="1"; }
 });
 card.appendChild(chev);
@@ -21424,6 +21446,7 @@ const b=document.getElementById("paysageBascule");
 if(b) b.setAttribute("aria-pressed",acc?"true":"false");
 try{ _accDisposer(); }catch(e){}   // v1154
 if(acc){
+if(_paysageActif()) _magicDropFermer(null);   // v1746 : en paysage, Magic s'ouvre panneaux fermés
 const a=document.getElementById("accChords"); if(a) a.open=true;
 const cur=document.querySelector("#chordGrid .chord-card.grid-current");
 if(cur) _paysageSuivre(cur);
@@ -27060,6 +27083,7 @@ const apply=()=>{
 if(mq.matches){
 if(savedOpen===null) savedOpen=acc.open;  // mémorise une seule fois à l'entrée
 acc.open=true;                            // déplie pour montrer les diagrammes
+try{ _magicDropFermer(null); }catch(e){}  // v1746 : en tournant le téléphone, Magic arrive panneaux fermés
 } else if(savedOpen!==null){
 acc.open=savedOpen;                       // restaure le réglage portrait
 savedOpen=null;
