@@ -20,13 +20,13 @@ const ATT=["jz-arpege-tierce","jz-tierce-trois-positions","jz-saut-quarte","jz-c
     btn.click(); await new Promise(r=>setTimeout(r,80));
     const ov=document.getElementById("grilleFiche"), G2=_sfGroupes(gr);
     const rg=[...ov.querySelectorAll(".sf-bloc")].map((bl,i)=>{ const g=G2[i], ar=kvParseChord(g.arp), m=SCALES[g.sc.family].modes[g.sc.idx], ton=NOTES.indexOf(g.sc.root);
-     const lire=sel=>[...bl.querySelectorAll(sel+" .sf-note")].map(c=>c.dataset.s+':'+c.dataset.f).sort().join(',');
+     const lire=sel=>[...bl.querySelectorAll(sel+" .sf-note")].map(c=>tun[+c.dataset.s]+(+c.dataset.f)).sort((x,y)=>x-y).join(','), u=A=>[...new Set(A)].sort((x,y)=>x-y).join(',');   // v1743 : chaque hauteur une fois
      const cases=[...bl.querySelectorAll(".sf-arp .sf-case")].map(t=>+t.textContent), f0=cases[0], f1=cases[cases.length-1];
      const fr=g.accords.flatMap(a=>a.voicing.split('-').filter(x=>x!=='x').map(Number)), vide=fr.includes(0) && Math.max(...fr)<=5;
      const attA=[], attG=[]; for(let s=0;s<6;s++) for(let f=(vide?0:f0); f<=f1; f++){ const pc=(tun[s]+f)%12;
-      if(ar.iv.map(x=>((x%12)+12)%12).includes((pc-ar.root+12)%12)) attA.push(s+':'+f); if(m.formula.includes((pc-ton+12)%12)) attG.push(s+':'+f); }
+      if(ar.iv.map(x=>((x%12)+12)%12).includes((pc-ar.root+12)%12)) attA.push(tun[s]+f); if(m.formula.includes((pc-ton+12)%12)) attG.push(tun[s]+f); }
      return {titre:bl.querySelector(".sf-titre-bloc").textContent, lignes:[...bl.querySelectorAll(".sf-ligne")].map(t=>t.textContent), vide,
-       dedans:fr.filter(f=>f>0).every(f=>f>=f0&&f<=f1), arpOk:lire(".sf-arp")===attA.sort().join(','), gamOk:lire(".sf-gamme")===attG.sort().join(','), nA:attA.length};
+       dedans:fr.filter(f=>f>0).every(f=>f>=f0&&f<=f1), arpOk:lire(".sf-arp")===u(attA), gamOk:lire(".sf-gamme")===u(attG), nA:attA.length};
     });
     out.grilles[id]={rg, pdf:_sfPages(gr).length}; }
    return out; }, ATT);

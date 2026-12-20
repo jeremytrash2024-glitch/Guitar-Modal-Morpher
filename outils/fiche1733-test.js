@@ -41,10 +41,10 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
     ok(bl.cases.join(',')===[0,1,2,3,4].map(k=>a.f0+k).join(',') && Math.min(...fr)>=a.f0 && Math.max(...fr)<=a.f0+4, vue+' rangée '+(i+1)+' : le cadre (cases '+bl.cases.join(' ')+') contient les doigtés '+bl.accords.join(' / '));
     // toutes les notes de l'arpège dans le cadre, et seulement elles
     const attA=[], attG=[]; const DOR=[0,2,3,5,7,9,10];
-    for(let s=0;s<6;s++) for(let f=a.f0;f<a.f0+5;f++){ const pc=(r.tun[s]+f)%12; if(a.arp.includes(pc)) attA.push(s+':'+f); if(DOR.includes((pc-a.ton+12)%12)) attG.push(s+':'+f); }
-    const k=L=>L.map(n=>n.s+':'+n.f).sort().join(',');
-    ok(k(bl.arp)===attA.sort().join(','), vue+' rangée '+(i+1)+' : l\'arpège montre ses '+attA.length+' cases dans le cadre ('+bl.arp.length+')');
-    ok(k(bl.gam)===attG.sort().join(','), vue+' rangée '+(i+1)+' : la gamme montre ses '+attG.length+' cases dans le cadre ('+bl.gam.length+')');
+    for(let s=0;s<6;s++) for(let f=a.f0;f<a.f0+5;f++){ const pc=(r.tun[s]+f)%12; if(a.arp.includes(pc)) attA.push(r.tun[s]+f); if(DOR.includes((pc-a.ton+12)%12)) attG.push(r.tun[s]+f); }   // v1743 : chaque hauteur une seule fois
+    const k=L=>L.map(n=>r.tun[n.s]+n.f).sort((x,y)=>x-y).join(','), u=A=>[...new Set(A)].sort((x,y)=>x-y).join(',');
+    ok(k(bl.arp)===u(attA), vue+' rangée '+(i+1)+' : l\'arpège montre chacune de ses notes du cadre, une fois ('+bl.arp.length+')');
+    ok(k(bl.gam)===u(attG), vue+' rangée '+(i+1)+' : la gamme montre chacune de ses notes du cadre, une fois ('+bl.gam.length+')');
     ok(bl.gam.filter(n=>n.fill==='#7a3fd9').every(n=>n.pc===a.car) && bl.gam.some(n=>n.fill==='#7a3fd9'), vue+' rangée '+(i+1)+' : la note du mode (la 6) en violet');
     ok(bl.arp.every(n=>({0:'1',4:'3',7:'5',11:'7'})[(n.pc-a.arp[0]+12)%12]===n.lab), vue+' rangée '+(i+1)+' : pastilles de l\'arpège 1 3 5 7');
     ok(a.l.every(x=>bl.lignes.includes(x)), vue+' rangée '+(i+1)+' : degrés lus sur chaque accord : '+bl.lignes.slice(1).join(' / '));

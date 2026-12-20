@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1742 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1743 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19337,22 +19337,30 @@ for(let st=0;st<nS;st++){ _ficheEl("line",{x1:x0, y1:cy(st), x2:x0+cad.n*fw, y2:
 _ficheTexte(svg, 3.6, cy(st)+0.9, _paireFr(NOTES[((tun[st]%12)+12)%12]), 2.4, {ancre:"middle", fill:"#5b6270"}); }
 for(let i=0;i<cad.n;i++) _ficheTexte(svg, x0+(i+0.5)*fw, cy(0)+rh/2+3.6, String(cad.f0+i), 2.5, {ancre:"middle", fill:"#5b6270"}).classList.add("sf-case");
 notes.forEach(n=>{ const c=_ficheEl("circle",{cx:cx(n.f), cy:cy(n.s), r:2.55, fill:n.fill, stroke:n.stroke||"none", "stroke-width":n.stroke?0.9:0}, svg);
-c.classList.add("sf-note"); c.dataset.s=String(n.s); c.dataset.f=String(n.f); c.dataset.pc=String(n.pc); c.dataset.lab=n.lab;
+c.classList.add("sf-note"); c.dataset.s=String(n.s); c.dataset.f=String(n.f); c.dataset.pc=String(n.pc); c.dataset.lab=n.lab; if(n.midi!=null) c.dataset.midi=String(n.midi);
 _ficheTexte(svg, cx(n.f), cy(n.s)+0.9, n.lab, n.lab.length>1?2.1:2.5, {ancre:"middle", fill:n.txt||"#ffffff", gras:true}); });
 lignes.forEach((t,i)=>{ const o=typeof t==="string" ? {t} : t, gr=i===0||o.rel;   // v1735 : la ligne « où est bâti l'arpège » en encre
 const e=_ficheTexte(svg, 3, 58+i*4.4, o.t, i===0?3:2.75, {fill:gr?FICHE_ENCRE:"#5b6270", gras:i===0}); e.classList.add("sf-ligne"); if(o.rel) e.classList.add("sf-rel"); });
 return svg; }
+function _sfChemin(N){   // v1743 : une seule place par hauteur, le chemin le plus confortable
+const tun=_sfTun(); N.forEach(n=>{ n.midi=tun[n.s]+n.f; });
+const H=[...new Set(N.map(n=>n.midi))].sort((a,b)=>a-b), out=[]; let prev=null;
+H.forEach(m=>{ const C=N.filter(n=>n.midi===m); let best=C[0];
+if(C.length>1){ const cout=n=>prev ? Math.abs(n.f-prev.f)+0.6*Math.abs(n.s-prev.s)+(n.s<prev.s?20:0) : n.s;
+best=C.slice().sort((a,b)=>cout(a)-cout(b))[0]; }
+out.push(best); prev=best; });
+return out; }
 function _sfCelArp(g, cad, h){
 const L=_sfLignes(g), p=L.p, tun=_sfTun(), ivA=p.iv.map(x=>((x%12)+12)%12), N=[];
 for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, iv=(pc-p.root+12)%12; if(!ivA.includes(iv)) continue;
 const r=_ficheRole(iv, ivA); N.push({s:st, f, pc, lab:r.lab, fill:r.coul}); }
-return _sfManche("L'arpège : "+_accFr(g.arp), "les mêmes cases que l'accord", cad, N, L.arp, h, "sf-arp"); }
+return _sfManche("L'arpège : "+_accFr(g.arp), "les mêmes cases que l'accord", cad, _sfChemin(N), L.arp, h, "sf-arp"); }
 function _sfCelGamme(g, cad, h){
 const L=_sfLignes(g), m=L.m, tun=_sfTun(), N=[]; if(!m) return _sfManche("La gamme", "", cad, [], [], h, "sf-gamme");
 const ton=NOTES.indexOf(g.sc.root), F=new Set(m.formula), car=new Set(_caracSemis(m.formula)||[]);
 for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, semi=(pc-ton+12)%12; if(!F.has(semi)) continue;
 N.push({s:st, f, pc, lab:semi===0?"1":_degLabelFromScale(semi, m), fill:car.has(semi)?"#7a3fd9":FICHE_BLEU, stroke:semi===0?FICHE_OR:null}); }
-const GS=_sfGamme(g); return _sfManche("La gamme : "+(GS?GS.nom:_grNomGamme(g.sc)), "le mode de ces accords", cad, N, L.gam, h, "sf-gamme"); }
+const GS=_sfGamme(g); return _sfManche("La gamme : "+(GS?GS.nom:_grNomGamme(g.sc)), "le mode de ces accords", cad, _sfChemin(N), L.gam, h, "sf-gamme"); }
 function _sfCelAccords(g, cad, h){
 const W=SF_W_ACC, tun=_sfTun(), k=g.accords.length, cw=(W-2)/k, dw=Math.min(34, cw-1), hA=Math.min(30, dw*(0.88-0.2)/0.8), svg=_sfSvg(W, 17+hA+3, "sf-accords"); svg.dataset.h=String(17+hA+3);   // v1735 : la hauteur suit les diagrammes
 _ficheTexte(svg, 3, 5.2, k>1?"Les accords":"L'accord", 3.6, {gras:true}).classList.add("sf-titre-cel");

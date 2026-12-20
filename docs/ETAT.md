@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1742 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1743 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 20/12 — v1743 (essai) : fiche 📋, chaque hauteur une seule fois, sur l'arpège et sur la gamme (Jérémy : « ne pas mettre deux fois la même note : choisir le chemin le plus confortable — ici Do# case 18, corde de Sol »). _sfChemin : on monte note par note ; une note qui a deux places prend la plus proche de la précédente (écart de cases + 0,6 × écart de cordes), jamais sur une corde plus grave, à égalité la même corde. Do# m7 cases 14-18 (Le Mi ne bouge pas) : Si (Sol 16) → Do# (Sol 18), plus de Do# sur la corde de Si case 14. Vérifié sur les 2342 rangées de toutes les grilles : aucune note en double, le chemin ne redescend jamais de corde. Test chemin1743-test.js (rouge v1742, vert, sabotage rouge) ; fiche1733 et fiche1734 comptent les notes une fois ; fiche1735/1738/1740/1742 verts.
 - 20/12 — v1742 (essai) : fiche 📋, un accord par rangée partout (Jérémy : « pourquoi deux accords côte à côte au lieu d'un par ligne, ce qui conserve la taille et la lecture aussi puisque encadré »). Plus de regroupement (le choix « regrouper » de v1733 est abandonné) : chaque accord a sa rangée, son cadre de 5 cases et son grand diagramme ; un accord déjà montré reste une seule fois. So What : 4 rangées (Ré m11, Mi m11, Sol m11, La m11), 2 pages. Test fiche1742-test.js (rouge v1741, vert, sabotage rouge) ; fiche1733 et fiche1735 attendent une rangée par accord ; fiche1734/1736-1740, bouton1741 verts.
 - 20/12 — v1741 (essai) : le bouton « 📋 Fiche » (texte, 107 px à 130 %) écrasait « ▶ Jouer la grille » (48 px, sur 3 lignes) et serrait 🛑 / 🖨️ (capture de Jérémy). 📋 devient un symbole seul, du même gabarit que 🛑 et 🖨️ ; les trois symboles un peu plus serrés (marge 9 px, écart 6 px) : « Jouer la grille » à 135 px sur 2 lignes (163 px avant le 📋). Test bouton1741-test.js (rouge v1740, vert, sabotage rouge) ; fiche1733/1738/1740 verts.
 - 20/12 — v1740 (essai) : fiche 📋, « les accords sont tout petits » (Jérémy, capture de Le Mi ne bouge pas : 5 accords serrés sur une rangée, cases 7 à 16). Une rangée a au plus 2 accords, qui tiennent dans 5 cases ; sinon l'accord suivant ouvre une rangée (10 grilles avaient 3 à 5 accords par rangée, 18 rangées débordaient de 5 cases). Le Mi ne bouge pas : 2 + 2 + 1 accords, cases 7-11, 11-15, 14-18. Test fiche1740-test.js (rouge v1739, vert, sabotage rouge) ; fiche1733-1739 verts.
