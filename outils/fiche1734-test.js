@@ -30,8 +30,8 @@ const ATT=["jz-arpege-tierce","jz-tierce-trois-positions","jz-saut-quarte","jz-c
     });
     out.grilles[id]={rg, pdf:_sfPages(gr).length}; }
    return out; }, ATT);
-  ok(!R.sans, 'pas de bouton sur une grille dont les accords ne fixent pas tous leur arpège');
-  ok(ATT.every(id=>R.avec.includes(id)) && R.avec.length===ATT.length, 'bouton 📋 Fiche sur les 14 grilles à arpège fixé ('+R.avec.length+')');
+  ok(R.sans, 'v1738 : bouton aussi sur une grille sans arpège fixé');
+  ok(ATT.every(id=>R.avec.includes(id)), 'bouton 📋 Fiche sur les 14 grilles à arpège fixé (et sur toutes : '+R.avec.length+')');
   for(const id of ATT){ const L0=R.grilles[id]; if(!L0){ ok(false, id+' : pas de fiche'); continue; } const L=L0.rg;
    ok(L.length>0 && L.every(x=>x.dedans), id+' : '+L.length+' rangée(s), chaque cadre contient ses doigtés');
    ok(L.every(x=>x.arpOk && x.gamOk), id+' : arpège et gamme montrent toutes leurs cases du cadre'+(L.some(x=>x.vide)?' (cordes à vide comprises)':''));
