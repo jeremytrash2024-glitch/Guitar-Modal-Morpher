@@ -1045,6 +1045,7 @@ body.in-app.grid-mode #paysageBascule{display:flex;position:fixed;top:0;left:0;h
 body:not(.pv-accords) #paysageBascule .pb-g, body.pv-accords #paysageBascule .pb-a{background:#f5c518;color:#111;}
 body.in-app.grid-mode.pv-accords #boardScroll{display:none !important;}
 body.in-app.grid-mode.pv-accords #accChords{display:block !important;}
+body.in-app.grid-mode #accChords > summary,body.in-app.grid-mode.pv-accords #accBoard > summary{display:none !important;}   /* v1750 : plus de « La grille » / « Réglages » sous la bascule */
 body.in-app.grid-mode.pv-accords #chordGrid{position:fixed;top:32px;left:0;right:0;bottom:0;z-index:899;margin:0;padding:8px 10px 72px;background:#000;display:grid !important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-rows:max-content;gap:8px;align-content:start;overflow-y:auto;overflow-x:hidden;}
 body.in-app.grid-mode.pv-accords #chordGrid > .chord-card{width:auto;}
 /* une rangée de diagrammes tient en entier dans la hauteur de l'écran */
@@ -1839,7 +1840,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1749 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1750 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>

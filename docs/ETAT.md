@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1749 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1750 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -44,6 +44,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 20/12 — v1750 (essai) : paysage, plus rien sous la bascule « Gamme | Accords » (captures de Jérémy, dans Magic : « 🎹 La grille » s'écrivait par-dessus « Gamme », et « 📐 Réglages » dépassait). L'en-tête de la section des accords (#accChords > summary) est caché en paysage dans les grilles et Magic (la section y est toujours ouverte), celui du manche (#accBoard) en vue Accords (le manche y est caché). Portrait inchangé. Test titre1750-test.js (Magic et grille × vues Gamme/Accords ; rouge v1749, vert, sabotage rouge) ; magicpaysage1746, garder1747, fines1748, toujours1749, paysage1692, taille1687 verts.
 - 20/12 — v1749 (essai) : Magic, à la fermeture du panneau des drops la carte garde toujours la position qu'il montre, même sans y avoir touché (Jérémy, captures : le La 7 revenait à son doigté de départ quand il ouvrait le Ré maj7 — il n'avait rien touché, la règle v1747 « seulement si touché » le déroutait ; choix : « toujours garder », ↺ pour revenir). Test toujours1749-test.js (rouge v1748, vert, sabotage rouge) ; garder1747 sans sa vérification « sans rien toucher, inchangé » ; fines1748, magicpaysage1746 verts.
 - 20/12 — v1748 (essai) : Magic en paysage, boutons du panneau des drops sur deux rangées fines (Jérémy : « les boutons prennent beaucoup de place » ; choix : deux rangées fines). Rangée 1 : D2 D3 | 3 2 1 ; rangée 2 : ‹ basse 5 › + ; boutons de 24 px de haut ; « Drop 2 » s'écrit « D2 » et « + ajouter » « + » seulement dans la carte ouverte en paysage (span .mg-dl caché). Drop : 139 → 167 px (carte fermée 204, texte à 130 %). Portrait inchangé. Test fines1748-test.js (rouge v1747, vert, sabotage rouge) ; magicpaysage1746, garder1747, paysage1692 verts.
 - 20/12 — v1747 (essai) : Magic, la position choisie dans le panneau des drops reste sur la carte (Jérémy : « choisir une position d'accord et après revenir en vue où je vois bien »). Quand on referme le panneau (▽, ou en paysage en ouvrant une autre carte), si on y a touché quelque chose, la carte montre en grand, joue (toucher) et ajoute (double-toucher) la position montrée dans le panneau ; sinon rien ne change. Bouton ↺ à côté de ▽ pour revenir au doigté de départ (visible seulement quand la carte a une position choisie). Portrait et paysage. Test garder1747-test.js (rouge v1746, vert, sabotage rouge) ; magicpaysage1746 suit la flèche dans sa nouvelle ligne ; taille1687, paysage1692 verts. Remarque : Jérémy voyait encore v1745 (cache) — le badge recharge.
