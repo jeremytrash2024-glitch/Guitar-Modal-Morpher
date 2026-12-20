@@ -22,7 +22,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
      const cases=[...bl.querySelectorAll(".sf-arp .sf-case")].map(t=>+t.textContent);
      const tops=[...bl.querySelectorAll(".sf-cel")].map(c=>Math.round(c.getBoundingClientRect().top));
      const lefts=[...bl.querySelectorAll(".sf-cel")].map(c=>Math.round(c.getBoundingClientRect().left));
-     return {titre:bl.querySelector(".sf-titre").textContent, arp:lire(".sf-arp"), gam:lire(".sf-gamme"), cases,
+     return {titre:bl.querySelector(".sf-titre-bloc").textContent, arp:lire(".sf-arp"), gam:lire(".sf-gamme"), cases,
        lignes:[...bl.querySelectorAll(".sf-ligne")].map(t=>t.textContent), accords:[...bl.querySelectorAll(".sf-accord")].map(a=>a.dataset.voicing), tops, lefts}; });
     // le PDF : une page, deux rangées, et la page se dessine en image
     const pages=_sfPages(gr); let png=0; try{ const im=await _ficheVersPng(pages[0], 2); png=im.png.length; }catch(e){ png=-1; }
@@ -47,7 +47,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
     ok(bl.arp.every(n=>({0:'1',4:'3',7:'5',11:'7'})[(n.pc-a.arp[0]+12)%12]===n.lab), vue+' rangée '+(i+1)+' : pastilles de l\'arpège 1 3 5 7');
     ok(a.l.every(x=>bl.lignes.includes(x)), vue+' rangée '+(i+1)+' : degrés lus sur chaque accord : '+bl.lignes.slice(1).join(' / '));
     if(vue==='paysage') ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'paysage rangée '+(i+1)+' : accord, arpège, gamme côte à côte');
-    else ok(bl.tops[0]<bl.tops[1] && bl.tops[1]<bl.tops[2] && bl.lefts[1]===bl.lefts[2], 'portrait rangée '+(i+1)+' : l\'arpège au-dessus de la gamme, cases alignées');
+    else ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'portrait rangée '+(i+1)+' : la page du PDF, les trois côte à côte (v1737)');
    });
    if(vue==='portrait') ok(r.nPages===1 && r.nRangees===2 && r.nCelsPdf===6 && r.png>10000, 'PDF : 1 page, 2 rangées de 3, la page se dessine ('+r.png+' octets)');
    await p.close();

@@ -25,7 +25,7 @@ const ATT=["jz-arpege-tierce","jz-tierce-trois-positions","jz-saut-quarte","jz-c
      const fr=g.accords.flatMap(a=>a.voicing.split('-').filter(x=>x!=='x').map(Number)), vide=fr.includes(0) && Math.max(...fr)<=5;
      const attA=[], attG=[]; for(let s=0;s<6;s++) for(let f=(vide?0:f0); f<=f1; f++){ const pc=(tun[s]+f)%12;
       if(ar.iv.map(x=>((x%12)+12)%12).includes((pc-ar.root+12)%12)) attA.push(s+':'+f); if(m.formula.includes((pc-ton+12)%12)) attG.push(s+':'+f); }
-     return {titre:bl.querySelector(".sf-titre").textContent, lignes:[...bl.querySelectorAll(".sf-ligne")].map(t=>t.textContent), vide,
+     return {titre:bl.querySelector(".sf-titre-bloc").textContent, lignes:[...bl.querySelectorAll(".sf-ligne")].map(t=>t.textContent), vide,
        dedans:fr.filter(f=>f>0).every(f=>f>=f0&&f<=f1), arpOk:lire(".sf-arp")===attA.sort().join(','), gamOk:lire(".sf-gamme")===attG.sort().join(','), nA:attA.length};
     });
     out.grilles[id]={rg, pdf:_sfPages(gr).length}; }
