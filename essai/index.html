@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1739 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1740 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19267,8 +19267,9 @@ const G=[], deja=new Set();   // v1738 : un accord déjà montré (même nom, do
 gr.chords.forEach(c=>{ const sc=c.scale||gr.scale, arp=c.arpJoue||_sfArpAuto(c, gr), cle=arp+"|"+(sc?sc.root+":"+sc.family+":"+sc.idx:""), kd=c.name+"|"+c.voicing+"|"+arp;
 if(deja.has(kd)) return; deja.add(kd);
 let g=G.length ? G[G.length-1] : null;
-if(!g || g.cle!==cle){ g={cle, arp, sc, accords:[]}; G.push(g); }
-if(!g.accords.some(a=>a.name===c.name && a.voicing===c.voicing)) g.accords.push(c); });
+if(g && g.accords.some(a=>a.name===c.name && a.voicing===c.voicing) && g.cle===cle) return;
+if(!g || g.cle!==cle || g.accords.length>=2 || _sfCadre(g.accords.concat([c])).n>5){ g={cle, arp, sc, accords:[]}; G.push(g); }   // v1740 : 2 accords au plus, dans 5 cases
+g.accords.push(c); });
 const vus=new Set();   // un groupe qui revient (2e passage) n'est montré qu'une fois
 return G.filter(g=>{ const k=g.cle+"#"+g.accords.map(a=>a.name+"="+a.voicing).join(","); if(vus.has(k)) return false; vus.add(k); return true; }); }
 function _sfPropose(gr){ return !!(gr && Array.isArray(gr.chords) && gr.chords.length && gr.chords.some(c=>c.voicing)); }   // v1738 : toutes les grilles (v1734 : celles à arpège fixé)
