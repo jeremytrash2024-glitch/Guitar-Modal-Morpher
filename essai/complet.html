@@ -1808,7 +1808,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1731 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1732 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13862,8 +13862,9 @@ function _soloReset(){_soloLastMidi=72;_soloPhraseSeed=(Math.random()*0xffffffff
 //   Les notes sont calculées par les MÊMES fonctions que le moteur (_gridBarPlan, _gridBassEventsForBar, basse depuis le nom ou le doigté),
 //   donc la tablature dit exactement ce que la basse joue. Doigté « bassiste fusion » : la main suit la ligne, peu de sauts de position.
 const _BT_CORDES=[28,33,38,43];   // Mi1 La1 Ré2 Sol2 (basse 4 cordes)
-let _bassTabTimers=[];
-function _ligneBasseEcrite(gr){
+let _bassTabTimers=[], _bassTabTour=0;   // v1732 : 0 = 1er tour, 1 = 2e tour (basseLigne2)
+function _bassTabA2(gr){ return !!(gr && Array.isArray(gr.chords) && gr.chords.some(c=>Array.isArray(c.basseLigne2) && c.basseLigne2.length)); }
+function _ligneBasseEcrite(gr, tour){
 if(!gr || !Array.isArray(gr.chords) || !gr.chords.length || !gr.chords.every(c=>Array.isArray(c.basseLigne) && c.basseLigne.length)) return null;
 const tuning=[...INSTRUMENTS[appState.instrument].tunings].reverse();   // comme le moteur
 const out=[]; let debut=0;
@@ -13873,7 +13874,7 @@ const bas=vm.length ? _basseRegistre(Math.min(...vm)-12) : 40;   // v1107
 const bassMidi=(gr.fondamentale==="nom") ? _bassDepuisNom(chord, bas) : bas;
 const sig=_chordSig(gr, chord), beats=(typeof chord.beats==="number" && chord.beats>0) ? chord.beats : sig;
 _gridBarPlan(beats, sig).forEach((p,bar)=>{
-_gridBassEventsForBar(chord, {barIdx:bar, barBeats:p.beats}).forEach((e,k)=>{
+_gridBassEventsForBar(chord, {tour:tour|0, barIdx:bar, barBeats:p.beats}).forEach((e,k)=>{   // v1732 : la ligne du tour montré
 out.push({ci, bar, k, temps:debut+p.start+e.beat, midi:bassMidi+e.rel, dur:e.dur, nom:chord.name, fantome:!!e.fantome});
 });
 });
@@ -13881,9 +13882,10 @@ debut+=beats;
 });
 return {notes:out, total:debut};
 }
-function _doigteBasse(notes){   // Viterbi : corde/case par note, la main suit la ligne ; v959 : les notes simultanées (dixièmes) forment un groupe, une corde chacune
+function _doigteBasse(notes, cordes){   // v1732 : cordes = accordage (4 ou 5 cordes)
+const _BT=cordes||_BT_CORDES;   // Viterbi : corde/case par note, la main suit la ligne ; v959 : les notes simultanées (dixièmes) forment un groupe, une corde chacune
 const groupes=[]; notes.forEach((n,i)=>{ const g=groupes[groupes.length-1]; if(g && Math.abs(notes[g[0]].temps-n.temps)<1e-6) g.push(i); else groupes.push([i]); });
-const candNote=n=>_BT_CORDES.map((o,s)=>({s, f:n.midi-o})).filter(c=>c.f>=0 && c.f<=17);
+const candNote=n=>_BT.map((o,s)=>({s, f:n.midi-o})).filter(c=>c.f>=0 && c.f<=20);   // v1732 : jusqu'à la case 20
 const combos=g=>{ let acc=[[]];
 g.forEach(i=>{ const nx=[]; acc.forEach(a=>candNote(notes[i]).forEach(c=>{ if(!a.some(x=>x.s===c.s)) nx.push(a.concat([c])); })); acc=nx; });
 return acc.filter(a=>{ const fr=a.filter(x=>x.f>0).map(x=>x.f); return !fr.length || Math.max(...fr)-Math.min(...fr)<=4; }); };
@@ -13911,7 +13913,8 @@ return out;
 function _rgcTabBasse(gr){
 const grid=document.getElementById("chordGrid"); if(!grid || !grid.parentNode) return;
 let box=document.getElementById("bassTab");
-const L=_ligneBasseEcrite(gr), D=L ? _doigteBasse(L.notes) : null;
+const a2=_bassTabA2(gr); { const _b0=document.getElementById("bassTab"); if(!a2 || (_b0 && _b0._gr && _b0._gr!==gr && _b0._gr.id!==gr.id)) _bassTabTour=0; }   // v1732 : une autre grille repart du 1er tour
+const L=_ligneBasseEcrite(gr, _bassTabTour), _5c=!!(L && L.notes.some(n=>n.midi<28)), _CO=_5c?[23,28,33,38,43]:_BT_CORDES, D=L ? _doigteBasse(L.notes, _CO) : null;   // v1732 : sous le Mi1, une 5e corde (Si grave)
 if(!L || !D){ if(box) box.remove(); return; }
 if(!box){ box=document.createElement("div"); box.id="bassTab"; }
 if(grid.nextSibling!==box) grid.parentNode.insertBefore(box, grid.nextSibling);
@@ -13919,18 +13922,21 @@ if(grid.nextSibling!==box) grid.parentNode.insertBefore(box, grid.nextSibling);
 //   sinon les doubles croches (Jaco) et même les croches se recouvraient. La tablature s'allonge et défile.
 const _tps=[...new Set(L.notes.map(n=>+n.temps.toFixed(4)))].sort((a,b)=>a-b);
 let _ecart=1; for(let i=1;i<_tps.length;i++) _ecart=Math.min(_ecart, _tps[i]-_tps[i-1]);
-const BP=Math.max(24, Math.ceil(17/Math.max(_ecart,0.125))), X0=18, Y=[70,54,38,22];   // corde 0 (Mi) en bas
+const BP=Math.max(24, Math.ceil(17/Math.max(_ecart,0.125))), X0=18, Y=_5c?[86,70,54,38,22]:[70,54,38,22], H=_5c?96:80;   // corde 0 (Mi, ou Si en 5 cordes) en bas
 const W=X0+L.total*BP+10;
-let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="80" viewBox="0 0 '+W+' 80">';
-["E","A","D","G"].forEach((n,i)=>{ s+='<text x="4" y="'+(Y[i]+4)+'" class="bt-corde">'+n+'</text><line x1="'+X0+'" y1="'+Y[i]+'" x2="'+(W-6)+'" y2="'+Y[i]+'" class="bt-ligne"/>'; });
-let t=0; gr.chords.forEach(c=>{ const x=X0+t*BP; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="76" class="bt-barre"/><text x="'+(x+3)+'" y="10" class="bt-accord">'+_accFr(c.name).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>'; t+=(typeof c.beats==="number" && c.beats>0)?c.beats:_chordSig(gr,c); });
+let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+(_5c?["B","E","A","D","G"]:["E","A","D","G"]).forEach((n,i)=>{ s+='<text x="4" y="'+(Y[i]+4)+'" class="bt-corde">'+n+'</text><line x1="'+X0+'" y1="'+Y[i]+'" x2="'+(W-6)+'" y2="'+Y[i]+'" class="bt-ligne"/>'; });
+let t=0; gr.chords.forEach(c=>{ const x=X0+t*BP; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="'+(H-4)+'" class="bt-barre"/><text x="'+(x+3)+'" y="10" class="bt-accord">'+_accFr(c.name).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>'; t+=(typeof c.beats==="number" && c.beats>0)?c.beats:_chordSig(gr,c); });
 L.notes.forEach((n,i)=>{ const d=D[i], x=X0+n.temps*BP+9, y=Y[d.s];
 s+='<g id="bt-'+n.ci+'-'+n.bar+'-'+n.k+'" class="bt-note'+(n.fantome?' bt-fantome':'')+'" data-t="'+n.temps+'" data-corde="'+d.s+'" data-case="'+d.f+'" data-midi="'+n.midi+'"><circle cx="'+x+'" cy="'+y+'" r="7.5"/><text x="'+x+'" y="'+(y+3.5)+'">'+(n.fantome?'x':d.f)+'</text></g>'; });
 s+='</svg>';
-box.innerHTML='<div class="bt-titre">🎸 Ligne de basse</div><div class="bt-defile">'+s+'</div>';
+box.innerHTML='<div class="bt-titre"'+(a2?' data-tours="1" style="cursor:pointer;"':'')+'>🎸 Ligne de basse'+(a2?' · '+(_bassTabTour?'2e':'1er')+' tour <span style="opacity:.7">⇄</span>':'')+'</div><div class="bt-defile">'+s+'</div>';
+box._gr=gr;
 box.onclick=_bassTabToucher;   // v971 : toucher une note la fait entendre
 }
 function _bassTabToucher(e){   // v971 — la note seule, avec le son de basse choisi ; la grille, si elle joue, continue
+const ti=e.target && e.target.closest ? e.target.closest(".bt-titre[data-tours]") : null;   // v1732 : à l'arrêt, le titre passe d'un tour à l'autre
+if(ti){ const box=document.getElementById("bassTab"); if(box && box._gr && !(typeof _gridPlayOn!=="undefined" && _gridPlayOn)){ _bassTabTour=_bassTabTour?0:1; _rgcTabBasse(box._gr); } return; }
 const g=e.target && e.target.closest ? e.target.closest(".bt-note") : null; if(!g) return;
 const midi=+g.getAttribute("data-midi"); if(!isFinite(midi)) return;
 const fant=g.classList.contains("bt-fantome");
@@ -17392,6 +17398,9 @@ const chordDur=chordBeats*beatSec;
 if(_gridPhraseOn && gr && !_boucleTait(gr)) _phrasePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v900 — phrase-guide
 if(typeof _kotoGuidePlanifier==="function") _kotoGuidePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v1328 — la Phrase s'allume sur le koto
 _nuancePlanifier(chord, startTime);   // v917
+try{ if(_bassTabA2(gr) && gr.chords && gr.chords.length){ const _bx=document.getElementById("bassTab"); if(_bx){   // v1732 : la tablature montre le tour qui joue
+  const _tr=Math.floor(chordIdx/gr.chords.length)-(gr.intro|0), _par=(_tr%2===1)?1:0, _ms=Math.max(0,(startTime-audioCtx.currentTime)*1000-40);
+  _bassTabTimers.push(setTimeout(()=>{ if(_bassTabTour!==_par){ _bassTabTour=_par; const b=document.getElementById("bassTab"); if(b) _rgcTabBasse(b._gr||gr); } }, _ms)); } } }catch(e){}
 const voicingMidi=voicingToMidi(_parseVoicing(chord.voicing), [...INSTRUMENTS[appState.instrument].tunings].reverse());
 if(!voicingMidi.length) return chordDur;
 const bassMidi=(gr && gr.fondamentale==="nom")
