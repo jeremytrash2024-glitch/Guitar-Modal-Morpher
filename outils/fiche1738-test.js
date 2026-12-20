@@ -12,7 +12,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const src=fs.readFileSync(F,'utf8'); if(!src.inc
   const R=await p.evaluate(async()=>{ enterApp(); const G=STYLE_FAMILIES.flatMap(f=>f.grids||[]), out={n:G.length, propose:G.filter(_sfPropose).length, parD:{}, plantes:[]};
    for(const d of [0,2,4,5,6]){ _fbArpDepuis=d; let ok7=0, hors=0, faux=[], doublons=0, penta=0, faux5=[];
     for(const gr of G){ if(_sfArpFixe(gr)) continue; let GG; try{ GG=_sfGroupes(gr); if(d===0||d===2) _sfPages(gr); }catch(e){ out.plantes.push(gr.id+' '+e.message); continue; }
-     const vus=new Set(); GG.forEach(g=>g.accords.forEach(a=>{ const k=a.name+'|'+a.voicing+'|'+g.arp; if(vus.has(k)) doublons++; vus.add(k); }));
+     const vus=new Set(); GG.forEach(g=>g.accords.forEach(a=>{ const k=a.name+'|'+a.voicing+'|'+g.cle; if(vus.has(k)) doublons++; vus.add(k); }));
      GG.forEach(g=>g.accords.forEach(a=>{ const q=_sfAcc(a); if(!q) return; const rc=q.root, L=[...new Set(_soloScalePcs(a, gr))].map(x=>((x-rc)%12+12)%12).sort((x,y)=>x-y);
       const P=kvParseChord(g.arp)||_sfAcc({name:g.arp, voicing:a.voicing}), pcs=new Set(P.iv.map(x=>(P.root+x)%12));
       if(L.length===7 && L[0]===0){ const att=new Set([0,1,2,3].map(j=>(rc+L[(d+2*j)%7])%12));

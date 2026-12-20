@@ -9,7 +9,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1742.html', fs.readF
   await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const R=await p.evaluate(async()=>{ enterApp(); const G=STYLE_FAMILIES.flatMap(f=>f.grids||[]); let plus=0, manque=0, doubl=0;
    G.forEach(gr=>{ const GG=_sfGroupes(gr); GG.forEach(g=>{ if(g.accords.length!==1) plus++; });
-    const k=GG.map(g=>g.accords[0].name+'|'+g.accords[0].voicing+'|'+g.arp); doubl+=k.length-new Set(k).size;
+    const k=GG.map(g=>g.accords[0].name+'|'+g.accords[0].voicing+'|'+g.cle); doubl+=k.length-new Set(k).size;
     const vus=new Set(GG.flatMap(g=>g.accords.map(a=>a.name+'|'+a.voicing))); gr.chords.forEach(c=>{ if(!vus.has(c.name+'|'+c.voicing)) manque++; }); });
    const gr=G.find(g=>g.id==="fus-quartes-glissent"); _loadGridOntoBoard(gr); renderGridChords(gr); document.getElementById("gridFicheArpBtn").click(); await new Promise(r=>setTimeout(r,150));
    const larg=[...document.querySelectorAll("#grilleFiche .sf-accord .fiche-diag")].map(d=>{ const V=[...d.querySelectorAll("line")].filter(l=>l.getAttribute("x1")===l.getAttribute("x2")).map(l=>+l.getAttribute("x1")); return Math.max(...V)-Math.min(...V); });

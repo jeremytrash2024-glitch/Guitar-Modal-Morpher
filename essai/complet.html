@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1743 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1744 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19266,7 +19266,7 @@ const iv=[0,t,f,s7].filter(x=>x!=null).join(), qu=Q[iv]!=null ? Q[iv] : ({"0,4,7
 return qu!=null ? nommer(rc, 0, qu) : c.name; }
 function _sfGroupes(gr){
 const G=[], deja=new Set();   // v1738 : un accord déjà montré (même nom, doigté, arpège) n'a qu'une rangée
-gr.chords.forEach(c=>{ const sc=c.scale||gr.scale, arp=c.arpJoue||_sfArpAuto(c, gr), cle=arp+"|"+(sc?sc.root+":"+sc.family+":"+sc.idx:""), kd=c.name+"|"+c.voicing+"|"+arp;
+gr.chords.forEach(c=>{ const sc=c.scale||gr.scale, arp=c.arpJoue||_sfArpAuto(c, gr), cle=arp+"|"+(sc?sc.root+":"+sc.family+":"+sc.idx:""), kd=c.name+"|"+c.voicing+"|"+cle;   // v1744 : la gamme compte aussi
 if(deja.has(kd)) return; deja.add(kd);
 let g=G.length ? G[G.length-1] : null;
 if(g && g.accords.some(a=>a.name===c.name && a.voicing===c.voicing) && g.cle===cle) return;
@@ -19317,7 +19317,8 @@ const arp=[_sfEpeler(g.arp, ivA).join(" · ")];
 g.accords.forEach(a=>{ const q=_sfAcc(a); if(!q) return;
 const d=((p.root-q.root)%12+12)%12, degs=ivA.map(x=>_sfDegSur(p.root+x-q.root, q.iv, a.name));
 arp.push({t:_accFr(a.name)+" : "+_sfRelation(d, ivA, p.root, q), rel:true});
-arp.push({t:(d===0?"":"bâti sur la "+_sfDegSur(d, q.iv, a.name)+" ")+"→ "+degs.join(" · ")}); });
+const dg=_sfDegSur(d, q.iv, a.name), dgG=({"b9":"b2","9":"2","#9":"#2","11":"4","#11":"#4","b13":"b6","13":"6"})[dg];   // v1744 : le degré de la gamme d'abord
+arp.push({t:(d===0?"":"bâti sur la "+(dgG?dgG+" ("+dg+")":dg)+" ")+"→ "+degs.join(" · ")}); });
 const m=_sfMode(g.sc), gam=[];
 const GS=_sfGamme(g);
 if(m && GS){ gam.push(GS.noms.join(" · "));

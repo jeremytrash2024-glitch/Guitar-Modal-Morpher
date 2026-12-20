@@ -32,9 +32,9 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
    ok(r.autre, vue+' : v1738, bouton aussi sur Le Mi ne bouge pas (sans arpège fixé)');
    ok(r.blocs.length===4, vue+' : quatre rangées, un accord chacune (v1742) : '+r.blocs.map(x=>x.titre).join(' | '));
    const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/^Ré m11  →  Do maj7.*Ré dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13'], car:11},   // v1742 : un accord par rangée
-              {arp:[0,4,7,11], ton:2, f0:7, t:/^Mi m11  →  Do maj7.*Ré dorien/, l:['bâti sur la b13 → b13 · R · b3 · 5'], car:11},
+              {arp:[0,4,7,11], ton:2, f0:7, t:/^Mi m11  →  Do maj7.*Ré dorien/, l:['bâti sur la b6 (b13) → b13 · R · b3 · 5'], car:11},
               {arp:[5,9,0,4], ton:7, f0:10, t:/^Sol m11  →  Fa maj7.*Sol dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13'], car:4},
-              {arp:[5,9,0,4], ton:7, f0:12, t:/^La m11  →  Fa maj7.*Sol dorien/, l:['bâti sur la b13 → b13 · R · b3 · 5'], car:4}];
+              {arp:[5,9,0,4], ton:7, f0:12, t:/^La m11  →  Fa maj7.*Sol dorien/, l:['bâti sur la b6 (b13) → b13 · R · b3 · 5'], car:4}];
    att.forEach((a,i)=>{ const bl=r.blocs[i]; if(!bl) return;
     ok(a.t.test(bl.titre), vue+' rangée '+(i+1)+' : titre « '+bl.titre+' »');
     const fr=bl.accords.flatMap(v=>v.split('-').filter(x=>x!=='x').map(Number));
