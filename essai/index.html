@@ -1839,7 +1839,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1748 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1749 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -19595,7 +19595,7 @@ depart.style.cssText="display:none;background:none;border:none;color:var(--accen
 const montrer=(v)=>{ voicing=v; diagWrap.innerHTML="";
   if(v) diagWrap.appendChild(buildChordDiagramSVG(v,{rootString:v.findIndex(x=>x.fret!==null)}));
   depart.style.display=(v===voicing0)?"none":"inline-block"; };
-card._mgGarder=()=>{ if(dropPanel._choisi && dropPanel._cur){ montrer(dropPanel._cur.voicing); } dropPanel._choisi=false; };
+card._mgGarder=()=>{ if(dropPanel._cur){ montrer(dropPanel._cur.voicing); } };   // v1749 : toujours la position du panneau
 depart.addEventListener("click",(e)=>{ e.stopPropagation(); montrer(voicing0); });
 chev.addEventListener("click",(e)=>{
 e.stopPropagation();

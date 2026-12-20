@@ -39,7 +39,7 @@ const path=require('path'); const F='file://'+path.resolve(process.argv[2]); con
  try{
  for(const [nom,vp,pays] of [["paysage",{width:851,height:393},true],["portrait",{width:393,height:851},false]]){
   const r=await essai(vp,pays);
-  ok(r.inchange, nom+' : ouvrir puis refermer sans rien toucher ne change pas la carte');
+  // v1749 : refermer sans rien toucher garde aussi la position (voir toujours1749-test.js)
   ok(r.garde, nom+' : refermé, la carte joue la position choisie');
   ok(r.h>=0.9*r.h2, nom+' : la carte la montre en grand ('+Math.round(r.h)+' px, une autre carte '+Math.round(r.h2)+')');
   ok(r.ajoute===r.choisi, nom+' : double-toucher la carte ajoute la position choisie');
