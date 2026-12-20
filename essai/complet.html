@@ -1816,7 +1816,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1733 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1734 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14329,7 +14329,7 @@ playBtn.innerHTML="&#9654; Jouer la grille";
 stopBtn.disabled=true;
 });
 rangee.appendChild(playBtn); rangee.appendChild(stopBtn); rangee.appendChild(ficheBtn);
-if(gr.ficheArp){ const sfBtn=document.createElement("button");   // v1733 : fiche accord · arpège · gamme
+if(_sfPropose(gr)){ const sfBtn=document.createElement("button");   // v1733 : fiche accord · arpège · gamme
 sfBtn.className="pill-btn"; sfBtn.id="gridFicheArpBtn"; sfBtn.style.cssText="flex:0 0 auto;padding-left:12px;padding-right:12px;font-size:1rem;";
 sfBtn.innerHTML="📋 Fiche"; sfBtn.title="Accord, arpège et gamme côte à côte"; sfBtn.addEventListener("click",()=>_sfOuvrir(gr));
 rangee.appendChild(sfBtn); }
@@ -19245,30 +19245,55 @@ if(!g || g.cle!==cle){ g={cle, arp, sc, accords:[]}; G.push(g); }
 if(!g.accords.some(a=>a.name===c.name && a.voicing===c.voicing)) g.accords.push(c); });
 const vus=new Set();   // un groupe qui revient (2e passage) n'est montré qu'une fois
 return G.filter(g=>{ const k=g.cle+"#"+g.accords.map(a=>a.name+"="+a.voicing).join(","); if(vus.has(k)) return false; vus.add(k); return true; }); }
+function _sfPropose(gr){ return !!(gr && (gr.ficheArp || (Array.isArray(gr.chords) && gr.chords.length && gr.chords.every(c=>c.arpJoue)))); }   // v1734
 function _sfCadre(accords){
-const F=[]; accords.forEach(a=>_grVoicing(a.voicing).forEach(v=>{ if(v.fret>0) F.push(v.fret); }));
-if(!F.length) return {f0:1, n:5};
-const f0=Math.min(...F), f1=Math.max(...F); return {f0, n:Math.max(5, f1-f0+1)}; }
-function _sfDegSur(semi, iv){   // le degré d'une note de l'arpège, lu sur l'accord joué (b7, 9, 11, 13…)
+const F=[]; let vide=false; accords.forEach(a=>_grVoicing(a.voicing).forEach(v=>{ if(v.fret>0) F.push(v.fret); if(v.fret===0) vide=true; }));
+if(!F.length) return {f0:1, n:5, vide};
+const f1=Math.max(...F);
+if(vide && f1<=5) return {f0:1, n:5, vide:true};   // v1734 : en bas du manche, les cordes à vide à gauche du sillet
+const f0=Math.min(...F); return {f0, n:Math.max(5, f1-f0+1), vide:false}; }
+function _sfBem(t){ return String(t).replace(/^(Do|Ré|Mi|Fa|Sol|La|Si)(b+)$/, (m,n,b)=>n+"♭".repeat(b.length)); }   // Sib → Si♭
+function _sfEpeler(arpNom, ivA){   // v1734 : une lettre par degré depuis la fondamentale écrite dans le nom (Bbmaj7 → Si♭ Ré Fa La)
+const m=/^([A-G])([#b]?)/.exec(String(arpNom||"")), LET="CDEFGAB", NAT=[0,2,4,5,7,9,11], FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
+if(!m) return ivA.map(x=>String(x));
+const r0=(NAT[LET.indexOf(m[1])]+(m[2]==="#"?1:m[2]==="b"?-1:0)+12)%12;
+return ivA.map(iv=>{ const lab=_ficheRole(iv, ivA).lab, d=((parseInt(lab.replace(/[^0-9]/g,""),10)||1)-1)%7, L=LET[(LET.indexOf(m[1])+d)%7];
+let a=((r0+iv-NAT[LET.indexOf(L)])%12+12)%12; if(a>6) a-=12;
+return FR[L]+(a>0?"#".repeat(a):a<0?"♭".repeat(-a):""); }); }
+function _sfEpelerDeg(ton, semis, labs){   // une lettre par degré depuis « ton » (C, Bb, F#…), degrés lus dans labs (R, b9, #4…)
+const LET="CDEFGAB", NAT=[0,2,4,5,7,9,11], FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"}, m=/^([A-G])([#b]?)$/.exec(ton||"");
+if(!m) return null; const r0=(NAT[LET.indexOf(m[1])]+(m[2]==="#"?1:m[2]==="b"?-1:0)+12)%12;
+return semis.map((sm,i)=>{ const d=((parseInt(String(labs[i]).replace(/[^0-9]/g,""),10)||1)-1)%7, L=LET[(LET.indexOf(m[1])+d)%7];
+let a=((r0+sm-NAT[LET.indexOf(L)])%12+12)%12; if(a>6) a-=12; return FR[L]+(a>0?"#".repeat(a):a<0?"♭".repeat(-a):""); }); }
+function _sfGamme(g){   // v1734 : la gamme épelée ; la tonique comme dans les accords si c'est plus simple (Sol♭ lydien plutôt que Fa# lydien)
+const m=_sfMode(g.sc); if(!m) return null;
+const pc=NOTES.indexOf(g.sc.root), labs=m.formula.map(x=>x===0?"1":_degLabelFromScale(x,m)), ENH={"C#":"Db","D#":"Eb","F#":"Gb","G#":"Ab","A#":"Bb"};
+const cands=[]; g.accords.forEach(a=>{ const mm=/^([A-G][#b]?)/.exec(a.name||""), q=kvParseChord(a.name); if(mm && q && q.root===pc) cands.push(mm[1]); });
+cands.push(g.sc.root); if(ENH[g.sc.root]) cands.push(ENH[g.sc.root]);
+const cout=L=>L.join("").replace(/[^#♭]/g,"").length;
+let best=null; cands.forEach(t=>{ const L=_sfEpelerDeg(t, m.formula, labs); if(L && (!best || cout(L)<cout(best.L))) best={t, L}; });
+return {m, noms:best.L, ton:best.L[0], nom:best.L[0]+" "+m.name.toLowerCase(), labs}; }
+function _sfDegSur(semi, iv, nom){   // le degré d'une note de l'arpège, lu sur l'accord joué (b7, 9, 11, 13…)
 const S=new Set((iv||[]).map(x=>((x%12)+12)%12)), a7=S.has(10)||S.has(11), a5=S.has(7), maj3=S.has(4)&&!S.has(3);
-return {0:"R",1:"b9",2:"9",3:maj3?"#9":"b3",4:"3",5:"11",6:a5?"#11":"b5",7:"5",8:a5?"b13":"#5",9:a7?"13":"6",10:"b7",11:"7"}[((semi%12)+12)%12]; }
+return {0:"R",1:"b9",2:"9",3:maj3?"#9":"b3",4:"3",5:"11",6:(a5||!S.has(3))?"#11":"b5",7:"5",8:(nom && /aug|\+|#5/.test(nom))?"#5":"b13",9:a7?"13":"6",10:"b7",11:"7"}[((semi%12)+12)%12]; }
 function _sfMode(sc){ try{ return SCALES[sc.family].modes[sc.idx]; }catch(e){ return null; } }
 function _sfLignes(g){   // les légendes sous l'arpège et sous la gamme (pour connaître la hauteur avant de dessiner)
 const p=kvParseChord(g.arp)||{root:0, iv:[0,4,7]}, rn=NOTES[p.root], ivA=p.iv.map(x=>((x%12)+12)%12);
-const arp=[ivA.map(x=>_paireNom(p.root+x, rn, null)).join(" · ")];
+const arp=[_sfEpeler(g.arp, ivA).join(" · ")];
 g.accords.forEach(a=>{ const q=kvParseChord(a.name); if(!q) return;
-arp.push("sur "+_accFr(a.name)+" : "+ivA.map(x=>_sfDegSur(p.root+x-q.root, q.iv)).join(" · ")); });
+arp.push("sur "+_accFr(a.name)+" : "+ivA.map(x=>_sfDegSur(p.root+x-q.root, q.iv, a.name)).join(" · ")); });
 const m=_sfMode(g.sc), gam=[];
-if(m){ gam.push(m.formula.map(x=>_paireNom(NOTES.indexOf(g.sc.root)+x, g.sc.root, m.formula)).join(" · "));
+const GS=_sfGamme(g);
+if(m && GS){ gam.push(GS.noms.join(" · "));
 const car=_caracSemis(m.formula)||[];
-if(car.length) gam.push("la note du mode : "+car.map(x=>_degLabelFromScale(x,m)+" ("+_paireNom(NOTES.indexOf(g.sc.root)+x, g.sc.root, m.formula)+")").join(", ")+", en violet"); }
+if(car.length) gam.push("la note du mode : "+car.map(x=>_degLabelFromScale(x,m)+" ("+GS.noms[m.formula.indexOf(x)]+")").join(", ")+", en violet"); }
 return {arp, gam, p, m}; }
 function _sfHauteur(g){ const L=_sfLignes(g); return 56+Math.max(L.arp.length, L.gam.length, 1)*4.4; }
 function _sfSvg(w, h, cls){ const v=_ficheEl("svg",{xmlns:"http://www.w3.org/2000/svg", viewBox:`0 0 ${w} ${h}`, class:cls}); _ficheEl("rect",{x:0,y:0,width:w,height:h,fill:"#ffffff"}, v); return v; }
 /* Un manche de n cases (cordes horizontales, Mi aigu en haut), pastilles = notes. */
 function _sfManche(titre, sous, cad, notes, lignes, h, cls){
-const W=SF_W_MAN, svg=_sfSvg(W, h, "sf-manche "+(cls||"")), tun=_sfTun(), nS=tun.length, rh=6.2, x0=7.5, fw=(W-x0-2)/cad.n, yH=13;
-const cy=s=>yH+(nS-1-s)*rh, cx=f=>x0+(f-cad.f0+0.5)*fw;
+const W=SF_W_MAN, svg=_sfSvg(W, h, "sf-manche "+(cls||"")), tun=_sfTun(), nS=tun.length, rh=6.2, x0=cad.vide?12.5:7.5, fw=(W-x0-2)/cad.n, yH=13;
+const cy=s=>yH+(nS-1-s)*rh, cx=f=>f===0 ? x0-3.6 : x0+(f-cad.f0+0.5)*fw;   // v1734 : à vide, à gauche du sillet
 _ficheTexte(svg, 3, 5.2, titre, 3.6, {gras:true}).classList.add("sf-titre-cel");
 if(sous) _ficheTexte(svg, 3, 9.4, sous, 2.7, {fill:"#5b6270"});
 for(let i=0;i<=cad.n;i++) _ficheEl("line",{x1:x0+i*fw, y1:yH-rh/2, x2:x0+i*fw, y2:cy(0)+rh/2, stroke:(i===0&&cad.f0===1)?FICHE_ENCRE:"#c9cdd4", "stroke-width":(i===0&&cad.f0===1)?0.9:0.3}, svg);
@@ -19282,19 +19307,19 @@ lignes.forEach((t,i)=>_ficheTexte(svg, 3, 58+i*4.4, t, i===0?3:2.8, {fill:i===0?
 return svg; }
 function _sfCelArp(g, cad, h){
 const L=_sfLignes(g), p=L.p, tun=_sfTun(), ivA=p.iv.map(x=>((x%12)+12)%12), N=[];
-for(let st=0;st<tun.length;st++) for(let f=cad.f0;f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, iv=(pc-p.root+12)%12; if(!ivA.includes(iv)) continue;
+for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, iv=(pc-p.root+12)%12; if(!ivA.includes(iv)) continue;
 const r=_ficheRole(iv, ivA); N.push({s:st, f, pc, lab:r.lab, fill:r.coul}); }
 return _sfManche("L'arpège : "+_accFr(g.arp), "les mêmes cases que l'accord", cad, N, L.arp, h, "sf-arp"); }
 function _sfCelGamme(g, cad, h){
 const L=_sfLignes(g), m=L.m, tun=_sfTun(), N=[]; if(!m) return _sfManche("La gamme", "", cad, [], [], h, "sf-gamme");
 const ton=NOTES.indexOf(g.sc.root), F=new Set(m.formula), car=new Set(_caracSemis(m.formula)||[]);
-for(let st=0;st<tun.length;st++) for(let f=cad.f0;f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, semi=(pc-ton+12)%12; if(!F.has(semi)) continue;
+for(let st=0;st<tun.length;st++) for(let f=(cad.vide?0:cad.f0);f<cad.f0+cad.n;f++){ const pc=((tun[st]+f)%12+12)%12, semi=(pc-ton+12)%12; if(!F.has(semi)) continue;
 N.push({s:st, f, pc, lab:semi===0?"1":_degLabelFromScale(semi, m), fill:car.has(semi)?"#7a3fd9":FICHE_BLEU, stroke:semi===0?FICHE_OR:null}); }
-return _sfManche("La gamme : "+_grNomGamme(g.sc), "le mode de ces accords", cad, N, L.gam, h, "sf-gamme"); }
+const GS=_sfGamme(g); return _sfManche("La gamme : "+(GS?GS.nom:_grNomGamme(g.sc)), "le mode de ces accords", cad, N, L.gam, h, "sf-gamme"); }
 function _sfCelAccords(g, cad, h){
 const W=SF_W_ACC, svg=_sfSvg(W, SF_H_ACC, "sf-accords"), tun=_sfTun(), k=g.accords.length, cw=(W-2)/k, dw=Math.min(24, cw-1);
 _ficheTexte(svg, 3, 5.2, k>1?"Les accords":"L'accord", 3.6, {gras:true}).classList.add("sf-titre-cel");
-_ficheTexte(svg, 3, 9.4, "cases "+cad.f0+" à "+(cad.f0+cad.n-1), 2.7, {fill:"#5b6270"});
+_ficheTexte(svg, 3, 9.4, (cad.vide?"à vide et ":"")+"cases "+cad.f0+" à "+(cad.f0+cad.n-1), 2.7, {fill:"#5b6270"});
 g.accords.forEach((a,i)=>{ const x=1+i*cw, q=kvParseChord(a.name)||{root:0, iv:[0]}, nom=_accFr(a.name);
 const ca=_ficheEl("g",{class:"sf-accord"}, svg); ca.dataset.nom=a.name; ca.dataset.voicing=a.voicing||"";
 _ficheTexte(ca, x+cw/2, 15.5, nom, Math.min(3.4, (cw-1)/(nom.length*0.6)), {ancre:"middle", gras:true});
@@ -19303,7 +19328,7 @@ _ficheDiag(ca, x+(cw-dw)/2, 17, dw, 41, V ? V.slice(i0, i1+1) : null, q.root, tu
 return svg; }
 function _sfBloc(g){   // les trois cellules d'un groupe, même hauteur, même cadre
 const cad=_sfCadre(g.accords), h=_sfHauteur(g);
-return {titre:g.accords.map(a=>_accFr(a.name)).join(" · ")+"  →  "+_accFr(g.arp)+"  →  "+_grNomGamme(g.sc), cad, h,
+return {titre:g.accords.map(a=>_accFr(a.name)).join(" · ")+"  →  "+_accFr(g.arp)+"  →  "+((_sfGamme(g)||{}).nom||_grNomGamme(g.sc)), cad, h,
 cels:[_sfCelAccords(g, cad, h), _sfCelArp(g, cad, h), _sfCelGamme(g, cad, h)]}; }
 /* Le PDF : A4 portrait, une rangée par groupe, les trois côte à côte. */
 function _sfPages(gr){

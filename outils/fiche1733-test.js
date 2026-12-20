@@ -13,7 +13,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
    await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
    const r=await p.evaluate(async()=>{ enterApp(); const G=STYLE_FAMILIES.flatMap(f=>f.grids||[]);
     const ouvre=id=>{ const gr=G.find(g=>g.id===id); _loadGridOntoBoard(gr); renderGridChords(gr); _activeGrid=gr; return gr; };
-    ouvre("fus-sixte-doigt"); const autre=!!document.getElementById("gridFicheArpBtn");
+    ouvre("fus-quartes-glissent"); const autre=!!document.getElementById("gridFicheArpBtn");
     const gr=ouvre("fus-quartes-sowhat"), btn=document.getElementById("gridFicheArpBtn"); if(!btn) return {absent:true, autre};
     btn.click(); await new Promise(r=>setTimeout(r,300));
     const ov=document.getElementById("grilleFiche"), tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
@@ -29,7 +29,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
     return {autre, blocs, nPages:pages.length, nRangees:pages[0].querySelectorAll(".sf-bloc-pdf").length, nCelsPdf:pages[0].querySelectorAll(".sf-bloc-pdf > svg").length, png, tun};
    });
    if(r.absent){ ok(false,vue+' : pas de bouton 📋 Fiche sur So What'); continue; }
-   ok(!r.autre, vue+' : pas de bouton sur une grille sans ficheArp (Le doigt qui descend)');
+   ok(!r.autre, vue+' : pas de bouton sur une grille sans arpège fixé (Le Mi ne bouge pas, v1734)');
    ok(r.blocs.length===2, vue+' : deux rangées (les accords qui partagent arpège et gamme sont regroupés) : '+r.blocs.map(x=>x.titre).join(' | '));
    const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/Ré m11 · Mi m11.*Do maj7.*Ré dorien/, l:['sur Ré m11 : b7 · 9 · 11 · 13','sur Mi m11 : b13 · R · b3 · 5'], car:11},
               {arp:[5,9,0,4], ton:7, f0:10, t:/Sol m11 · La m11.*Fa maj7.*Sol dorien/, l:['sur Sol m11 : b7 · 9 · 11 · 13','sur La m11 : b13 · R · b3 · 5'], car:4}];
