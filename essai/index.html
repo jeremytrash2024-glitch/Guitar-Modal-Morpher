@@ -1833,7 +1833,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1746 · 20/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1747 · 20/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -17799,6 +17799,7 @@ return;
 }
 if(inv>=drops.length) inv=0;
 const cur=drops[inv];
+panel._cur={voicing:cur.voicing, tun};   // v1747 : la position montrée, reprise par la carte à la fermeture
 const navRow=document.createElement("div");
 navRow.className="mg-dr-nav";   // v1746
 navRow.style.cssText="display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:4px;";
@@ -17835,13 +17836,15 @@ if(allowAdd){ diag.addEventListener("dblclick",(e)=>{ e.stopPropagation(); addTh
 panel.appendChild(diag);
 };
 render();
+panel.addEventListener("click",()=>{ panel._choisi=true; }, true);   // v1747 : on a touché le panneau
 panel._redraw=render;   // permet de réétiqueter sans reconstruire
 }
 // v1746 : Magic en paysage — panneaux des drops fermés en arrivant, un seul ouvert à la fois
 function _magicDropPaysage(){ return document.body.classList.contains("pv-accords") && _paysageActif(); }
 function _magicDropFermer(sauf){
 document.querySelectorAll("#chordGrid .chord-card").forEach(c=>{ if(c===sauf) return;
-  const pn=c.querySelector(":scope > .magic-drop-panel"), cv=c.querySelector(":scope > .magic-drop-chev");
+  const pn=c.querySelector(":scope > .magic-drop-panel"), cv=c.querySelector(".magic-drop-chev");
+  if(pn && pn.style.display!=="none" && c._mgGarder) c._mgGarder();   // v1747
   if(pn) pn.style.display="none"; if(cv) cv.textContent="▽"; c.classList.remove("mg-drop-ouvert"); });
 }
 function _magicFlashAdd(card, n){
@@ -19560,7 +19563,8 @@ card.innerHTML=`<div class="deg">${ch.degree}</div><div class="sym">${ch.symbol}
 const diagWrap=document.createElement("div");
 diagWrap.className="chord-diagram-wrap";
 const bassSemi = ch.symbol==="Em7" ? ch.semis[2] : ch.semis[0];
-const voicing=chordVoicing(ch, bassSemi);
+const voicing0=chordVoicing(ch, bassSemi);
+let voicing=voicing0;   // v1747 : peut devenir la position choisie dans le panneau des drops
 if(voicing){
 const rootString=voicing.findIndex(v=>v.fret!==null); // 1ère corde utilisée = la plus grave = la basse
 diagWrap.appendChild(buildChordDiagramSVG(voicing,{rootString}));
@@ -19577,16 +19581,28 @@ chev.style.cssText="background:none;border:none;color:var(--accent);font-size:.9
 const dropPanel=document.createElement("div");
 dropPanel.className="magic-drop-panel";
 dropPanel.style.cssText="display:none;margin-top:6px;padding:8px 4px;border:1px solid var(--panel-line);border-radius:10px;background:var(--ctrl-bg);width:100%;box-sizing:border-box;overflow:hidden;";
+const depart=document.createElement("button");   // v1747 : revenir au doigté de départ
+depart.className="mg-depart"; depart.textContent="↺"; depart.title="Revenir au doigté de départ";
+depart.style.cssText="display:none;background:none;border:none;color:var(--accent);font-size:.9rem;cursor:pointer;padding:2px 8px;margin-top:2px;opacity:.75;";
+const montrer=(v)=>{ voicing=v; diagWrap.innerHTML="";
+  if(v) diagWrap.appendChild(buildChordDiagramSVG(v,{rootString:v.findIndex(x=>x.fret!==null)}));
+  depart.style.display=(v===voicing0)?"none":"inline-block"; };
+card._mgGarder=()=>{ if(dropPanel._choisi && dropPanel._cur){ montrer(dropPanel._cur.voicing); } dropPanel._choisi=false; };
+depart.addEventListener("click",(e)=>{ e.stopPropagation(); montrer(voicing0); });
 chev.addEventListener("click",(e)=>{
 e.stopPropagation();
 const open=dropPanel.style.display==="none";
 if(open && _magicDropPaysage()) _magicDropFermer(card);   // v1746 : en paysage, un seul panneau ouvert
+if(!open) card._mgGarder();   // v1747 : la position choisie reste sur la carte
 dropPanel.style.display=open?"block":"none";
 chev.textContent=open?"△":"▽";
 card.classList.toggle("mg-drop-ouvert", open);
 if(open && !dropPanel.dataset.built){ _magicBuildDropSelector(dropPanel, ch); dropPanel.dataset.built="1"; }
 });
-card.appendChild(chev);
+const ligne=document.createElement("div"); ligne.className="mg-chev-ligne";   // v1747 : ▽ et ↺ côte à côte
+ligne.style.cssText="display:flex;justify-content:center;align-items:center;gap:4px;";
+ligne.appendChild(chev); ligne.appendChild(depart);
+card.appendChild(ligne);
 card.appendChild(dropPanel);
 }
 card.addEventListener("click",()=>{

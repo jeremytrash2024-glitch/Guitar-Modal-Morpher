@@ -13,15 +13,15 @@ const path=require('path'); const F='file://'+path.resolve(process.argv[2]); con
    if(SAB==='sabotage'){ const st=document.createElement("style"); st.textContent="html body.in-app.grid-mode.pv-accords #chordGrid > .chord-card.mg-drop-ouvert > .chord-diagram-wrap{display:flex !important}"; document.head.appendChild(st); }
    if(SAB==='sabotage2') window._magicDropFermer=()=>{};
    applyHomeChoice("magic"); await w(400);
-   const cartes=()=>[...document.querySelectorAll("#chordGrid .chord-card")].filter(c=>c.querySelector(":scope > .magic-drop-chev"));
+   const cartes=()=>[...document.querySelectorAll("#chordGrid .chord-card")].filter(c=>c.querySelector(".magic-drop-chev"));
    // ouverts avant d'arriver en vue Accords
-   cartes()[0].querySelector(":scope > .magic-drop-chev").click(); cartes()[1].querySelector(":scope > .magic-drop-chev").click(); await w(100);
+   cartes()[0].querySelector(".magic-drop-chev").click(); cartes()[1].querySelector(".magic-drop-chev").click(); await w(100);
    _paysageVue="accords"; _paysageAppliquer(); await w(400);
    const ouverts=()=>cartes().filter(c=>c.querySelector(":scope > .magic-drop-panel").style.display!=="none").length;
    const o0=ouverts();
    const hFerme=cartes()[2].querySelector(".chord-diagram-wrap svg").getBoundingClientRect().height;
-   cartes()[0].querySelector(":scope > .magic-drop-chev").click(); await w(100);
-   cartes()[1].querySelector(":scope > .magic-drop-chev").click(); await w(300);
+   cartes()[0].querySelector(".magic-drop-chev").click(); await w(100);
+   cartes()[1].querySelector(".magic-drop-chev").click(); await w(300);
    const o1=ouverts();
    const c=cartes()[1], cr=c.getBoundingClientRect(), ds=c.querySelector(".magic-drop-panel > svg"), d=ds?ds.getBoundingClientRect():{height:0,top:0,bottom:1e9};
    const main=c.querySelector(":scope > .chord-diagram-wrap").getBoundingClientRect().height;
