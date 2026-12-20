@@ -6,13 +6,13 @@ const fs=require('fs'); const SAB=process.argv[3]||''; let F=process.argv[2];
 const SABS={ sabotage1:['_ficheDiag(ca, x+(cw-dw)/2, 17, dw, hA, V, q.root, tun,','_ficheDiag(ca, x+(cw-dw)/2, 17, dw, 41, V ? V.filter(v=>v.fret!=null) : V, q.root, tun,'],   // trop haut, cordes jouées seulement
              sabotage2:['"une tierce mineure au-dessus","une tierce majeure au-dessus"','"une tierce au-dessus","une tierce au-dessus"'] };   // plus de précision
 if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1735.html', fs.readFileSync(F,'utf8').split(a).join(b)); F='essai/_sab1735.html'; }
-const CAS=[["fus-quartes-sowhat",0,["Ré m11 : un ton en dessous","bâti sur la b7 → b7 · 9 · 11 · 13","Mi m11 : une tierce majeure en dessous","bâti sur la b13 → b13 · R · b3 · 5"]],
+const CAS=[["fus-quartes-sowhat",0,["Ré m11 : un ton en dessous","bâti sur la b7 → b7 · 9 · 11 · 13"]],["fus-quartes-sowhat",1,["Mi m11 : une tierce majeure en dessous","bâti sur la b13 → b13 · R · b3 · 5"]],
  ["jz-arpege-tierce",0,["La m7 : une tierce mineure au-dessus","bâti sur la b3 → b3 · 5 · b7 · 9"]],
  ["jz-arpege-tierce",3,["Do maj7 : une tierce majeure au-dessus","bâti sur la 3 → 3 · 5 · 7 · 9"]],
  ["jz-tierce-dessous",0,["Ré m7 : une tierce mineure en dessous","bâti sur la 13 → 13 · R · b3 · 5"]],
  ["jz-arpege-immobile",1,["La m7 : une quinte au-dessus","bâti sur la 5 → 5 · b7 · 9 · 11"]],
  ["jz-arpege-immobile",5,["Mi m7 : l'arpège de l'accord","→ R · b3 · 5 · b7"]],
- ["fus-sixte-doigt",0,["La m7 : une tierce mineure en dessous","bâti sur la 13 → 13 · R · b3 · 5","La m6 : une tierce mineure en dessous","bâti sur la 6 → 6 · R · b3 · 5"]]];
+ ["fus-sixte-doigt",0,["La m7 : une tierce mineure en dessous","bâti sur la 13 → 13 · R · b3 · 5"]],["fus-sixte-doigt",1,["La m6 : une tierce mineure en dessous","bâti sur la 6 → 6 · R · b3 · 5"]]];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const p=await b.newPage({viewport:{width:393,height:850}}); p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);

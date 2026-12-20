@@ -26,13 +26,15 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
        lignes:[...bl.querySelectorAll(".sf-ligne")].map(t=>t.textContent), accords:[...bl.querySelectorAll(".sf-accord")].map(a=>a.dataset.voicing), tops, lefts}; });
     // le PDF : une page, deux rangées, et la page se dessine en image
     const pages=_sfPages(gr); let png=0; try{ const im=await _ficheVersPng(pages[0], 2); png=im.png.length; }catch(e){ png=-1; }
-    return {autre, blocs, nPages:pages.length, nRangees:pages[0].querySelectorAll(".sf-bloc-pdf").length, nCelsPdf:pages[0].querySelectorAll(".sf-bloc-pdf > svg").length, png, tun};
+    return {autre, blocs, nPages:pages.length, nRangees:pages.reduce((n,pg)=>n+pg.querySelectorAll(".sf-bloc-pdf").length,0), nCelsPdf:pages.reduce((n,pg)=>n+pg.querySelectorAll(".sf-bloc-pdf > svg").length,0), png, tun};
    });
    if(r.absent){ ok(false,vue+' : pas de bouton 📋 Fiche sur So What'); continue; }
    ok(r.autre, vue+' : v1738, bouton aussi sur Le Mi ne bouge pas (sans arpège fixé)');
-   ok(r.blocs.length===2, vue+' : deux rangées (les accords qui partagent arpège et gamme sont regroupés) : '+r.blocs.map(x=>x.titre).join(' | '));
-   const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/Ré m11 · Mi m11.*Do maj7.*Ré dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13','bâti sur la b13 → b13 · R · b3 · 5'], car:11},
-              {arp:[5,9,0,4], ton:7, f0:10, t:/Sol m11 · La m11.*Fa maj7.*Sol dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13','bâti sur la b13 → b13 · R · b3 · 5'], car:4}];
+   ok(r.blocs.length===4, vue+' : quatre rangées, un accord chacune (v1742) : '+r.blocs.map(x=>x.titre).join(' | '));
+   const att=[{arp:[0,4,7,11], ton:2, f0:5, t:/^Ré m11  →  Do maj7.*Ré dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13'], car:11},   // v1742 : un accord par rangée
+              {arp:[0,4,7,11], ton:2, f0:7, t:/^Mi m11  →  Do maj7.*Ré dorien/, l:['bâti sur la b13 → b13 · R · b3 · 5'], car:11},
+              {arp:[5,9,0,4], ton:7, f0:10, t:/^Sol m11  →  Fa maj7.*Sol dorien/, l:['bâti sur la b7 → b7 · 9 · 11 · 13'], car:4},
+              {arp:[5,9,0,4], ton:7, f0:12, t:/^La m11  →  Fa maj7.*Sol dorien/, l:['bâti sur la b13 → b13 · R · b3 · 5'], car:4}];
    att.forEach((a,i)=>{ const bl=r.blocs[i]; if(!bl) return;
     ok(a.t.test(bl.titre), vue+' rangée '+(i+1)+' : titre « '+bl.titre+' »');
     const fr=bl.accords.flatMap(v=>v.split('-').filter(x=>x!=='x').map(Number));
@@ -49,7 +51,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1733.html', fs.readF
     if(vue==='paysage') ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'paysage rangée '+(i+1)+' : accord, arpège, gamme côte à côte');
     else ok(new Set(bl.tops).size===1 && bl.lefts[0]<bl.lefts[1] && bl.lefts[1]<bl.lefts[2], 'portrait rangée '+(i+1)+' : la page du PDF, les trois côte à côte (v1737)');
    });
-   if(vue==='portrait') ok(r.nPages===1 && r.nRangees===2 && r.nCelsPdf===6 && r.png>10000, 'PDF : 1 page, 2 rangées de 3, la page se dessine ('+r.png+' octets)');
+   if(vue==='portrait') ok(r.nPages===2 && r.nRangees===4 && r.nCelsPdf===12 && r.png>10000, 'PDF : 2 pages, 4 rangées de 3, la page se dessine ('+r.png+' octets)');
    await p.close();
   }
   ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
