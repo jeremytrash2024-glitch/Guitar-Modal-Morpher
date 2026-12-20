@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1740 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1741 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 20/12 — v1741 (essai) : le bouton « 📋 Fiche » (texte, 107 px à 130 %) écrasait « ▶ Jouer la grille » (48 px, sur 3 lignes) et serrait 🛑 / 🖨️ (capture de Jérémy). 📋 devient un symbole seul, du même gabarit que 🛑 et 🖨️ ; les trois symboles un peu plus serrés (marge 9 px, écart 6 px) : « Jouer la grille » à 135 px sur 2 lignes (163 px avant le 📋). Test bouton1741-test.js (rouge v1740, vert, sabotage rouge) ; fiche1733/1738/1740 verts.
 - 20/12 — v1740 (essai) : fiche 📋, « les accords sont tout petits » (Jérémy, capture de Le Mi ne bouge pas : 5 accords serrés sur une rangée, cases 7 à 16). Une rangée a au plus 2 accords, qui tiennent dans 5 cases ; sinon l'accord suivant ouvre une rangée (10 grilles avaient 3 à 5 accords par rangée, 18 rangées débordaient de 5 cases). Le Mi ne bouge pas : 2 + 2 + 1 accords, cases 7-11, 11-15, 14-18. Test fiche1740-test.js (rouge v1739, vert, sabotage rouge) ; fiche1733-1739 verts.
 - 20/12 — v1739 (essai) : fiche 📋, les 14 grilles à arpège fixé le disent en tête : « Arpèges choisis par la grille (le réglage « Arpège depuis » du manche ne s'applique pas ici) » (Jérémy, sur Le doigt qui descend : « j'avais choisi avec la sixte » ; choix : garder l'arpège de la grille, mais l'écrire). Rien d'autre ne change. Test fiche1739-test.js (rouge v1738, vert, sabotage rouge) ; fiche1736-1738 verts.
 - 20/12 — v1738 (essai) : fiche 📋 sur toutes les grilles (366 ; Jérémy : « je veux l'ajouter aux autres grilles »). Choix : sans arpège fixé, l'arpège suit le réglage « Arpège depuis » du manche (R / 3 / 5 / 6 / 7) au moment où la fiche s'ouvre — 4 notes empilées en tierces dans la gamme de l'accord depuis ce degré (_sfArpAuto, nom en lettres : Mi♭ maj7 sur Do m9 depuis la 3) ; gamme de 5, 6 ou 8 notes, ou empilement inconnu (9 accords de gammes exotiques) : l'arpège de l'accord, seulement ses notes (G5 → G5, pas Gsus2) ; l'en-tête le dit (« Arpèges : 4 notes depuis la 3 de chaque accord… »). Un accord déjà montré (même nom, doigté, arpège) n'a qu'une rangée (choix « une seule fois »). Accords que kvParseChord ne lit pas (D(add9), A6sus2, Am7(no5)…) : fondamentale du nom, notes du doigté (_sfAcc). Les 14 grilles à arpège fixé ne changent pas. Test fiche1738-test.js (rouge v1737, vert, 2 sabotages rouges) ; fiche1733 et fiche1734 attendent le bouton partout ; fiche1735-1737, sowhatarp1731 verts.

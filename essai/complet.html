@@ -1823,7 +1823,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1740 · 20/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1741 · 20/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14315,19 +14315,19 @@ _pucesCtx={gr, paquets:_paquets, tona:_tona};
 _progPuceParAccord=[];
 _paquets.forEach((p,k)=>p.idx.forEach(i=>{ _progPuceParAccord[i]=k; }));
 const rangee=document.createElement("div");
-rangee.style.cssText="display:flex;gap:8px;margin-top:14px;align-items:stretch;";
+rangee.style.cssText="display:flex;gap:6px;margin-top:14px;align-items:stretch;";   // v1741
 const playBtn=document.createElement("button");
 playBtn.className="pill-btn primary"; playBtn.id="gridPlayBtn";
-playBtn.style.cssText="flex:1;min-width:0;";
+playBtn.style.cssText="flex:1;min-width:0;padding-left:12px;padding-right:12px;";   // v1741
 playBtn.innerHTML="&#9654; Jouer la grille";
 playBtn.addEventListener("click",()=>toggleGridPlay(gr,playBtn));
 const stopBtn=document.createElement("button");
 stopBtn.className="pill-btn"; stopBtn.id="gridStopBtn";
-stopBtn.style.cssText="flex:0 0 auto;padding-left:14px;padding-right:14px;font-size:1.05rem;";
+stopBtn.style.cssText="flex:0 0 auto;padding-left:9px;padding-right:9px;font-size:1.05rem;";   // v1741
 stopBtn.innerHTML="&#128721;";
 stopBtn.title="Arreter et revenir au debut de la grille";
 const ficheBtn=document.createElement("button");   // v1179 : la fiche imprimable de cette grille
-ficheBtn.className="pill-btn"; ficheBtn.id="gridFicheBtn"; ficheBtn.style.cssText="flex:0 0 auto;padding-left:14px;padding-right:14px;font-size:1.05rem;";
+ficheBtn.className="pill-btn"; ficheBtn.id="gridFicheBtn"; ficheBtn.style.cssText="flex:0 0 auto;padding-left:9px;padding-right:9px;font-size:1.05rem;";   // v1741
 ficheBtn.innerHTML="🖨️"; ficheBtn.title="Fiche imprimable de cette grille"; ficheBtn.addEventListener("click",()=>_grFicheOuvrir(gr));
 stopBtn.disabled=true;
 stopBtn.addEventListener("click",()=>{
@@ -14337,8 +14337,8 @@ stopBtn.disabled=true;
 });
 rangee.appendChild(playBtn); rangee.appendChild(stopBtn); rangee.appendChild(ficheBtn);
 if(_sfPropose(gr)){ const sfBtn=document.createElement("button");   // v1733 : fiche accord · arpège · gamme
-sfBtn.className="pill-btn"; sfBtn.id="gridFicheArpBtn"; sfBtn.style.cssText="flex:0 0 auto;padding-left:12px;padding-right:12px;font-size:1rem;";
-sfBtn.innerHTML="📋 Fiche"; sfBtn.title="Accord, arpège et gamme côte à côte"; sfBtn.addEventListener("click",()=>_sfOuvrir(gr));
+sfBtn.className="pill-btn"; sfBtn.id="gridFicheArpBtn"; sfBtn.style.cssText="flex:0 0 auto;padding-left:9px;padding-right:9px;font-size:1.05rem;";   // v1741 : comme 🛑 et 🖨️
+sfBtn.innerHTML="📋"; sfBtn.setAttribute("aria-label","Fiche accord, arpège, gamme"); sfBtn.title="Accord, arpège et gamme côte à côte"; sfBtn.addEventListener("click",()=>_sfOuvrir(gr));
 rangee.appendChild(sfBtn); }
 card.appendChild(rangee);
 setTimeout(()=>{ try{ _prechaufferVoix(); }catch(e){} },0);
