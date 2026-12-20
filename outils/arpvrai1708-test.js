@@ -1,4 +1,5 @@
 // v1708 — le manche de la grille montre un vrai arpège : par tierces (triade → 13e), depuis R/3/5/7, ou une qualité choisie ; les réglages s'appliquent tout de suite.
+// v1731 : So What en quartes a maintenant un arpège fixé (arpJoue) ; on le retire ici pour tester le menu sur Ré m11.
 const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
 const vc=new VirtualConsole(); vc.on('jsdomError',()=>{});
 let html=require('fs').readFileSync(process.argv[2],'utf8'); if(process.argv[3]==='sabotage') html=html.replace("if(_fbArp){ if(_fbArp._ch){ try{ const r=_fbArpDepuisAccord(_fbArp._ch); if(r){ r._ch=_fbArp._ch; return r; } }catch(e){} } return _fbArp; }","if(_fbArp) return _fbArp;");
@@ -6,7 +7,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtua
  beforeParse(w){ w.HTMLCanvasElement.prototype.getContext=()=>null; w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}}); w.scrollTo=()=>{}; }});
 let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
 setTimeout(()=>{ const w=dom.window, d=w.document; try{
- w.eval('enterApp(); var __g=STYLE_FAMILIES.flatMap(f=>f.grids).find(g=>g.id==="fus-quartes-sowhat"); _loadGridOntoBoard(__g); renderGridChords(__g); _activeGrid=__g; _gridAudibleIdx=0; _fbArpMode=2; _fbArpDepuis=0; _fbArpExt=4; _fbArpQual="auto"; _syncArpBtn(); renderFretboard();');
+ w.eval('enterApp(); var __g=STYLE_FAMILIES.flatMap(f=>f.grids).find(g=>g.id==="fus-quartes-sowhat"); __g.chords.forEach(c=>{ delete c.arpJoue; }); _loadGridOntoBoard(__g); renderGridChords(__g); _activeGrid=__g; _gridAudibleIdx=0; _fbArpMode=2; _fbArpDepuis=0; _fbArpExt=4; _fbArpQual="auto"; _syncArpBtn(); renderFretboard();');
  const N=w.eval('NOTES'), pcs=()=>[...w.eval('_fbArpCourant()').pcs].map(p=>N[p]).join(' '), labs=()=>[...new Set([...d.querySelectorAll('#board g.note-hit text')].map(t=>t.textContent))].sort().join(' ');
  ok(pcs()==="D F A C" && labs()==="5 R b3 b7",'Ré m11, par défaut : l\'arpège de 7e, Ré Fa La Do (R b3 5 b7)');
  const e=d.getElementById('boardExtBtn'); ok(e && e.style.display==="" && /7e/.test(e.textContent),'bouton « Arpège : 7e »');

@@ -2,12 +2,12 @@
 
 Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque livraison (une ou deux lignes), au lieu d'ouvrir une nouvelle passation. Les anciennes passations (`docs/passation-*.md`, et celles du projet Claude) restent comme historique : on ne s'en sert que pour retrouver un détail.
 
-## Versions en ligne (au 19/12/2026)
+## Versions en ligne (au 20/12/2026)
 
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1730 · 19/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1731 · 20/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -36,6 +36,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 20/12 — v1731 (essai) : « So What en quartes », arpège fixé par la grille (Jérémy : « vérifie que les arpèges les plus intéressants ont été choisis » — il n'y en avait aucun, le manche montrait Ré m7, Mi m7, Sol m7, La m7). Choix de Jérémy : un arpège qui ne bouge pas quand l'accord glisse — Do maj7 sous Ré m11 et Mi m11 (b7 9 11 13 sur Ré : le 9 et la 13, absents de la forme ; b13 R b3 5 sur Mi, le Do frotte contre le Si du haut, assumé), Fa maj7 sous Sol m11 et La m11 (saut d'une quarte avec la main) ; la grille décide, le menu « Arpège depuis » ne change plus rien ici. Son inchangé. Description : une phrase ajoutée. Test sowhatarp1731-test.js (rouge v1730, vert, 2 sabotages rouges) ; arpvrai1708 et gardiner1705 retirent l'arpJoue de So What pour tester le menu (le sabotage de gardiner1705 ne rougissait déjà plus en v1730).
 - 19/12 — Méthode Morpher (hors app) : livre complet en un seul PDF, 150 pages A4 numérotées, recto verso, chaque palier au recto : palier 0, puis par palier ouverture → fiches de théorie (arpèges, sweeping, quatre étages compris) → leçons (encadré « Quoi jouer dessus » dans chaque leçon) → test. Doigtés des leçons vérifiés contre la v1730 (tous présents dans les grilles). Fiche T1.2 : rangée « Les quatre triades » (Do dim x-x-10-8-7-8, Do m, Do, Do aug x-3-2-1-1-x), Do dim7 x-3-4-2-4-x en bout de « Un doigt bouge », ligne Do dim7 dans le tableau (8-x-7-8-7-x · x-3-4-2-4-x · x-x-10-11-10-11), doigtés donnés par Jérémy. Fabrication : scripts du projet Claude (claude/methode-*.py, methode-fiche.js, methode-rendre-livre.js), app servie sur 127.0.0.1:8766, VexFlow 4.2.5 dans /tmp/vf.
 - 19/12 — v1730 (essai) : nouvelle grille Fusion « Le doigt qui descend — l'arpège de la 6, La dorien puis une quarte plus haut » (fus-sixte-doigt, fin de famille, en tête des Nouveautés), dans le son de So What en quartes (nylon, funkFusion, shō, ♩ 96). Choix de Jérémy : arpège bâti sur la 6, guitare en arpèges sur tous les accords aux deux tours, sax en fond. La m7 5-x-5-5-5-x → La m6 5-x-4-5-5-x, Ré m7 10-x-10-10-10-x → Ré m6 10-x-9-10-10-x (un doigt descend, la b7 devient la 6) ; arpJoue Fa# m7♭5 / Si m7♭5 ; la 6 ne se tient que sur le m6 ; sax en notes longues sur la voix qui descend (Sol → Fa#, Do → Si) ; basse : la 6 sur le m6 au 2e tour. Le « 6 » du bouton « Arpège depuis » existait déjà (v1718) : rien à ajouter. Niveaux mesurés (300-3000 Hz) : rythmique −24, basse −25,2, batterie −28,1, Solo −28,2, sax −28,2, nappe + chœurs −28,3 dB (soloDb 3). Test sixte1730-test.js (rouge v1729, vert, 3 sabotages rouges) ; sowhat1698 et nouveau1686 assouplis (Nouveautés).
 - 19/12 — v1729 en stable (demandé par Jérémy : « très bien, tu peux passer en stable ») : tout depuis v1678 — Chaque note en tête et Note en tête (v1679-1692), grilles en quartes (v1693, 1696, 1698), Rafales (v1694-1703), manche cadré du portrait et vrais arpèges sur la grille (v1704-1714), outil Arpèges (✎ Éditer, ★, Depuis, sens ↗ ↘ ↗↘ 1·3·2·4, arpège posé pris dans la gamme ; v1715-1727), So What en quartes en nylon funk au kit fusion, shō, niveaux (v1728-1729).

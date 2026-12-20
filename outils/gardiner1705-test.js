@@ -1,4 +1,5 @@
 // v1705 — arpèges superposés (Jack Gardiner) sur le manche de la grille : depuis la 3, la 5, la 7 de l'accord → 9, 11, 13.
+// v1731 : So What en quartes a maintenant un arpège fixé (arpJoue) ; on le retire ici pour tester le menu sur Ré m11.
 const {JSDOM,VirtualConsole}=require('/tmp/jsd/node_modules/jsdom');
 const vc=new VirtualConsole(); vc.on('jsdomError',()=>{});
 let html=require('fs').readFileSync(process.argv[2],'utf8'); if(process.argv[3]==='sabotage') html=html.replace('const ton=[0,2,4,6].map(j=>L[(_fbArpDepuis+j)%7])','const ton=[0,2,4,6].map(j=>L[(j)%7])');
@@ -6,7 +7,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtua
  beforeParse(w){ w.HTMLCanvasElement.prototype.getContext=()=>null; w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}}); w.scrollTo=()=>{}; }});
 let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
 setTimeout(()=>{ const w=dom.window, d=w.document; try{
- w.eval('enterApp(); var __g=STYLE_FAMILIES.flatMap(f=>f.grids).find(g=>g.id==="fus-quartes-sowhat"); _loadGridOntoBoard(__g); renderGridChords(__g); _activeGrid=__g; _gridAudibleIdx=0; _fbArpMode=0; _fbArpDepuis=0; _syncArpBtn(); renderFretboard();');
+ w.eval('enterApp(); var __g=STYLE_FAMILIES.flatMap(f=>f.grids).find(g=>g.id==="fus-quartes-sowhat"); __g.chords.forEach(c=>{ delete c.arpJoue; }); _loadGridOntoBoard(__g); renderGridChords(__g); _activeGrid=__g; _gridAudibleIdx=0; _fbArpMode=0; _fbArpDepuis=0; _syncArpBtn(); renderFretboard();');
  const btn=d.getElementById('boardDepuisBtn'); ok(!!btn,'bouton « Arpège depuis »'); ok(btn && btn.style.display==="none",'caché quand le manche montre la gamme');
  w.eval('_fbArpMode=2; _syncArpBtn(); renderFretboard();'); ok(btn.style.display==="" && /depuis : R/.test(btn.options[btn.selectedIndex].textContent),'visible avec l\'arpège : « Arpège depuis : R »');
  const N=w.eval('NOTES'), pcs=()=>{ const a=w.eval('_fbArpCourant()'); return [...a.pcs].map(p=>N[p]).sort().join(' '); };
