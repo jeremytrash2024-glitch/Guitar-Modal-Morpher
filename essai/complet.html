@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1758 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1759 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3959,7 +3959,7 @@ function _ebEcran(k, j, bar){
     const segs=Math.max(1,n-1); updateMorphUI(Math.min(100, k/segs*100));   // le curseur Morph est global à la chaîne
     perfIdx=k; updatePerfDisplay(appState.chain[k], appState.chain[(k+1)%n], appState.chain[(k-1+n)%n]);
   }
-  if(j===3 && k<n-1){   // la 4e mesure : le manche glisse vers le mode suivant
+  if(j===3 && k<n-1 && !perfActive){   // la 4e mesure : le manche glisse vers le mode suivant (pas en plein écran : il suit le titre)
     const t0=performance.now();
     const tick=setInterval(()=>{ if(!backingOn || _ebTick!==tick){ clearInterval(tick); return; } const p=Math.min(100, Math.round((performance.now()-t0)/(bar*1000)*100)); updateMorphUI((k+p/100)/Math.max(1,n-1)*100); if(p>=100){ clearInterval(tick); _ebTick=null; } },80);
     _ebTick=tick; backingTimers.push(tick);
@@ -4018,7 +4018,7 @@ const rootString=voicing.findIndex(v=>v.fret!==null);
 diag.appendChild(buildChordDiagramSVG(voicing,{rootString}));
 }
 document.getElementById("perfBpm").textContent=backingBpm+" bpm";
-if(backingOn && _ebPlanCourant){ const P=_ebPlanCourant, n=P.length, k=Math.max(0,Math.min(n-1,perfIdx)), fr=x=>(typeof _accFr==="function")?_accFr(x):x;   // v1755
+if(appState.chain.length>1 && typeof _ebPlan==="function"){ const P=(backingOn && _ebPlanCourant) ? _ebPlanCourant : _ebPlan(appState.chain), n=P.length, k=Math.max(0,Math.min(n-1,perfIdx)), fr=x=>(typeof _accFr==="function")?_accFr(x):x;   // v1755
   document.getElementById("perfChordNow").textContent=fr(P[k].A.nom)+" ↔ "+fr(P[k].B.nom);
   document.getElementById("perfNext").textContent=fr(P[(k+1)%n].A.nom); document.getElementById("perfPrev").textContent=fr(P[(k-1+n)%n].A.nom); diag.innerHTML=""; }
 }
@@ -4058,6 +4058,8 @@ const prev=n>1 ? c[(perfIdx-1+n)%n] : null;
 updatePerfDisplay(appState.source, appState.target, prev);
 document.body.classList.add("perf-on");
 document.body.classList.remove("land-neck");
+if(!backingOn && c.length>1){ const j=appState.chainStep+(appState.morphProgress>=50?1:0); setPerfLink(j); }   // v1759
+else renderFretboard();
 const ov=document.getElementById("perfOverlay");
 if(ov.requestFullscreen){
 ov.requestFullscreen().catch(()=>{
@@ -4071,6 +4073,7 @@ document.body.classList.remove("perf-on");
 document.getElementById("perfOverlay").classList.remove("active");
 if(typeof _applyLandscapeNeck==="function") setTimeout(_applyLandscapeNeck, 60);
 if(boardHome) boardHome.appendChild(document.getElementById("board"));
+try{ renderFretboard(); }catch(e){}   // v1759 : hors plein écran, le manche remontre les deux modes du passage
 if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
 }
 const quizStats = { ear:{}, interval:{}, chordName:{}, function:{}, findMode:{}, inversion:{}, pentaGuess:{} };
@@ -13353,6 +13356,8 @@ if(_npsGarde && !_npsGarde.has(s+":"+f)) continue;   // v1063
 const cx = f===0 ? openW/2+4 : boardX+(f-0.5)*fretW;
 let label, fill, stroke, strokeW, dash="", textOpacity=1;
 const p=appState.morphProgress; // 0..100
+const _perfSeul=document.body.classList.contains("perf-on");   // v1759 : plein écran = le mode seul
+if(_perfSeul && !(p<50 ? inS : inT)) continue;
 const isRoot = p<50 ? semiS===0 : semiT===0;
 let srcLabel = inS ? src.intervals[src.formula.indexOf(semiS)] : null;
 let tgtLabel = inT ? tgt.intervals[tgt.formula.indexOf(semiT)] : null;
@@ -13363,7 +13368,7 @@ if(inT) tgtLabel=_spellPc(midi%12, effTgtRoot(), tgt.formula);
 if(inS) srcLabel=String(f);
 if(inT) tgtLabel=String(f);
 }
-if((inS&&inT) || _magicSeul){
+if((inS&&inT) || _magicSeul || _perfSeul){
 label = _magicSeul ? srcLabel : (p<50 ? srcLabel : tgtLabel);
 fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2;
 } else if(inS&&!inT){
@@ -13406,7 +13411,7 @@ if(_labelMode==="deg"){   // v1713 : comptée depuis la fondamentale de l'accord
 }
 if(_arpSeul && (label===null || label===undefined)) label = _labelMode==="fret" ? String(f) : (/^[A-G]b/.test(_arpSeul.nom||"") ? _NOTES_BEMOL : NOTES)[((midi%12)+12)%12];   // v1574 : note hors gamme
 const g=el("g",{class:"note-hit"+(sustainedNotes.has(midi)?" held":"")+(_estCarac?" carac":"")});
-if(_peutIsoler && inS===inT) g.setAttribute("opacity","0.16");
+if(_peutIsoler && inS===inT && !_perfSeul) g.setAttribute("opacity","0.16");
 if(_arpFade) g.setAttribute("opacity","0.45");   // v1573 : 0,22 → 0,45 (Jérémy)
 if(!g.hasAttribute("opacity") && !_arpSeul){ const _ro=_repereOpacite(p<50?semiS:semiT, ((midi%12)+12)%12, p<50?src.formula:tgt.formula, _fbArp); if(_ro<1) g.setAttribute("opacity",String(_ro)); }   // v1236
 if(!_arpSeul && _repereCerclee(p<50?semiS:semiT, p<50?src.formula:tgt.formula)){ fill="#1b1f2a"; if(!isRoot && !_estCarac){ stroke="#4d82e8"; strokeW=2.5; } dash=""; textOpacity=1; g.classList.add("rep-cercle"); }   // v1303 : la penta seule, en cercle
