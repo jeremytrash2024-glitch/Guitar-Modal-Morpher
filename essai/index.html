@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1761 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1762 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3966,8 +3966,11 @@ function _ebPlanifier(){
   while(_ebProchaine < audioCtx.currentTime+0.35){ _ebMesure(_ebProchaine, _ebNum); _ebNum++; _ebProchaine+=bar; }
 }
 let _ebSonne=0, _ebReprise=null;   // v1761 : la mesure qui sonne ; d'où repartir en plein écran
+function _ebSortieOuverte(){   // v1762 : comme le ▶ d'une grille, l'accompagnement rouvre la sortie générale
+  try{ if(_amBusReady && _amGains.master && audioCtx && !_gridPlayOn){ const g=_amGains.master.gain, n=audioCtx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(0.8, n); } }catch(e){}
+}
 function startBacking(depart){
-  initAudio();
+  initAudio(); _amBus(); _ebSortieOuverte();
   backingOn=true;
   { const b1=document.getElementById("backingBtn"); if(b1) b1.innerHTML="&#9632; Stop"; const b2=document.getElementById("perfBackingBtn"); if(b2) b2.innerHTML="⏳"; }   // v1760 : en plein écran, ⏳ le temps des sons, puis ⏸
   _ebPlanCourant=_ebPlan(appState.chain); _ebNum=(typeof depart==="number" && depart>0) ? Math.floor(depart) : 0;
@@ -17932,7 +17935,7 @@ m.cancelScheduledValues(t);
 m.setValueAtTime(m.value, t);
 m.linearRampToValueAtTime(0.0001, t+0.025);
 m.setValueAtTime(0.0001, t+_GRID_AHEAD+0.10);   // reste muet le temps que la file s'écoule
-setTimeout(()=>{ if(_amGains.master && !_gridPlayOn) _amGains.master.gain.setValueAtTime(0.8, audioCtx.currentTime); }, (_GRID_AHEAD+0.15)*1000);
+setTimeout(()=>{ if(_amGains.master && !_gridPlayOn){ const g=_amGains.master.gain, n=audioCtx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(0.8, n); } }, (_GRID_AHEAD+0.15)*1000);   // v1762 : efface le « muet » encore programmé
 }
 _gridGuitarTone="acoustic"; _gridSlapBass=false; _gridMetalTight=false; _gridCrunch=false; _gridSansEcho=false;   // retour au son par défaut
 if(_amBusReady && _amGains.guitarDry) _amGains.guitarDry.gain.value=0.7;
