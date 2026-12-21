@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1757 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1758 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -29130,7 +29130,7 @@ function entendreChangement(){
 function segs(){ return Math.max(1, appState.chain.length-1); }
 function versPassage(step, local){
  const s=segs(); step=Math.max(0,Math.min(s-1,step));
- local=Math.max(0,Math.min(step<s-1?99:100,local));
+ local=Math.max(0,Math.min(step<s-1?98:100,local));   // v1758 : 99 % arrondi au passage suivant
  const g=(step+local/100)/s*100;
  const ms=$("morphSlider"); if(!ms) return;
  if(step!==appState.chainStep){ appState.chainStep=step; syncSegmentFromChain(); }
@@ -29146,6 +29146,32 @@ function animerPassage(){
  _anim=requestAnimationFrame(pas);
 }
 
+// v1758 — l'arpège du 1er mode, puis le même dans le 2e : fondamentale, tierce, quinte et la note qui change
+// (si elle est déjà dans l'accord, la septième), 4 notes qui montent ; seule la note qui change bouge.
+// Le manche montre le 1er mode, puis bascule sur le 2e quand son arpège commence (la note qui arrive en vert).
+let _arpABTimer=null;
+function _arpABNotes(ref, chg, seule){
+ const m=modeOf(ref), r=NOTES.indexOf(rootOf(ref)), sq=_ebSquelette(m.formula, m.intervals, m.name);
+ const pcs=[0,sq.t,sq.q].filter(v=>v!==null).map(v=>(r+v)%12);
+ if(chg!==null && !seule) pcs.push(chg); else if(sq.s!==null) pcs.push((r+sq.s)%12);
+ let prev=69+((r-9+12)%12)-1; const out=[];   // La4 à Sol#5 : comme le choix v1757, audible au téléphone
+ [...new Set(pcs)].sort((x,y)=>((x-r+12)%12)-((y-r+12)%12)).forEach(pc=>{ let mm=prev+1+((pc-prev-1)%12+12)%12; out.push(mm); prev=mm; });
+ return out;
+}
+function arpegeAB(){
+ initAudio(); if(_anim){ cancelAnimationFrame(_anim); _anim=null; } if(_arpABTimer){ clearTimeout(_arpABTimer); _arpABTimer=null; }
+ const st=appState.chainStep, a=appState.chain[st], b=appState.chain[st+1]; if(!a || !b) return;
+ const {paires}=_ebPaires(a,b), pr=paires.find(p=>p[0]!==null && p[1]!==null) || paires[0] || [null,null];
+ const ra=NOTES.indexOf(rootOf(a)), ma=modeOf(a), sqa=_ebSquelette(ma.formula, ma.intervals, ma.name);
+ const dansAccord=pr[0]!==null && [0,sqa.t,sqa.q].filter(v=>v!==null).map(v=>(ra+v)%12).includes(pr[0]);
+ const A=_arpABNotes(a, pr[0], dansAccord), B=_arpABNotes(b, pr[1], dansAccord);
+ const pas=0.42, now=audioCtx.currentTime+0.05, dA=A.length*pas+0.6;
+ A.forEach((m,i)=>playSoloTouche(m, now+i*pas, i===A.length-1?1.3:0.9, 1));
+ B.forEach((m,i)=>playSoloTouche(m, now+dA+i*pas, i===B.length-1?1.6:0.9, 1));
+ versPassage(st,0); rendreEtat(); _arpABTimer=setTimeout(()=>{ _arpABTimer=null; versPassage(st,100); rendreEtat(); }, dA*1000);
+ const nom=m=>FR(NOTES[((m%12)+12)%12]), t=$("epArpTxt");
+ if(t) t.innerHTML=A.map(nom).join(" ")+" → "+B.map((m,i)=>A.indexOf(m)<0 ? `<b style="color:#4cd97b">${nom(m)}</b>` : nom(m)).join(" ");
+}
 // v1757 — le son d'« Animer le passage » : sur la nappe de l'accompagnement (accord de chaque mode), la note de départ tenue,
 // puis celle d'arrivée au moment où le manche bascule (à mi-chemin). Dans l'autre sens, le retour.
 function _animSon(st, aller){
@@ -29217,9 +29243,7 @@ function construire(){
 
  const ec=$("epEcoute");
  ec.appendChild(bouton("","primary",()=>{ toggleDrone(); rendreEtat(); },"epDrone"));
- ec.appendChild(bouton("","",()=>gammeEtude(appState.chain[appState.chainStep],0),"epJoueA"));
- ec.appendChild(bouton("","",()=>gammeEtude(appState.chain[appState.chainStep+1],0),"epJoueB"));
- ec.appendChild(bouton("⏯ L'un puis l'autre","",()=>{ const d=gammeEtude(appState.chain[appState.chainStep],0); gammeEtude(appState.chain[appState.chainStep+1],d+0.35); }));
+ { const jm=document.createElement("div"); jm.id="epJoueModes"; jm.className="ep-ligne"; jm.style.flex="1 1 100%"; ec.appendChild(jm); }   // v1758 : un ▶ par mode, rempli par rendre()
  const dv=$("epDroneVol"); dv.addEventListener("input",()=>{ $("droneVol").value=dv.value; declenche("droneVol"); });
 
  $("epCurseur").addEventListener("input",e=>{ if(_anim){ cancelAnimationFrame(_anim); _anim=null; } versPassage(appState.chainStep, parseInt(e.target.value)); });
@@ -29227,7 +29251,8 @@ function construire(){
  vo.appendChild(bouton("▶ Entendre la note qui change","primary",entendreChangement,"epEntendre"));
  vo.appendChild(bouton("","",animerPassage,"epAnimer"));
  vo.appendChild(bouton("🔍 Seulement ce qui change","",()=>{ clic("morphIsolateBtn"); rendreEtat(); },"epIsoler"));
- vo.appendChild(bouton("","",()=>{ clic("arpMorphBtn"); setTimeout(rendreEtat,50); },"epArp"));
+ vo.appendChild(bouton("▶ Arpège : l'un puis l'autre","",arpegeAB,"epArp"));   // v1758
+ { const t=document.createElement("div"); t.id="epArpTxt"; t.className="ep-sous"; t.style.flex="1 1 100%"; vo.appendChild(t); }
 
  const jo=$("epJouer");
  const acc=bouton("","primary",()=>{ clic("backingBtn"); setTimeout(rendreEtat,50); },"epBacking"); acc.style.flex="1"; jo.appendChild(acc);
@@ -29274,7 +29299,9 @@ function rendre(){
  plus.addEventListener("click",()=>{ addChainMode(); rendre(); }); ch.appendChild(plus);
 
  $("epS2").textContent=`Le drone tient ${FR(rootOf(a))} en dessous : chaque mode prend sa couleur par rapport à lui.`;
- $("epJoueA").textContent="▶ "+nomMode(a); $("epJoueB").textContent="▶ "+nomMode(b);
+ { const jm=$("epJoueModes"); if(jm){ jm.innerHTML="";   // v1758 : un ▶ par mode de la chaîne, puis toute la chaîne à la suite
+   c.forEach((ref,i)=>jm.appendChild(bouton("▶ "+nomMode(ref),"",()=>gammeEtude(appState.chain[i],0), i===0?"epJoueA":i===1?"epJoueB":"epJoue"+i)));
+   jm.appendChild(bouton(c.length>2?"⏯ Tous à la suite":"⏯ L'un puis l'autre","",()=>{ let t=0; appState.chain.forEach(ref=>{ t+=gammeEtude(ref,t)+0.35; }); },"epJoueTous")); } }
 
  const s=segs(), pas=$("epPassage");
  if(s>1){
@@ -29297,7 +29324,6 @@ function rendreEtat(){
  $("epCurseur").value=Math.round(appState.morphProgress);
  $("epAnimer").textContent = appState.morphProgress>=50 ? "◀ Revenir au 1er mode" : "▶ Animer le passage";
  const iso=$("morphIsolateBtn"); $("epIsoler").classList.toggle("primary", !!iso && iso.getAttribute("aria-pressed")==="true");
- $("epArp").textContent = (typeof arpMorphOn!=="undefined" && arpMorphOn) ? "■ Arrêter l'arpège" : "▶ Arpège qui glisse";
  $("epBacking").textContent = backingOn ? "■ Arrêter l'accompagnement" : "▶ Accompagnement";
  $("epTempo").value=$("tempoSlider").value; $("epTempoVal").textContent=$("tempoSlider").value+" bpm";
 }
