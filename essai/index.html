@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1756 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1757 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -12414,11 +12414,12 @@ arpPadVoices.push({osc,gain:g});
 }
 pairs.forEach((pair,i)=>{
 const v=arpPadVoices[i]; if(!v) return;
-v.osc.frequency.setTargetAtTime(pairFreq(pair,p), now, 0.04);
+v.osc.frequency.setTargetAtTime(pairFreq(pair,p)*2, now, 0.04);   // v1757 : une octave plus haut (sous l'arpège, audible au téléphone)
 });
 }
 function arpPluck(freq){
 initAudio();
+if(typeof playSoloTouche==="function" && freq>0){ playSoloTouche(Math.round(69+12*Math.log2(freq/440))+24, audioCtx.currentTime, 0.9, 0.95); return; }   // v1757 : 2 octaves plus haut, guitare du Solo
 const now=audioCtx.currentTime;
 const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
 osc.type="triangle";
@@ -29134,10 +29135,24 @@ function animerPassage(){
  if(_anim){ cancelAnimationFrame(_anim); _anim=null; }
  const st=appState.chainStep, depart=appState.morphProgress, but=depart>=50?0:100;
  const t0=performance.now(), duree=1600;
+ try{ _animSon(st, but===100); }catch(e){}   // v1757
  const pas=now=>{ const k=Math.min(1,(now-t0)/duree), v=depart+(but-depart)*k; versPassage(st,v); _anim = k<1 ? requestAnimationFrame(pas) : null; };
  _anim=requestAnimationFrame(pas);
 }
 
+// v1757 — le son d'« Animer le passage » : sur la nappe de l'accompagnement (accord de chaque mode), la note de départ tenue,
+// puis celle d'arrivée au moment où le manche bascule (à mi-chemin). Dans l'autre sens, le retour.
+function _animSon(st, aller){
+ initAudio(); const c=appState.chain, A=aller?c[st]:c[st+1], B=aller?c[st+1]:c[st]; if(!A || !B) return;
+ const now=audioCtx.currentTime+0.05, mi=0.8, fin=1.5, P=_ebPlan(c), PA=P[aller?st:st+1], PB=P[aller?st+1:st];
+ const nid=_ebNappeId(), nappe=(acc,t,d)=>_ebVoixNappe(acc).forEach((m,i)=>{ if(nid) playNappeEchNote(nid, m, t+i*0.004, d, 0.8*_ebGain("nappe")); else playPadNote(m, t+i*0.004, d); });
+ nappe(PA.A, now, mi+0.1); nappe(PB.A, now+mi, fin);
+ const {paires}=_ebPaires(A,B), pr=paires.find(x=>x[0]!==null && x[1]!==null) || paires[0];
+ if(!pr) return;
+ const x=pr[0]!==null?pr[0]:pr[1], y=pr[1]!==null?pr[1]:pr[0];
+ let mx=60+((x-60)%12+12)%12; if(mx<64) mx+=12; let my=mx+(((y-x)%12+12)%12); if(my-mx>6) my-=12;
+ playSoloTouche(mx, now, mi+0.05, 1); playSoloTouche(my, now+mi, fin, 1);
+}
 /* ── construction ── */
 function bouton(txt,cls,fn,id){ const b=document.createElement("button"); b.type="button"; b.className="pill-btn"+(cls?" "+cls:""); b.innerHTML=txt; if(id) b.id=id; b.addEventListener("click",fn); return b; }
 let _notesOuvertes=false;
