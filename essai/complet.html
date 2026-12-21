@@ -1856,7 +1856,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1765 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1766 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4001,7 +4001,8 @@ function _ebReserveDoigtes(){
 }
 // Doigtés écrits, choisis par Jérémy, prioritaires sur la réserve (forme pour une fondamentale La, transposée). Clé : les degrés de l'accord.
 const EB_DOIGTES_ECRITS={"0,1,4,6,10":{f:[null,6,7,6,8,6], root:9},   // La 7(♭9,#11) : x-6-7-6-8-6 (21/12)
-  "0,3,7,9,11":{f:[5,null,4,5,5,4], root:9}};   // La m6(maj7) : 5-x-4-5-5-4 (21/12)
+  "0,3,7,9,11":{f:[5,null,4,5,5,4], root:9},   // La m6(maj7) : 5-x-4-5-5-4 (21/12)
+  "0,4,6,8,11":{f:[5,null,6,6,6,null], root:9}};   // La maj7#5#11 : 5-x-6-6-6-x, sans la #11 (21/12)
 function _ebDoigte(acc, pres){   // acc : {pcs, basse, slash} ; pres : case moyenne du doigté voisin (pour garder la main au même endroit)
   const R=_ebReserveDoigtes(), r=acc.basse;
   if(!acc.slash){ const cle=[...new Set(acc.pcs.map(pc=>((pc-r)%12+12)%12))].sort((a,b)=>a-b).join(","), e=EB_DOIGTES_ECRITS[cle];
