@@ -391,6 +391,8 @@ border: 1px solid var(--panel-line); background: var(--ctrl-bg); color: var(--te
 .nappe-rac-lb{flex:0 0 100%;font-size:.78rem;color:var(--text-dim);margin-bottom:1px;}
 .nappe-rac-b{flex:1 1 0;min-width:0;padding:7px 2px !important;font-size:.82rem !important;white-space:nowrap;}
 .nappe-rac-b.auto{border-style:dashed !important;}
+.nappe-rac-ecran{margin:0 0 12px;}
+.nappe-rac-ecran .nappe-rac-lb{flex-basis:100%;}
 .prog-card {
 background: var(--ctrl-bg); border: 1px solid #262a33; border-radius: 14px;
 padding: 14px 16px; margin-top: 12px;
@@ -1848,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1753 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1754 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11327,7 +11329,8 @@ _cleanupVoice([...oscs,...pgs,g], oscs[0], now+dur+0.1);
 const NAPP_ECH={chaudeE:"NAPP_ECH_CHAUDE", cordesE:"NAPP_ECH_CORDES", orgueE:"NAPP_ECH_ORGUE", rhodesE:"NAPP_ECH_RHODES"};
 const NAPP_ECH_BOUCLE={chaudeE:[2.6,4.6], cordesE:[2.6,4.6], orgueE:[2.6,4.6], rhodesE:null};
 const NAPP_ECH_SECOURS={chaudeE:"pad", cordesE:"synthpad", orgueE:"hammond", rhodesE:"rhodes"};
-const NAPP_ECH_GAIN=0.45;   // 0,9/√4 comme Drum vs Party ; l'écart entre les sons est dans NAPPE_CORR_DB
+const NAPP_ECH_GAIN=0.45;
+const NAPP_ECH_ECRAN_DB={chaudeE:2.3, cordesE:0.5, orgueE:0.7, rhodesE:0.9};   // v1754 : hors grille (accord joué seul, sans le bus de nappe), calé sur le Pad doux : mesuré −22,5 / −20,7 / −20,9 / −21,1 dB contre −20,2 (RMS 300-3000 Hz, 3 accords, outils/mesure-ecran1754.js)   // 0,9/√4 comme Drum vs Party ; l'écart entre les sons est dans NAPPE_CORR_DB
 const _nappEch={};
 function _nappEchPrepare(id){
   if(!NAPP_ECH[id]) return null; initAudio(); const st0=_nappEch[id]; if(st0 && st0.ctx===audioCtx) return st0.pret;
@@ -11339,27 +11342,28 @@ function _nappEchPrepare(id){
 }
 function _nappEchPret(id){ const st=_nappEch[id]; if(!st || st.ctx!==audioCtx){ _nappEchPrepare(id); return null; } return st.fini ? st : null; }
 // Une voix : {src, g, fin}. fin = moment où le relâché commence ; _nappEchProlonger le repousse (accord tenu d'une mesure à l'autre).
-function _nappEchVoix(id, midi, when, dur, vel){
+function _nappEchVoix(id, midi, when, dur, vel, sink){
   const st=_nappEchPret(id); if(!st) return null;
   let best=null; for(const k in st.bufs){ if(best===null || Math.abs(+k-midi)<Math.abs(best-midi)) best=+k; }
   if(best===null) return null;
   const b=st.bufs[best], src=audioCtx.createBufferSource(); src.buffer=b; src.playbackRate.value=Math.pow(2,(midi-best)/12);
   const L=NAPP_ECH_BOUCLE[id]; if(L){ src.loop=true; src.loopStart=L[0]; src.loopEnd=Math.min(L[1], b.duration); }
   const hp=audioCtx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=110;   // comme Drum vs Party (130 Hz) : la nappe laisse le grave à la basse
-  const g=audioCtx.createGain(), v=(typeof vel==="number" && vel>0 ? vel : 1)*NAPP_ECH_GAIN;
+  const g=audioCtx.createGain(), v=(typeof vel==="number" && vel>0 ? vel : 1)*NAPP_ECH_GAIN*(_routeNappe ? 1 : Math.pow(10,(NAPP_ECH_ECRAN_DB[id]||0)/20));
   g.gain.setValueAtTime(0,when); g.gain.linearRampToValueAtTime(v,when+0.006);
   src.connect(hp); hp.connect(g); g.connect(_keysOut()); src.start(when);
   const vx={src, g, fin:when+dur, boucle:!!L};
   _nappEchRelacher(vx);
-  src.onended=()=>{ try{ src.disconnect(); hp.disconnect(); g.disconnect(); }catch(e){} };
+  let entree=null; if(sink){ entree={g, o1:src, o2:src, o3:src}; sink.push(entree); }   // v1754 : même forme que playPadNote (_cmKillPads)
+  src.onended=()=>{ try{ src.disconnect(); hp.disconnect(); g.disconnect(); }catch(e){} if(sink && entree){ const k=sink.indexOf(entree); if(k>=0) sink.splice(k,1); } };
   return vx;
 }
 function _nappEchRelacher(vx){ const R=0.3;   // relâché doux, comme Drum vs Party (0,35)
   try{ vx.g.gain.cancelScheduledValues(vx.fin); vx.g.gain.setTargetAtTime(0, vx.fin, R); vx.src.stop(vx.fin+R*7); }catch(e){} }
-function playNappeEchNote(id, midi, when, durArg, vel){
+function playNappeEchNote(id, midi, when, durArg, vel, sink){
   initAudio(); const t=when||audioCtx.currentTime, d=durArg||2.8;
-  if(_nappEchVoix(id, midi, t, d, vel)) return;
-  try{ voiceFn(NAPP_ECH_SECOURS[id])(midi, t, d); }catch(e){}   // banque pas encore prête : le son calculé le plus proche
+  if(_nappEchVoix(id, midi, t, d, vel, sink)) return;
+  try{ if(NAPP_ECH_SECOURS[id]==="pad") playPadNote(midi, when, durArg, sink); else voiceFn(NAPP_ECH_SECOURS[id])(midi, t, d); }catch(e){}   // banque pas encore prête : le son calculé le plus proche
 }
 // Mesure par mesure : un accord qui ne change pas (mêmes notes, même son) est tenu au lieu d'être rejoué —
 // sinon la Nappe chaude (attaque ~0,3 s) repartirait à chaque barre de mesure.
@@ -14400,15 +14404,36 @@ function _nappeRaccourci(opts){
   const bs=NAPPE_RAC.map(([id,nom])=>{ const b=document.createElement("button"); b.type="button"; b.className="grid-toggle nappe-rac-b"; b.dataset.nappe=id; b.textContent=nom; b.title="Nappe : "+nom;
     b.addEventListener("click",e=>{ e.stopPropagation();
       const on=(opts.estOn||(()=>_gridNappeOn))(), eff=(opts.effectif||_nappeRacEffectif)();
-      if(on && eff===id){ (opts.setOn||(v=>{ _gridNappeOn=v; }))(false); }
+      if(opts.choisir){ opts.choisir((on && eff===id) ? null : id); }   // v1754 : écran à part — retoucher revient au son par défaut
+      else if(on && eff===id){ (opts.setOn||(v=>{ _gridNappeOn=v; }))(false); }
       else { _nappeVoixId=id; (opts.setOn||(v=>{ _gridNappeOn=v; }))(true); try{ initAudio(); _nappEchPrepare(id); }catch(err){} }
       if(typeof saveConfig==="function") saveConfig(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); paint(); if(opts.apres) opts.apres(); });
     row.appendChild(b); return b; });
-  const paint=()=>{ const on=(opts.estOn||(()=>_gridNappeOn))(), eff=(opts.effectif||_nappeRacEffectif)(), auto=_nappeVoixId==="auto";
+  const paint=()=>{ const on=(opts.estOn||(()=>_gridNappeOn))(), eff=(opts.effectif||_nappeRacEffectif)(), auto=!opts.choisir && _nappeVoixId==="auto"; if(opts.etiquette) lb.textContent=opts.etiquette();
     bs.forEach(b=>{ const sel=on && b.dataset.nappe===eff; b.classList.toggle("on", sel); b.classList.toggle("auto", sel && auto); b.setAttribute("aria-pressed", sel?"true":"false"); }); };
   paint(); if(typeof _gridToggleSync!=="undefined") _gridToggleSync.push({b:row, paint:paint});
   row._paint=paint; return row;
 }
+// v1754 — LA NAPPE DES ÉCRANS. Couleurs modales (mc), Chord Melody (cm) et l'Étude modale (ep) ont chacun leur son (choix de Jérémy) ;
+// rien de choisi = le son d'avant (Pad doux ; guitare dans l'Étude). Gardé sur le téléphone (gmmEcranNappe).
+let _ecranNappe=(()=>{ try{ const o=JSON.parse(localStorage.getItem("gmmEcranNappe")||"{}"); return (o && typeof o==="object") ? o : {}; }catch(e){ return {}; } })();
+function _ecranNappeSet(k, id){ if(id && NAPP_ECH[id]) _ecranNappe[k]=id; else delete _ecranNappe[k];
+  try{ localStorage.setItem("gmmEcranNappe", JSON.stringify(_ecranNappe)); }catch(e){}
+  if(_ecranNappe[k]){ try{ initAudio(); _nappEchPrepare(_ecranNappe[k]); }catch(e){} } }
+function _voixEcran(k, def){ const id=_ecranNappe[k]; if(id && NAPP_ECH[id]){ try{ _nappEchPrepare(id); }catch(e){} return id; } return def; }
+function _padEcran(k){ const id=_voixEcran(k, null); return id ? (m,t,d,sink)=>playNappeEchNote(id, m, t, d, 1, sink) : playPadNote; }
+// v1754 — Couleurs modales : le dernier accord joué, pour l'entendre tout de suite dans le son touché (Jérémy : « mettre le changement au toucher »)
+let _mcDernier=null;
+function _mcJouerAccord(m, mode, voice, lv, d){ _mcDernier={m:m.slice(), lv}; return playMidiNotes(m, mode, voice, lv, d); }
+function _mcRejouer(){ try{ if(!_mcDernier) return; initAudio(); const id=_ecranNappe.mc; const go=()=>playMidiNotes(_mcDernier.m, "block", _voixEcran("mc","pad"), _mcDernier.lv);
+  const st=id ? _nappEch[id] : null;
+  if(id && st && !st.fini && st.pret) st.pret.then(go);
+  else if(id && !st && typeof _sonsVol!=="undefined" && _sonsVol.has(NAPP_ECH[id])) _sonsVol.get(NAPP_ECH[id]).then(()=>{ const q=_nappEchPrepare(id); (q||Promise.resolve()).then(go); });   // version GitHub : la banque arrive
+  else go(); }catch(e){} }
+function _nappeRacEcran(k, defNom, domId, titre, apres){
+  const row=_nappeRaccourci({id:domId, apres, estOn:()=>!!_ecranNappe[k], effectif:()=>_ecranNappe[k]||null, choisir:v=>_ecranNappeSet(k, v),
+    etiquette:()=>"🎹 "+(titre||"Nappe")+(_ecranNappe[k] ? "" : " : "+defNom)});
+  row.classList.add("nappe-rac-ecran"); return row; }
 // Carte « Progression » : puces, Jouer / Stop, gamme en cours
 function _rgcCarteProgression(gr,_tona){
 const card=document.createElement("div");
@@ -25262,7 +25287,7 @@ function _rcrNotes(c,i){ const TUN=RCR_TUN, mel=(c&&c.mel)||_cmMelody[i], N={bas
   c.frets.forEach((f,s)=>{ if(f===null) return; const m=TUN[s]+f; if(s===mel.string) N.mel.push(m); else if(s===low) N.basse.push(m); else N.acc.push(m); }); return N; }
 /* v1214 — le son passe par la voix du manche, comme le reste du Chord Melody (le bus guitare des grilles restait muet chez Jérémy) */
 /* v1217 — tout le Chord Melody sonne avec la nappe, comme Harris (Jérémy : « les sons RCR et Harris sont vraiment différents ») */
-function _rcrSon(m, rel, dur, vel){ try{ initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); playPadNote(m, audioCtx.currentTime+Math.max(.02,rel), Math.max(.25,dur)); }catch(e){} }
+function _rcrSon(m, rel, dur, vel){ try{ initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); _padEcran("cm")(m, audioCtx.currentTime+Math.max(.02,rel), Math.max(.25,dur)); }catch(e){} }
 function _rcrJouerUn(i){ const c=_rcrSeq[i], N=_rcrNotes(c,i); [...N.basse,...N.acc,...N.mel].forEach((m,k)=>_rcrSon(m,.02+k*.025,1.6,.7)); }
 function _rcrStop(){ _rcrTm.forEach(clearTimeout); _rcrTm=[]; const b=document.getElementById("cmRcrJouer"); if(b){ b.classList.remove("on"); b.textContent="▶ Jouer l'étape en boucle"; } document.querySelectorAll("#cmRcrCartes .rcr-carte").forEach(x=>x.classList.remove("now")); }
 function _rcrJouer(){ if(_rcrTm.length){ _rcrStop(); return; } const beat=60/80, bar=4*beat, n=_rcrSeq.length; const b=document.getElementById("cmRcrJouer"); b.classList.add("on"); b.textContent="■ Stop";
@@ -25386,12 +25411,12 @@ if(choice && choice.midis){
 if(_cmHold){
 const asc=[...choice.midis].filter(m=>typeof m==="number").sort((a,b)=>a-b);
 const now=audioCtx?audioCtx.currentTime:0;
-asc.forEach((m,k)=> playPadNote(m, now+k*0.012, holdSec, _cmPadVoices));
+asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, _cmPadVoices));
 } else {
-playMidiNotes(choice.midis,"block","pad"); // accord choisi (contient la note de mélodie)
+playMidiNotes(choice.midis,"block",_voixEcran("cm","pad")); // accord choisi (contient la note de mélodie)
 }
 } else {
-playPadNote(_cmMelody[i].midi, null, 1.6); // pas d'accord → note seule (v1217 : la nappe, comme les accords)
+_padEcran("cm")(_cmMelody[i].midi, null, 1.6); // pas d'accord → note seule (v1217 : la nappe, comme les accords)
 }
 _cmHighlight(i);
 i++;
@@ -25472,7 +25497,7 @@ if(L.length){ const dz=document.createElement("div"); dz.className="cm-harris-do
   const ap=document.createElement("div"); ap.className="cm-harris-apercu"; ap.textContent="Une forme parmi "+L.length+" : choisis la tienne à l'étape 3 (Arranger)."; card.appendChild(ap);
 } else { const no=document.createElement("div"); no.style.cssText="font-size:.74rem;color:var(--text-dim);text-align:center;margin:4px 0"; no.textContent="Pas de doigté drop 2 jouable ici : regarde toutes les positions ci-dessous."; card.appendChild(no); }
 const jouer=document.createElement("button"); jouer.className="mc-transport"; jouer.textContent="\u25B6 Écouter"; jouer.style.cssText="margin:8px auto 0;display:block;";
-jouer.addEventListener("click",()=>playMidiNotes(r.notes,"block","pad")); card.appendChild(jouer);
+jouer.addEventListener("click",()=>playMidiNotes(r.notes,"block",_voixEcran("cm","pad"))); card.appendChild(jouer);
 const det=document.createElement("details"); det.className="cm-harris-pos"; if(!L.length) det.open=true;
 const sm=document.createElement("summary"); sm.textContent="Toutes les positions de ces 4 notes sur le manche"; det.appendChild(sm);
 const pos=_cmHarrisPositions(r.notes, tuningLowToHigh, 17);
@@ -25535,7 +25560,7 @@ const topMidi = _cmTopMelody ? _cmTopOctaveMidi(baseMidis, note.pc) : null;
 const midis = topMidi!==null ? baseMidis.concat([topMidi]) : baseMidis;
 card.appendChild(buildChordDiagramSVG(voicing,{rootString, highlightPc:note.pc, highlightTuning:tuningLowToHigh, melodyOnTop:_cmTopMelody, cmLabelMode:_cmLabelMode, rolesRootPc:chRootIdx}));
 card.addEventListener("click",()=>{
-playMidiNotes(midis,"block","pad");
+playMidiNotes(midis,"block",_voixEcran("cm","pad"));
 _cmChoices[idx]={symbol, midis, voicing, rootString, targetPc:note.pc, topMelody:_cmTopMelody, iv, chRootPc:chRootIdx};   // mémorise tout pour la grille (iv/chRootPc → drop)
 _cmHarmonize(idx);                  // re-render → surligne la carte choisie
 _cmRenderSeq();                     // marque la note comme harmonisée dans la rangée
@@ -25573,10 +25598,10 @@ if(lbl) lbl.innerHTML="Ta grille, dans l'ordre — tape un accord pour l'entendr
 { const L=document.createElement("div"); L.className="cm-liste";
   _cmMelody.forEach((n,i)=>{ const c=_cmChoices[i], row=document.createElement("div"); row.className="cm-ligne"+(c?"":" cm-sans-accord");
     row.innerHTML=`<span class="cm-l-n">${i+1}</span><span class="cm-l-mel">${NOTES[n.pc]}</span><span class="cm-l-fl">→</span><span class="cm-l-acc">${c?c.symbol:"Pas encore d'accord"}</span><span class="cm-l-tag">${c?(c.harris?"Harris":"mode"):""}</span>`;
-    if(c){ row.addEventListener("click",()=>playMidiNotes(c.midis&&c.midis.length?c.midis:[n.midi],"block","pad")); }
+    if(c){ row.addEventListener("click",()=>playMidiNotes(c.midis&&c.midis.length?c.midis:[n.midi],"block",_voixEcran("cm","pad"))); }
     else { const go=document.createElement("button"); go.type="button"; go.className="mc-transport"; go.textContent="Choisir un accord →";
       go.addEventListener("click",ev=>{ ev.stopPropagation(); _cmToggleGrid(); _cmSelIdx=i; _cmRenderSeq(); _cmHarmonize(i); const e2=document.getElementById("cmEt2"); if(e2) try{ e2.scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} });
-      row.appendChild(go); row.addEventListener("click",()=>playPadNote(n.midi,null,1.6)); }
+      row.appendChild(go); row.addEventListener("click",()=>_padEcran("cm")(n.midi,null,1.6)); }
     L.appendChild(row); });
   const pied=document.createElement("div"); pied.className="cm-l-pied"; pied.textContent="Les doigtés se choisissent à l'étape 3 (Arranger) : c'est cette suite-là qui part dans Magic.";
   box.appendChild(L); box.appendChild(pied); return; }
@@ -25613,11 +25638,11 @@ src.textContent = (doigte && doigte.octave)
 ? "Harris · drop 2 · la forme sonne une octave plus " + (doigte.octave > 0 ? "haut" : "bas")
 : "Harris · drop 2";
 card.appendChild(src);
-const jouerHarris=()=>playMidiNotes(choice.midis,"block","pad");
+const jouerHarris=()=>playMidiNotes(choice.midis,"block",_voixEcran("cm","pad"));
 card.addEventListener("click",jouerHarris);
 } else if(choice && choice.voicing){
 card.appendChild(buildChordDiagramSVG(choice.voicing,{rootString:choice.rootString, highlightPc:choice.targetPc, highlightTuning:[...INSTRUMENTS[appState.instrument].tunings].reverse(), melodyOnTop:!!choice.topMelody, cmLabelMode:_cmLabelMode, rolesRootPc:choice.chRootPc}));
-card.addEventListener("click",()=>playMidiNotes(choice.midis,"block","pad"));
+card.addEventListener("click",()=>playMidiNotes(choice.midis,"block",_voixEcran("cm","pad")));
 if(choice.iv && choice.iv.length>=4 && choice.chRootPc!==undefined){
 const chev=document.createElement("button");
 chev.textContent="▽";
@@ -25645,7 +25670,7 @@ card.appendChild(empty);
 const go=document.createElement("button"); go.type="button"; go.className="mc-transport"; go.textContent="Choisir un accord →"; go.style.cssText="margin:0 auto 6px;display:block;font-size:.78rem;";
 go.addEventListener("click",ev=>{ ev.stopPropagation(); _cmToggleGrid(); _cmSelIdx=i; _cmRenderSeq(); _cmHarmonize(i); const e2=document.getElementById("cmEt2"); if(e2) try{ e2.scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} });
 card.appendChild(go);
-card.addEventListener("click",()=>playPadNote(n.midi, null, 1.6));
+card.addEventListener("click",()=>_padEcran("cm")(n.midi, null, 1.6));
 }
 box.appendChild(card);
 });
@@ -25694,9 +25719,9 @@ const midis = voicing ? voicingToMidi(voicing, tuningLowToHigh)
 if(sink){
 const asc=[...midis].sort((a,b)=>a-b);
 const now=audioCtx?audioCtx.currentTime:0;
-asc.forEach((m,k)=> playPadNote(m, now+k*0.012, holdSec, sink));
+asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, sink));
 } else {
-playMidiNotes(midis,"block","pad",1,holdSec);
+playMidiNotes(midis,"block",_voixEcran("cm","pad"),1,holdSec);
 }
 return midis;
 }
@@ -25784,7 +25809,7 @@ panel.appendChild(nav);
 const rootString=cur.voicing.findIndex(v=>v.fret!==null);
 const diag=buildChordDiagramSVG(cur.voicing,{rootString, highlightPc:melPc, highlightTuning:tun, melodyOnTop:false, showRoles:true, rolesRootPc:ch.rootPc, cmLabelMode:_cmLabelMode});
 diag.style.maxWidth="130px"; diag.style.margin="0 auto"; diag.style.cursor="pointer";
-diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block","pad"); });
+diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block",_voixEcran("cm","pad")); });
 panel.appendChild(diag);
 const chooseRow=document.createElement("div");
 chooseRow.style.cssText="display:flex;justify-content:center;margin-top:6px;";
@@ -25838,7 +25863,7 @@ panel.appendChild(nav);
 const rootString=cur.voicing.findIndex(v=>v.fret!==null);
 const diag=buildChordDiagramSVG(cur.voicing,{rootString, highlightPc:melPc, highlightTuning:tun, melodyOnTop:false, showRoles:true, rolesRootPc:chRootPc, cmLabelMode:_cmLabelMode});
 diag.style.maxWidth="130px"; diag.style.margin="0 auto"; diag.style.cursor="pointer";
-diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block","pad"); });
+diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block",_voixEcran("cm","pad")); });
 panel.appendChild(diag);
 const chooseRow=document.createElement("div");
 chooseRow.style.cssText="display:flex;justify-content:center;margin-top:6px;";
@@ -25899,7 +25924,7 @@ panel.appendChild(nav);
 const rootString=cur.voicing.findIndex(v=>v.fret!==null);
 const diag=buildChordDiagramSVG(cur.voicing,{rootString, highlightPc:melPc, highlightTuning:tun, melodyOnTop:false, showRoles:true, rolesRootPc:chRootPc, cmLabelMode:_cmLabelMode});
 diag.style.maxWidth="130px"; diag.style.margin="0 auto"; diag.style.cursor="pointer";
-diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block","pad"); });
+diag.addEventListener("click",(e)=>{ e.stopPropagation(); playMidiNotes(voicingToMidi(cur.voicing, tun),"block",_voixEcran("cm","pad")); });
 panel.appendChild(diag);
 const chooseRow=document.createElement("div");
 chooseRow.style.cssText="display:flex;justify-content:center;margin-top:6px;";
@@ -26013,7 +26038,7 @@ b.title=`${NOTES[pc]} au sommet de ${ch.symbol} — ${role}, ${poids.mot}`;
 b.addEventListener("click",()=>{
 const topMidi=_cmTopOctaveMidi(baseMidis, pc);
 const midis = topMidi!==null ? baseMidis.concat([topMidi]) : baseMidis;
-playMidiNotes(midis,"block","pad");
+playMidiNotes(midis,"block",_voixEcran("cm","pad"));
 _cmMelChoices[_cmChordSel]={pc, role, topMidi};
 const selCh=_cmChordSeq[_cmChordSel];
 if(selCh && selCh.customVoicing && selCh.customTop!==pc){ selCh.customVoicing=null; selCh.customTop=null; }
@@ -26061,8 +26086,8 @@ initAudio();
 const spd=parseInt((document.getElementById("chordMelodySpeed")||{}).value,10)||2000;
 const holdSec = _cmHold ? (spd/1000)*2.5 : undefined;
 const play=()=>{ const {midis}=_cmChordMidis(seqIdx);
-if(_cmHold){ const asc=[...midis].sort((a,b)=>a-b); const now=audioCtx?audioCtx.currentTime:0; asc.forEach((m,k)=>playPadNote(m,now+k*0.012,holdSec,_cmPadVoices)); }
-else playMidiNotes(midis,"block","pad",1,holdSec);
+if(_cmHold){ const asc=[...midis].sort((a,b)=>a-b); const now=audioCtx?audioCtx.currentTime:0; asc.forEach((m,k)=>_padEcran("cm")(m,now+k*0.012,holdSec,_cmPadVoices)); }
+else playMidiNotes(midis,"block",_voixEcran("cm","pad"),1,holdSec);
 };
 play();
 _cmLoopTimer=setInterval(play, spd);
@@ -26148,9 +26173,9 @@ if(t!==null) midis=midis.concat([t]);
 if(_cmHold){
 const asc=[...midis].sort((a,b)=>a-b);
 const now=audioCtx?audioCtx.currentTime:0;
-asc.forEach((m,k)=> playPadNote(m, now+k*0.012, holdSec, _cmPadVoices));
+asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, _cmPadVoices));
 } else {
-playMidiNotes(midis,"block","pad",1,holdSec);
+playMidiNotes(midis,"block",_voixEcran("cm","pad"),1,holdSec);
 }
 i++;
 };
@@ -26268,8 +26293,8 @@ if(_modalSeq) _modalSeq._actif = chRootIdx;   // v1613
 const _fj=_mcJoueVoicing(i);   // v1614 : on entend la forme choisie à l'étape 3
 const voicing=_fj ? _fj.voicing : findKnownShape(nameChordQuality(c.iv), chRootIdx, tuningLowToHigh);
 if(!silent){
-if(voicing) playMidiNotes(voicingToMidi(voicing, tuningLowToHigh),"block","pad",1,holdSec);
-else playMidiNotes(spreadChordVoicing(c.iv.map(iv=>60+chRootIdx+iv)),"block","pad",1,holdSec);
+if(voicing) _mcJouerAccord(voicingToMidi(voicing, tuningLowToHigh),"block",_voixEcran("mc","pad"),1,holdSec);
+else _mcJouerAccord(spreadChordVoicing(c.iv.map(iv=>60+chRootIdx+iv)),"block",_voixEcran("mc","pad"),1,holdSec);
 }
 _modalLastCharPc=_modalCharPc(step, c.rootPc, rootIdx);
 _mcCouleurTxt(step, c, chRootIdx, rootIdx);
@@ -26368,7 +26393,7 @@ const b=document.createElement("button"); b.type="button"; b.className="mc-trans
 b.addEventListener("click",()=>openPentaMapAtChord(NOTES[J.st.rootPc], q)); et.appendChild(b); box.appendChild(et); }
 }
 function _mcJoueVoicing(i){ const J=_mcJoueInfo(i); return J&&J.forme ? {voicing:J.forme.voicing, tun:J.tun} : null; }
-function _mcJoueJouer(){ const f=_mcJoueVoicing(_mcJoueIdx); if(f) playMidiNotes(voicingToMidi(f.voicing, f.tun),"block","pad",1); }
+function _mcJoueJouer(){ const f=_mcJoueVoicing(_mcJoueIdx); if(f) _mcJouerAccord(voicingToMidi(f.voicing, f.tun),"block",_voixEcran("mc","pad"),1); }
 let _mcCoulOn = true;         // v1613 : la note de couleur jouée après chaque accord
 function _mcJouerCouleur(m, duree, delai){ _playGuitarMidiGlobal(m, duree, delai, 0.75); }
 let _modalShowDegrees = true;      // v1612 : chiffres comptés depuis l'accord par défaut (Ré dorien : la couleur est la 6) ; false = depuis la tonique
@@ -28850,7 +28875,7 @@ function rendreAccords(a,b){
    c.innerHTML=`<div class="s">${sym}</div><div class="r">${nomY} = ${ROLE[o.role]}</div>`;
    let v=null; try{ v=chordVoicing(o.ch, o.ch.semis[0], rootOf(b)); }catch(e){}
    if(v){ const rs=v.findIndex(x=>x.fret!==null); c.appendChild(buildChordDiagramSVG(v,{rootString:rs}));
-     c.addEventListener("click",()=>{ initAudio(); playMidiNotes(voicingToMidi(v,tun),"block","guitar"); }); }
+     c.addEventListener("click",()=>{ initAudio(); playMidiNotes(voicingToMidi(v,tun),"block",_voixEcran("ep","guitar")); }); }   // v1754 : la nappe choisie, sinon la guitare
    g.appendChild(c);
  });
 }
@@ -28933,6 +28958,7 @@ function construire(){
   <div class="ep-curseur">Tempo<input type="range" id="epTempo" min="50" max="200"><span id="epTempoVal"></span></div></section>
  <div class="ep-loin"><h4>Pour aller plus loin</h4><div id="epLoin"></div></div>`;
  const ancre=$("accBoard"); ancre.parentNode.insertBefore(box, ancre);
+ { const c3=$("epC3"), t3=c3 && c3.querySelector(".ep-titre"); if(t3 && typeof _nappeRacEcran==="function") t3.after(_nappeRacEcran("ep","guitare","nappeRacEtude","Accords")); }   // v1754
 
  [["1","Modes","epC1"],["2","Écouter","epC2"],["3","Ce qui change","epC3"],["4","Jouer","epC4"]].forEach(([n,l,c])=>{
    const b=document.createElement("button"); b.type="button"; b.innerHTML=`<b>${n}</b>${l}`;
@@ -30060,6 +30086,13 @@ window._rafG={programmer, placer, dessinerPetit, dessinerGrand, effacer, etat:()
   const mo=new MutationObserver(voir); mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
   mo.observe(hs,{attributes:true,attributeFilter:["class"],subtree:true});
   vue=vueAccueil(); })();
+</script>
+<script>/* v1754 — raccourci nappe en haut de Couleurs modales et de Chord Melody */
+(function(){ function poser(){ try{
+  const mc=document.getElementById("modalColorPanel"); if(mc && !document.getElementById("nappeRacCouleurs")) mc.insertBefore(_nappeRacEcran("mc","Pad doux","nappeRacCouleurs",null,_mcRejouer), mc.firstElementChild);
+  const cm=document.getElementById("chordMelodyPanel"), t=cm && cm.querySelector(".home-sub"); if(t && !document.getElementById("nappeRacChordMelody")) t.after(_nappeRacEcran("cm","Pad doux","nappeRacChordMelody"));
+ }catch(e){} }
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",poser); else poser(); })();
 </script>
 </body>
 </html>
