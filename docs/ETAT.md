@@ -2,13 +2,13 @@
 
 Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque livraison (une ou deux lignes), au lieu d'ouvrir une nouvelle passation. Les anciennes passations (`docs/passation-*.md`, et celles du projet Claude) restent comme historique : on ne s'en sert que pour retrouver un détail.
 
-## Versions en ligne (au 20/12/2026)
+## Versions en ligne (au 21/12/2026)
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1729 · 18/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1754 · 21/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1754 · 21/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1729 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1754 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -44,6 +44,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 
+- 21/12 — v1754 en stable (demandé par Jérémy : « on garde comme ça, ça déchire ! », puis « passe en stable ») : tout depuis v1729 — fiche 📋 accord · arpège · gamme (v1733-1745), tablature de basse par tour (v1732), So What et Le doigt qui descend (v1730-1731), Magic en paysage et drops gardés (v1746-1750), les 4 nappes de Drum vs Party avec Auto et raccourcis sur les grilles, le paysage, Couleurs modales, Chord Melody et l'Étude (v1751-1754).
 - 21/12 — v1754 (essai) : raccourci « 🎹 Nappe : Chaude · Cordes · Orgue · Rhodes » en haut de Couleurs modales (1re ligne de l'écran), de Chord Melody (sous le titre) et de l'Étude modale (« 🎹 Accords », en haut de l'étape 3). Choix de Jérémy : chaque écran son son (gmmEcranNappe : mc, cm, ep) ; rien de choisi = comme avant (Pad doux ; guitare dans l'Étude) tant qu'il n'a pas écouté ; l'étiquette dit le son par défaut ; retoucher le son allumé revient au son d'avant. Couleurs modales : toucher un son rejoue tout de suite le dernier accord dans ce son (Jérémy : « mettre le changement au toucher »). Chord Melody : 13 accords et 8 notes de nappe (Hold et coupure compris : les voix enregistrées vont dans _cmPadVoices) ; Couleurs modales : 3 accords ; Étude : les accords qui font entendre la note. Niveau hors grille calé sur le Pad doux (Nappe chaude +2,3, Cordes +0,5, Orgue +0,7, Rhodes +0,9 dB → tous à ±0,3 dB, outils/mesure-ecran1754.js). Remarque : l'accord de l'Étude à la guitare mesure −44 dB RMS contre −20 pour une nappe (son bref contre son tenu) : à écouter. Test ecrans1754-test.js (rouge v1753, vert, 3 sabotages rouges) ; nappes1751, nappe1752, petits1753, couleurs1613/1614 verts.
 - 21/12 — v1753 (essai) : paysage, panneau 🎚, les 4 boutons de nappe plus petits (Jérémy : « si c'est possible les réduire un peu ») : à la taille de la 2e ligne (Rafales, Pédales…), 36 → 21,7 px de haut à 130 % (min-height du .grid-toggle annulé). Test petits1753-test.js (rouge v1752, vert, sabotage rouge) ; nappe1752 (badge assoupli), nappes1751 verts.
 - 21/12 — v1752 (essai) : après écoute de la v1751 (« très bien »), demandes de Jérémy. (1) Nappe +1,5 dB par défaut (choix : +1,5 dB), toutes les nappes : NAPPE_DEFAUT_DB sur le bus de nappe, le « Volume nappe 100 % » vaut ce niveau ; mesuré +1,5 dB (Nappe chaude −31,8 → −30,2, Pad doux −31,4 → −29,9, bande 300-3000 Hz). (2) Raccourci « 🎹 Nappe : Chaude · Cordes · Orgue · Rhodes » en tête du panneau 🎚 du paysage (choix : en tête du panneau), sur une ligne, son allumé en jaune comme les couches, synchronisé avec le portrait et l'interrupteur Nappe ; le panneau reste ouvert au toucher. Test nappe1752-test.js (rouge v1751, vert, 2 sabotages rouges ; la référence v1751 est lue dans git) ; nappes1751 (badge assoupli), paysage1692, sho1729, bouton1741 verts. Prochain : le raccourci sur Couleurs modales, Chord Melody, Étude modale.
