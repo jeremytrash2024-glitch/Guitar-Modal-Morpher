@@ -1856,7 +1856,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1763 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1764 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3993,8 +3993,15 @@ function _ebReserveDoigtes(){
   }
   _ebReserve=out; return out;
 }
+// Doigtés écrits, choisis par Jérémy, prioritaires sur la réserve (forme pour une fondamentale La, transposée). Clé : les degrés de l'accord.
+const EB_DOIGTES_ECRITS={"0,1,4,6,10":{f:[null,6,7,6,8,6], root:9}};   // La 7(♭9,#11) : x-6-7-6-8-6 (21/12)
 function _ebDoigte(acc, pres){   // acc : {pcs, basse, slash} ; pres : case moyenne du doigté voisin (pour garder la main au même endroit)
   const R=_ebReserveDoigtes(), r=acc.basse;
+  if(!acc.slash){ const cle=[...new Set(acc.pcs.map(pc=>((pc-r)%12+12)%12))].sort((a,b)=>a-b).join(","), e=EB_DOIGTES_ECRITS[cle];
+    if(e){ const d0=((r-e.root)%12+12)%12; let best=null;
+      [d0-12, d0, d0+12].forEach(dec=>{ const f=e.f.map(x=>x===null?null:x+dec), n=f.filter(x=>x!==null), mn=Math.min(...n), mx=Math.max(...n); if(mn<2 || mx>15) return;
+        const moy=n.reduce((a,b)=>a+b,0)/n.length, sc=pres!=null ? Math.abs(moy-pres) : Math.abs(moy-6.5); if(!best || sc<best.sc) best={sc, f, moy}; });
+      if(best) return best; } }
   const cles=[];   // [ensemble relatif à la note grave, note grave visée, rang]
   if(!acc.slash){ const s=[...new Set(acc.pcs.map(pc=>((pc-r)%12+12)%12))]; const k=x=>[...new Set(x)].sort((a,b)=>a-b).join(",");
     cles.push([k(s), r, 0]); if(!s.includes(7)) cles.push([k(s.concat(7)), r, 1]); else cles.push([k(s.filter(x=>x!==7)), r, 1]); }
