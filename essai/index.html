@@ -640,6 +640,23 @@ display: flex; align-items: center; justify-content: center;
 .perf-bottom .pill-btn { flex: 0 0 auto; }
 .perf-nav { font-size: 1.3rem; min-width: 52px; }
 .perf-bpm { font-size: .8rem; color: var(--text-dim); margin-left: auto; }
+@media (orientation: landscape) and (max-height: 600px){   /* v1769 : manche à gauche, colonne à droite */
+.perf-overlay.active{ display:grid; grid-template-columns:minmax(0,1fr) 252px; grid-template-rows:auto minmax(0,1fr); column-gap:12px; row-gap:6px; padding:10px 12px; }
+.perf-stage{ grid-column:1; grid-row:1 / 3; min-height:0; height:100%; }
+.perf-side-arrow, .perf-side-chord{ display:none !important; }
+.perf-chord-now{ display:none; }
+.perf-board-wrap{ height:100%; overflow:hidden; }
+.perf-board-wrap svg{ width:100% !important; height:100% !important; max-height:100%; min-width:0 !important; }
+.perf-top{ grid-column:2; grid-row:1; gap:0; }
+.perf-mode{ font-size:.85rem; line-height:1.25; color:#e8eefc; font-weight:700; }
+.perf-bottom{ grid-column:2; grid-row:2; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; align-content:space-between; min-height:0; }
+.perf-bottom .perf-diagram{ grid-column:1 / 5; order:-1; justify-content:center; }
+.perf-bottom .pill-btn{ min-width:0 !important; width:100%; padding:8px 0; font-size:1.2rem; }
+.perf-bottom #perfPrevBtn{ order:1 } .perf-bottom #perfBackingBtn{ order:2 } .perf-bottom #perfNextBtn{ order:3 } .perf-bottom #perfExitBtn{ order:4 }
+.perf-bpm{ grid-column:1 / 5; order:5; text-align:center; margin:0; }
+.perf-acc{ width:118px; }
+.perf-acc-nom{ font-size:.9rem; }
+}
 @media (orientation: portrait) {
 .perf-chord-now { font-size: 1.9rem; }
 .perf-board-wrap svg { width: auto; min-width: 640px; }
@@ -1856,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1768 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1769 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
