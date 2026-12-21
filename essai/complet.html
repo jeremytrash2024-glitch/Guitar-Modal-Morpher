@@ -1856,7 +1856,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1767 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1768 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4049,7 +4049,24 @@ function _ebPerfSurbrillance(){
   const now=document.getElementById("perfChordNow"), el=diag.querySelector('.perf-acc[data-acc="'+(joue||"A")+'"] .perf-acc-nom');
   if(now && el) now.textContent=el.textContent;   // le titre : l'accord qui sonne (les deux sont dessous)
 }
-let _ebSonne=0, _ebReprise=null;   // v1761 : la mesure qui sonne ; d'où repartir en plein écran
+let _ebSonne=0, _ebReprise=null;
+function _ebModeAffiche(){   // v1768 : le mode qui joue, celui de la pause, sinon celui du curseur
+  const n=Math.max(1,appState.chain.length);
+  if(backingOn) return _ebEtat.mode%n;
+  if(_ebReprise!==null) return Math.floor(_ebReprise/4)%n;
+  return Math.min(n-1, appState.chainStep+(appState.morphProgress>=50?1:0));
+}
+function _ebPlayPause(){
+  const n=Math.max(1,appState.chain.length);
+  if(backingOn){ _ebReprise=_ebSonne%(4*n); stopBacking(); }
+  else { const d=(_ebReprise!==null) ? _ebReprise : _ebModeAffiche()*4; _ebReprise=null; startBacking(d); }
+}
+function _ebChoisirMode(sens){
+  const n=Math.max(1,appState.chain.length), k=((_ebModeAffiche()+sens)%n+n)%n;
+  if(backingOn){ stopBacking(); startBacking(k*4); }
+  else { _ebReprise=null; const segs=Math.max(1,n-1); updateMorphUI(Math.min(100,k/segs*100)); renderFretboard(); }
+  if(typeof _ebCarte==="function") _ebCarte(); if(window._epRendreEtat) window._epRendreEtat();
+}   // v1761 : la mesure qui sonne ; d'où repartir en plein écran
 function _ebSortieOuverte(){   // v1762 : comme le ▶ d'une grille, l'accompagnement rouvre la sortie générale
   try{ if(_amBusReady && _amGains.master && audioCtx && !_gridPlayOn){ const g=_amGains.master.gain, n=audioCtx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(0.8, n); } }catch(e){}
 }
@@ -4082,10 +4099,12 @@ function _ebCarte(){
   let P; try{ P=_ebPlan(appState.chain); }catch(e){ box.innerHTML=""; return; }
   const fr=s=>(typeof _accFr==="function") ? _accFr(s) : s;
   if(document.body.classList.contains("ep-pays")){   // v1767 : en paysage, le mode qui joue en diagrammes, le suivant en texte
-    const n=P.length, k=backingOn ? _ebEtat.mode : Math.min(n-1, appState.chainStep+(appState.morphProgress>=50?1:0)), M=P[k], N=P[(k+1)%n];
+    const n=P.length, k=_ebModeAffiche(), M=P[k], N=P[(k+1)%n];
     const jA=backingOn && _ebEtat.mesure%2===0, jB=backingOn && !jA, dA=_ebDoigte(M.A,null), dB=_ebDoigte(M.B, dA?dA.moy:null);
-    box.innerHTML=`<div class="ep-vamp on"><span class="ep-vamp-m">${modeOf(M.ref).name}${backingOn?" · joue":""}</span><div class="ep-dd"></div></div>`
+    const etat=backingOn ? " · joue" : (_ebReprise!==null ? " · en pause" : "");
+    box.innerHTML=`<div class="ep-vamp on"><span class="ep-vamp-m ep-mtete">${n>1?'<button type="button" class="ep-mnav" data-s="-1" aria-label="Mode précédent">‹</button>':''}<span>${modeOf(M.ref).name}${etat}</span>${n>1?'<button type="button" class="ep-mnav" data-s="1" aria-label="Mode suivant">›</button>':''}</span><div class="ep-dd"></div></div>`
       +`<div class="ep-vamp"><span class="ep-vamp-m">ensuite : ${modeOf(N.ref).name}</span><span class="ep-vamp-a">${fr(N.A.nom)}</span><span class="ep-vamp-f">↔</span><span class="ep-vamp-a">${fr(N.B.nom)}</span></div>`;
+    box.querySelectorAll(".ep-mnav").forEach(b=>b.addEventListener("click",()=>_ebChoisirMode(+b.dataset.s)));
     const dd=box.querySelector(".ep-dd");
     [[M.A,dA,jA],[M.B,dB,jB]].forEach(([acc,d,j])=>{ const c=document.createElement("div"); c.className="ep-acc"+(j?" joue":"");
       const b=document.createElement("b"); b.textContent=fr(acc.nom); c.appendChild(b);
@@ -29075,6 +29094,8 @@ body.ep-pays #appBackBtn, body.ep-pays #landBarBtn, body.ep-pays #transportFlott
 .ep-vamp .ep-acc.joue{border-color:#ffd54a;background:rgba(255,213,74,.08);}
 .ep-vamp .ep-acc b{display:block;white-space:nowrap;}
 .ep-vamp .ep-acc svg{width:100%;height:auto;}
+.ep-mtete{display:flex !important;align-items:center;gap:8px;}
+.ep-mnav{width:30px;height:30px;border-radius:50%;border:0;background:#171a26;color:#e8eef8;font-size:1.1rem;line-height:1;padding:0;}
 #epLegende i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px;}
 .ep-intro{font-size:.9rem;color:var(--text-dim,#aab);margin:10px 4px 8px;}
 .ep-rail{display:flex;gap:6px;margin:0 0 4px;}
@@ -29406,7 +29427,7 @@ function construire(){
  { const t=document.createElement("div"); t.id="epArpTxt"; t.className="ep-sous"; t.style.flex="1 1 100%"; vo.appendChild(t); }
 
  const jo=$("epJouer");
- const acc=bouton("","primary",()=>{ clic("backingBtn"); setTimeout(rendreEtat,50); },"epBacking"); acc.style.flex="1"; jo.appendChild(acc);
+ const acc=bouton("","primary",()=>{ if(document.body.classList.contains("ep-pays")) _ebPlayPause(); else clic("backingBtn"); setTimeout(rendreEtat,50); },"epBacking"); acc.style.flex="1"; jo.appendChild(acc);
  jo.appendChild(bouton("⛶ Plein écran","",()=>clic("perfBtn")));
  const tp=$("epTempo"); tp.addEventListener("input",()=>{ $("tempoSlider").value=tp.value; declenche("tempoSlider"); rendreEtat(); });
 
@@ -29475,7 +29496,7 @@ function legendePays(){   // v1767
    : p<50 ? `<span><i style="background:#4d82e8"></i>${nomMode(m)}</span><span><i style="background:#f0851f"></i>les notes qui vont changer</span>`
           : `<span><i style="background:#4d82e8"></i>${nomMode(m)}</span><span><i style="background:#2fb36a"></i>les notes qui sont arrivées</span>`;
 }
-window._epLegendePays=legendePays;
+window._epLegendePays=legendePays; window._epRendreEtat=()=>rendreEtat();
 function ongletPays(n){   // v1767 : en paysage, une étape à la fois
  window._epOnglet=n;
  ["epC1","epC2","epC3","epC4"].forEach((id,i)=>{ const c=$(id); if(c) c.classList.toggle("ep-on", i===n-1); });
@@ -29500,7 +29521,9 @@ function rendreEtat(){
  $("epCurseur").value=Math.round(appState.morphProgress);
  $("epAnimer").textContent = appState.morphProgress>=50 ? "◀ Revenir au 1er mode" : "▶ Animer le passage";
  const iso=$("morphIsolateBtn"); $("epIsoler").classList.toggle("primary", !!iso && iso.getAttribute("aria-pressed")==="true");
- $("epBacking").textContent = backingOn ? "■ Arrêter l'accompagnement" : "▶ Accompagnement";
+ $("epBacking").textContent = document.body.classList.contains("ep-pays")
+   ? (backingOn ? "⏸ Pause" : (_ebReprise!==null ? "▶ Reprendre" : "▶ Jouer"))   // v1768 : lecture / pause en paysage
+   : (backingOn ? "■ Arrêter l'accompagnement" : "▶ Accompagnement");
  $("epTempo").value=$("tempoSlider").value; $("epTempoVal").textContent=$("tempoSlider").value+" bpm";
 }
 /* la chaîne peut changer ailleurs (accompagnement, études, transposition) : on suit */
