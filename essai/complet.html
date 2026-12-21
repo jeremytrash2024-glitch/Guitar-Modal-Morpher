@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1759 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1760 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3974,7 +3974,7 @@ function _ebPlanifier(){
 function startBacking(){
   initAudio();
   backingOn=true;
-  ["backingBtn","perfBackingBtn"].forEach(id=>{ const btn=document.getElementById(id); if(btn) btn.innerHTML="&#9632; Stop"; });
+  { const b1=document.getElementById("backingBtn"); if(b1) b1.innerHTML="&#9632; Stop"; const b2=document.getElementById("perfBackingBtn"); if(b2) b2.innerHTML="⏳"; }   // v1760 : en plein écran, ⏳ le temps des sons, puis ⏸
   _ebPlanCourant=_ebPlan(appState.chain); _ebNum=0; _ebEtat={mode:0, mesure:0};
   const attente=[];
   const prend=p=>{ if(p && typeof p.then==="function") attente.push(p); };
@@ -3984,6 +3984,7 @@ function startBacking(){
   const enRoute=(typeof _sonsVol!=="undefined") ? Array.from(_sonsVol.values()) : []; enRoute.forEach(p=>attente.push(p));
   const jeton=++_ebJeton;
   const lancer=()=>{ try{ _sonsMessage(false); }catch(e){} if(!backingOn || jeton!==_ebJeton) return;
+    { const b2=document.getElementById("perfBackingBtn"); if(b2) b2.innerHTML="⏸"; }
     _ebProchaine=audioCtx.currentTime+0.12; _ebPlanifier();
     _ebSched=setInterval(_ebPlanifier, 60); backingTimers.push(_ebSched); };
   if(!attente.length) lancer();
@@ -4048,6 +4049,7 @@ updatePerfDisplay(appState.target, c[0], appState.source);
 }
 function enterPerf(){
 perfActive=true;
+try{ initAudio(); ["acier","claire"].forEach(id=>_guitEchPrepare(id)); _bassEchPrepare("fretlessReel"); const nid=_ebNappeId(); if(nid) _nappEchPrepare(nid); }catch(e){}   // v1760
 perfIdx=appState.chainStep;
 const board=document.getElementById("board");
 boardHome=board.parentElement;
@@ -4851,7 +4853,8 @@ function _sonsMessage(on){ let el=document.getElementById("sonsAttente");
   if(!on){ if(el) el.remove(); return; }
   if(!el){ el=document.createElement("div"); el.id="sonsAttente"; el.textContent="⏳ Chargement des sons…";
     el.style.cssText="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;background:rgba(10,14,24,.92);color:#e8eefc;border:1px solid #4d82e8;border-radius:12px;padding:12px 18px;font-size:.95rem;font-weight:600;pointer-events:none;";
-    document.body.appendChild(el); } }
+    (document.fullscreenElement || document.body).appendChild(el); }   // v1760 : visible aussi en plein écran
+  else if(document.fullscreenElement && el.parentElement!==document.fullscreenElement) document.fullscreenElement.appendChild(el); }
 const GUIT_ECH={acier:()=>_sonsBanque("GUIT_ECH_ACIER",()=>_guitEchPrepare("acier")), claire:()=>_sonsBanque("GUIT_ECH_CLAIRE",()=>_guitEchPrepare("claire")), saturee:()=>_sonsBanque("GUIT_ECH_SATUREE",()=>_guitEchPrepare("saturee")), nylon:()=>_sonsBanque("GUIT_ECH_NYLON",()=>_guitEchPrepare("nylon")),
   piano:()=>_sonsBanque("CLAV_ECH_PIANO",()=>_guitEchPrepare("piano")),   // v1562 : Rhodes et clavecin enregistrés retirés (−1,5 Mo) ; _guitEchJouer rend false, le synthé joue
   saxAlto:()=>_sonsBanque("SOUF_ECH_SAX",()=>_guitEchPrepare("saxAlto"))};   // v1282 : le sax alto de la Phrase, même mécanique   // v1248 : claviers enregistrés, même mécanique
