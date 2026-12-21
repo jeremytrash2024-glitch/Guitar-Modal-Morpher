@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1769 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1770 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -29085,6 +29085,12 @@ body.ep-pays .ep-rail{position:sticky;top:-6px;z-index:2;background:#0d0f16;padd
 body.ep-pays .ep-rail button{padding:3px 2px;font-size:.58rem;}
 body.ep-pays .ep-rail button b{font-size:.85rem;}
 body.ep-pays .ep-rail button.ep-on{border-color:#4d82e8;background:#1e2a4a;color:#fff;}
+body.ep-sv details.acc.tab-active:not(#accBoard){display:block !important;}   /* v1770 : sous-vue en paysage */
+body.ep-sv #boardScroll{position:fixed !important;left:4px;top:4px;width:calc(59vw - 8px);height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:hidden !important;z-index:41;margin:0 !important;}
+body.ep-sv svg#board{width:100% !important;min-width:0 !important;height:100% !important;max-height:none !important;}
+body.ep-sv .wrap{padding-left:calc(59vw + 6px) !important;padding-right:8px !important;padding-top:6px !important;}
+body.ep-sv #boardScaleNow{display:none !important;}
+body.ep-sv #etudeRetour{left:10px;bottom:8px;}
 body.ep-pays .ep-retour{display:block;flex:0 0 38px;border-radius:50%;border:2px solid #2b3a66;background:#141a2e;color:#fff;font-size:1rem;}
 body.ep-pays .ep-oreille{display:none !important;}
 body.ep-pays #etudeParcours{zoom:.72;width:calc(41vw / .72);height:calc(100vh / .72);height:calc(100dvh / .72);}   /* la colonne en plus petit : tout tient sans défiler */
@@ -29519,6 +29525,8 @@ function paysage(){   // téléphone couché : l'Étude passe en deux colonnes
  const oui=document.body.classList.contains("etude-parcours") && !document.body.classList.contains("etude-sousvue") && window.matchMedia("(orientation: landscape) and (max-height: 600px)").matches;
  const avant=document.body.classList.contains("ep-pays");
  document.body.classList.toggle("ep-pays", oui);
+ const sv=document.body.classList.contains("etude-sousvue") && window.matchMedia("(orientation: landscape) and (max-height: 600px)").matches;   // v1770
+ if(sv!==document.body.classList.contains("ep-sv")){ document.body.classList.toggle("ep-sv", sv); setTimeout(()=>{ try{ renderFretboard(); }catch(e){} },30); }
  if(oui){ if(!window._epOnglet) window._epOnglet=1; ongletPays(window._epOnglet); }
  else if(avant){ rendre(); renderFretboard(); }
 }
@@ -29565,13 +29573,14 @@ function sousVue(tab,ids,retour){
  document.body.classList.toggle("sv-parcours", retour!=="accueil");
  document.body.classList.remove("etude-parcours");
  document.body.classList.add("etude-sousvue");
+ paysage();   // v1770 : on quitte les deux colonnes du parcours
  if(window._showTab) window._showTab(tab);
  if(ids) document.querySelectorAll('.acc[data-tab="'+tab+'"]').forEach(a=>{
    const garde=ids.includes(a.id); a.classList.toggle("tab-hidden",!garde); a.classList.toggle("tab-active",garde); if(garde && a.id!=="accBoard") a.open=true; });
  renderFretboard();
 }
 function sortir(){
- document.body.classList.remove("etude-parcours","etude-sousvue");
+ document.body.classList.remove("etude-parcours","etude-sousvue","ep-pays","ep-sv");   // v1770
  if(_anim){ cancelAnimationFrame(_anim); _anim=null; }
 }
 window._etudeParcours={entrer,sortir,sousVue,ceQuiChange,voisins,versPassage};
