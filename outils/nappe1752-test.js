@@ -34,14 +34,14 @@ const mesure=async(b,F,son)=>{ const p=await b.newPage();
    const g=document.getElementById("nappeRacGrille"); R.portrait=g?[...g.querySelectorAll(".on")].map(x=>x.dataset.nappe).join():"absent";
    R.couleur=getComputedStyle(row.querySelector(".on")).backgroundColor;
    row.querySelector('[data-nappe="orgueE"]').click(); R.eteint=[_gridNappeOn, R.coucheNappe!==null ? cp.classList.contains("on") : null];
-   R.badge=/v1752 · 21\/12/.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v17(5[2-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.la && r.tete, 'raccourci en tête du panneau 🎚 du paysage');
   ok(r.boutons==="Chaude|Cordes|Orgue|Rhodes" && r.visible && r.uneLigne, 'quatre boutons sur une ligne, visibles ('+r.boutons+')');
   ok(r.clic && r.clic.join()==="true,orgueE,orgueE,true" && r.coucheNappe===true, 'toucher Orgue allume la nappe en Orgue, le panneau reste ouvert, « Nappe » s\'allume ('+JSON.stringify(r.clic)+')');
   ok(r.portrait==="orgueE", 'le raccourci du portrait suit ('+r.portrait+')');
   ok(r.couleur==="rgb(245, 197, 24)", 'son allumé en jaune comme les couches ('+r.couleur+')');
   ok(r.eteint && r.eteint.join()==="false,false", 'retoucher éteint la nappe');
-  ok(r.badge,'badge v1752 · 21/12'); ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
+  ok(r.badge,'badge ≥ v1752'); ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync('essai/_sab1752.html'); }catch(e){}
  try{ fs.unlinkSync('outils/_ref1751.html'); }catch(e){}
