@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1755 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1756 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3877,7 +3877,7 @@ if(btn) btn.innerHTML="&#9654; Backing";
 }
 // ── Le moteur : 4 mesures par mode, A B A B, basse fretless sur la tonique, nappe, guitare folk égrenée, phrase en électrique claire.
 //    Pas de batterie (choix de Jérémy). Mesures posées à l'avance sur l'horloge audio ; le manche suit (la 4e mesure glisse vers le mode suivant).
-const EB_DB={basse:-10, nappe:-6.5, guit:16, phrase:11};   // mesuré (bande 300-3000 Hz, outils/mesure-etude1755.js), avant → après : basse −20,2 → −27,5, nappe −21,9 → −28,4, guitare −41,8 → −25,8, phrase −35,0 → −24,1 ; tout −20,1 dB
+const EB_DB={basse:-10, nappe:-3.5, guit:15, phrase:11};   // v1756 : nappe +3 dB (choix de Jérémy), guitare en croches −1 dB — mesuré : guitare −24,0, phrase −24,1, nappe −25,4, basse −27,5 ;   // mesuré (bande 300-3000 Hz, outils/mesure-etude1755.js), avant → après : basse −20,2 → −27,5, nappe −21,9 → −28,4, guitare −41,8 → −25,8, phrase −35,0 → −24,1 ; tout −20,1 dB
 const EB_COUPE={basse:false, nappe:false, guit:false, phrase:false};   // pour mesurer une partie seule
 let _ebPlanCourant=null, _ebProchaine=0, _ebNum=0, _ebSched=null, _ebEtat={mode:0, mesure:0};
 function _ebNappeId(){ const id=(typeof _ecranNappe!=="undefined" && _ecranNappe.epb) || "chaudeE"; return (typeof NAPP_ECH!=="undefined" && NAPP_ECH[id]) ? id : null; }
@@ -3907,13 +3907,36 @@ function _ebJouerGuitare(midi, t, dur, vel, elec){
 function _ebBasse(midi, t, dur, vel){
   const b=_bassTimbre; try{ _bassTimbre="fretlessReel"; _playGridBass(midi, dur, Math.max(0.02, t-audioCtx.currentTime), vel); }catch(e){} finally{ _bassTimbre=b; }
 }
+let _ebBarres=[];
+function _ebOrdreArp(n){   // 8 croches : on monte, on redescend, sans répéter le haut ni le bas
+  if(n<=1) return [0,0,0,0,0,0,0,0];
+  const aller=[...Array(n).keys()], retour=aller.slice(1,-1).reverse(), cyc=aller.concat(retour), out=[];
+  for(let i=0;i<8;i++) out.push(cyc[i%cyc.length]); return out; }
+function _ebNappeJouer(rec, t, dur, nid){
+  _ebVoixNappe(rec.acc).forEach((m,i)=>{ const v=0.8*_ebGain("nappe");
+    if(nid){ const vx=_nappEchVoix(nid, m, t+i*0.004, dur, v); if(vx){ vx.debut=t; rec.voix.push(vx); } else playNappeEchNote(nid, m, t+i*0.004, dur, v); }
+    else playPadNote(m, t+i*0.004, dur); });
+}
+function _ebNappeTouche(){   // v1756 : la nappe touchée remplace tout de suite celle qui joue
+  if(!backingOn || !_ebPlanCourant) return;
+  const now=audioCtx.currentTime, nid=_ebNappeId();
+  _ebBarres.forEach(rec=>{
+    rec.voix.forEach(vx=>{ try{ if(vx.debut>now) vx.src.stop(now); else { vx.fin=now+0.02; _nappEchRelacher(vx); } }catch(e){} });
+    rec.voix=[];
+    if(EB_COUPE.nappe || rec.T+rec.bar<=now+0.05) return;
+    if(rec.T>now) _ebNappeJouer(rec, rec.T, rec.bar*1.02, nid);
+    else _ebNappeJouer(rec, now+0.03, rec.T+rec.bar*1.02-now-0.03, nid);
+  });
+}
 function _ebMesure(T, num){   // pose la mesure n° num à l'instant audio T
   const P=_ebPlanCourant, n=P.length, k=Math.floor(num/4)%n, j=num%4, M=P[k], beat=60/backingBpm, bar=4*beat;
   const acc=(j%2===0) ? M.A : M.B;
   if(!EB_COUPE.basse){ const pm=28+((M.root-4+12)%12); _ebBasse(pm, T, bar*0.98, 0.95*_ebGain("basse")); }   // Mi1 à Ré#2
   const nid=_ebNappeId();
-  if(!EB_COUPE.nappe){ _ebVoixNappe(acc).forEach((m,i)=>{ if(nid) playNappeEchNote(nid, m, T+i*0.004, bar*1.02, 0.8*_ebGain("nappe")); else playPadNote(m, T+i*0.004, bar*1.02); }); }
-  if(!EB_COUPE.guit){ const g=_ebVoixGuitare(acc); g.forEach((m,i)=>_ebJouerGuitare(m, T+i*beat*0.5, bar-i*beat*0.5+0.4, (i===0?0.95:0.8)*_ebGain("guit"), false)); }
+  _ebBarres=_ebBarres.filter(x=>x.T+x.bar>audioCtx.currentTime-0.5); const rec={T, bar, acc, voix:[]}; _ebBarres.push(rec);
+  if(!EB_COUPE.nappe) _ebNappeJouer(rec, T, bar*1.02, nid);
+  if(!EB_COUPE.guit){ const g=_ebVoixGuitare(acc), ord=_ebOrdreArp(g.length);
+    ord.forEach((ix,i)=>_ebJouerGuitare(g[ix], T+i*beat*0.5, (i===7 ? 0.9 : 1.25)*beat, (i===0 ? 0.95 : i%2===0 ? 0.85 : 0.7)*_ebGain("guit"), false)); }
   if(!EB_COUPE.phrase && (j===0 || j===2)){ const ph=(j===0) ? M.phrase1 : M.phrase2;
     ph.forEach(([m,b,d,v])=>_ebJouerGuitare(m, T+b*beat, d*beat+0.25, v*0.9*_ebGain("phrase"), true)); }
   // l'écran, quand la mesure sonne
@@ -29152,7 +29175,7 @@ function construire(){
  <div class="ep-loin"><h4>Pour aller plus loin</h4><div id="epLoin"></div></div>`;
  const ancre=$("accBoard"); ancre.parentNode.insertBefore(box, ancre);
  { const c3=$("epC3"), t3=c3 && c3.querySelector(".ep-titre"); if(t3 && typeof _nappeRacEcran==="function") t3.after(_nappeRacEcran("ep","guitare","nappeRacEtude","Accords")); }   // v1754
- { const v=$("epVamp"); if(v && typeof _nappeRacEcran==="function") v.before(_nappeRacEcran("epb","Chaude","nappeRacEtudeAcc","Nappe")); }   // v1755 : la nappe de l'accompagnement
+ { const v=$("epVamp"); if(v && typeof _nappeRacEcran==="function") v.before(_nappeRacEcran("epb","Chaude","nappeRacEtudeAcc","Nappe",()=>{ if(typeof _ebNappeTouche==="function") _ebNappeTouche(); })); }   // v1755 : la nappe de l'accompagnement ; v1756 : changée au toucher
 
  [["1","Modes","epC1"],["2","Écouter","epC2"],["3","Ce qui change","epC3"],["4","Jouer","epC4"]].forEach(([n,l,c])=>{
    const b=document.createElement("button"); b.type="button"; b.innerHTML=`<b>${n}</b>${l}`;
