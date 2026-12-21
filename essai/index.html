@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1754 · 21/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1755 · 21/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -3680,6 +3680,155 @@ _syncRootChip();
 saveConfig();
 onChainChanged();
 }
+// v1755 — ÉTUDE MODALE : L'ACCOMPAGNEMENT QUI FAIT ENTENDRE LA COULEUR (choix de Jérémy, 21/12)
+// Avant : un accord empilé en tierces sur la tonique (La mixolydien et La lydien dominant = le même La 7), une mesure par mode,
+// la gamme d'un trait au synthé. Maintenant, par mode : 4 mesures, la basse immobile sur la tonique, deux accords qui alternent
+// (A B A B) et qui contiennent la note du mode, et une petite phrase identique de part et d'autre de chaque changement :
+// mesures 1-2 la phrase du passage qui arrive, mesures 3-4 celle du passage qui part — seule la note qui change bouge.
+// Couleurs d'un mode (par note) : 3 = arrive depuis le mode d'avant, 2 = sa couleur propre (comparée au majeur ou au mineur
+// naturel), 1 = part vers le mode suivant.
+const _EB_ION=[0,2,4,5,7,9,11], _EB_EOL=[0,2,3,5,7,8,10];
+function _ebPcs(ref){ const r=NOTES.indexOf(refRootName(ref)); return modeOf(ref).formula.map(s=>(r+s)%12); }
+function _ebPropre(f){   // couleur propre, en demi-tons depuis la tonique
+  const d=ref=>f.filter(s=>!ref.includes(s)), dans=l=>l.filter(s=>f.includes(s)).slice(0,1);
+  if(f.includes(4)){ const x=d(_EB_ION); return x.length ? x : dans([11,9,2]); }
+  if(f.includes(3)){ const x=d(_EB_EOL); return x.length ? x : dans([8,10,9]); }
+  const a=d(_EB_ION), b=d(_EB_EOL), x=(a.length && (a.length<=b.length || !b.length)) ? a : b; return x.length ? x : dans([10,11,9,8]);
+}
+function _ebCouleurs(chain, i){   // Map pc absolu -> poids
+  const ref=chain[i], r=NOTES.indexOf(refRootName(ref)), f=modeOf(ref).formula, me=_ebPcs(ref), w=new Map();
+  const pose=(pc,k)=>{ if(!w.has(pc) || w.get(pc)<k) w.set(pc,k); };
+  _ebPropre(f).forEach(s=>pose((r+s)%12,2));
+  if(i>0){ const p=_ebPcs(chain[i-1]); me.forEach(pc=>{ if(!p.includes(pc)) pose(pc,3); }); }
+  if(i<chain.length-1){ const n=_ebPcs(chain[i+1]); me.forEach(pc=>{ if(!n.includes(pc)) pose(pc,1); }); }
+  return w;
+}
+const _EB_TENS={1:"b9",2:"9",3:"#9",5:"11",6:"#11",8:"b13",9:"13"};
+function _ebSquelette(f, lb, nom){   // tierce (lue dans les degrés écrits), quinte, septième (en demi-tons)
+  const has=s=>f.includes(s), L=lb||[];
+  const mineur=L.includes("b3") && (!L.includes("3") || /dorien|mineur/i.test(nom||""));
+  const t=(L.length ? (mineur ? 3 : L.includes("3") ? 4 : L.includes("b3") ? 3 : null) : (has(4)?4:has(3)?3:null)) ?? (has(5)?5:has(2)?2:null);
+  let q=has(7)?7:(t===3 && has(6))?6:(t===4 && has(8) && !has(6))?8:null;
+  if(t===4 && !has(7)) q=null;   // altéré, lydien augmenté… : pas de quinte, les #11 / b13 restent des couleurs
+  if(t===4 && has(8) && !has(7) && f.join()==="0,2,4,6,8,9,11") q=8;   // lydien augmenté : la #5 EST l'accord
+  let s=has(10)?10:has(11)?11:null;
+  if(t===3 && q===6 && has(9) && !has(10)) s=9;   // diminué : dim7
+  if(t===3 && q===7 && !has(10) && !has(11) && has(9)) s=9;   // mineur avec 6 sans 7
+  if(t===4 && q===7 && !has(10) && !has(11) && has(9)) s=9;   // penta majeure : 6
+  return {t,q,s};
+}
+function _ebNomQualite(sq, tens){ tens=tens.slice();
+  const {t,q,s}=sq; let base;
+  if(t===4){ base = s===10 ? "7" : s===11 ? "maj7" : s===9 ? "6" : ""; if(q===8) base=(s===11?"maj7#5":s===10?"7#5":"+"); }
+  else if(t===3){ base = q===6 ? (s===9?"dim7":s===10?"m7b5":"dim") : (s===10?"m7":s===11?"m(maj7)":s===9?"m6":"m"); }
+  else if(t===5){ base = s===10?"7sus4":"sus4"; }
+  else if(t===2){ base = s===10?"7sus2":"sus2"; }
+  else base="5";
+  if(!tens.length) return base;
+  if(base==="m(maj7)" && tens.length===1 && tens[0]===9) return "m6(maj7)";
+  if(q===null && t===4 && s===11 && tens.includes(8)){ tens=tens.filter(x=>x!==8); base="maj7#5"; if(!tens.length) return base; }
+  const tx=tens.slice().sort((a,b)=>a-b).map(x=>_EB_TENS[x]);
+  if(tx.length===1 && /^[b#]/.test(tx[0]) && base && !/[)#b]$/.test(base)) return base+tx[0];
+  if(tx.length===1 && tx[0]==="9" && /^(7|maj7|m7)$/.test(base)) return base.replace("7","9");
+  if(tx.length===1 && tx[0]==="13" && base==="7") return "13";
+  if(/\)$/.test(base)) return base.slice(0,-1)+","+tx.join(",")+")";
+  return (base||"")+"("+tx.join(",")+")";
+}
+const _EB_LET="CDEFGAB", _EB_NAT=[0,2,4,5,7,9,11];
+function _ebNote(pc, rName, mode){   // la note écrite par son degré dans le mode (Si♭ en Kumoijoshi, Mi♭ en Iwato), sinon en dièses
+  const f=mode.formula, lb=mode.intervals||[], r=NOTES.indexOf(rName), d=((pc-r)%12+12)%12, k=f.indexOf(d);
+  if(k>=0 && lb[k]){ const num=parseInt(String(lb[k]).replace(/[^0-9]/g,""),10);
+    const L0=_EB_LET.indexOf(String(rName)[0]); if(num && L0>=0){ const L=(L0+((num-1)%7))%7; let a=((pc-_EB_NAT[L])%12+12)%12; if(a>6) a-=12;
+      if(a===0) return _EB_LET[L]; if(a===1) return _EB_LET[L]+"#"; if(a===-1) return _EB_LET[L]+"b"; } }
+  return NOTES[pc];
+}
+// Accord A : la tonique et sa couleur. Accord B : la couleur qui n'a pas tenu dans A (7#9 de l'altéré),
+// sinon un accord parfait du mode posé sur la basse (Sol/La en mixolydien, Si/La en lydien dominant).
+function _ebVamp(chain, i){
+  const ref=chain[i], rName=refRootName(ref), r=NOTES.indexOf(rName), f=modeOf(ref).formula, w=_ebCouleurs(chain,i);
+  const sq=_ebSquelette(f, modeOf(ref).intervals, modeOf(ref).name), shell=[0]; [sq.t,sq.q,sq.s].forEach(x=>{ if(x!==null) shell.push(x); });
+  const dom=(sq.t===4 && sq.s===10);
+  const coul=[...w.entries()].map(([pc,k])=>({s:(pc-r+12)%12,k})).filter(o=>o.s!==0).sort((a,b)=>b.k-a.k || a.s-b.s);
+  const A=shell.slice(), tens=[], reste=[];
+  const voisin=(x,set)=>set.some(y=>y!==0 && Math.min((x-y+12)%12,(y-x+12)%12)===1);
+  coul.filter(o=>o.k>=2).forEach(o=>{
+    const x=o.s; if(A.includes(x)) return; if(!_EB_TENS[x] || tens.length>=2){ reste.push(o); return; }
+    if((x===6 || (x===8 && sq.s===10)) && sq.t===4 && sq.q===7 && voisin(x,[7])){   // #11 ou b13 sur une tierce majeure : la quinte s'en va
+      const j=A.indexOf(7); A.splice(j,1); sq.q=null; }
+    if(x===9 && sq.t===3 && sq.s===10 && !f.includes(11)){ A.splice(A.indexOf(10),1,9); sq.s=9; return; }   // dorien : m6
+    if(x===1 && !dom){ reste.push(o); return; }   // b9 contre la basse : seulement sur une dominante
+    if(voisin(x,A)){ reste.push(o); return; }
+    A.push(x); tens.push(x);
+  });
+  const nomA=_ebNote(r, rName, modeOf(ref))+_ebNomQualite(sq,tens);
+  const accA={pcs:A.map(s=>(r+s)%12), nom:nomA, basse:r};
+  const kmax=reste.length ? reste[0].k : 0;
+  if(dom && kmax>=2 && reste.some(o=>o.k===kmax && o.s===5) && f.includes(7)){   // la 4 qui arrive sur une dominante : 7sus4
+    return {A:accA, B:{pcs:[0,5,7,10].map(s=>(r+s)%12), nom:_ebNote(r, rName, modeOf(ref))+"7sus4", basse:r}, w}; }
+  if(dom && kmax>=2 && reste.some(o=>o.k===kmax && o.s!==5)){   // 7#9 : la couleur qui frottait avec la tierce, sur le même squelette
+    const add=reste.filter(o=>o.k===kmax && o.s!==5).slice(0,1).map(o=>o.s), B=[0,4,10].concat(add);
+    return {A:accA, B:{pcs:B.map(s=>(r+s)%12), nom:_ebNote(r, rName, modeOf(ref))+_ebNomQualite({t:4,q:null,s:10},add), basse:r}, w};
+  }
+  // accord parfait (majeur, mineur, sinon sus) dont toutes les notes sont dans le mode, fondamentale ≠ tonique
+  const QU=[[0,4,7,""],[0,3,7,"m"],[0,5,7,"sus4"],[0,2,7,"sus2"]];
+  let best=null;
+  for(let q=0;q<QU.length;q++){ for(const d of f){ if(d===0 || d===11) continue;   // pas d'accord un demi-ton sous la basse (Sol#/La)
+    const iv=QU[q].slice(0,3).map(x=>(d+x)%12); if(!iv.every(x=>f.includes(x))) continue;
+    let sc=iv.reduce((a,x)=>a+(w.get((r+x)%12)||0),0); if(sc<=0) continue;
+    if(q===0) sc+=1.25; else if(q===1) sc+=0.75;
+    const dist=Math.min(d,12-d); if(dist===1 || dist===2 || dist===5) sc+=1; else if(dist===4) sc+=0.5;
+    if(d===4 && q===0) sc-=0.5;   // majeur sur la tierce : un accord augmenté avec la basse
+    if(iv.includes(1) && !(w.get((r+1)%12)>0)) sc-=3;
+    if(!best || sc>best.sc) best={sc, iv, d, suf:QU[q][3]};
+  } }
+  if(best){
+    const rb=(r+best.d)%12, nom=_ebNote(rb, rName, modeOf(ref))+best.suf+"/"+_ebNote(r, rName, modeOf(ref));
+    return {A:accA, B:{pcs:best.iv.map(x=>(r+x)%12), nom, basse:r, slash:true}, w};
+  }
+  if(kmax>=2){ const add=reste.filter(o=>o.k===kmax && _EB_TENS[o.s]).slice(0,1).map(o=>o.s);
+    if(add.length){ const B=A.filter(x=>!add.some(y=>Math.min((x-y+12)%12,(y-x+12)%12)===1 && x!==0 && x!==sq.t)).concat(add);
+      return {A:accA, B:{pcs:B.map(s=>(r+s)%12), nom:_ebNote(r, rName, modeOf(ref))+_ebNomQualite(sq,tens.concat(add)), basse:r}, w}; } }
+  return {A:accA, B:accA, w};
+}
+// La phrase d'un passage X → Y, jouée dans le mode M (X ou Y) : mêmes notes communes, seule la note qui change bouge.
+// Renvoie [[midi, temps (en temps, 0-8), durée, force], …] sur 2 mesures.
+function _ebPaires(X, Y){
+  const px=_ebPcs(X), py=_ebPcs(Y), part=px.filter(v=>!py.includes(v)), arr=py.filter(v=>!px.includes(v)), out=[];
+  const dd=(a,b)=>Math.min((a-b+12)%12,(b-a+12)%12);
+  const ra=arr.slice(); part.forEach(x=>{ let j=-1; ra.forEach((y,k)=>{ if(dd(x,y)<=2 && (j<0 || dd(x,y)<dd(x,ra[j]))) j=k; }); out.push([x, j>=0 ? ra.splice(j,1)[0] : null]); });
+  ra.forEach(y=>out.push([null,y]));
+  return {paires:out, communes:px.filter(v=>py.includes(v))};
+}
+function _ebPhrase(X, Y){   // { X:[…], Y:[…] } : la même phrase dans les deux modes, seule la note qui change bouge
+  const {paires, communes}=_ebPaires(X,Y), dd=(a,b)=>Math.min((a-b+12)%12,(b-a+12)%12);
+  const proche=pc=>communes.length ? communes.reduce((a,b)=>dd(b,pc)<dd(a,pc)?b:a) : pc;
+  let cx=paires.map(p=>p[0]!==null?p[0]:proche(p[1])), cy=paires.map(p=>p[1]!==null?p[1]:proche(p[0]));
+  let ancre=communes.length ? communes : _ebPcs(Y);
+  if(!cx.length){ const rY=NOTES.indexOf(refRootName(Y)), w=_ebPropre(modeOf(Y).formula); cx=cy=[(rY+(w[0]||0))%12]; ancre=_ebPcs(Y).filter(v=>v!==cx[0]); if(!ancre.length) ancre=[rY]; }
+  const place=(pc,pres)=>{ let m=pres+((pc-pres)%12+12)%12; if(m-pres>6) m-=12; return m; };
+  const dans=pc=>ancre.includes(((pc%12)+12)%12);
+  const pas=(m,sens)=>{ for(let k=1;k<12;k++){ if(dans(m+sens*k)) return m+sens*k; } return m+sens*2; };
+  const sqX=_ebSquelette(modeOf(X).formula, modeOf(X).intervals, modeOf(X).name), sqY=_ebSquelette(modeOf(Y).formula, modeOf(Y).intervals, modeOf(Y).name);
+  const rX=NOTES.indexOf(refRootName(X)), rY=NOTES.indexOf(refRootName(Y));
+  const st=[0,sqX.t,sqX.q].filter(v=>v!==null).map(v=>(rX+v)%12).filter(pc=>[0,sqY.t,sqY.q].filter(v=>v!==null).map(v=>(rY+v)%12).includes(pc));
+  const repos=(m)=>{ for(let k=1;k<=9;k++) for(const sg of [-1,1]){ const x=m+sg*k, pc=((x%12)+12)%12; if(dans(x) && (st.includes(pc) || !st.length)) return x; } return pas(m,-1); };
+  const x1=place(cx[0],69), y1=place(cy[0],x1), hi=pas(Math.max(x1,y1),1), lo=pas(Math.min(x1,y1),-1);
+  if(cx.length>1){ const x2=place(cx[1],x1), y2=place(cy[1],x2), lo2=Math.min(x2,y2), hi2=Math.max(x2,y2);
+    const ap=(x1<lo2) ? pas(lo2,-1) : pas(hi2,1), r2=repos(lo2);
+    const deux=(c1,c2)=>[[hi,1,1,0.85],[c1,2,2,1],[ap,4,0.5,0.8],[c2,4.5,1.5,1],[r2,6,2,0.9]];
+    return {X:deux(x1,x2), Y:deux(y1,y2)}; }
+  const un=c=>[[hi,1,1,0.85],[c,2,2,1],[lo,4,0.5,0.8],[c,4.5,0.5,0.95],[repos(Math.min(x1,y1)),5,3,0.9]];
+  return {X:un(x1), Y:un(y1)};
+}
+// Le plan complet d'une chaîne : pour chaque mode, son vamp et ses deux phrases (passage qui arrive, passage qui part ; en boucle).
+function _ebPlan(chain){
+  const n=chain.length;
+  return chain.map((ref,i)=>{
+    const v=_ebVamp(chain,i), prev=chain[(i-1+n)%n], next=chain[(i+1)%n];
+    return {ref, root:NOTES.indexOf(refRootName(ref)), A:v.A, B:v.B, couleurs:v.w, phrase1:_ebPhrase(prev, ref).Y, phrase2:_ebPhrase(ref, next).X};
+  });
+}
+
 let backingOn=false;
 let backingTimers=[]; // timeouts + intervals à purger à l'arrêt
 let backingBpm=80;
@@ -3726,61 +3875,100 @@ const btn=document.getElementById(id);
 if(btn) btn.innerHTML="&#9654; Backing";
 });
 }
+// ── Le moteur : 4 mesures par mode, A B A B, basse fretless sur la tonique, nappe, guitare folk égrenée, phrase en électrique claire.
+//    Pas de batterie (choix de Jérémy). Mesures posées à l'avance sur l'horloge audio ; le manche suit (la 4e mesure glisse vers le mode suivant).
+const EB_DB={basse:-10, nappe:-6.5, guit:16, phrase:11};   // mesuré (bande 300-3000 Hz, outils/mesure-etude1755.js), avant → après : basse −20,2 → −27,5, nappe −21,9 → −28,4, guitare −41,8 → −25,8, phrase −35,0 → −24,1 ; tout −20,1 dB
+const EB_COUPE={basse:false, nappe:false, guit:false, phrase:false};   // pour mesurer une partie seule
+let _ebPlanCourant=null, _ebProchaine=0, _ebNum=0, _ebSched=null, _ebEtat={mode:0, mesure:0};
+function _ebNappeId(){ const id=(typeof _ecranNappe!=="undefined" && _ecranNappe.epb) || "chaudeE"; return (typeof NAPP_ECH!=="undefined" && NAPP_ECH[id]) ? id : null; }
+const _ebGain=k=>Math.pow(10,(EB_DB[k]||0)/20);
+function _ebPlace(pc, centre){ let m=centre+((pc-centre)%12+12)%12; if(m-centre>6) m-=12; return m; }
+function _ebVoixNappe(acc){   // 3 à 5 notes autour du Do#4, sans demi-ton collé
+  let pcs=acc.pcs.slice(); if(!acc.slash && pcs.length>3) pcs=pcs.filter(pc=>pc!==acc.basse);
+  const m=pcs.map(pc=>_ebPlace(pc,61)).sort((a,b)=>a-b);
+  for(let i=1;i<m.length;i++) if(m[i]-m[i-1]<2){ m[i]+=12; m.sort((a,b)=>a-b); i=0; }
+  return m.slice(0,5);
+}
+function _ebVoixGuitare(acc){   // égrené qui monte : la fondamentale sous l'accord de tonique, puis chaque note au-dessus de la précédente
+  const out=[]; let prev;
+  if(!acc.slash){ prev=_ebPlace(acc.basse,50); out.push(prev); }
+  const reste=acc.pcs.filter(pc=>acc.slash || pc!==acc.basse).map(pc=>_ebPlace(pc,57)).sort((a,b)=>a-b);
+  if(prev===undefined){ prev=reste[0]-3; }
+  reste.forEach(m0=>{ let m=m0; while(m<=prev+2) m+=12; while(m-12>prev+2) m-=12; if(m<=72) { out.push(m); prev=m; } });
+  if(acc.slash && out.length<4 && out[0]+12<=72) out.push(out[0]+12);
+  return out.slice(0,5);
+}
+function _ebJouerGuitare(midi, t, dur, vel, elec){
+  const ton=_gridGuitarTone, cr=_gridCrunch, dr=(typeof _gridDrive!=="undefined")?_gridDrive:false, src=(typeof _pedSource!=="undefined")?_pedSource:"rythme";
+  try{ _gridGuitarTone=elec?"electric":"acoustic"; _gridCrunch=false; if(typeof _gridDrive!=="undefined") _gridDrive=false; if(typeof _pedSource!=="undefined") _pedSource=elec?"solo":"rythme";
+    playGuitarMidi(midi, dur, Math.max(0, t-audioCtx.currentTime), vel); }
+  catch(e){} finally{ _gridGuitarTone=ton; _gridCrunch=cr; if(typeof _gridDrive!=="undefined") _gridDrive=dr; if(typeof _pedSource!=="undefined") _pedSource=src; }
+}
+function _ebBasse(midi, t, dur, vel){
+  const b=_bassTimbre; try{ _bassTimbre="fretlessReel"; _playGridBass(midi, dur, Math.max(0.02, t-audioCtx.currentTime), vel); }catch(e){} finally{ _bassTimbre=b; }
+}
+function _ebMesure(T, num){   // pose la mesure n° num à l'instant audio T
+  const P=_ebPlanCourant, n=P.length, k=Math.floor(num/4)%n, j=num%4, M=P[k], beat=60/backingBpm, bar=4*beat;
+  const acc=(j%2===0) ? M.A : M.B;
+  if(!EB_COUPE.basse){ const pm=28+((M.root-4+12)%12); _ebBasse(pm, T, bar*0.98, 0.95*_ebGain("basse")); }   // Mi1 à Ré#2
+  const nid=_ebNappeId();
+  if(!EB_COUPE.nappe){ _ebVoixNappe(acc).forEach((m,i)=>{ if(nid) playNappeEchNote(nid, m, T+i*0.004, bar*1.02, 0.8*_ebGain("nappe")); else playPadNote(m, T+i*0.004, bar*1.02); }); }
+  if(!EB_COUPE.guit){ const g=_ebVoixGuitare(acc); g.forEach((m,i)=>_ebJouerGuitare(m, T+i*beat*0.5, bar-i*beat*0.5+0.4, (i===0?0.95:0.8)*_ebGain("guit"), false)); }
+  if(!EB_COUPE.phrase && (j===0 || j===2)){ const ph=(j===0) ? M.phrase1 : M.phrase2;
+    ph.forEach(([m,b,d,v])=>_ebJouerGuitare(m, T+b*beat, d*beat+0.25, v*0.9*_ebGain("phrase"), true)); }
+  // l'écran, quand la mesure sonne
+  const dt=Math.max(0,(T-audioCtx.currentTime)*1000);
+  backingTimers.push(setTimeout(()=>{ if(!backingOn) return; _ebEtat={mode:k, mesure:j}; _ebEcran(k, j, bar); }, dt));
+}
+let _ebTick=null;
+function _ebEcran(k, j, bar){
+  const n=appState.chain.length;
+  if(_ebTick){ clearInterval(_ebTick); _ebTick=null; }   // la glissade de la mesure d'avant s'arrête ici
+  if(j===0){
+    appState.chainStep=Math.min(k, n-2); syncSegmentFromChain();
+    renderChain(); renderChords(); renderNps(); updateAnalysis(); updateDroneFrequency();
+    const segs=Math.max(1,n-1); updateMorphUI(Math.min(100, k/segs*100));   // le curseur Morph est global à la chaîne
+    perfIdx=k; updatePerfDisplay(appState.chain[k], appState.chain[(k+1)%n], appState.chain[(k-1+n)%n]);
+  }
+  if(j===3 && k<n-1){   // la 4e mesure : le manche glisse vers le mode suivant
+    const t0=performance.now();
+    const tick=setInterval(()=>{ if(!backingOn || _ebTick!==tick){ clearInterval(tick); return; } const p=Math.min(100, Math.round((performance.now()-t0)/(bar*1000)*100)); updateMorphUI((k+p/100)/Math.max(1,n-1)*100); if(p>=100){ clearInterval(tick); _ebTick=null; } },80);
+    _ebTick=tick; backingTimers.push(tick);
+  }
+  if(typeof _ebCarte==="function") _ebCarte();
+}
+function _ebPlanifier(){
+  if(!backingOn || !_ebPlanCourant) return;
+  const bar=4*60/backingBpm;
+  while(_ebProchaine < audioCtx.currentTime+0.35){ _ebMesure(_ebProchaine, _ebNum); _ebNum++; _ebProchaine+=bar; }
+}
 function startBacking(){
-initAudio();
-backingOn=true;
-if(drumsEnabled) startDrums();
-["backingBtn","perfBackingBtn"].forEach(id=>{
-const btn=document.getElementById(id);
-if(btn) btn.innerHTML="&#9632; Stop";
-});
-runBackingSegment(0);
+  initAudio();
+  backingOn=true;
+  ["backingBtn","perfBackingBtn"].forEach(id=>{ const btn=document.getElementById(id); if(btn) btn.innerHTML="&#9632; Stop"; });
+  _ebPlanCourant=_ebPlan(appState.chain); _ebNum=0; _ebEtat={mode:0, mesure:0};
+  const attente=[];
+  const prend=p=>{ if(p && typeof p.then==="function") attente.push(p); };
+  try{ ["acier","claire"].forEach(id=>{ const p=_guitEchPrepare(id), s=_guitEch[id]; if(p && !(s && s.fini)) attente.push(p); }); }catch(e){}
+  try{ const p=_bassEchPrepare("fretlessReel"), s=_bassEch.fretlessReel; if(p && !(s && s.fini)) attente.push(p); }catch(e){}
+  try{ const nid=_ebNappeId(); if(nid){ const p=_nappEchPrepare(nid), s=_nappEch[nid]; if(p && !(s && s.fini)) attente.push(p); } }catch(e){}
+  const enRoute=(typeof _sonsVol!=="undefined") ? Array.from(_sonsVol.values()) : []; enRoute.forEach(p=>attente.push(p));
+  const jeton=++_ebJeton;
+  const lancer=()=>{ try{ _sonsMessage(false); }catch(e){} if(!backingOn || jeton!==_ebJeton) return;
+    _ebProchaine=audioCtx.currentTime+0.12; _ebPlanifier();
+    _ebSched=setInterval(_ebPlanifier, 60); backingTimers.push(_ebSched); };
+  if(!attente.length) lancer();
+  else { if(enRoute.length){ try{ _sonsMessage(true); }catch(e){} } Promise.race([Promise.all(attente), new Promise(r=>setTimeout(r, enRoute.length?15000:2000))]).then(lancer); }
+  if(typeof _ebCarte==="function") _ebCarte();
 }
-function runBackingSegment(i){
-if(!backingOn) return;
-const stepMs=backingStepMs(); // capturé en début de segment : le tempo s'applique au segment suivant
-appState.chainStep=i;
-syncSegmentFromChain();
-renderChain(); renderChords(); renderNps(); updateAnalysis(); updateDroneFrequency();
-updateMorphUI(0);
-if(chordSoundMode==="arp"){
-playChordArpBar(linkTonicChord(appState.source), 2, stepMs-150, effSrcRoot());
-} else {
-playMidiNotes(spreadChordVoicing(chordMidiNotes(linkTonicChord(appState.source), 3, effSrcRoot())), "block", chordFullVoice, guitarRhythmOn?0.45:1);
-if(guitarRhythmOn) _scheduleGuitarBar(audioCtx.currentTime+0.06, linkTonicChord(appState.source), effSrcRoot());
-}
-playBassNote(effSrcRoot(), stepMs);
-playScaleForBar(modeOf(appState.source), effSrcRoot(), stepMs);
-perfIdx=i;
-updatePerfDisplay(appState.source, appState.target, appState.chain[(i-1+appState.chain.length)%appState.chain.length]);
-const t0=performance.now();
-const tick=setInterval(()=>{
-if(!backingOn){ clearInterval(tick); return; }
-const p=Math.min(100, Math.round((performance.now()-t0)/stepMs*100));
-updateMorphUI(p);
-if(p>=100) clearInterval(tick);
-},80);
-backingTimers.push(tick);
-const next=setTimeout(()=>{
-if(!backingOn) return;
-if(i < appState.chain.length-2){
-runBackingSegment(i+1);
-} else {
-if(chordSoundMode==="arp"){
-playChordArpBar(linkTonicChord(appState.target), 2, stepMs-150, effTgtRoot());
-} else {
-playMidiNotes(spreadChordVoicing(chordMidiNotes(linkTonicChord(appState.target), 3, effTgtRoot())), "block", chordFullVoice, guitarRhythmOn?0.45:1);
-if(guitarRhythmOn) _scheduleGuitarBar(audioCtx.currentTime+0.06, linkTonicChord(appState.target), effTgtRoot());
-}
-playBassNote(effTgtRoot(), stepMs);
-playScaleForBar(modeOf(appState.target), effTgtRoot(), stepMs);
-perfIdx=appState.chain.length-1;
-updatePerfDisplay(appState.target, appState.chain[0], appState.chain[appState.chain.length-2]);
-const loop=setTimeout(()=>{ if(backingOn) runBackingSegment(0); }, stepMs);
-backingTimers.push(loop);
-}
-}, stepMs);
-backingTimers.push(next);
+let _ebJeton=0;
+// La carte 4 de l'Étude : les deux accords de chaque mode, celui qui sonne en gras.
+function _ebCarte(){
+  const box=document.getElementById("epVamp"); if(!box) return;
+  let P; try{ P=_ebPlan(appState.chain); }catch(e){ box.innerHTML=""; return; }
+  const fr=s=>(typeof _accFr==="function") ? _accFr(s) : s;
+  box.innerHTML=P.map((M,k)=>{ const on=backingOn && _ebEtat.mode===k, a=on && _ebEtat.mesure%2===0, b=on && !a;
+    return `<div class="ep-vamp${on?" on":""}"><span class="ep-vamp-m">${modeOf(M.ref).name}</span><span class="ep-vamp-a${a?" joue":""}">${fr(M.A.nom)}</span><span class="ep-vamp-f">↔</span><span class="ep-vamp-a${b?" joue":""}">${fr(M.B.nom)}</span></div>`; }).join("");
 }
 let perfActive=false;
 let perfIdx=0;      // maillon de la chaîne actuellement affiché en plein écran
@@ -3801,6 +3989,9 @@ const rootString=voicing.findIndex(v=>v.fret!==null);
 diag.appendChild(buildChordDiagramSVG(voicing,{rootString}));
 }
 document.getElementById("perfBpm").textContent=backingBpm+" bpm";
+if(backingOn && _ebPlanCourant){ const P=_ebPlanCourant, n=P.length, k=Math.max(0,Math.min(n-1,perfIdx)), fr=x=>(typeof _accFr==="function")?_accFr(x):x;   // v1755
+  document.getElementById("perfChordNow").textContent=fr(P[k].A.nom)+" ↔ "+fr(P[k].B.nom);
+  document.getElementById("perfNext").textContent=fr(P[(k+1)%n].A.nom); document.getElementById("perfPrev").textContent=fr(P[(k-1+n)%n].A.nom); diag.innerHTML=""; }
 }
 function setPerfLink(i){
 const c=appState.chain;
@@ -28710,6 +28901,13 @@ body.etude-parcours #epLegende{display:flex;}
 .ep-rail{display:flex;gap:6px;margin:0 0 4px;}
 .ep-rail button{flex:1;background:#151826;color:#aab;border:1px solid #262b40;border-radius:10px;padding:6px 2px;font-size:.7rem;line-height:1.2;}
 .ep-rail button b{display:block;font-size:.95rem;color:#e8eef8;}
+.ep-vamp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:5px 8px;margin:3px 0;border-radius:10px;background:#151826;font-size:.85rem;color:#cfd6e6;}
+.ep-vamp.on{background:#1e2a4a;outline:1px solid #4d82e8;}
+.ep-vamp-m{flex:1 1 100%;font-size:.72rem;color:#9aa3b5;}
+.ep-vamp-a{font-weight:600;}
+.ep-vamp-a.joue{color:#ffd54a;}
+.ep-vamp-f{color:#6b7390;}
+#epVamp{margin:4px 0 10px;}
 .ep-carte{margin:12px 0;background:#1a1d29;border:1px solid #2a2f45;border-radius:16px;padding:14px;scroll-margin-top:12px;}
 .ep-titre{font-size:1rem;font-weight:700;display:flex;align-items:center;color:#e8eef8;}
 .ep-num{display:inline-flex;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#1e3a8a;color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;margin-right:8px;}
@@ -28947,12 +29145,14 @@ function construire(){
   <div class="ep-ligne" style="margin-top:12px" id="epVoir"></div>
   <div id="epAccordsBox"></div></section>
  <section class="ep-carte" id="epC4"><div class="ep-titre"><span class="ep-num">4</span>Improvise dessus</div>
-  <div class="ep-sous">L'accompagnement joue tes modes l'un après l'autre. Vise la note verte quand le mode change.</div>
+  <div class="ep-sous">4 mesures par mode, la basse ne bouge pas. Dans la phrase, seule la note qui change bouge : écoute-la.</div>
+  <div id="epVamp"></div>
   <div class="ep-ligne" id="epJouer"></div>
   <div class="ep-curseur">Tempo<input type="range" id="epTempo" min="50" max="200"><span id="epTempoVal"></span></div></section>
  <div class="ep-loin"><h4>Pour aller plus loin</h4><div id="epLoin"></div></div>`;
  const ancre=$("accBoard"); ancre.parentNode.insertBefore(box, ancre);
  { const c3=$("epC3"), t3=c3 && c3.querySelector(".ep-titre"); if(t3 && typeof _nappeRacEcran==="function") t3.after(_nappeRacEcran("ep","guitare","nappeRacEtude","Accords")); }   // v1754
+ { const v=$("epVamp"); if(v && typeof _nappeRacEcran==="function") v.before(_nappeRacEcran("epb","Chaude","nappeRacEtudeAcc","Nappe")); }   // v1755 : la nappe de l'accompagnement
 
  [["1","Modes","epC1"],["2","Écouter","epC2"],["3","Ce qui change","epC3"],["4","Jouer","epC4"]].forEach(([n,l,c])=>{
    const b=document.createElement("button"); b.type="button"; b.innerHTML=`<b>${n}</b>${l}`;
@@ -28993,7 +29193,7 @@ function construire(){
  const LOIN=[["🎹 Accords du mode","manche",["accChords"]],["🎯 Arpèges","manche",["accArpeges"]],
    ["🏃 3nps, sweep, skip, penta…","entrainement",["accNps"]],["🎓 Études de guitaristes","entrainement",["accStudies"]],
    ["❓ Quiz et 🧠 mémoire d'oreille","entrainement",["accQuiz","accMemOreille"]],
-   ["🥁 Son de l'accompagnement (batterie, guitare)","rythme",["accDrums","accGuitar"]],["🔍 Chercher une gamme ou un accord","finders",["accFinders"]]];
+  ["🔍 Chercher une gamme ou un accord","finders",["accFinders"]]];
  LOIN.forEach(([l,tab,ids])=>{ const b=document.createElement("button"); b.type="button"; b.innerHTML=`${l}<span>›</span>`;
    b.addEventListener("click",()=>sousVue(tab,ids)); $("epLoin").appendChild(b); });
 
@@ -29005,6 +29205,7 @@ function construire(){
 let _sig="";
 function rendre(){
  if(!$("etudeParcours")) return;
+ if(typeof _ebCarte==="function") _ebCarte();   // v1755
  const c=appState.chain, st=appState.chainStep, a=c[st], b=c[st+1];
  $("epTonique").textContent=FR(_effRootName());
  const pn=$("epNotes"); pn.hidden=!_notesOuvertes;
