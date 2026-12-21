@@ -15,10 +15,10 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    R.morphAvant=Math.round(appState.morphProgress);
    const lire=()=>{ const c=[...document.querySelectorAll("#board g.note-hit")]; return { labels:[...new Set(c.map(g=>g.querySelector("text") && g.querySelector("text").textContent))].sort(), pointilles:c.filter(g=>{ const ci=g.querySelector("circle"); return ci && ci.getAttribute("stroke-dasharray"); }).length }; };
    const pb=[...document.querySelectorAll('#epJouer button')].find(x=>/Plein/.test(x.textContent)); pb.click(); await new Promise(r=>setTimeout(r,500));
-   R.titre=document.getElementById("perfModeNow").textContent; R.accord=document.getElementById("perfChordNow").textContent; R.diag=(document.getElementById("perfDiagram")||{innerHTML:""}).innerHTML.length;
+   R.titre=document.getElementById("perfModeNow").textContent; R.accord=[...document.querySelectorAll("#perfDiagram .perf-acc-nom")].map(x=>x.textContent).join(" ↔ ") || document.getElementById("perfChordNow").textContent;   /* v1763 : les noms sont sous les diagrammes */ R.diag=(document.getElementById("perfDiagram")||{innerHTML:""}).innerHTML.length;
    R.b1=lire();
    document.getElementById("perfPrevBtn") ? document.getElementById("perfPrevBtn").click() : setPerfLink(perfIdx-1); await new Promise(r=>setTimeout(r,300));
-   R.titre2=document.getElementById("perfModeNow").textContent; R.accord2=document.getElementById("perfChordNow").textContent; R.b2=lire();
+   R.titre2=document.getElementById("perfModeNow").textContent; R.accord2=[...document.querySelectorAll("#perfDiagram .perf-acc-nom")].map(x=>x.textContent).join(" ↔ ") || document.getElementById("perfChordNow").textContent; R.b2=lire();
    exitPerf(); await new Promise(r=>setTimeout(r,200)); R.b3=lire();
    R.badge=/v17(59|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.morphAvant>=50, 'avant : le manche sur le 2e mode ('+r.morphAvant+')');
