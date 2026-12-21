@@ -21,8 +21,8 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
   ok(longs.length>=2 && longs.every(c=>Math.abs(c.dur-0.64*S.bs)<0.03), 'un coup par mesure sonne (~0,4 s) : '+longs.length);
   ok(S.C.every(c=>c.trou>0.005), 'un silence entre chaque coup et le suivant (le plus court : '+Math.round(1000*Math.min(...S.C.map(c=>c.trou)))+' ms)');
   ok(S.C.every(c=>c.etal<0.04 && c.fin<0.005), 'les cordes partent ensemble et s\'arrêtent au même instant');
-  ok(r["fus-sixte-doigt"].C.every(c=>c.dur>=0.23), 'Le doigt qui descend : inchangé');
-  ok(r["fus-quartes-basse"].C.every(c=>c.dur>=0.45), 'Fusion droite : inchangée');
+
+  // v1772 : ces deux grilles coupent net aussi (coupnet1772-test.js)
   ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync(F); }catch(e){}
