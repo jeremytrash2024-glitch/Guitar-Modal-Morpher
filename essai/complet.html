@@ -1850,7 +1850,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1760 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1761 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2552,7 +2552,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,dep,depMode,depart:depart(),ivAff:i
         <button class="pill-btn perf-nav" id="perfPrevBtn" aria-label="Accord précédent">&#8249;</button>
         <button class="pill-btn perf-nav" id="perfNextBtn" aria-label="Accord suivant">&#8250;</button>
         <div class="perf-diagram" id="perfDiagram"></div>
-        <button class="pill-btn" id="perfBackingBtn">&#9654;</button>
+        <button class="pill-btn" id="perfBackingBtn">▶</button>
         <button class="pill-btn" id="perfExitBtn">&#10005;</button>
         <span class="perf-bpm" id="perfBpm">80 bpm</span>
     </div>
@@ -3947,7 +3947,7 @@ function _ebMesure(T, num){   // pose la mesure n° num à l'instant audio T
     ph.forEach(([m,b,d,v])=>_ebJouerGuitare(m, T+b*beat, d*beat+0.25, v*0.9*_ebGain("phrase"), true)); }
   // l'écran, quand la mesure sonne
   const dt=Math.max(0,(T-audioCtx.currentTime)*1000);
-  backingTimers.push(setTimeout(()=>{ if(!backingOn) return; _ebEtat={mode:k, mesure:j}; _ebEcran(k, j, bar); }, dt));
+  backingTimers.push(setTimeout(()=>{ if(!backingOn) return; _ebEtat={mode:k, mesure:j}; _ebSonne=num; _ebEcran(k, j, bar); }, dt));
 }
 let _ebTick=null;
 function _ebEcran(k, j, bar){
@@ -3971,11 +3971,13 @@ function _ebPlanifier(){
   const bar=4*60/backingBpm;
   while(_ebProchaine < audioCtx.currentTime+0.35){ _ebMesure(_ebProchaine, _ebNum); _ebNum++; _ebProchaine+=bar; }
 }
-function startBacking(){
+let _ebSonne=0, _ebReprise=null;   // v1761 : la mesure qui sonne ; d'où repartir en plein écran
+function startBacking(depart){
   initAudio();
   backingOn=true;
   { const b1=document.getElementById("backingBtn"); if(b1) b1.innerHTML="&#9632; Stop"; const b2=document.getElementById("perfBackingBtn"); if(b2) b2.innerHTML="⏳"; }   // v1760 : en plein écran, ⏳ le temps des sons, puis ⏸
-  _ebPlanCourant=_ebPlan(appState.chain); _ebNum=0; _ebEtat={mode:0, mesure:0};
+  _ebPlanCourant=_ebPlan(appState.chain); _ebNum=(typeof depart==="number" && depart>0) ? Math.floor(depart) : 0;
+  _ebEtat={mode:Math.floor(_ebNum/4)%_ebPlanCourant.length, mesure:_ebNum%4}; _ebSonne=_ebNum;
   const attente=[];
   const prend=p=>{ if(p && typeof p.then==="function") attente.push(p); };
   try{ ["acier","claire"].forEach(id=>{ const p=_guitEchPrepare(id), s=_guitEch[id]; if(p && !(s && s.fini)) attente.push(p); }); }catch(e){}
@@ -4029,6 +4031,7 @@ const n=c.length;
 if(n<2) return;
 i=((i%n)+n)%n;
 perfIdx=i;
+const _etait=backingOn;   // v1761 : en lecture, on saute au mode choisi sans s'arrêter ; à l'arrêt, ▶ repartira de là
 stopBacking();
 if(arpMorphOn) stopArpMorph();
 const segs=Math.max(1, n-1);
@@ -4046,6 +4049,7 @@ updateMorphUI(100);
 renderChain();
 updatePerfDisplay(appState.target, c[0], appState.source);
 }
+if(_etait) startBacking(i*4); else { _ebReprise=i*4; const b=document.getElementById("perfBackingBtn"); if(b) b.innerHTML="▶"; }
 }
 function enterPerf(){
 perfActive=true;
@@ -4070,7 +4074,7 @@ if(typeof _seqDiag==="function") _seqDiag("");
 }
 }
 function exitPerf(){
-perfActive=false;
+perfActive=false; _ebReprise=null;
 document.body.classList.remove("perf-on");
 document.getElementById("perfOverlay").classList.remove("active");
 if(typeof _applyLandscapeNeck==="function") setTimeout(_applyLandscapeNeck, 60);
@@ -23173,7 +23177,9 @@ document.getElementById("perfPrevBtn").addEventListener("click",()=>setPerfLink(
 document.getElementById("perfNextBtn").addEventListener("click",()=>setPerfLink(perfIdx+1));
 document.getElementById("perfSidePrev").addEventListener("click",()=>setPerfLink(perfIdx-1));
 document.getElementById("perfSideNext").addEventListener("click",()=>setPerfLink(perfIdx+1));
-document.getElementById("perfBackingBtn").addEventListener("click",()=>{ backingOn ? stopBacking() : startBacking(); });
+document.getElementById("perfBackingBtn").addEventListener("click",()=>{   // v1761 : lecture / pause
+  if(backingOn){ const n=Math.max(1,appState.chain.length); _ebReprise=_ebSonne%(4*n); stopBacking(); const b=document.getElementById("perfBackingBtn"); if(b) b.innerHTML="▶"; }
+  else { const d=(_ebReprise!==null) ? _ebReprise : Math.max(0,perfIdx)*4; _ebReprise=null; startBacking(d); } });
 document.addEventListener("fullscreenchange",()=>{
 if(!document.fullscreenElement && perfActive) exitPerf();
 });
