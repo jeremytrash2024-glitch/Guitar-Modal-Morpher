@@ -1079,6 +1079,10 @@ body.in-app.grid-mode.gm-grille #boardScroll{padding:0 calc(64px + env(safe-area
 body.in-app.grid-mode.gm-grille #couchesPanel:not(.hidden){display:flex;position:fixed;top:36px;right:6px;z-index:966;flex-wrap:wrap;gap:6px;max-width:min(560px, calc(100vw - 12px));max-height:calc(100vh - 44px);overflow-y:auto;overscroll-behavior:contain;align-content:flex-start;padding:8px;border:1px solid rgba(245,197,24,.45);border-radius:12px;background:rgba(14,17,25,.96);box-shadow:0 6px 24px rgba(0,0,0,.6);}
 #couchesPanel .cp-ch{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#9aa3b5;font-size:.8rem;font-weight:700;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 #couchesPanel .cp-ch.on{background:#f5c518;border-color:#f5c518;color:#111;}
+#couchesPanel .nappe-rac{flex:0 0 100%;flex-wrap:nowrap;margin:0 0 2px;}
+#couchesPanel .nappe-rac-lb{flex:0 0 auto;margin:0 4px 0 0;font-size:.8rem;}
+#couchesPanel .nappe-rac-b{flex:0 0 auto;padding:7px 14px !important;border-radius:999px;font-weight:700;}
+#couchesPanel .nappe-rac-b.on{background:#f5c518;border-color:#f5c518;color:#111;}
 #couchesPanel .cp-voix{padding:6px 8px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#e6e9f0;font-size:.8rem;max-width:150px;}
 #couchesPanel .cp-voix:disabled{opacity:.4;}
 #couchesPanel .cp-sep{flex-basis:100%;height:0;}
@@ -1844,7 +1848,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1751 · 21/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1752 · 21/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11401,15 +11405,17 @@ return {palier:_nappeNiveauId, niveau:_nappeNiveau, paliers:NAPPE_NIVEAUX.map(e=
 // Plus un volume nappe (25 % à 300 %) au panneau 🎚.
 const NAPPE_ETAGERE_DB=4, NAPPE_VOILE_GAIN=0.45;
 let _nappeVol=(()=>{ try{ const v=parseFloat(localStorage.getItem("gmmNappeVol")); return (v>=0.25 && v<=3) ? v : 1; }catch(e){ return 1; } })();
-function _setNappeVol(v){ _nappeVol=Math.max(0.25, Math.min(3, Math.round(v*4)/4)); try{ localStorage.setItem("gmmNappeVol", String(_nappeVol)); }catch(e){} if(_nappeBusNode) _nappeBusNode.gain.value=_nappeNiveau*_nappeCorr()*_nappeVol; }
+function _setNappeVol(v){ _nappeVol=Math.max(0.25, Math.min(3, Math.round(v*4)/4)); try{ localStorage.setItem("gmmNappeVol", String(_nappeVol)); }catch(e){} if(_nappeBusNode) _nappeBusNode.gain.value=_nappeNiveau*_nappeCorr()*_nappeVol*_nappeDefaut(); }
 let _nappeEtagere=null, _nappeVoileNode=null, _routeNappeVoile=false;
+const NAPPE_DEFAUT_DB=1.5;   // v1752 : toute la nappe +1,5 dB par défaut (Jérémy : « un poil plus fort ») ; le volume nappe 100 % vaut ce niveau
+function _nappeDefaut(){ return Math.pow(10, NAPPE_DEFAUT_DB/20); }
 function _nappeBus(){
 if(!_nappeBusNode){
 _nappeBusNode=audioCtx.createGain();
 _nappeEtagere=audioCtx.createBiquadFilter(); _nappeEtagere.type="highshelf"; _nappeEtagere.frequency.value=1500; _nappeEtagere.gain.value=NAPPE_ETAGERE_DB;
 _nappeBusNode.connect(_nappeEtagere); _nappeEtagere.connect(_effaceVers(_amBus().piano));
 }
-_nappeBusNode.gain.value=_nappeNiveau*_nappeCorr()*_nappeVol;   // réglable en console sans recharger ; v1045 : × correction du son ; v1153 : × volume nappe
+_nappeBusNode.gain.value=_nappeNiveau*_nappeCorr()*_nappeVol*_nappeDefaut();   // v1752 : × +1,5 dB par défaut ; réglable en console sans recharger ; v1045 : × correction du son ; v1153 : × volume nappe
 return _nappeBusNode;
 }
 function _nappeVoile(){   // le voile à l'octave : plus bas que le corps, adouci au-dessus de 6 kHz, puis le même bus (volume et étagère compris)
@@ -21862,6 +21868,7 @@ function _couchesInit(){
           const t=document.createElement("div"); t.className="cp-titre"; t.textContent=groupeCourant; g.setAttribute("aria-label",groupeCourant); g.appendChild(t); pan.appendChild(g); groupeEl=g; }
         groupeEl.appendChild(grp); }
     });
+    pan.insertBefore(_nappeRaccourci({id:"nappeRacPaysage"}), pan.firstChild);   // v1752 : raccourci nappe en tête du panneau 🎚
     construit=true; }
   function ouvrir(o){ if(o && !construit) construire(); if(o && typeof _gridSyncToggles==="function") _gridSyncToggles();
     pan.classList.toggle("hidden",!o); btn.classList.toggle("ouvert",o); btn.setAttribute("aria-expanded",o?"true":"false"); }

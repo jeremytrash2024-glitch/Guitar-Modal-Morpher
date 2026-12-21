@@ -34,7 +34,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1751.html', fs.readF
    R.joue={son:_nappeVoixCourante, voix:(typeof _nappEchTenue!=="undefined" && _nappEchTenue) ? _nappEchTenue.voix.length : 0, boucle:(typeof _nappEchTenue!=="undefined" && _nappEchTenue) ? _nappEchTenue.voix.every(v=>v.src.loop) : false};
    try{ stopGridPlay(true); }catch(e){}
    R.credits=(document.getElementById("homeCredits")||{}).textContent||"";
-   R.badge=/v1751 · 21\/12/.test(document.documentElement.innerHTML);
+   R.badge=/v17(5[1-9]|[6-9]\d) · /.test(document.documentElement.innerHTML);
    return R; });
   ok(r.liste.slice(0,5).join("|")==="Auto|Nappe chaude|Cordes|Orgue|Rhodes", 'liste : Auto puis les 4 en tête ('+r.liste.slice(0,5).join(", ")+')');
   ok(["Pad doux","Rhodes (synthé)","Wurli","Orgue Hammond","Pad synth","Piano","Chœur aah","Chœur ooh","Shō"].every(x=>r.liste.includes(x)), 'les anciennes nappes restent ('+r.liste.length+' sons)');
@@ -47,7 +47,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1751.html', fs.readF
   ok(r.clic2 && r.clic2.join()==="false,0", 'retoucher le son allumé éteint la nappe');
   ok(r.joue.son==="chaudeE" && r.joue.voix===4 && r.joue.boucle, 'en lecture, la Nappe chaude enregistrée sonne, bouclée ('+JSON.stringify(r.joue)+')');
   ok(/nappes/.test(r.credits) && /Drum vs Party/.test(r.credits), 'crédits : nappes de Drum vs Party');
-  ok(r.badge, 'badge v1751 · 21/12');
+  ok(r.badge, 'badge ≥ v1751');
   ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync('essai/_sab1751.html'); }catch(e){}
