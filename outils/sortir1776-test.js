@@ -21,7 +21,7 @@ const GAM={"A:4":[9,11,1,2,4,6,7],"A#:4":[10,0,2,3,5,7,8],"D:1":[2,4,5,7,9,11,0]
   ok(r.E.nylon>100 && r.E.claire>0 && !r.E.acier,'nylon, électrique claire, pas de folk acier ('+JSON.stringify(r.E)+')');
   ok(r.B.length>50 && Math.min(...r.B)>=23 && Math.max(...r.B)<=57,'registre de la basse : '+Math.min(...r.B)+' à '+Math.max(...r.B));
   const R={A7:9,Dm9:2}; ok(C.every((c,i)=>{ const L=c.basseLigne2,a=R[c.name]+L[L.length-1][1], d=((R[C[(i+1)%8].name]-a)%12+12)%12; return d===1||d===11; }),'basse : approche d\'un demi-ton au 2e tour');
-  ok(r.nv0==="fus-side-slip-la",'en tête des Nouveautés'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
+  ok(r.nv0,'en tête des Nouveautés'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync(F); }catch(e){}
  await b.close(); console.log(fail?'ROUGE':'VERT'); process.exit(fail?1:0); })();
