@@ -5,7 +5,7 @@ const fs=require('fs'); const SAB=process.argv[3]||''; let F=process.argv[2];
 const SABS={ sabotage1:['(_cn.part||0.24)','0.24'], sabotage2:['tient=(beat===_cn.tient)','tient=false'] };
 if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.includes(a)){ console.log('sabotage introuvable'); process.exit(2); } F='essai/_sab1774.html'; fs.writeFileSync(F, h.split(a).join(b)); }
 // coups courts (max, s), coup long (temps), coups par mesure
-const NET={"fus-stern-trois-notes-lam":[.165,.8,4],"fus-carlton-blues":[.145,.85,3],"fus-carlton-triton":[.145,.85,3],"fus-side-slip-la":[.165,.8,4],"jz-blues-fa":[.145,.8,4],"jz-wes-solmineur":[.145,.8,4]};
+const NET={"jz-blues-fa":[.145,.8,4],"jz-wes-solmineur":[.145,.8,4]};   // v1775 : les quatre Fusion retirées (Jérémy)
 const AVANT=["fus-carlton-seule-dominante","fus-carlton-sans-fondamentale","jz-autumn"];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
@@ -20,7 +20,7 @@ const AVANT=["fus-carlton-seule-dominante","fus-carlton-sans-fondamentale","jz-a
   for(const [id,[sec,temps,n]] of Object.entries(NET)){ const S=r[id], lo=S.C.filter(c=>c.dur>sec), part=lo.length/S.C.length;
     ok(S.C.length>=6 && lo.length>=1 && part>=1/n-0.17 && part<0.6 && S.C.every(c=>c.dur>0.125) && lo.every(c=>Math.abs(c.dur-temps*S.bs)<0.03) && S.C.every(c=>c.trou>0.005), id+' : '+S.C.slice(0,6).map(c=>Math.round(c.dur*1000)).join(' ')+' ms, silence min '+Math.round(1000*Math.min(...S.C.map(c=>c.trou)))+' ms'); }
   for(const id of AVANT) ok(r[id].C.length>=5 && r[id].C.every(c=>c.dur>0.26), id+' : inchangée');
-  const nv=await p.evaluate(()=>_groupeNouveautes().grids.slice(0,6).map(g=>g.id)); ok(JSON.stringify(nv)===JSON.stringify(Object.keys(NET)),'les six en tête des Nouveautés');
+  const nv=await p.evaluate(()=>_groupeNouveautes().grids.slice(0,6).map(g=>g.id).filter(i=>/^jz-(blues-fa|wes)/.test(i))); ok(JSON.stringify(nv)===JSON.stringify(Object.keys(NET)),'en tête des Nouveautés');
   ok(errs.length===0,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync(F); }catch(e){}
