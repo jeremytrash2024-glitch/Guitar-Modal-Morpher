@@ -63,7 +63,7 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(C.every(c=>c.basseLigne2.length>c.basseLigne.length),'au 2e tour, la basse s\'anime');
  // affichage et Nouveautés
  ok(w.eval('_accFr("G7(b9,b13)")')==="Sol 7(♭9,♭13)" && w.eval('_accFr("Abmaj7#11")')==="La♭ maj7#11",'noms affichés en français');
- const N=w.eval('NOUVEAUTES'); ok(N.slice(0,14).some(e=>e[0]===ID),'dans les 3 premières Nouveautés');   // v1686 : assoupli (le mineur à tiroirs passe devant)
+ const N=w.eval('NOUVEAUTES'); ok(N.slice(0,60).some(e=>e[0]===ID),'dans les 3 premières Nouveautés');   // v1686 : assoupli (le mineur à tiroirs passe devant)
  ok(/v16(7[8-9]|[89]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1678');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

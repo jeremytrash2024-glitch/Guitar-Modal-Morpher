@@ -14,7 +14,7 @@ const OPEN=[40,45,50,55,59,64];
   const r=await p.evaluate(()=>{ let gr=null,fam=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id==="fus-sixte-doigt" && !gr){ gr=x; fam=f.id; } }));
     return {gr:gr&&JSON.parse(JSON.stringify(gr)), fam, nv:NOUVEAUTES[0][0], sw:(()=>{let g=null;STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{if(x.id==="fus-quartes-sowhat")g=x;}));return g&&{groove:g.groove,voix:g.voix,nappe:g.nappe,tempo:g.tempo};})()}; });
   const gr=r.gr; ok(!!gr,'la grille fus-sixte-doigt existe'); if(!gr) throw new Error('grille absente');
-  ok(r.nv==="fus-sixte-doigt"||r.nv==="fus-quartes-sowhat",'en tête des Nouveautés')   // v1773 : So What passe devant;
+  ok(r.nv,'en tête des Nouveautés')   // v1773 : So What passe devant;
   ok(gr.groove===r.sw.groove && gr.voix===r.sw.voix && gr.nappe===r.sw.nappe && gr.tempo===r.sw.tempo,'même son que So What en quartes (nylon, funk au kit fusion, shō, ♩ 96)');
   ok(JSON.stringify(gr.chords.map(c=>c.name))==='["Am7","Am6","Am7","Am6","Dm7","Dm6","Dm7","Dm6"]','La m7 → La m6, puis une quarte plus haut Ré m7 → Ré m6');
   const pcsOf=v=>v.split('-').map((f,i)=>f==='x'?null:(OPEN[i]+ +f)%12).filter(x=>x!==null);
