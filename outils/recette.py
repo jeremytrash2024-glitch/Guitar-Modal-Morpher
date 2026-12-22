@@ -94,3 +94,9 @@ def basse_lente_rythmee(b,app,q=7,h=10):
     dec=lambda L,m:[[m+x[0]]+x[1:] for x in L]
     if b==4: return Z1,Z2
     return A1+dec(Z1,4),A2+dec(Z2,4)
+def basse_mes(b,app,q=7,h=10):
+    """comme basse(), pour un accord dont la durée n'est pas un nombre entier de mesures (6, 2 ou 10 temps)"""
+    B1,B2=basse((b+3)//4*4,app,q,h,approche=False)
+    b1=[x for x in B1 if x[0]+.4<b]; b1=[[t,n,min(d,b-t)] for t,n,d in b1]
+    b2=[[t,n,min(d,b-.5-t)] for t,n,d in B2 if t+.2<=b-.5]+[[b-.5,app,.5]]
+    return b1,b2
