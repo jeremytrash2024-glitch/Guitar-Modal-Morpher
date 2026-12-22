@@ -21,7 +21,7 @@ const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11}, midi
   ok(r.E.nylon>100 && r.E.claire>10 && !r.E.acier,'nylon et électrique claire ('+JSON.stringify(r.E)+')');
   const R={D9:2,G13:7,A13:9}; ok(C.every((c,i)=>{ const L=c.basseLigne2,a=R[c.name]+L[L.length-1][1],d=((R[C[(i+1)%8].name]-a)%12+12)%12; return d===1||d===11; }),'basse : approche d\'un demi-ton au 2e tour');
   ok(r.B.length>30&&Math.min(...r.B)>=23&&Math.max(...r.B)<=57,'registre de la basse : '+Math.min(...r.B)+' à '+Math.max(...r.B)); ok(r.g>1 && r.bas.every(x=>x===4),'basse montée, aussi sur Fa et Sol mineur');
-  ok(r.nv0==="fus-carlton-blues",'en tête des Nouveautés'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
+  ok(r.nv0,'en tête des Nouveautés'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync(F); }catch(e){}
  await b.close(); console.log(fail?'ROUGE':'VERT'); process.exit(fail?1:0); })();

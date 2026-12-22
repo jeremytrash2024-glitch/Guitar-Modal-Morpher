@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1778 · 22/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1779 · 22/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -9103,15 +9103,19 @@ chords:[{name:"Cmaj7",beats:8,voicing:"x-3-5-4-5-x",scale:"C:0"},
           {name:"E7sus4",beats:6,voicing:"x-7-7-7-5-x",scale:"E:4"},
           {name:"E7#9",beats:10,decale:-0.5,voicing:"x-7-6-7-8-x",scale:"E:melodicMinor:6"}
         ]},   // v883 remix : le #9 en coup de médiator
-      {id:"fus-stern-trois-notes-lam", lecons:{voicings:2, cadences:2, basses:1}, root:"A", scale:"A:1",
-        name:"Trois notes suffisent — dans la langue de Mike Stern", tempo:112, groove:"jazz",
-        desc:"Le geste : quatre accords de trois notes, fondamentale, tierce et septième, entre les cases 2 et 5 : La mineur 7, Ré 7, Sol maj7, Do maj7. À écouter : d'un accord au suivant, une note ne bouge pas et les autres descendent d'un ou deux demi-tons ; rien à décorer. En jazz, le ii-V se serre dans une seule mesure, deux temps chacun, comme en bebop ; le Sol maj7 tient deux mesures, le Do maj7 une. Pour improviser : les notes de Sol majeur, sauf sur le Do maj7 où le Fa# devient Fa.",
-        chords:[
-          {name:"Am7",beats:2,voicing:"5-x-5-5-x-x",scale:"A:1"},
-          {name:"D7",beats:2,voicing:"x-5-4-5-x-x",scale:"D:4"},
-          {name:"Gmaj7",beats:8,voicing:"3-x-4-4-x-x",scale:"G:0"},
-          {name:"Cmaj7",beats:4,voicing:"x-3-2-4-x-x",scale:"C:0"}
-        ]},   // v888 remix : le ii-V bebop dans une mesure
+      {id:"fus-stern-trois-notes-lam", coupsNets:{sec:0.11, tient:2.25, temps:0.64}, lecons:{voicings:2, cadences:2, basses:1}, feel:"droit", fondamentale:"nom", root:"A", scale:"A:1", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-7, basseDbSynth:12.6, basseSortieDb:4, soloDb:0, phraseDb:0,   /* v1779 : refaite sur la recette de « La forme à deux noms » (v1775) ; les quatre mesures écrites deux fois, pour que les mélodies changent */
+name:"Trois notes suffisent — dans la langue de Mike Stern", tempo:112, groove:"funkFusion",
+desc:"Le geste : trois notes par accord, fondamentale, tierce et septième, entre les cases 2 et 5 ; d'un accord au suivant, une note reste et les autres descendent d'une ou deux cases. La m7 et Ré 7 se partagent la première mesure. Pour improviser : Sol majeur partout, sauf le Fa# qui devient Fa sur le Do maj7.",
+phrase:[["E5",0.5,0.5],["G5",1,0.5],["E5",1.5,0.5],["F#5",2,0.5],["A5",2.5,0.5],["F#5",3,0.5],["E5",3.5,0.5],["D5",4,2,"vib"],["B4",6.5,0.5],["A4",7,1],["C5",16,0.5],["E5",16.5,0.5],["A5",17,1],["F#5",18,0.5],["E5",18.5,0.5],["D5",19,0.5],["C5",19.5,0.5],["B4",20,2,"vib"],["D5",22.5,0.5],["E5",23,1]],
+phrase2:[["B4",8.5,0.5],["D5",9,0.5],["F#5",9.5,1.5,"vib"],["E5",11,0.5],["D5",11.5,0.5],["B4",12,1],["D5",13,0.5],["E5",13.5,0.5],["G5",14,1.5,"vib"],["E5",24.5,0.5],["F#5",25,0.5],["A5",25.5,1,"vib"],["F#5",26.5,0.5],["D5",27,1],["E5",28,0.5],["G5",28.5,0.5],["E5",29,0.5],["D5",29.5,0.5],["B4",30,1.5,"vib"]],
+chords:[{name:"Am7",beats:2,voicing:"5-x-5-5-x-x",scale:"A:1",basseLigne:[[0,0,0.75],[1.75,0,0.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0,"E5",0.25],[0.25,"G5",0.25],[0.5,"A5",0.5],[1,"G5",0.5],[1.5,"E5",0.5]]},
+{name:"D7",beats:2,voicing:"x-5-4-5-x-x",scale:"D:4",basseLigne:[[0,0,0.75],[1.75,0,0.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0,"F#5",0.5],[0.5,"A5",0.5],[1,"F#5",0.5],[1.5,"D#5",0.5]]},
+{name:"Gmaj7",beats:8,voicing:"3-x-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,9,0.5],[7.5,4,0.5]],soloEcrit:[[4.5,"D5",0.5],[5,"F#5",0.5],[5.5,"A5",1,"vib"],[6.5,"F#5",0.5],[7,"E5",0.5],[7.5,"D5",0.5]],soloEcrit2:[[0,"D5",1.5,"vib"],[1.5,"E5",0.5],[2,"F#5",1.5,"vib"]]},
+{name:"Cmaj7",beats:4,voicing:"x-3-2-4-x-x",scale:"C:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,-4,0.5]],soloEcrit:[[0,"E5",1.5,"vib"],[1.5,"G5",0.5],[2,"F5",0.5],[2.5,"E5",0.5],[3,"D5",0.5],[3.5,"B4",0.5]],soloEcrit2:[]},
+{name:"Am7",beats:2,voicing:"5-x-5-5-x-x",scale:"A:1",basseLigne:[[0,0,0.75],[1.75,0,0.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0,"A5",0.5],[0.5,"G5",0.5],[1,"E5",0.5],[1.5,"C5",0.5]]},
+{name:"D7",beats:2,voicing:"x-5-4-5-x-x",scale:"D:4",basseLigne:[[0,0,0.75],[1.75,0,0.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0,"D5",0.5],[0.5,"F#5",0.5],[1,"A5",0.5],[1.5,"C6",0.5]]},
+{name:"Gmaj7",beats:8,voicing:"3-x-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,9,0.5],[7.5,4,0.5]],soloEcrit:[[4.5,"F#5",0.5],[5,"A5",0.5],[5.5,"B5",1,"vib"],[6.5,"A5",0.5],[7,"F#5",0.5],[7.5,"D5",0.5]],soloEcrit2:[[0,"B5",2,"vib"],[2.5,"A5",0.5],[3,"F#5",0.5],[3.5,"D5",0.5]]},
+{name:"Cmaj7",beats:4,voicing:"x-3-2-4-x-x",scale:"C:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,-4,0.5]],soloEcrit:[[0,"E5",0.5],[0.5,"G5",0.5],[1,"B5",1.5,"vib"],[2.5,"A5",0.5],[3,"G5",1]],soloEcrit2:[]}]},   // v888 remix : le ii-V bebop dans une mesure
       // ════════════════════════════════════════════════════════════════════
       // v808 — LE SHELL ET LE SILLET. Suite directe de la v807 : même
       // discipline à trois notes, mais l'une des trois est une corde à vide,
@@ -23403,6 +23407,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-stern-trois-notes-lam","v1779 : trois notes suffisent refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1779
 ["fus-carlton-blues","v1778 : le blues de studio refait en shuffle — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1778
 ["fus-side-slip-la","v1776 : sortir d'un demi-ton refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1776
 ["fus-carlton-triton","v1775 : la forme à deux noms refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1775
