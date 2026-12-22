@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1775 · 22/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1776 · 22/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -8789,17 +8789,19 @@ chords:[
 {name:"Abmaj7#11",beats:8,voicing:"x-11-12-12-13-x",scale:"G#:3"},
 {name:"F7b5",beats:8,voicing:"x-x-3-4-4-5",scale:"F:melodicMinor:6"}
 ]},
-{id:"fus-side-slip-la", root:"A", scale:"A:4", lecons:{immobile:2, dominantes:4, frottements:4},
-name:"Sortir d'un demi-ton — side-slipping en La", tempo:96, groove:"jazz",
-desc:"Le geste : La 7 et Ré mineur 9, la même main du début à la fin. À écouter : sur certains accords, la gamme affichée monte d'une case, Sib mixolydien au lieu de La, Mib dorien au lieu de Ré ; on sort exprès, un demi-ton au-dessus, et on revient. Pour improviser : joue une phrase dans la gamme juste, la même une case plus haut, puis reviens.",
-chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A#:4", slip:1},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D#:1", slip:1},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A#:4", slip:1},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"}]},
+{id:"fus-side-slip-la", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, root:"A", scale:"A:4", lecons:{immobile:2, dominantes:4, frottements:4}, feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-7, basseDbSynth:12.6, soloDb:-1, phraseDb:-1.5,   /* v1776 : refaite dans le son de « La forme à deux noms » (v1775) ; sur les accords slip, la phrase d'avant une case plus haut */
+name:"Sortir d'un demi-ton — side-slipping en La", tempo:96, groove:"funkFusion",
+desc:"Le geste : La 7, puis Ré m9 ; la main et la basse ne sortent jamais. C'est la mélodie qui sort : une phrase, la même une case plus haut, puis elle revient se poser. Pour improviser : fais pareil avec ta phrase, La mixolydien puis Sib mixolydien, Ré dorien puis Mib dorien, et reviens d'une case sur une note de l'accord.",
+phrase:[["E5",0.5,0.5],["G5",1,0.5],["F#5",1.5,0.5],["C#5",2,1.5],["E5",3.5,0.5],["B4",4,2,"vib"],["F5",8.5,0.5],["G#5",9,0.5],["G5",9.5,0.5],["D5",10,1.5],["F5",11.5,0.5],["C5",12,1.5],["C#5",16,1],["E5",17,0.5],["A5",17.5,1.5,"vib"],["G5",19,0.5],["F#5",19.5,0.5],["E5",20,2.5,"vib"],["D5",48.5,0.5],["F5",49,0.5],["G#5",49.5,1],["G5",50.5,0.5],["F5",51,1],["D5",52,0.5],["C5",52.5,0.5],["A#4",53,1]],
+phrase2:[["D5",24.5,0.5],["E5",25,0.5],["G5",25.5,1.5],["E5",27,0.5],["D5",27.5,0.5],["C5",28,2,"vib"],["D#5",32.5,0.5],["F5",33,0.5],["G#5",33.5,1.5],["F5",35,0.5],["D#5",35.5,0.5],["C#5",36,1.5],["D5",40,0.5],["E5",40.5,0.5],["A5",41,2,"vib"],["G5",43,0.5],["E5",43.5,0.5],["D5",44,2.5,"vib"],["C5",56,0.5],["D5",56.5,0.5],["E5",57,1.5,"vib"],["G5",58.5,0.5],["A5",59,1],["E5",60,2.5,"vib"]],
+chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0,"C#5",0.5],[0.5,"E5",0.5],[1,"G5",1],[2,"F#5",0.25],[2.25,"G5",0.25],[2.5,"E5",1.5,"vib"],[4,"C#5",0.5],[4.5,"B4",0.5],[5,"A4",1.5]]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A#:4",slip:1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0,"D5",0.5],[0.5,"F5",0.5],[1,"G#5",1],[2,"G5",0.25],[2.25,"G#5",0.25],[2.5,"F5",1.5,"vib"],[4,"D5",0.5],[4.5,"C5",0.5],[5,"A#4",1]]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0,"A4",0.5],[0.5,"B4",0.5],[1,"C#5",0.5],[1.5,"E5",0.5],[2,"A5",2,"vib"],[4,"G5",0.5],[4.5,"E5",0.5],[5,"C#5",2,"vib"]]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[[0.5,"A5",0.5],[1,"G5",0.5],[1.5,"E5",0.5],[2,"D5",1.5],[3.5,"C5",0.5],[4,"A4",2,"vib"]],soloEcrit2:[]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D#:1",slip:1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[[0.5,"A#5",0.5],[1,"G#5",0.5],[1.5,"F5",0.5],[2,"D#5",1.5],[3.5,"C#5",0.5],[4,"A#4",1.5]],soloEcrit2:[]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0,"A4",1],[1,"C5",0.5],[1.5,"E5",1.5,"vib"],[3,"D5",0.5],[3.5,"C5",0.5],[4,"E5",2.5,"vib"]],soloEcrit2:[]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A#:4",slip:1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F5",0.5],[1,"G#5",0.5],[1.5,"A#5",1],[2.5,"G#5",0.5],[3,"G5",0.5],[3.5,"F5",0.5],[4,"D5",1],[5,"C5",1]]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0,"A4",1],[1,"D5",0.5],[1.5,"E5",1.5,"vib"],[3,"G5",0.5],[3.5,"E5",0.5],[4,"D5",2.5,"vib"]],soloEcrit2:[]}]},
 {id:"fus-side-slip-la-bas", root:"A", scale:"A:4", lecons:{immobile:2, dominantes:4, frottements:4},
 name:"Sortir vers le bas — side-slipping descendant en La", tempo:96, groove:"jazz",
 desc:"Le geste : La 7 et Ré mineur 9, la même main du début à la fin. À écouter : sur certains accords, la gamme affichée descend d'une case, Lab mixolydien au lieu de La, Réb dorien au lieu de Ré ; on sort par en dessous, et on revient. Pour improviser : joue une phrase dans la gamme juste, la même une case plus bas, puis reviens.",
@@ -23394,6 +23396,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-side-slip-la","v1776 : sortir d'un demi-ton refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1776
 ["fus-carlton-triton","v1775 : la forme à deux noms refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1775
 ["jz-blues-fa","v1774 : la guitare coupe net, seul le premier temps de l'accord sonne (Jazz)"],   // v1774
 ["jz-wes-solmineur","v1774 : la guitare coupe net, seul le premier temps de l'accord sonne (Jazz)"],   // v1774

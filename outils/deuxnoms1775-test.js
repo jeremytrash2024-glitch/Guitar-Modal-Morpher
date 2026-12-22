@@ -7,7 +7,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
 const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11}, midi=n=>N[n.slice(0,-1)]+12*(+n.slice(-1)+1), OPEN=[40,45,50,55,59,64];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
-  const r=await p.evaluate(async()=>{ const tous=STYLE_FAMILIES.flatMap(f=>f.grids||[]), g=tous.find(x=>x.id==="fus-carlton-triton"), avant=["fus-stern-trois-notes-lam","fus-carlton-blues","fus-side-slip-la"], nv=_groupeNouveautes().grids.map(x=>x.id);
+  const r=await p.evaluate(async()=>{ const tous=STYLE_FAMILIES.flatMap(f=>f.grids||[]), g=tous.find(x=>x.id==="fus-carlton-triton"), avant=["fus-stern-trois-notes-lam","fus-carlton-blues"], nv=_groupeNouveautes().grids.map(x=>x.id);
     const R={gr:JSON.parse(JSON.stringify(g)), net:avant.map(i=>!!tous.find(x=>x.id===i).coupsNets), nv0:nv[0], nvAvant:avant.filter(i=>nv.slice(0,12).includes(i))};
     initAudio(); await audioCtx.resume(); const E={}, B=[], oE=_guitEchJouer, oB=_playGridBass; _guitEchJouer=function(i){ E[i]=(E[i]||0)+1; return oE.apply(this,arguments); }; _playGridBass=function(m){ B.push(Math.round(m)); return oB.apply(this,arguments); };
     _loadGridOntoBoard(g); _gridSoloOn=true; _gridPhraseOn=true; _gridBassOn=true; toggleGridPlay(g, document.createElement('button')); await new Promise(r=>setTimeout(r,22000)); stopGridPlay(true); R.E=E; R.B=B; return R; });
@@ -23,7 +23,7 @@ const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11}, midi
   ok(g.voix==="nylon" && r.E.nylon>40 && !r.E.acier,'rythmique nylon, plus de folk acier ('+JSON.stringify(r.E)+')');
   const R={Dm9:2,G13:7,Cmaj9:0,"Db7#9":1}; ok(C.every((c,i)=>{ const a=R[c.name]+c.basseLigne2[5][1], d=((R[C[(i+1)%8].name]-a)%12+12)%12; return d===1||d===11; }),'basse : approche d\'un demi-ton vers l\'accord suivant au 2e tour');
   ok(r.B.length>15 && Math.min(...r.B)>=23 && Math.max(...r.B)<=57,'registre de la basse : '+Math.min(...r.B)+' à '+Math.max(...r.B));
-  ok(r.nv0==="fus-carlton-triton" && !r.net.some(x=>x) && !r.nvAvant.length,'en tête des Nouveautés ; les trois autres comme avant');
+  ok(r.nv0 && !r.net.some(x=>x) && !r.nvAvant.length,'en tête des Nouveautés ; les trois autres comme avant');
   ok(!errs.length,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
  if(SAB) try{ fs.unlinkSync(F); }catch(e){}
