@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1783 · 22/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1784 · 22/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5024,7 +5024,7 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
   const m=Math.round(midi); let best=null; for(const k in st.bufs){ const d=Math.abs(+k-m); if(best===null || d<Math.abs(best-m)) best=+k; }
   if(best===null || Math.abs(best-m)>3) return false;
   const b=st.bufs[best], src=audioCtx.createBufferSource(); src.buffer=b; src.playbackRate.value=Math.pow(2,(midi-best)/12);
-  const deb=st.debut[best]||0, dispo=(b.duration-deb)/src.playbackRate.value, rel=0.06, tenue=Math.max(0.04, Math.min(tenueMax, dispo-rel));
+  const deb=st.debut[best]||0, dispo=(b.duration-deb)/src.playbackRate.value, rel=(typeof _coupNet!=="undefined" && _coupNet) ? _coupNetRel : 0.06, tenue=Math.max(0.04, Math.min(tenueMax, dispo-rel));
   if(_geste) _gesteAppliquer(src.playbackRate, src.playbackRate.value, t, tenue);   // v1315
   const g=audioCtx.createGain(), lvl=Math.pow(10,GUIT_ECH_DB[id]/20)*(vel||1);
   if(atk>0.02){ g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(lvl,t+Math.min(atk,tenue*0.8)); } else g.gain.setValueAtTime(lvl,t);
@@ -8573,7 +8573,7 @@ chords:[{name:"Dm9",beats:4,voicing:"x-5-3-5-5-x",scale:"G:4"},
 {id:"fk-col-mmaj7", lecons:{immobile:3, basses:1, couleurs:1, melodique:1}, root:"A", scale:"A:melodicMinor:0", name:"🎨 min(maj7) — couleur film noir", tempo:86, groove:"funkJB",
 desc:"Le geste : La mineur ouvert, puis un doigt descend sur la corde de Sol : La, Sol#, Sol ; au dernier accord, le Fa# arrive sur la corde de Mi aiguë. À écouter : la ligne intérieure qui descend pendant que l'accord tient ; le Sol# sur un accord mineur, c'est le son film noir. Pour improviser : La mineur mélodique sur les deux premiers accords, La dorien sur les deux derniers.",
 chords:[{name:"Am",beats:4,voicing:"x-0-2-2-1-0",scale:"A:melodicMinor:0"},{name:"Am(maj7)",beats:4,voicing:"x-0-2-1-1-0",scale:"A:melodicMinor:0"},{name:"Am7",beats:4,voicing:"x-0-2-0-1-0",scale:"A:1"},{name:"Am6",beats:4,voicing:"x-0-2-2-1-2",scale:"A:1"}]},
-{id:"fk-jaco-basse-file", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, lecons:{basses:2, immobile:2}, basseSon:"hofner", root:"E", scale:"E:4", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-4, basseDbSynth:12.6, basseSortieDb:1, soloDb:2, phraseDb:0.8,   /* v1783 : mélodies écrites, nylon nette ; ligne de basse inchangée ; les quatre mesures écrites deux fois */
+{id:"fk-jaco-basse-file", coupsNets:{sec:0.075, rel:0.025}, lecons:{basses:2, immobile:2}, basseSon:"hofner", root:"E", scale:"E:4", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-0.5, basseDbSynth:12.6, basseSortieDb:1, soloDb:2, phraseDb:0.8,   /* v1783 : mélodies écrites, nylon nette ; ligne de basse inchangée ; les quatre mesures écrites deux fois */
 name:"La basse qui file — dans la langue de Jaco Pastorius", tempo:100, groove:"funkFusion",
 desc:"Le geste : à la guitare, le Fa# reste sous l'auriculaire, case 7 de la corde de Si, pendant que Mi 9, La 13, Ré maj7 et Si m7 changent dessous. À la basse, des doubles croches qui ne s'arrêtent pas, et trois demi-tons qui filent vers l'accord suivant. Pour improviser : Mi mixolydien, La mixolydien, Ré majeur, Si dorien ; vise le Fa#, il va avec tout.",
 phrase:[["B4",1.0,0.5],["E5",1.5,0.5],["F#5",2.0,2.0,"vib"],["E5",4.5,0.5],["C#5",5.0,0.5],["E5",5.5,0.5],["F#5",6.0,2.0,"vib"],["G#5",16.0,1.5,"vib"],["F#5",17.5,0.5],["E5",18.0,0.5],["F#5",18.5,1.5,"vib"],["G5",20.5,0.5],["F#5",21.0,2.0,"vib"],["E5",23.0,0.5],["C#5",23.5,0.5]],
@@ -11107,8 +11107,8 @@ const _frapperNet=(beat,sens,base)=>{   // v1771 — coup net : les cordes parte
   const haut=(sens==="u"), tient=(beat===_cn.tient), total=tient ? _cn.temps*beatSec : Math.min(_cn.sec, (_cn.part||0.24)*beatSec);
   const cordes=haut ? voicingMidi.slice(-4).reverse() : voicingMidi, sw=tient ? 0.008 : 0.004;
   const t0=Math.max(0.08, (barStartTime-now)+beat*beatSec+_gl(beat)+(Math.random()*2-1)*0.004), v=vel(base,beat)*(haut?0.72:1);
-  _coupNet=true;
-  try{ cordes.forEach((m,i)=>playGuitarMidi(m, Math.max(0.04, total-0.06-i*sw), t0+i*sw, v*(1-i*(haut?0.05:0.04)))); } finally{ _coupNet=false; }   // 0,06 s = l'extinction de l'échantillon
+  const _rl=_cn.rel||0.06; _coupNet=true; _coupNetRel=_rl;
+  try{ cordes.forEach((m,i)=>playGuitarMidi(m, Math.max(0.04, total-_rl-i*sw), t0+i*sw, v*(1-i*(haut?0.05:0.04)))); } finally{ _coupNet=false; }   // 0,06 s = l'extinction de l'échantillon
 };
 if(g.mode==="djent"){
 g.hits.forEach(([beat,variant],hi2)=>{
@@ -11473,7 +11473,7 @@ o.start(now); o.stop(now+dur+0.05); oscs.push(o);
 lp.connect(g); g.connect(_outBus());
 oscs[0].onended=()=>{ try{oscs.forEach(o=>o.disconnect()); lp.disconnect(); g.disconnect();}catch(e){} };
 }
-let _coupNet=false;   // v1771 : pendant un coup net, la note dure exactement ce qu'on demande
+let _coupNet=false, _coupNetRel=0.06;   // v1771 : pendant un coup net, la note dure exactement ce qu'on demande
 function playNylonMidi(midi, dur, relStart, vel){
     initAudio();
     if(_horsFenetre(relStart)) return;   // v862
@@ -23418,7 +23418,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
-["fk-jaco-basse-file","v1783 : la basse qui file — sa basse gardée, sax et Solo écrits autour du Fa#, nylon net (Funk)"],   // v1783
+["fk-jaco-basse-file","v1783 : la basse qui file — guitare très sèche qui fait partie du rythme ; sax et Solo écrits autour du Fa# (Funk)"],   // v1783
 ["fus-carlton-si-immobile","v1782 : le Si qui ne bouge pas réécrit — la mélodie revient toujours au Si ; nylon net, basse, sax et Solo écrits (Fusion)"],   // v1782
 ["fus-govan-dominante-tiroirs","v1781 : la dominante à tiroirs réécrite — la mélodie suit le doigt qui bouge ; nylon net, basse, sax et Solo écrits (Fusion)"],   // v1781
 ["fus-side-slip-la-bas","v1780 : sortir vers le bas réécrite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1780
