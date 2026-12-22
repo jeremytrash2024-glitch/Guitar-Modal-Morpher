@@ -8,7 +8,7 @@ const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Bb:10,
     initAudio(); await audioCtx.resume(); _loadGridOntoBoard(g);
     const E={},B=[],L=[],oE=_guitEchJouer,oB=_playGridBass; _guitEchJouer=function(i,m,t,d){ E[i]=(E[i]||0)+1; if(i==="nylon") L.push([t,t+Math.max(.04,d)+.06]); return oE.apply(this,arguments); }; _playGridBass=function(m){ B.push(Math.round(m)); return oB.apply(this,arguments); };
     _gridSoloOn=_gridPhraseOn=_gridBassOn=true; toggleGridPlay(g,document.createElement('button')); const T=g.chords.reduce((a,c)=>a+c.beats,0)*60/g.tempo; await new Promise(z=>setTimeout(z,Math.min(75000,(T*1.35+3)*1000))); stopGridPlay(true); R.E=E;R.B=B;
-    L.sort((a,b)=>a[0]-b[0]); const C=[]; L.forEach(([a,z])=>{ const q=C[C.length-1]; if(q&&a-q.a<.05) q.z=Math.max(q.z,z); else C.push({a,z}); }); R.C=C.slice(0,-1).map((c,i)=>({d:c.z-c.a,t:C[i+1].a-c.z})); return R; },ID);
+    L.sort((a,b)=>a[0]-b[0]); const C=[]; L.forEach(([a,z])=>{ const q=C[C.length-1]; if(q&&a-q.der<.03){ q.z=Math.max(q.z,z); q.der=a; } else C.push({a,z,der:a}); }); R.C=C.slice(0,-1).map((c,i)=>({d:c.z-c.a,t:C[i+1].a-c.z})); return R; },ID);
   const g=r.gr,C=g.chords; let t0=0; const deb=C.map(c=>{const x=t0;t0+=c.beats;return x;}); const vide=[],ens=[],fr=[],deb2=[];
   [0,1].forEach(k=>{ const sax=((k?g.phrase2:g.phrase)||[]).map(n=>[midi(n[0]),n[1],n[2]]), sol=C.flatMap((c,i)=>((k?c.soloEcrit2:c.soloEcrit)||[]).map(n=>{ if(n[0]+n[2]>c.beats+1e-6) deb2.push(i+1); return [midi(n[1]),deb[i]+n[0],n[2]]; })), T=sax.concat(sol);
     if(!sax.length||!sol.length) vide.push(k+1); C.forEach((c,i)=>{ if(!T.some(n=>n[1]>=deb[i]&&n[1]<deb[i]+c.beats)) vide.push('accord '+(i+1)+' tour '+(k+1)); });

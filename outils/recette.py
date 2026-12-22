@@ -87,3 +87,10 @@ fusionEgrene:{label:''')
     s=rep(s,'sw=tient ? 0.008 : 0.004;','sw=tient ? (_cn.balai||0.008) : 0.004;')
     s=rep(s,'} else { // strum\ng.hits.forEach(([beat,dur,sens])=>{','} else { // strum\nconst _fr=(_cn && _cn.frappes) ? _cn.frappes[_barDansAccord%_cn.frappes.length] : null;   // v1788 : le jeu change d\'une mesure à l\'autre\n(_fr||g.hits).forEach(([beat,dur,sens])=>{')
     return rep(s,'if(_cn){ _frapperNet(beat, sens, 0.5); return; }','if(_cn){ _frapperNet(beat, sens, _fr && !dur ? 0.42 : 0.5, _fr ? dur : 0); return; }')
+def basse_lente_rythmee(b,app,q=7,h=10):
+    """v1789 : grilles lentes, basse qui pousse (Jérémy : « un peu plus forte et rythmée ») : sur la grosse caisse (0, 1¾, 2½), octaves et couleur h entre les coups ; plus serrée au 2e tour"""
+    A1=[[0,0,.75],[1.5,12,.2],[1.75,0,.5],[2.5,q,.5],[3.25,h,.2],[3.5,12,.4]]; Z1=[[0,0,.75],[.75,0,.2],[1.75,h,.5],[2.5,q,.5],[3,0,.4],[3.5,app,.5]]
+    A2=[[0,0,.5],[.75,12,.2],[1.25,h,.2],[1.5,12,.2],[1.75,0,.5],[2.5,q,.4],[3,h,.2],[3.25,q,.2],[3.5,12,.4]]; Z2=[[0,0,.5],[.75,12,.2],[1.5,h,.2],[1.75,q,.5],[2.5,0,.4],[3,q,.2],[3.25,h,.2],[3.5,app,.5]]
+    dec=lambda L,m:[[m+x[0]]+x[1:] for x in L]
+    if b==4: return Z1,Z2
+    return A1+dec(Z1,4),A2+dec(Z2,4)
