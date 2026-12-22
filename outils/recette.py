@@ -65,3 +65,22 @@ def poser(s,id,texte,commentaire,nouveaute,v):
     s=s[:a]+texte.replace('\nname:','   /* v%d : %s */\nname:'%(v,commentaire),1)+s[z:]
     m=re.search(r'>v(\d+) · (\d+/\d+)</div>',s); s=s.replace(m.group(0),'>v%d · 22/12</div>'%v,1)
     return rep(s,'const NOUVEAUTES=[\n','const NOUVEAUTES=[\n["%s","v%d : %s"],   // v%d\n'%(id,v,nouveaute,v))
+def basse_lente(b,app,q=7,h=10,seule=True):
+    """grilles lentes : tenue au 1er tour ; au 2e une relance, la couleur h, puis l'approche"""
+    b1=[];b2=[]
+    for m in range(0,b,4):
+        b1+=[[m,0,2.25],[m+2.5,q,1.4]]; b2+=[[m,0,1.5],[m+1.75,0,.5],[m+2.5,q,.9]]
+        if m+4<b: b2.append([m+3.5,h,.5])
+    b2.append([b-.5,app,.5]); return b1,b2
+def moteur_egrene(s):
+    """groove lentEgrene (folk égrenée, batterie posée) et grille.egreneNet : les notes égrenées s'arrêtent au changement de mesure"""
+    s=rep(s,'fusionEgrene:{label:','''lentEgrene:{label:"🌙 Lent, guitare égrenée", kit:"rock",   // v1785 — les grilles lentes réécrites : folk égrenée qui sonne (choix de Jérémy), batterie posée
+drum:{kick:[[0,.9],[1.75,.35],[2.5,.65]],snare:[[1,1],[3,1]],clap:[[1,.38],[3,.38]],hihat:[[0,.7],[.5,.42],[1,.66],[1.5,.42],[2,.7],[2.5,.42],[3,.66],[3.5,.42]]},
+guitar:{mode:"egrene",hits:[[0,2.5],[2.5,1.5]]}},
+fusionEgrene:{label:''')
+    s=rep(s,'shuffleBlues:"boogie_shuffle",','shuffleBlues:"boogie_shuffle", lentEgrene:"r5_basic",')
+    s=rep(s,'fusionDroit fusionEgrene progCycle3','fusionDroit fusionEgrene lentEgrene progCycle3')
+    s=rep(s,'shuffleBlues:"guitar",','shuffleBlues:"guitar", lentEgrene:"guitar",')
+    return rep(s,'_asc.forEach((m,i)=>playGuitarMidi(m, Math.max(1.4,(dur||2)*beatSec), t0+i*_dc, v)); });',
+     '''const _net=(typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.egreneNet);   // v1785 : un doigt glisse d'un demi-ton au changement d'accord, l'ancienne note ne doit pas traîner sur la nouvelle
+_asc.forEach((m,i)=>playGuitarMidi(m, _net ? Math.max(0.15,(_barBeats-beat)*beatSec-i*_dc-0.05) : Math.max(1.4,(dur||2)*beatSec), t0+i*_dc, v)); });''')

@@ -17,7 +17,7 @@ const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Bb:10,
   ok(!vide.length,'sax et guitare présents sur les deux tours, une phrase par accord '+vide); ok(!ens.length,'jamais ensemble '+ens); ok(!deb2.length,'rien ne déborde sur l\'accord suivant '+deb2); ok(!fr.length,'aucune note tenue à un demi-ton ou une 7M de la guitare '+fr);
   const rac=c=>{ const m=(c.name.match(/\/([A-G][#b]?)$/)||c.name.match(/^([A-G][#b]?)/))[1]; return N[m]; };
   ok(C.every((c,i)=>{ const L=c.basseLigne2; if(!L) return false; const x=L[L.length-1]; if(x[0]<c.beats-1) return true; const d=((rac(C[(i+1)%C.length])-rac(c)-x[1])%12+12)%12; return d===1||d===11||d===0; }),'basse : approche d\'un demi-ton au 2e tour');
-  ok(r.B.length>10&&Math.min(...r.B)>=26&&Math.max(...r.B)<=57,'registre de la basse : '+Math.min(...r.B)+' à '+Math.max(...r.B)); ok(r.E.claire>5&&(r.E.nylon>20)&&!r.E.acier,'sons : '+JSON.stringify(r.E));
+  ok(r.B.length>10&&Math.min(...r.B)>=26&&Math.max(...r.B)<=57,'registre de la basse : '+Math.min(...r.B)+' à '+Math.max(...r.B)); const folk=g.groove==="lentEgrene"; ok(r.E.claire>5&&(folk?r.E.acier>20&&!r.E.nylon:r.E.nylon>20&&!r.E.acier),'sons : '+JSON.stringify(r.E));
   if(g.coupsNets) ok(r.C.filter(c=>c.d<.15).length>r.C.length*.6&&r.C.every(c=>c.t>.008),'coups nets, silence min '+Math.round(1000*Math.min(...r.C.map(c=>c.t)))+' ms');
   ok(r.nv>=0&&r.nv<14,'dans les premières Nouveautés ('+(r.nv+1)+'e)'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
  }catch(e){ console.log('FAIL exception',e.message); fail++; }
