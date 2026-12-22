@@ -1,0 +1,14 @@
+// v1777 — basse +4 dB au haut-parleur sur « La forme à deux noms » et « Sortir d'un demi-ton ». node outils/basse1777-test.js essai/complet.html [sabotage]
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const fs=require('fs'); let F=process.argv[2]; const SAB=process.argv[3]==='sabotage';
+if(SAB){ const h=fs.readFileSync(F,'utf8'), a='_lim.connect(window._bassSortie); window._bassSortie.connect(_amBus().bass);'; if(!h.includes(a)) process.exit(2); F='essai/_sab1777.html'; fs.writeFileSync(F,h.replace(a,'_lim.connect(_amBus().bass);')); }
+(async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
+ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message));
+ await p.addInitScript(()=>{ const c0=AudioNode.prototype.connect; AudioNode.prototype.connect=function(t,...r){ if(t instanceof AudioDestinationNode){ const x=this.context; if(!x.__in){ const h=x.createBiquadFilter(); h.type='highpass'; h.frequency.value=300; const l=x.createBiquadFilter(); l.type='lowpass'; l.frequency.value=3000; const a=x.createAnalyser(); a.fftSize=2048; c0.call(h,l); c0.call(l,a); x.__ana=a; x.__in=h; } c0.call(this,x.__in); } return c0.call(this,t,...r); }; });
+ await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ const r=await p.evaluate(async()=>{ initAudio(); await audioCtx.resume(); const R={}; for(const id of ["fus-carlton-triton","fus-side-slip-la","fus-quartes-sowhat"]){ const g=STYLE_FAMILIES.flatMap(f=>f.grids||[]).find(x=>x.id===id); _loadGridOntoBoard(g);
+   const s=()=>{ _gridBassOn=true; _gridGuitarOn=_gridDrumsOn=_gridSoloOn=_gridPhraseOn=_gridNappeOn=_gridChoeurOn=false; }; s(); toggleGridPlay(g,document.createElement('button')); s(); const a=audioCtx.__ana,u=new Float32Array(2048); let e=0,n=0; const T=performance.now();
+   await new Promise(z=>{ const i=setInterval(()=>{ const t=performance.now()-T; if(t>1500){ a.getFloatTimeDomainData(u); for(const x of u){ e+=x*x; n++; } } if(t>12000){ clearInterval(i); z(); } },25); }); stopGridPlay(true); R[id]=10*Math.log10(e/n); R.g=window._bassSortie?window._bassSortie.gain.value:null; await new Promise(z=>setTimeout(z,700)); } return R; });
+ for(const i of ["fus-carlton-triton","fus-side-slip-la"]) ok(r[i]>-25 && r[i]<-22, i+' : basse '+r[i].toFixed(1)+' dB (avant ≈ −27,5)');
+ ok(r.g===1 && r["fus-quartes-sowhat"]>-28 && r["fus-quartes-sowhat"]<-24,'So What en quartes, joué après : gain de sortie revenu à 1 ('+r["fus-quartes-sowhat"].toFixed(1)+' dB)'); ok(!errs.length,'aucune erreur JS '+errs.join('|'));
+ if(SAB) fs.unlinkSync(F); await b.close(); console.log(fail?'ROUGE':'VERT'); process.exit(fail?1:0); })();
