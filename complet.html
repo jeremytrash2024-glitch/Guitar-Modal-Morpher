@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1779 · 22/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1791 · 22/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4740,7 +4740,7 @@ boogie_shuffle:{family:'rootfifth', label:'Boogie shuffle', desc:'1-3-5-6-8-6-5-
 half_shuffle:{family:'rootfifth', label:'Half-time shuffle', desc:'Fondamentale, quinte, octave en levée', steps:[1,0,0,0,0,0,1,0,5,0,0,0,0,0,8,0], accord:true}
 });
 const BASS_PATTERN_PAR_GROOVE={
-shuffleBlues:"boogie_shuffle", shuffleStudio:"boogie_shuffle", boogieShuffle:"boogie_shuffle", shuffleHalf:"half_shuffle", swingLent:"r5_basic",   // v1386
+shuffleBlues:"boogie_shuffle", lentPose:"r5_basic", shuffleStudio:"boogie_shuffle", boogieShuffle:"boogie_shuffle", shuffleHalf:"half_shuffle", swingLent:"r5_basic",   // v1386
 cinema:"pedale_relance", cinemaOst:"ostinato_15",
 bossa:"bossa", disco:"oct_disco", funk:"funk_jb", funkJB:"funk_jb", funkFusion:"funk_jb",
 funkrock:"oct_funk",
@@ -5030,7 +5030,7 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
   const m=Math.round(midi); let best=null; for(const k in st.bufs){ const d=Math.abs(+k-m); if(best===null || d<Math.abs(best-m)) best=+k; }
   if(best===null || Math.abs(best-m)>3) return false;
   const b=st.bufs[best], src=audioCtx.createBufferSource(); src.buffer=b; src.playbackRate.value=Math.pow(2,(midi-best)/12);
-  const deb=st.debut[best]||0, dispo=(b.duration-deb)/src.playbackRate.value, rel=0.06, tenue=Math.max(0.04, Math.min(tenueMax, dispo-rel));
+  const deb=st.debut[best]||0, dispo=(b.duration-deb)/src.playbackRate.value, rel=(typeof _coupNet!=="undefined" && _coupNet) ? _coupNetRel : 0.06, tenue=Math.max(0.04, Math.min(tenueMax, dispo-rel));
   if(_geste) _gesteAppliquer(src.playbackRate, src.playbackRate.value, t, tenue);   // v1315
   const g=audioCtx.createGain(), lvl=Math.pow(10,GUIT_ECH_DB[id]/20)*(vel||1);
   if(atk>0.02){ g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(lvl,t+Math.min(atk,tenue*0.8)); } else g.gain.setValueAtTime(lvl,t);
@@ -5445,7 +5445,7 @@ const BATT_KITS={"std": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "cla
 const BATT_KIT_GROOVE={};
 [["power","rock punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
  ["metal","metal gallop doom blast djent16 breakdown"],
- ["std","funk funkJB funkFusion disco fusionDroit fusionEgrene progCycle3 progGhost progDemi ringo ringo7 shuffleBlues shuffleStudio rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
+ ["std","funk funkJB funkFusion disco fusionDroit fusionEgrene lentPose progCycle3 progGhost progDemi ringo ringo7 shuffleBlues shuffleStudio rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
  ["room","ballad cinema cinema68 cinema5 cinema7 cinemaOst atmos atmos3 prog7 prog5 prog9 prog9b prog6 prog3"],
  ["jazz","jazz swingLent"],
  ["brush","balladeBrosses bossa pompe pompeSeche pompeSwing pompeModerne valse"],
@@ -5639,6 +5639,9 @@ guitar:{mode:"scratch",hits:[[.5,1],[.75,0],[1.5,1],[1.75,0],[2.5,1],[2.75,0],[3
 fusionDroit:{label:"🌌 Fusion droite (feutrée)", kit:"rock",   // v1286 : clap doublé avec la caisse sur 2 et 4 ; v947 — straight, léger, la guitare pique des accords courts (comping de studio)
 drum:{kick:[[0,.6],[2.5,.45]],snare:[[1,.42],[3,.42]],clap:[[1,0.19],[3,0.19]],hihat:[[0,.3],[.5,.18],[1,.3],[1.5,.18],[2,.3],[2.5,.18],[3,.3],[3.5,.18]]},
 guitar:{mode:"strum",hits:[[0,.55],[1.5,.35],[2.5,.45]]}},
+lentPose:{label:"🌙 Lent, accords posés et relances", kit:"rock",   // v1788
+drum:{kick:[[0,.9],[1.75,.35],[2.5,.65]],snare:[[1,1],[3,1]],clap:[[1,.38],[3,.38]],hihat:[[0,.7],[.5,.42],[1,.66],[1.5,.42],[2,.7],[2.5,.42],[3,.66],[3.5,.42]]},
+guitar:{mode:"strum",hits:[[0,2.35],[2.75,.2],[3.5,.2,"u"]]}},
 fusionEgrene:{label:"🌌 Fusion égrenée (guitare qui sonne)", kit:"rock",   // v1296 — Jérémy : l'accord touché sonnait mieux que dans la progression. Même batterie que la Fusion droite ; la guitare égrène l'accord du grave à l'aigu (une double croche entre les notes, comme au toucher) et le laisse sonner
 drum:{kick:[[0,.6],[2.5,.45]],snare:[[1,.42],[3,.42]],clap:[[1,0.19],[3,0.19]],hihat:[[0,.3],[.5,.18],[1,.3],[1.5,.18],[2,.3],[2.5,.18],[3,.3],[3.5,.18]]},
 guitar:{mode:"egrene",hits:[[0,2.5],[2.5,1.5]]}},
@@ -8579,13 +8582,19 @@ chords:[{name:"Dm9",beats:4,voicing:"x-5-3-5-5-x",scale:"G:4"},
 {id:"fk-col-mmaj7", lecons:{immobile:3, basses:1, couleurs:1, melodique:1}, root:"A", scale:"A:melodicMinor:0", name:"🎨 min(maj7) — couleur film noir", tempo:86, groove:"funkJB",
 desc:"Le geste : La mineur ouvert, puis un doigt descend sur la corde de Sol : La, Sol#, Sol ; au dernier accord, le Fa# arrive sur la corde de Mi aiguë. À écouter : la ligne intérieure qui descend pendant que l'accord tient ; le Sol# sur un accord mineur, c'est le son film noir. Pour improviser : La mineur mélodique sur les deux premiers accords, La dorien sur les deux derniers.",
 chords:[{name:"Am",beats:4,voicing:"x-0-2-2-1-0",scale:"A:melodicMinor:0"},{name:"Am(maj7)",beats:4,voicing:"x-0-2-1-1-0",scale:"A:melodicMinor:0"},{name:"Am7",beats:4,voicing:"x-0-2-0-1-0",scale:"A:1"},{name:"Am6",beats:4,voicing:"x-0-2-2-1-2",scale:"A:1"}]},
-{id:"fk-jaco-basse-file", lecons:{basses:2, immobile:2}, fondamentale:"nom", basseSon:"hofner", root:"E", scale:"E:4",
-name:"La basse qui file — dans la langue de Jaco Pastorius", tempo:100, groove:"funkJB",
-desc:"Le geste : à la guitare, l'auriculaire reste sur la case 7 de la corde de Si, un Fa# qui ne bouge jamais, pendant que Mi 9, La 13, Ré maj7 et Si m7 changent dessous. À la basse fretless, des doubles croches qui ne s'arrêtent pas, des notes fantômes, et sur le dernier temps trois demi-tons qui filent vers l'accord suivant : Do, Si, Sib vers La ; Si, Do, Do# vers Ré ; Ré, Do#, Do vers Si ; Sol, Fa#, Fa vers Mi. À écouter : la seule note qui change dans la gamme, Sol# sous Mi 9 et Si m7, Sol sous La 13 et Ré maj7 ; la basse la chante au milieu de chaque mesure. Pour improviser : Mi mixolydien, La mixolydien, Ré majeur, Si dorien ; vise le Fa# du haut, il va avec tout.",
-chords:[{name:"E9",beats:4,voicing:"x-7-6-7-7-x",scale:"E:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,9],[2,4],[2.5,7],[2.75,10],[3,7,"x"],[3.25,8],[3.5,7],[3.75,6]]},
-{name:"A13",beats:4,voicing:"5-x-5-6-7-x",scale:"A:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,9],[1.75,7],[2,4],[2.5,7],[2.75,10],[3,0,"x"],[3.25,2],[3.5,3],[3.75,4]]},
-{name:"Dmaj7",beats:4,voicing:"x-5-7-6-7-x",scale:"D:0",basseLigne:[[0,0],[0.5,7],[0.75,11],[1,12],[1.5,12,"x"],[1.75,11],[2,9],[2.5,7],[2.75,4],[3,1],[3.25,0],[3.5,-1],[3.75,-2]]},
-{name:"Bm7",beats:4,voicing:"7-x-7-7-7-x",scale:"B:1",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,5],[2,3],[2.5,7],[2.75,9],[3,0,"x"],[3.25,-4],[3.5,-5],[3.75,-6]]}]},
+{id:"fk-jaco-basse-file", coupsNets:{sec:0.075, rel:0.025}, lecons:{basses:2, immobile:2}, basseSon:"hofner", root:"E", scale:"E:4", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-0.5, basseDbSynth:12.6, basseSortieDb:1, soloDb:2, phraseDb:0.8,   /* v1783 : mélodies écrites, nylon nette ; ligne de basse inchangée ; les quatre mesures écrites deux fois */
+name:"La basse qui file — dans la langue de Jaco Pastorius", tempo:100, groove:"funkFusion",
+desc:"Le geste : à la guitare, le Fa# reste sous l'auriculaire, case 7 de la corde de Si, pendant que Mi 9, La 13, Ré maj7 et Si m7 changent dessous. À la basse, des doubles croches qui ne s'arrêtent pas, et trois demi-tons qui filent vers l'accord suivant. Pour improviser : Mi mixolydien, La mixolydien, Ré majeur, Si dorien ; vise le Fa#, il va avec tout.",
+phrase:[["B4",1.0,0.5],["E5",1.5,0.5],["F#5",2.0,2.0,"vib"],["E5",4.5,0.5],["C#5",5.0,0.5],["E5",5.5,0.5],["F#5",6.0,2.0,"vib"],["G#5",16.0,1.5,"vib"],["F#5",17.5,0.5],["E5",18.0,0.5],["F#5",18.5,1.5,"vib"],["G5",20.5,0.5],["F#5",21.0,2.0,"vib"],["E5",23.0,0.5],["C#5",23.5,0.5]],
+phrase2:[["F#5",9.0,0.5],["E5",9.5,0.5],["C#5",10.0,1.5,"vib"],["E5",11.5,0.5],["F#5",12.0,2.5,"vib"],["E5",15.0,0.5],["D5",15.5,0.5],["E5",24.5,0.5],["F#5",25.0,0.5],["A5",25.5,2.0,"vib"],["F#5",28.0,0.5],["E5",28.5,0.5],["F#5",29.0,2.5,"vib"]],
+chords:[{name:"E9",beats:4,voicing:"x-7-6-7-7-x",scale:"E:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,9],[2,4],[2.5,7],[2.75,10],[3,7,"x"],[3.25,8],[3.5,7],[3.75,6]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,9],[2,4],[2.5,7],[2.75,10],[3,7,"x"],[3.25,8],[3.5,7],[3.75,6]],soloEcrit:[],soloEcrit2:[[0.5,"B5",0.5],[1.0,"G#5",0.5],[1.5,"F#5",1.5,"vib"],[3.0,"E5",0.5],[3.5,"F#5",0.5]]},
+{name:"A13",beats:4,voicing:"5-x-5-6-7-x",scale:"A:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,9],[1.75,7],[2,4],[2.5,7],[2.75,10],[3,0,"x"],[3.25,2],[3.5,3],[3.75,4]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,9],[1.75,7],[2,4],[2.5,7],[2.75,10],[3,0,"x"],[3.25,2],[3.5,3],[3.75,4]],soloEcrit:[],soloEcrit2:[[0.0,"A5",1.5,"vib"],[1.5,"G5",0.5],[2.0,"F#5",2.0,"vib"]]},
+{name:"Dmaj7",beats:4,voicing:"x-5-7-6-7-x",scale:"D:0",basseLigne:[[0,0],[0.5,7],[0.75,11],[1,12],[1.5,12,"x"],[1.75,11],[2,9],[2.5,7],[2.75,4],[3,1],[3.25,0],[3.5,-1],[3.75,-2]],basseLigne2:[[0,0],[0.5,7],[0.75,11],[1,12],[1.5,12,"x"],[1.75,11],[2,9],[2.5,7],[2.75,4],[3,1],[3.25,0],[3.5,-1],[3.75,-2]],soloEcrit:[[0.5,"A5",0.5],[1.0,"F#5",0.5],[1.5,"E5",0.5],[2.0,"F#5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Bm7",beats:4,voicing:"7-x-7-7-7-x",scale:"B:1",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,5],[2,3],[2.5,7],[2.75,9],[3,0,"x"],[3.25,-4],[3.5,-5],[3.75,-6]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,5],[2,3],[2.5,7],[2.75,9],[3,0,"x"],[3.25,-4],[3.5,-5],[3.75,-6]],soloEcrit:[[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"F#5",1.5,"vib"],[3.0,"A5",0.5],[3.5,"B5",0.5]],soloEcrit2:[]},
+{name:"E9",beats:4,voicing:"x-7-6-7-7-x",scale:"E:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,9],[2,4],[2.5,7],[2.75,10],[3,7,"x"],[3.25,8],[3.5,7],[3.75,6]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,9],[2,4],[2.5,7],[2.75,10],[3,7,"x"],[3.25,8],[3.5,7],[3.75,6]],soloEcrit:[],soloEcrit2:[[0.0,"D6",0.5],[0.5,"B5",0.5],[1.0,"G#5",0.5],[1.5,"B5",0.5],[2.0,"F#5",2.0,"vib"]]},
+{name:"A13",beats:4,voicing:"5-x-5-6-7-x",scale:"A:4",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,9],[1.75,7],[2,4],[2.5,7],[2.75,10],[3,0,"x"],[3.25,2],[3.5,3],[3.75,4]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,9],[1.75,7],[2,4],[2.5,7],[2.75,10],[3,0,"x"],[3.25,2],[3.5,3],[3.75,4]],soloEcrit:[],soloEcrit2:[[0.5,"C#6",0.5],[1.0,"B5",0.5],[1.5,"A5",0.5],[2.0,"F#5",1.5,"vib"],[3.5,"E5",0.5]]},
+{name:"Dmaj7",beats:4,voicing:"x-5-7-6-7-x",scale:"D:0",basseLigne:[[0,0],[0.5,7],[0.75,11],[1,12],[1.5,12,"x"],[1.75,11],[2,9],[2.5,7],[2.75,4],[3,1],[3.25,0],[3.5,-1],[3.75,-2]],basseLigne2:[[0,0],[0.5,7],[0.75,11],[1,12],[1.5,12,"x"],[1.75,11],[2,9],[2.5,7],[2.75,4],[3,1],[3.25,0],[3.5,-1],[3.75,-2]],soloEcrit:[[0.5,"C#5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"A5",1.5,"vib"],[3.5,"F#5",0.5]],soloEcrit2:[]},
+{name:"Bm7",beats:4,voicing:"7-x-7-7-7-x",scale:"B:1",basseLigne:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,5],[2,3],[2.5,7],[2.75,9],[3,0,"x"],[3.25,-4],[3.5,-5],[3.75,-6]],basseLigne2:[[0,0],[0.5,12],[0.75,12,"x"],[1,10],[1.5,7],[1.75,5],[2,3],[2.5,7],[2.75,9],[3,0,"x"],[3.25,-4],[3.5,-5],[3.75,-6]],soloEcrit:[[0.0,"E5",0.5],[0.5,"D5",0.5],[1.0,"C#5",0.5],[1.5,"D5",0.5],[2.0,"F#5",2.0,"vib"]],soloEcrit2:[]}]},
 {id:"fk-paspalj-funk-lam", lecons:{modal:1, "cordes-vides":2}, root:"A", scale:"A:1",
 name:"Funk serré en La mineur — dans la langue d'Igor Paspalj", tempo:96, groove:"funkJB",
 desc:"Le geste : La mineur 9 et Ré 13 gardent trois doigts en place sur les cordes aiguës ; seules la basse et la corde de Ré changent. Puis Fa 9 et Mi 9, la même forme une case plus bas. À écouter : l'harmonie tient pour que la main droite dise tout ; le Fa 9 glisse d'une case vers le Mi 9, qui ramène au La. Pour improviser : La dorien, puis la gamme affichée sous le Fa 9 et le Mi 9.",
@@ -8806,17 +8815,19 @@ chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.
 {name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0,"A4",1],[1,"C5",0.5],[1.5,"E5",1.5,"vib"],[3,"D5",0.5],[3.5,"C5",0.5],[4,"E5",2.5,"vib"]],soloEcrit2:[]},
 {name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A#:4",slip:1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F5",0.5],[1,"G#5",0.5],[1.5,"A#5",1],[2.5,"G#5",0.5],[3,"G5",0.5],[3.5,"F5",0.5],[4,"D5",1],[5,"C5",1]]},
 {name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0,"A4",1],[1,"D5",0.5],[1.5,"E5",1.5,"vib"],[3,"G5",0.5],[3.5,"E5",0.5],[4,"D5",2.5,"vib"]],soloEcrit2:[]}]},
-{id:"fus-side-slip-la-bas", root:"A", scale:"A:4", lecons:{immobile:2, dominantes:4, frottements:4},
-name:"Sortir vers le bas — side-slipping descendant en La", tempo:96, groove:"jazz",
-desc:"Le geste : La 7 et Ré mineur 9, la même main du début à la fin. À écouter : sur certains accords, la gamme affichée descend d'une case, Lab mixolydien au lieu de La, Réb dorien au lieu de Ré ; on sort par en dessous, et on revient. Pour improviser : joue une phrase dans la gamme juste, la même une case plus bas, puis reviens.",
-chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"G#:4", slip:-1},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"C#:1", slip:-1},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
-{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"G#:4", slip:-1},
-{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"}]},
+{id:"fus-side-slip-la-bas", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, root:"A", scale:"A:4", lecons:{immobile:2, dominantes:4, frottements:4}, feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:0, basseDbSynth:12.6, basseSortieDb:2.2, soloDb:2, phraseDb:1.2,   /* v1780 : réécrite, jumelle de fus-side-slip-la (v1776), la phrase sort une case plus bas */
+name:"Sortir vers le bas — side-slipping descendant en La", tempo:96, groove:"funkFusion",
+desc:"Le geste : La 7, puis Ré m9 ; la main et la basse ne sortent jamais. C'est la mélodie qui sort : une phrase, la même une case plus bas, puis elle remonte se poser. Pour improviser : fais pareil avec ta phrase, La mixolydien puis Lab mixolydien, Ré dorien puis Réb dorien, et reviens d'une case sur une note de l'accord.",
+phrase:[["A4",0.5,0.5],["C#5",1.0,0.5],["E5",1.5,0.5],["G5",2.0,1.5],["F#5",3.5,0.5],["E5",4.0,2.0,"vib"],["G#4",8.5,0.5],["C5",9.0,0.5],["D#5",9.5,0.5],["F#5",10.0,1.5],["F5",11.5,0.5],["D#5",12.0,1.5],["E5",16.0,1.0],["F#5",17.0,0.5],["G5",17.5,0.5],["A5",18.0,1.5,"vib"],["E5",19.5,0.5],["C#5",20.0,2.5,"vib"],["C5",48.5,0.5],["D#5",49.0,0.5],["F#5",49.5,1.0],["F5",50.5,0.5],["D#5",51.0,1.0],["C5",52.0,0.5],["A#4",52.5,0.5],["G#4",53.0,1.0]],
+phrase2:[["A4",24.5,0.5],["D5",25.0,0.5],["F5",25.5,0.5],["E5",26.0,1.5,"vib"],["D5",27.5,0.5],["C5",28.0,2.0,"vib"],["G#4",32.5,0.5],["C#5",33.0,0.5],["E5",33.5,0.5],["D#5",34.0,1.5,"vib"],["C#5",35.5,0.5],["B4",36.0,1.5],["C5",40.0,0.5],["D5",40.5,0.5],["E5",41.0,1.5,"vib"],["G5",42.5,0.5],["A5",43.0,1.0],["G5",44.0,0.5],["E5",44.5,0.5],["D5",45.0,2.0,"vib"],["E5",56.0,1.5,"vib"],["D5",57.5,0.5],["C5",58.0,0.5],["D5",58.5,0.5],["G5",59.0,1.0],["E5",60.0,2.5,"vib"]],
+chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"A4",0.5],[0.5,"B4",0.5],[1.0,"C#5",0.5],[1.5,"E5",0.5],[2.0,"D5",0.25],[2.25,"E5",0.25],[2.5,"G5",1.5,"vib"],[4.0,"E5",0.5],[4.5,"C#5",0.5],[5.0,"B4",1.5]]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"G#:4",slip:-1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"G#4",0.5],[0.5,"A#4",0.5],[1.0,"C5",0.5],[1.5,"D#5",0.5],[2.0,"C#5",0.25],[2.25,"D#5",0.25],[2.5,"F#5",1.5,"vib"],[4.0,"D#5",0.5],[4.5,"C5",0.5],[5.0,"A#4",1]]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"B4",0.5],[0.5,"C#5",0.5],[1.0,"E5",0.5],[1.5,"G5",0.5],[2.0,"A5",2.0,"vib"],[4.0,"G5",0.5],[4.5,"F#5",0.5],[5.0,"E5",2.0,"vib"]]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[[0.5,"F5",0.5],[1.0,"E5",0.5],[1.5,"D5",0.5],[2.0,"A5",1.5],[3.5,"G5",0.5],[4.0,"E5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"C#:1",slip:-1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[[0.5,"E5",0.5],[1.0,"D#5",0.5],[1.5,"C#5",0.5],[2.0,"G#5",1.5],[3.5,"F#5",0.5],[4.0,"D#5",1.5]],soloEcrit2:[]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0.0,"E5",1.5,"vib"],[1.5,"D5",0.5],[2.0,"C5",0.5],[2.5,"A4",0.5],[3.0,"C5",0.5],[3.5,"D5",0.5],[4.0,"A4",2.5,"vib"]],soloEcrit2:[]},
+{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"G#:4",slip:-1,basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F#5",0.5],[1.0,"F5",0.5],[1.5,"D#5",1.0],[2.5,"F5",0.5],[3.0,"F#5",0.5],[3.5,"G#5",0.5],[4.0,"F#5",1.0],[5.0,"D#5",1.0]]},
+{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0.0,"A4",1.0],[1.0,"C5",0.5],[1.5,"E5",1.5,"vib"],[3.0,"D5",0.5],[3.5,"E5",0.5],[4.0,"G5",1.0],[5.0,"E5",2.0,"vib"]],soloEcrit2:[]}]},
 {id:"fus-mineur-tiroirs-la", root:"A", scale:"A:1", feel:"droit", lecons:{immobile:2, modal:2, couleurs:2}, phraseAuto:true, soloAuto:true,   /* v1682 : nappe, basse, Solo et sax écrits — ils laissent chanter le haut */
         phrase:[["F#4",2.5,1.5,"vib"],["E4",4,1.5],["F4",9,0.5],["E4",9.5,2],["A#4",13.5,1,"vib"],["A4",14.5,1.5],["B4",17,1.5,"vib"],["A4",18.5,1.5]],
         phrase2:[],
@@ -8890,14 +8901,15 @@ chords:[
 {name:"Em7",beats:8,voicing:"x-x-2-4-3-3",scale:"E:5"},
 {name:"C9",beats:8,voicing:"x-3-2-3-3-x",scale:"C:4"}
 ]},
-{id:"fus-neosoul-chroma", lecons:{basses:2, diminue:3}, root:"F", scale:"F:0", name:"Néo-soul chromatique en Fa", tempo:80, groove:"jazz",
-desc:"Le geste : Fa maj9, Fa mineur 9, Mi mineur 9, Mib maj9, dans la même zone du manche, cases 5 à 9. À écouter : la basse descend Fa, Fa, Mi, Mib pendant que les accords glissent avec elle ; le Fa maj9 devient mineur sans quitter sa fondamentale. Pour improviser : Fa ionien, Fa dorien, Mi dorien, Mib lydien.",
-chords:[
-{name:"Fmaj9",beats:8,voicing:"x-8-7-9-8-x",scale:"F:0"},
-{name:"Fm9",beats:8,voicing:"x-8-6-8-8-x",scale:"F:1"},
-{name:"Em9",beats:8,voicing:"x-7-5-7-7-x",scale:"E:1"},
-{name:"Ebmaj9",beats:8,voicing:"x-6-5-7-6-x",scale:"D#:3"}
-]},
+{id:"fus-neosoul-chroma", coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, lecons:{basses:2, diminue:3}, root:"F", scale:"F:0", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-1, basseDbSynth:12.6, basseSortieDb:5, soloDb:2.5, phraseDb:0.8,   /* v1789 : nylon, accords posés et relances (v1788) ; basse plus forte et rythmée */
+name:"Néo-soul chromatique en Fa", tempo:80, groove:"lentPose",
+desc:"Le geste : Fa maj9, Fa m9, Mi m9, Mib maj9, la même main entre les cases 5 et 9 ; la basse tient le Fa, puis descend par demi-tons. La mélodie se pose sur la note qui s'assombrit : Mi, puis Mib. Pour improviser : Fa ionien, Fa dorien, Mi dorien, Mib lydien.",
+phrase:[["C5",1.0,0.5],["D5",1.5,0.5],["E5",2.0,1.5,"vib"],["G5",3.5,0.5],["A5",4.0,0.5],["G5",4.5,0.5],["E5",5.0,2.5,"vib"],["B4",17.0,0.5],["D5",17.5,0.5],["E5",18.0,0.5],["F#5",18.5,1.5,"vib"],["E5",20.0,0.5],["D5",20.5,0.5],["B4",21.0,2.5,"vib"]],
+phrase2:[["F5",8.5,0.5],["G5",9.0,0.5],["A#5",9.5,1.5,"vib"],["G5",11.0,0.5],["F5",11.5,0.5],["D#5",12.0,0.5],["F5",12.5,0.5],["C5",13.0,2.5,"vib"],["A5",24.5,0.5],["G5",25.0,0.5],["F5",25.5,1.5,"vib"],["D5",27.0,0.5],["F5",27.5,0.5],["G5",28.0,0.5],["A5",28.5,0.5],["D5",29.0,2.5,"vib"]],
+chords:[{name:"Fmaj9",beats:8,voicing:"x-8-7-9-8-x",scale:"F:0",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,9,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,9,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,9,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,9,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,9,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,9,0.2],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A5",0.5],[1.0,"C6",1.5,"vib"],[2.5,"A5",0.5],[3.0,"G5",0.5],[3.5,"E5",0.5],[4.0,"D5",0.5],[4.5,"E5",0.5],[5.0,"G5",2.5,"vib"]]},
+{name:"Fm9",beats:8,voicing:"x-8-6-8-8-x",scale:"F:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-2,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-2,0.5]],soloEcrit:[[1.0,"C5",0.5],[1.5,"D5",0.5],[2.0,"D#5",1.5,"vib"],[3.5,"G5",0.5],[4.0,"G#5",0.5],[4.5,"G5",0.5],[5.0,"D#5",2.5,"vib"]],soloEcrit2:[]},
+{name:"Em9",beats:8,voicing:"x-7-5-7-7-x",scale:"E:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-2,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-2,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"B5",0.5],[1.0,"D6",1.5,"vib"],[2.5,"B5",0.5],[3.0,"A5",0.5],[3.5,"F#5",0.5],[4.0,"E5",0.5],[4.5,"F#5",0.5],[5.0,"B5",2.5,"vib"]]},
+{name:"Ebmaj9",beats:8,voicing:"x-6-5-7-6-x",scale:"D#:3",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,9,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,9,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,9,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,9,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,9,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,9,0.2],[7.5,1,0.5]],soloEcrit:[[1.0,"A#4",0.5],[1.5,"D5",0.5],[2.0,"F5",1.5,"vib"],[3.5,"A5",0.5],[4.0,"G5",0.5],[4.5,"F5",0.5],[5.0,"D5",2.5,"vib"]],soloEcrit2:[]}]},
 {id:"fus-quartal-susp", lecons:{voicings:1, "cordes-vides":2, modal:1}, root:"A", scale:"G:1", name:"Quartes suspendues flottantes", tempo:88, groove:"jazz",
 desc:"Le geste : La sus2, Ré sus2, Sol sus4, Do sus2, avec des cordes à vide. À écouter : aucune tierce, ni majeur ni mineur, juste de l'espace ; rien ne résout. Pour improviser : La dorien, Ré dorien, la gamme affichée sous le Sol sus4, puis Do lydien.",
 chords:[
@@ -9005,13 +9017,16 @@ chords:[{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
 {name:"Fmaj7",beats:8,voicing:"x-x-3-2-1-0",scale:"F:0"},
 {name:"Em7b5",beats:4,voicing:"x-x-2-0-3-0",scale:"E:6"},
 {name:"A7alt",beats:4,voicing:"x-4-3-0-2-1",scale:"A:melodicMinor:6"}]},
-{id:"fus-govan-dominante-tiroirs", lecons:{dominantes:4, melodique:3}, root:"A", scale:"A:4",
-name:"La dominante à tiroirs — dans la langue de Guthrie Govan", tempo:92, groove:"funkrock",
-desc:"Le geste : La 7, La 7#11, La 7 altéré : un seul doigt bouge sur la corde de Si, case 5, puis 4, puis 6 ; puis Ré mineur 9. À écouter : trois couleurs sur une même dominante : mixolydien, lydien dominant quand le Ré devient Ré#, puis altéré. En funk-rock, les tiroirs se resserrent : deux mesures sur le La 7, une sur le 7#11, une sur l'altéré ; le Ré mineur 9 arrive une croche en avance, puis se pose derrière le temps pendant quatre mesures. Pour improviser : La mixolydien, La lydien dominant, La altéré, puis Ré dorien.",
-chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4"},
-{name:"A7#11",beats:4,voicing:"5-x-5-6-4-x",scale:"A:melodicMinor:3"},
-{name:"A7alt",beats:4,voicing:"5-x-5-6-6-x",scale:"A:melodicMinor:6"},
-{name:"Dm9",beats:16,decale:-0.5,feel:"laid",voicing:"x-8-7-5-5-x",scale:"D:1"}]},   // v881 remix : les tiroirs se resserrent, la résolution traîne
+{id:"fus-govan-dominante-tiroirs", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, lecons:{dominantes:4, melodique:3}, root:"A", scale:"A:4", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:0, basseDbSynth:12.6, basseSortieDb:1.8, soloDb:0.8, phraseDb:0.4,   /* v1781 : réécrite ; mêmes doigtés, 2 + 1 + 1 + 4 mesures ; l'arrivée anticipée du Ré m9 retirée */
+name:"La dominante à tiroirs — dans la langue de Guthrie Govan", tempo:92, groove:"funkFusion",
+desc:"Le geste : La 7, La 7#11, La 7 altéré : un seul doigt bouge sur la corde de Si, case 5, puis 4, puis 6 ; puis Ré m9. La mélodie se pose sur la note de ce doigt : Mi, Ré#, Fa, et le Mi revient sur le Ré m9. Pour improviser : La mixolydien, La lydien dominant, La altéré, puis Ré dorien.",
+phrase:[["A4",0.5,0.5],["C#5",1.0,0.5],["G5",1.5,0.5],["E5",2.0,2.0,"vib"],["D5",4.5,0.5],["C#5",5.0,0.5],["E5",5.5,0.5],["G5",6.0,1.5],["C#5",8.5,0.5],["G5",9.0,0.5],["D#5",9.5,2.0,"vib"],["G5",11.5,0.5],["C#5",12.5,0.5],["G5",13.0,0.5],["F5",13.5,2.0,"vib"],["D#5",15.5,0.5]],
+phrase2:[["E5",16.0,1.5,"vib"],["F5",17.5,0.5],["E5",18.0,0.5],["D5",18.5,0.5],["A4",19.0,2.0,"vib"],["C5",21.5,0.5],["D5",22.0,0.5],["E5",22.5,1.0],["G5",24.5,0.5],["A5",25.0,1.5,"vib"],["G5",26.5,0.5],["E5",27.0,0.5],["D5",27.5,0.5],["C5",28.0,0.5],["D5",28.5,0.5],["E5",29.0,2.5,"vib"]],
+chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"E5",0.5],[0.5,"G5",0.5],[1.0,"A5",1.0],[2.0,"G5",0.25],[2.25,"F#5",0.25],[2.5,"E5",1.5,"vib"],[4.5,"C#5",0.5],[5.0,"E5",0.5],[5.5,"G5",0.5],[6.0,"A5",1.5]]},
+{name:"A7#11",beats:4,voicing:"5-x-5-6-4-x",scale:"A:melodicMinor:3",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,10,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,10,0.5],[3,12,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"G5",0.5],[0.5,"F#5",0.5],[1.0,"D#5",1.5,"vib"],[2.5,"C#5",0.5],[3.0,"D#5",0.5],[3.5,"G5",0.5]]},
+{name:"A7alt",beats:4,voicing:"5-x-5-6-6-x",scale:"A:melodicMinor:6",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,10,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,10,0.5],[3,12,0.5],[3.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"F5",1.5,"vib"],[1.5,"G5",0.5],[2.0,"A#5",0.5],[2.5,"G5",0.5],[3.0,"F5",0.5],[3.5,"D#5",0.5]]},
+{name:"Dm9",beats:8,voicing:"x-8-7-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[[0.0,"E5",2.5,"vib"],[3.0,"D5",0.5],[3.5,"C5",0.5],[4.0,"A4",0.5],[4.5,"C5",0.5],[5.0,"E5",0.5],[5.5,"D5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Dm9",beats:8,voicing:"x-8-7-5-5-x",scale:"D:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-4,0.5]],soloEcrit:[[0.5,"A5",0.5],[1.0,"G5",0.5],[1.5,"E5",0.5],[2.0,"D5",1.5],[3.5,"C5",0.5],[4.0,"D5",0.5],[4.5,"E5",0.5],[5.0,"A4",2.5,"vib"]],soloEcrit2:[]}]},   // v881 remix : les tiroirs se resserrent, la résolution traîne
 {id:"fus-gardiner-neosoul-re", lecons:{lydien:2}, root:"D", scale:"D:0",
 name:"Ré néo-soul — dans la langue de Jack Gardiner", tempo:78, groove:"funk",
 desc:"Le geste : sept accords tous diatoniques de Ré majeur, chacun avec une tension ajoutée ; plusieurs gardent des cordes à vide. À écouter : aucun emprunt, aucune surprise harmonique ; la couleur vient des neuvièmes, #11 et treizièmes. Pour improviser : les notes de Ré majeur du début à la fin, avec le mode de chaque degré.",
@@ -9061,17 +9076,19 @@ chords:[{name:"G13",beats:8,voicing:"3-x-3-4-5-x",scale:"G:4"},
 {name:"A9",beats:4,voicing:"x-0-2-4-2-3",scale:"A:4"},
 {name:"G7alt",beats:4,voicing:"3-x-3-4-4-4",scale:"G:melodicMinor:6"},
 {name:"G13",beats:4,voicing:"3-x-3-4-5-x",scale:"G:4"}]},
-{id:"fus-demiton-boucle", lecons:{immobile:4, voicings:2, couleurs:3}, root:"C", scale:"C:0",
-name:"Un demi-ton à la fois — et ça revient", tempo:80, groove:"jazz",
-desc:"Le geste : une seule forme de drop 2 sur les cordes La, Ré, Sol, Si ; à chaque accord, un seul doigt recule d'une case. À écouter : Do maj7, Do 7, Do mineur 7, Do m7b5, puis la basse descend et tout recommence en Si ; chaque demi-ton change le nom de l'accord. Pour improviser : la gamme suit l'accord, ionien, mixolydien, dorien, locrien, sur Do puis sur Si.",
-chords:[{name:"Cmaj7",beats:8,voicing:"x-3-5-4-5-x",scale:"C:0"},
-{name:"C7",beats:8,voicing:"x-3-5-3-5-x",scale:"C:4"},
-{name:"Cm7",beats:8,voicing:"x-3-5-3-4-x",scale:"C:1"},
-{name:"Cm7b5",beats:8,voicing:"x-3-4-3-4-x",scale:"C:6"},
-{name:"Bmaj7",beats:8,voicing:"x-2-4-3-4-x",scale:"B:0"},
-{name:"B7",beats:8,voicing:"x-2-4-2-4-x",scale:"B:4"},
-{name:"Bm7",beats:8,voicing:"x-2-4-2-3-x",scale:"B:1"},
-{name:"Bm7b5",beats:8,voicing:"x-2-3-2-3-x",scale:"B:6"}]},
+{id:"fus-demiton-boucle", coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, lecons:{immobile:4, voicings:2, couleurs:3}, root:"C", scale:"C:0", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:0.7, basseDbSynth:12.6, basseSortieDb:3.2, soloDb:2.6, phraseDb:0.5,   /* v1790 : nylon, accords posés et relances, sur le modèle de la v1789 */
+name:"Un demi-ton à la fois — et ça revient", tempo:80, groove:"lentPose",
+desc:"Le geste : une seule forme sur les cordes La, Ré, Sol, Si ; à chaque accord, un seul doigt recule d'une case. Do maj7, Do 7, Do m7, Do m7b5, puis la basse descend et tout recommence en Si. La mélodie se pose sur la note que le doigt vient de changer. Pour improviser : ionien, mixolydien, dorien, locrien, sur Do puis sur Si.",
+phrase:[["G4",1.0,0.5],["C5",1.5,0.5],["D5",2.0,0.5],["E5",2.5,1.0],["D5",3.5,0.5],["B4",4.0,3.0,"vib"],["G4",17.0,0.5],["C5",17.5,0.5],["D5",18.0,0.5],["D#5",18.5,1.0],["D5",19.5,0.5],["A#4",20.0,0.5],["C5",20.5,0.5],["D#5",21.0,2.5,"vib"],["F#4",33.0,0.5],["B4",33.5,0.5],["C#5",34.0,0.5],["D#5",34.5,1.0],["C#5",35.5,0.5],["A#4",36.0,3.0,"vib"],["F#4",49.0,0.5],["B4",49.5,0.5],["C#5",50.0,0.5],["D5",50.5,1.0],["C#5",51.5,0.5],["A4",52.0,0.5],["B4",52.5,0.5],["D5",53.0,2.5,"vib"]],
+phrase2:[["E5",8.5,0.5],["G5",9.0,0.5],["A5",9.5,0.5],["A#5",10.0,2.0,"vib"],["A5",12.5,0.5],["G5",13.0,0.5],["E5",13.5,0.5],["D5",14.0,1.5],["D#5",24.5,0.5],["F#5",25.0,0.5],["G#5",25.5,0.5],["A#5",26.0,1.0],["G#5",27.0,0.5],["F#5",27.5,0.5],["D#5",28.0,1.0],["F#5",29.0,2.5,"vib"],["D#5",40.5,0.5],["F#5",41.0,0.5],["G#5",41.5,0.5],["A5",42.0,2.0,"vib"],["G#5",44.5,0.5],["F#5",45.0,0.5],["D#5",45.5,0.5],["C#5",46.0,1.5],["D5",56.5,0.5],["F5",57.0,0.5],["G5",57.5,0.5],["A5",58.0,1.0],["G5",59.0,0.5],["F5",59.5,0.5],["D5",60.0,1.0],["F5",61.0,2.5,"vib"]],
+chords:[{name:"Cmaj7",beats:8,voicing:"x-3-5-4-5-x",scale:"C:0",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,9,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,9,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,9,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,9,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,9,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,9,0.2],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"E5",0.5],[1.0,"G5",0.5],[1.5,"A5",0.5],[2.0,"B5",2.0,"vib"],[4.5,"A5",0.5],[5.0,"G5",0.5],[5.5,"E5",0.5],[6.0,"D5",1.5]]},
+{name:"C7",beats:8,voicing:"x-3-5-3-5-x",scale:"C:4",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-1,0.5]],soloEcrit:[[1.0,"G4",0.5],[1.5,"C5",0.5],[2.0,"D5",0.5],[2.5,"E5",1.0],[3.5,"D5",0.5],[4.0,"A#4",3.0,"vib"]],soloEcrit2:[]},
+{name:"Cm7",beats:8,voicing:"x-3-5-3-4-x",scale:"C:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"D#5",0.5],[1.0,"G5",0.5],[1.5,"A5",0.5],[2.0,"A#5",1.0],[3.0,"G5",0.5],[3.5,"F5",0.5],[4.0,"D#5",3.0,"vib"]]},
+{name:"Cm7b5",beats:8,voicing:"x-3-4-3-4-x",scale:"C:6",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,6,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,6,0.5],[7,0,0.4],[7.5,-2,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,6,0.4],[3,10,0.2],[3.25,6,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,6,0.5],[6.5,0,0.4],[7,6,0.2],[7.25,10,0.2],[7.5,-2,0.5]],soloEcrit:[[1.0,"F#4",0.5],[1.5,"C5",0.5],[2.0,"C#5",0.5],[2.5,"D#5",1.0],[3.5,"C5",0.5],[4.0,"A#4",0.5],[4.5,"C5",0.5],[5.0,"F#5",2.5,"vib"]],soloEcrit2:[]},
+{name:"Bmaj7",beats:8,voicing:"x-2-4-3-4-x",scale:"B:0",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,9,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,9,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,9,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,9,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,9,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,9,0.2],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"D#5",0.5],[1.0,"F#5",0.5],[1.5,"G#5",0.5],[2.0,"A#5",2.0,"vib"],[4.5,"G#5",0.5],[5.0,"F#5",0.5],[5.5,"D#5",0.5],[6.0,"C#5",1.5]]},
+{name:"B7",beats:8,voicing:"x-2-4-2-4-x",scale:"B:4",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-1,0.5]],soloEcrit:[[1.0,"F#4",0.5],[1.5,"B4",0.5],[2.0,"C#5",0.5],[2.5,"D#5",1.0],[3.5,"C#5",0.5],[4.0,"A4",3.0,"vib"]],soloEcrit2:[]},
+{name:"Bm7",beats:8,voicing:"x-2-4-2-3-x",scale:"B:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"D5",0.5],[1.0,"F#5",0.5],[1.5,"G#5",0.5],[2.0,"A5",1.0],[3.0,"F#5",0.5],[3.5,"E5",0.5],[4.0,"D5",3.0,"vib"]]},
+{name:"Bm7b5",beats:8,voicing:"x-2-3-2-3-x",scale:"B:6",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,6,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,6,0.5],[7,0,0.4],[7.5,2,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,6,0.4],[3,10,0.2],[3.25,6,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,6,0.5],[6.5,0,0.4],[7,6,0.2],[7.25,10,0.2],[7.5,2,0.5]],soloEcrit:[[1.0,"F4",0.5],[1.5,"B4",0.5],[2.0,"C5",0.5],[2.5,"D5",1.0],[3.5,"B4",0.5],[4.0,"A4",0.5],[4.5,"B4",0.5],[5.0,"F5",2.5,"vib"]],soloEcrit2:[]}]},
 {id:"fus-demiton-fuite", lecons:{pentatoniques:2, immobile:4, voicings:3, couleurs:3, cadences:2}, root:"C", scale:"C:0",
 name:"Un demi-ton à la fois — et ça ne revient pas", tempo:80, groove:"jazz",
 desc:"Le geste : les mêmes huit accords, un doigt qui recule d'une case à chaque fois, puis la chaîne continue en Sib et s'arrête sur La maj7. À écouter : là où l'autre grille revenait, celle-ci fuit vers le bas ; le La maj7, avec la corde de La à vide, est une arrivée ailleurs. Pour improviser : ionien, mixolydien, dorien, locrien sur Do, Si puis Sib, et La ionien à l'arrivée.",
@@ -9180,14 +9197,16 @@ chords:[{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
       // v841 — Asato, suite demandée par Jérémy : le même soupir, mais vers le mineur. Le Sol
       // du Si 7b13 ne descend plus : case 8 sur la corde de Si, il reste et devient la tierce
       // du Mi mineur 7. La dominante annonce le mineur une mesure avant.
-      {id:"fus-asato-soupir-mineur", lecons:{dominantes:2, harmonique:2, immobile:1}, root:"E", scale:"E:5",
-        name:"Le soupir vers le mineur — dans la langue de Mateus Asato", tempo:76, groove:"funk",
-        desc:"Le geste : Mi mineur 7 case 7, Do maj9, La mineur 11 case 5, Si 13 ; sur la corde de Si, un doigt recule d'une case : Si 7b13. Cette case 8 ne bouge plus jusqu'au Mi mineur 7. À écouter : le Sol# descend sur Sol, et ce Sol reste ; treizième bémol du Si, il devient la tierce du Mi mineur. La dominante annonce le mineur une mesure avant lui. Pour improviser : Mi éolien ; Si mixolydien sur le Si 13, puis Si phrygien dominant sur le Si 7b13 : les notes de Mi mineur harmonique. Tiens le Sol à travers le changement.",
-        chords:[{name:"Em7",beats:8,voicing:"x-7-9-7-8-x",scale:"E:5"},
-                {name:"Cmaj9",beats:8,voicing:"x-3-2-4-3-x",scale:"C:3"},
-                {name:"Am11",beats:8,voicing:"5-x-5-5-3-5",scale:"A:1"},   // v842 — doigté de Jérémy : l'ouvert avait trop de cordes à vide
-                {name:"B13",beats:4,voicing:"7-x-7-8-9-x",scale:"B:4"},
-                {name:"B7b13",beats:4,voicing:"7-x-7-8-8-x",scale:"B:harmonicMinor:4"}]},
+      {id:"fus-asato-soupir-mineur", coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, lecons:{dominantes:2, harmonique:2, immobile:1}, root:"E", scale:"E:5", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:0.5, basseDbSynth:12.6, basseSortieDb:3.5, soloDb:4.3, phraseDb:0.8,   /* v1791 : nylon, accords posés et relances, sur le modèle de la v1789 */
+name:"Le soupir vers le mineur — dans la langue de Mateus Asato", tempo:76, groove:"lentPose",
+desc:"Le geste : Mi m7, Do maj9, La m11, Si 13 ; puis un doigt recule d'une case sur la corde de Si : Si 7b13. La mélodie soupire avec lui, Sol# puis Sol, et ce Sol devient la tierce du Mi m7. Pour improviser : Mi éolien ; Si mixolydien sur le Si 13, Si phrygien dominant sur le Si 7b13. Tiens le Sol à travers le changement.",
+phrase:[["B4",1.0,0.5],["D5",1.5,0.5],["E5",2.0,1.5,"vib"],["G5",3.5,0.5],["F#5",4.0,0.5],["E5",4.5,0.5],["D5",5.0,2.5,"vib"],["C5",17.0,0.5],["E5",17.5,0.5],["G5",18.0,1.5,"vib"],["F#5",19.5,0.5],["E5",20.0,0.5],["D5",20.5,0.5],["E5",21.0,2.5,"vib"]],
+phrase2:[["E5",8.5,0.5],["G5",9.0,0.5],["F#5",9.5,0.5],["E5",10.0,1.5,"vib"],["D5",11.5,0.5],["B4",12.0,0.5],["D5",12.5,0.5],["G5",13.0,2.5,"vib"],["D#5",24.5,0.5],["F#5",25.0,0.5],["G#5",25.5,2.5,"vib"],["G5",28.0,2.0,"vib"],["F#5",30.5,0.5],["D#5",31.0,0.5]],
+chords:[{name:"Em7",beats:8,voicing:"x-7-9-7-8-x",scale:"E:5",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,7,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,7,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"G5",1.5,"vib"],[1.5,"F#5",0.5],[2.0,"E5",0.5],[2.5,"D5",0.5],[3.0,"B4",1.0],[4.0,"D5",0.5],[4.5,"E5",0.5],[5.0,"G5",2.5,"vib"]]},
+{name:"Cmaj9",beats:8,voicing:"x-3-2-4-3-x",scale:"C:3",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,9,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,9,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,-2,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,9,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,9,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,9,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,9,0.2],[7.5,-2,0.5]],soloEcrit:[[1.0,"B4",0.5],[1.5,"D5",0.5],[2.0,"E5",0.5],[2.5,"G5",1.5,"vib"],[4.0,"F#5",0.5],[4.5,"E5",0.5],[5.0,"B4",2.5,"vib"]],soloEcrit2:[]},
+{name:"Am11",beats:8,voicing:"5-x-5-5-3-5",scale:"A:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A5",0.5],[1.0,"C6",1.5,"vib"],[2.5,"B5",0.5],[3.0,"A5",0.5],[3.5,"G5",0.5],[4.0,"E5",0.5],[4.5,"G5",0.5],[5.0,"D5",2.5,"vib"]]},
+{name:"B13",beats:4,voicing:"7-x-7-8-9-x",scale:"B:4",basseLigne:[[0,0,0.75],[0.75,0,0.2],[1.75,10,0.5],[2.5,7,0.5],[3,0,0.4],[3.5,-1,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.5,10,0.2],[1.75,7,0.5],[2.5,0,0.4],[3,7,0.2],[3.25,10,0.2],[3.5,-1,0.5]],soloEcrit:[[0.5,"F#5",0.5],[1.0,"G#5",3.0,"vib"]],soloEcrit2:[]},
+{name:"B7b13",beats:4,voicing:"7-x-7-8-8-x",scale:"B:harmonicMinor:4",basseLigne:[[0,0,0.75],[0.75,0,0.2],[1.75,10,0.5],[2.5,0,0.5],[3,0,0.4],[3.5,4,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.5,10,0.2],[1.75,0,0.5],[2.5,0,0.4],[3,0,0.2],[3.25,10,0.2],[3.5,4,0.5]],soloEcrit:[[0.0,"G5",3.5,"vib"]],soloEcrit2:[]}]},
       // Martin Miller : une triade immobile, la basse seule décide du mode.
       {id:"fus-miller-triade", lecons:{immobile:2, modal:2, basses:2}, root:"D", scale:"D:0", feel:"soul70",
         name:"Une triade, quatre basses — dans la langue de Martin Miller", tempo:96, groove:"funkrock",
@@ -9300,13 +9319,19 @@ chords:[{name:"D9",beats:4,voicing:"x-x-4-5-5-x",scale:"D:4",basseLigne:[[0,0,0.
 {name:"A13",beats:4,voicing:"x-x-5-6-7-x",scale:"A:4",basseLigne:[[0,0,0.9],[1.5,0,0.4],[2,7,0.9],[3.5,9,0.4]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,9,0.5],[3.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0,"C#5",0.5],[0.5,"E5",0.5],[1,"A5",1.5,"vib"],[2.5,"F#5",0.5],[3,"E5",0.5],[3.5,"C#5",0.5]]},
 {name:"G13",beats:4,voicing:"x-x-3-4-5-x",scale:"G:4",basseLigne:[[0,0,0.9],[1.5,0,0.4],[2,7,0.9],[3.5,9,0.4]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,9,0.5],[3.5,6,0.5]],soloEcrit:[],soloEcrit2:[[0,"D5",0.5],[0.5,"E5",0.5],[1,"G5",1],[2,"E5",0.5],[2.5,"D5",0.5],[3,"B4",1]]},
 {name:"D9",beats:8,voicing:"x-x-4-5-5-x",scale:"D:4",basseLigne:[[0,0,0.9],[1.5,0,0.4],[2,7,0.9],[3.5,9,0.4],[4,0,0.9],[5.5,0,0.4],[6,7,0.9],[7.5,10,0.4]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,9,0.9],[4,10,0.9],[5,9,0.9],[6,7,0.9],[7,0,0.5],[7.5,-1,0.5]],soloEcrit:[[0.5,"F5",0.5],[1,"F#5",0.5],[1.5,"A5",0.5],[2,"F#5",0.5],[2.5,"E5",0.5],[3,"D5",2,"vib"],[5.5,"A4",0.5],[6,"C5",0.5],[6.5,"D5",1.5]],soloEcrit2:[]}]},
-        {id:"fus-carlton-si-immobile", lecons:{immobile:2, voicings:2}, fondamentale:"nom", root:"G", scale:"G:0", voix:"guitar",
-name:"Le Si qui ne bouge pas — dans la langue de Larry Carlton", tempo:100, groove:"fusionDroit",
-desc:"Le geste : le Si reste sous le même doigt, case 4 de la corde de Sol, pendant les quatre accords ; les deux autres notes bougent autour, sur les cordes de La et de Ré. Do maj7#11 et Sol maj13 ont exactement le même doigté : seule la basse change. À écouter : le Si ne bouge pas, mais il change de rôle à chaque accord ; septième sur Do, neuvième sur La, treizième sur Ré, tierce sur Sol. Pour improviser : Sol majeur du début à la fin, en partant du Si.",
-chords:[{name:"Cmaj7#11",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0"},
-{name:"Am9",beats:4,voicing:"x-3-5-4-x-x",scale:"G:0"},
-{name:"D13",beats:4,voicing:"x-3-4-4-x-x",scale:"G:0"},
-{name:"Gmaj13",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0"}]},
+        {id:"fus-carlton-si-immobile", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, lecons:{immobile:2, voicings:2}, root:"G", scale:"G:0", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-9.5, basseDbSynth:12.6, basseSortieDb:6, soloDb:1.4, phraseDb:0.4,   /* v1782 : réécrite ; les quatre mesures écrites deux fois */
+name:"Le Si qui ne bouge pas — dans la langue de Larry Carlton", tempo:100, groove:"funkFusion",
+desc:"Le geste : le Si reste sous le même doigt, case 4 de la corde de Sol ; les deux autres notes bougent autour. Do maj7#11 et Sol maj13 ont le même doigté, seule la basse change. La mélodie aussi revient toujours au Si. Pour improviser : Sol majeur du début à la fin, en partant du Si.",
+phrase:[["E5",0.5,0.5],["F#5",1.0,0.5],["D5",1.5,0.5],["B4",2.0,1.5,"vib"],["D5",3.5,0.5],["E5",4.0,1.0],["D5",5.0,0.5],["B4",5.5,2.0,"vib"],["B4",16.5,0.5],["D5",17.0,0.5],["F#5",17.5,1.5,"vib"],["A5",19.0,0.5],["F#5",19.5,0.5],["E5",20.0,0.5],["G5",20.5,0.5],["E5",21.0,0.5],["D5",21.5,0.5],["B4",22.0,1.5,"vib"]],
+phrase2:[["A4",8.5,0.5],["B4",9.0,0.5],["D5",9.5,0.5],["F#5",10.0,1.5,"vib"],["E5",11.5,0.5],["D5",12.0,1.0],["B4",13.0,0.5],["D5",13.5,0.5],["E5",14.0,2.0,"vib"],["E5",24.5,0.5],["F#5",25.0,0.5],["A5",25.5,1.5,"vib"],["F#5",27.0,0.5],["E5",27.5,0.5],["D5",28.0,0.5],["E5",28.5,0.5],["B4",29.0,2.5,"vib"]],
+chords:[{name:"Cmaj7#11",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,-2,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"B4",0.5],[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"B5",1.5,"vib"],[3.5,"A5",0.5]]},
+{name:"Am9",beats:4,voicing:"x-3-5-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"G5",0.5],[0.5,"E5",0.5],[1.0,"D5",0.5],[1.5,"E5",0.5],[2.0,"B4",1.5,"vib"]]},
+{name:"D13",beats:4,voicing:"x-3-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,4,0.5]],soloEcrit:[[0.5,"A5",0.5],[1.0,"F#5",0.5],[1.5,"E5",0.5],[2.0,"B5",1.5,"vib"],[3.5,"A5",0.5]],soloEcrit2:[]},
+{name:"Gmaj13",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,4,0.5]],soloEcrit:[[0.0,"F#5",1.0],[1.0,"E5",0.5],[1.5,"D5",0.5],[2.0,"B4",2.0,"vib"]],soloEcrit2:[]},
+{name:"Cmaj7#11",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,-2,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"F#5",0.5],[1.0,"A5",0.5],[1.5,"B5",1.0,"vib"],[2.5,"D6",0.5],[3.0,"B5",0.5],[3.5,"A5",0.5]]},
+{name:"Am9",beats:4,voicing:"x-3-5-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"B5",1.0],[1.0,"G5",0.5],[1.5,"E5",0.5],[2.0,"D5",0.5],[2.5,"B4",1.5,"vib"]]},
+{name:"D13",beats:4,voicing:"x-3-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,4,0.5]],soloEcrit:[[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"A5",0.5],[2.5,"B5",1.5,"vib"]],soloEcrit2:[]},
+{name:"Gmaj13",beats:4,voicing:"x-7-4-4-x-x",scale:"G:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[3.5,4,0.5]],soloEcrit:[[0.5,"A5",0.5],[1.0,"F#5",0.5],[1.5,"D5",0.5],[2.0,"E5",0.5],[2.5,"D5",0.5],[3.0,"B4",1.0]],soloEcrit2:[]}]},
         {id:"fus-carlton-triton", coupsNets:{sec:0.13, tient:2.25, temps:0.64}, lecons:{dominantes:2, voicings:2}, feel:"droit", fondamentale:"nom", root:"C", scale:"C:0", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-9, basseDbSynth:12.6, basseSortieDb:4.5, soloDb:2.5, phraseDb:0,   /* v1775 : refaite dans le son de So What en quartes (nylon qui coupe net, funk « The One » au kit fusion) ; sax et guitare se répondent toutes les deux mesures, places échangées au 2e tour ; le Mi en haut des accords ne bouge pas, chaque phrase s'y appuie */
 name:"La forme à deux noms — dans la langue de Larry Carlton", tempo:96, groove:"funkFusion",
 desc:"Le geste : Ré m9, Sol 13, Do maj9 sur les cordes de Ré, Sol et Si. La deuxième fois, la main joue le même Sol 13, mais la basse met un Réb dessous : il devient Réb 7#9, et la basse glisse Ré, Réb, Do. Pour improviser : Do majeur, et Réb altéré sur le Réb 7#9 ; le Mi va avec tous les accords.",
@@ -11092,12 +11117,12 @@ if(Array.isArray(_rf)){   /* v1524 — RIFF ÉCRIT : la guitare saturée enregis
   return;
 } }
 const _cn=(_isGrid && g===G.guitar && typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.coupsNets) || null;
-const _frapperNet=(beat,sens,base)=>{   // v1771 — coup net : les cordes partent presque ensemble et s'arrêtent toutes au même instant (la main gauche se relève) ; v1772 : partagé par strum et comp
-  const haut=(sens==="u"), tient=(beat===_cn.tient), total=tient ? _cn.temps*beatSec : Math.min(_cn.sec, (_cn.part||0.24)*beatSec);
-  const cordes=haut ? voicingMidi.slice(-4).reverse() : voicingMidi, sw=tient ? 0.008 : 0.004;
+const _frapperNet=(beat,sens,base,tenue)=>{   // v1771 — coup net : les cordes partent presque ensemble et s'arrêtent toutes au même instant (la main gauche se relève) ; v1772 : partagé par strum et comp
+  const haut=(sens==="u"), tient=(tenue>0 || beat===_cn.tient), total=tient ? (tenue||_cn.temps)*beatSec : Math.min(_cn.sec, (_cn.part||0.24)*beatSec);
+  const cordes=haut ? voicingMidi.slice(-4).reverse() : voicingMidi, sw=tient ? (_cn.balai||0.008) : 0.004;
   const t0=Math.max(0.08, (barStartTime-now)+beat*beatSec+_gl(beat)+(Math.random()*2-1)*0.004), v=vel(base,beat)*(haut?0.72:1);
-  _coupNet=true;
-  try{ cordes.forEach((m,i)=>playGuitarMidi(m, Math.max(0.04, total-0.06-i*sw), t0+i*sw, v*(1-i*(haut?0.05:0.04)))); } finally{ _coupNet=false; }   // 0,06 s = l'extinction de l'échantillon
+  const _rl=_cn.rel||0.06; _coupNet=true; _coupNetRel=_rl;
+  try{ cordes.forEach((m,i)=>playGuitarMidi(m, Math.max(0.04, total-_rl-i*sw), t0+i*sw, v*(1-i*(haut?0.05:0.04)))); } finally{ _coupNet=false; }   // 0,06 s = l'extinction de l'échantillon
 };
 if(g.mode==="djent"){
 g.hits.forEach(([beat,variant],hi2)=>{
@@ -11201,9 +11226,10 @@ upper.forEach((m,i)=>musette(m, beatSec*0.30, t0+0.008*i, v*(1-i*0.05)));
 }
 });
 } else { // strum
-g.hits.forEach(([beat,dur,sens])=>{
+const _fr=(_cn && _cn.frappes) ? _cn.frappes[_barDansAccord%_cn.frappes.length] : null;   // v1788 : le jeu change d'une mesure à l'autre
+(_fr||g.hits).forEach(([beat,dur,sens])=>{
 if(beat>=_barBeats-1e-6) return;
-if(_cn){ _frapperNet(beat, sens, 0.5); return; }
+if(_cn){ _frapperNet(beat, sens, _fr && !dur ? 0.42 : 0.5, _fr ? dur : 0); return; }
 const hold=Math.max(0.18,(dur||0.5)*beatSec);
 if(sens==="u"){   // v1011 : aller-retour — le médiator remonte, des aiguës vers le grave, sur les 4 cordes hautes, plus léger
   const v=vel(0.5,beat)*0.72, haut=voicingMidi.slice(-4).reverse(), sw=0.010+Math.random()*0.006;
@@ -11462,7 +11488,7 @@ o.start(now); o.stop(now+dur+0.05); oscs.push(o);
 lp.connect(g); g.connect(_outBus());
 oscs[0].onended=()=>{ try{oscs.forEach(o=>o.disconnect()); lp.disconnect(); g.disconnect();}catch(e){} };
 }
-let _coupNet=false;   // v1771 : pendant un coup net, la note dure exactement ce qu'on demande
+let _coupNet=false, _coupNetRel=0.06;   // v1771 : pendant un coup net, la note dure exactement ce qu'on demande
 function playNylonMidi(midi, dur, relStart, vel){
     initAudio();
     if(_horsFenetre(relStart)) return;   // v862
@@ -16517,7 +16543,7 @@ djent16:"guitar", breakdown:"guitar",
 funk:"guitar", funkJB:"guitar", funkFusion:"guitar", funkrock:"guitar", disco:"guitar",
 pompe:"guitar", pompeSeche:"guitar", pompeSwing:"guitar", pompeModerne:"guitar",
 valse:"guitar", rockabilly:"guitar", psychobilly:"guitar",
-shuffleBlues:"guitar", shuffleStudio:"guitar", shuffleHalf:"guitar", boogieShuffle:"guitar", swingLent:"guitar",   // v1386
+shuffleBlues:"guitar", lentPose:"guitar", shuffleStudio:"guitar", shuffleHalf:"guitar", boogieShuffle:"guitar", swingLent:"guitar",   // v1386
 ringo7:"piano",             // v925
 ringo:"piano",              // v923 — le piano droit des Beatles sous la rythmique
 bossa:"nylon",
@@ -23407,6 +23433,13 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-asato-soupir-mineur","v1791 : le soupir vers le mineur — nylon, accords posés et relances ; le Sol# qui descend sur Sol (Fusion)"],   // v1791
+["fus-demiton-boucle","v1790 : un demi-ton à la fois — nylon, accords posés et relances ; la mélodie suit le doigt qui recule (Fusion)"],   // v1790
+["fus-neosoul-chroma","v1789 : néo-soul chromatique en Fa — nylon, accords posés et relances, basse plus rythmée (Fusion)"],   // v1789
+["fk-jaco-basse-file","v1783 : la basse qui file — guitare très sèche qui fait partie du rythme ; sax et Solo écrits autour du Fa# (Funk)"],   // v1783
+["fus-carlton-si-immobile","v1782 : le Si qui ne bouge pas réécrit — la mélodie revient toujours au Si ; nylon net, basse, sax et Solo écrits (Fusion)"],   // v1782
+["fus-govan-dominante-tiroirs","v1781 : la dominante à tiroirs réécrite — la mélodie suit le doigt qui bouge ; nylon net, basse, sax et Solo écrits (Fusion)"],   // v1781
+["fus-side-slip-la-bas","v1780 : sortir vers le bas réécrite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1780
 ["fus-stern-trois-notes-lam","v1779 : trois notes suffisent refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1779
 ["fus-carlton-blues","v1778 : le blues de studio refait en shuffle — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1778
 ["fus-side-slip-la","v1776 : sortir d'un demi-ton refaite — nylon qui coupe net, basse, sax et Solo écrits (Fusion)"],   // v1776
