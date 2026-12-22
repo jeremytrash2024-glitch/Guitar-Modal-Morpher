@@ -42,6 +42,15 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Arpège : celui de la grille (arpJoue, 14 grilles), sinon le réglage « Arpège depuis » (R/3/5/6/7) ; gamme de 5, 6 ou 8 notes : l'arpège de l'accord. Pastilles en degrés sur l'accord (13 · R · b3 · 5), couleurs de rôle de l'accord. Lignes : « La m7 : une tierce mineure en dessous » puis « bâti sur la 6 (13) → 13 · R · b3 · 5 ».
 - Code : fonctions _sf* (_sfPropose, _sfGroupes, _sfArpAuto, _sfAcc, _sfCadre, _sfChemin, _sfLignes, _sfPages, _sfOuvrir). Tests : fiche1733 → fiche1745, bouton1741, chemin1743.
 
+## La recette des grilles Fusion réécrites (v1775 → v1791) — « c'est super : garde cette façon de faire » (Jérémy, 22/12)
+
+- Garder l'enchaînement et les doigtés ; une seule idée par grille ; si elle fait 4 mesures, l'écrire deux fois avec des mélodies différentes.
+- Guitare **nylon**. Rapides (92 et plus) : groove funkFusion, coupsNets {sec 0,13 · un seul coup par mesure qui sonne} ; vérifier qu'il reste un silence avant chaque coup. Lentes (~80) : groove lentPose, coupsNets.frappes (accord posé puis relances courtes, deux mesures différentes). Jamais de folk acier coupée court, jamais de folk égrenée « quatre notes stop ».
+- Sax et guitare électrique claire écrits, jamais ensemble, places échangées au 2e tour ; la mélodie se pose sur la note du doigt qui bouge ou qui reste ; aucune note tenue à un demi-ton ou une 7M de la guitare.
+- Basse écrite sur la grosse caisse, approche d'un demi-ton vers l'accord suivant, plus serrée au 2e tour. Lentes : basse_lente_rythmee.
+- Niveaux (300-3000 Hz) : rythmique ≈ −24, basse −23 (lentes −21), sax et Solo ≈ −30,5 dB. Monter la basse avec basseSortieDb (après son compresseur), pas basseDbSynth.
+- Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
+
 ## Journal (le plus récent en haut)
 
 - 21/12 — v1754 en stable (demandé par Jérémy : « on garde comme ça, ça déchire ! », puis « passe en stable ») : tout depuis v1729 — fiche 📋 accord · arpège · gamme (v1733-1745), tablature de basse par tour (v1732), So What et Le doigt qui descend (v1730-1731), Magic en paysage et drops gardés (v1746-1750), les 4 nappes de Drum vs Party avec Auto et raccourcis sur les grilles, le paysage, Couleurs modales, Chord Melody et l'Étude (v1751-1754).
