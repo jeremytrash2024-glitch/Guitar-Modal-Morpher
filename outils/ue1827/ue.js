@@ -1,0 +1,134 @@
+// v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12). Téléphone debout, une grille s'ouvre ici : manche, accords, interrupteurs, lecture, sans défiler.
+// Vue A : l'accord en cours et le suivant en grand, les autres par leur nom ; toucher la rangée de noms → vue B : tous les diagrammes.
+// ⤡ rend la page complète, le bouton bleu en haut y ramène. Rien n'est recréé côté son : on pilote les mêmes drapeaux et les mêmes boutons.
+window._ue=(function(){
+  let on=false, vue="A", E=null, vis=null, tempo=null, cle="", cleN="", cleM="", cleB="", cleL="", etait=false, popT=false, prevu=0, obs=null;
+  try{ vue=localStorage.getItem("gmmUeVue")==="B"?"B":"A"; }catch(e){}
+  const SVG=(d,t)=>'<svg width="'+(t||22)+'" height="'+(t||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const IC={ sortir:SVG('<path d="M10 4v6H4M14 20v-6h6M10 10L3 3M14 14l7 7"/>'), entrer:SVG('<path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/>'),
+    grille:SVG('<rect x="3" y="4" width="5" height="7" rx="1"/><rect x="10" y="4" width="5" height="7" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/><rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="14" width="5" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
+    duo:SVG('<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>'),
+    regl:SVG('<path d="M6 4v7M6 17v3M12 4v3M12 13v7M18 4v9M18 19v1"/><circle cx="6" cy="14" r="2.5"/><circle cx="12" cy="10" r="2.5"/><circle cx="18" cy="16" r="2.5"/>',24),
+    stop:'<svg width="18" height="18" aria-hidden="true"><rect width="18" height="18" rx="3" fill="currentColor"/></svg>',
+    play:'<svg width="17" height="19" viewBox="0 0 17 19" aria-hidden="true"><path d="M1 1l15 8.5L1 18z" fill="currentColor"/></svg>',
+    pause:'<svg width="16" height="18" aria-hidden="true"><rect width="5.5" height="18" rx="1.5" fill="currentColor"/><rect x="10.5" width="5.5" height="18" rx="1.5" fill="currentColor"/></svg>' };
+  const G=()=>(typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.chords) && _activeGrid.chords.length) ? _activeGrid : null;
+  const debout=()=>{ try{ return window.matchMedia("(orientation: portrait)").matches; }catch(e){ return true; } };
+  const magic=()=>(typeof homeMode!=="undefined" && homeMode==="magic");
+  const visible=()=>{ const c=document.body.classList; return on && !!G() && c.contains("in-app") && c.contains("grid-mode") && debout(); };
+  function indice(){ const L=G().chords.length; if(_gridPlayOn) return ((_gridAudibleIdx%L)+L)%L; if(vis!==null && vis<L) return vis; return _gridReprise!==null ? ((_gridAudibleIdx%L)+L)%L : 0; }
+  const COUCHES=[
+    ["Basse",()=>_gridBassOn,v=>{ _gridBassOn=v; }],
+    ["Nappe",()=>_gridNappeOn,v=>{ _gridNappeOn=v; _nappeLock=v; }],
+    ["Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }],
+    ["Solo",()=>_gridSoloOn,v=>{ _gridSoloOn=v; if(v) _soloReset(); else _soloEffacerTraces(); }],
+    [()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }],
+    ["Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(window._rafG){ if(v) window._rafG.renouveler(); else window._rafG.effacer(); } }],
+    ["Exercice",()=>_gridAToi,v=>window._aToi.regler(v),1],
+    ["À toi",()=>_gridAToi && window._aToi.moi(),v=>{ if(v && !_gridAToi) window._aToi.regler(true); window._aToi.moi(v); },1]];
+  function construire(){
+    E=document.createElement("div"); E.id="ueVue"; E.setAttribute("role","group"); E.setAttribute("aria-label","La grille en un écran");
+    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><span></span><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
+     +'<div class="ue-place"></div><div class="ue-rubplace"></div><div class="ue-mode"><b></b><em></em><button type="button" class="ue-bascule" id="ueBascule"></button></div>'
+     +'<div class="ue-accords"></div><button type="button" class="ue-noms" id="ueNoms" aria-label="Voir tous les diagrammes"></button>'
+     +'<div class="ue-tempo-pop"><button type="button" data-d="-2" aria-label="Moins vite">−</button><input type="range" min="40" max="220" aria-label="Tempo"><button type="button" data-d="2" aria-label="Plus vite">+</button><button type="button" class="ue-t0" data-d="0"></button></div>'
+     +'<div class="ue-couches"></div><div class="ue-bas"><button type="button" id="ueStop" style="width:54px" aria-label="Arrêter">'+IC.stop+'</button><button type="button" class="ue-jouer" id="ueJouer"></button><button type="button" id="ueTempo" style="width:70px"></button><button type="button" id="ueRegl" style="width:54px" aria-label="Tous les réglages">'+IC.regl+'</button></div>';
+    document.body.appendChild(E);
+    const q=s=>E.querySelector(s);
+    q("#ueRetour").addEventListener("click",()=>document.getElementById("appBackBtn").click());
+    q("#ueSortir").addEventListener("click",fermer);
+    q("#ueBascule").addEventListener("click",()=>changerVue(vue==="A"?"B":"A"));
+    q("#ueNoms").addEventListener("click",()=>changerVue("B"));
+    q("#ueGrilles").addEventListener("change",e=>{ const j=_gridPlayOn; _switchVamp(+e.target.value); maj(true); if(j) setTimeout(()=>{ const b=document.getElementById("gridPlayBtn"); if(b && !_gridPlayOn) b.click(); maj(); },120); });
+    q("#ueJouer").addEventListener("click",()=>{ const b=document.getElementById("gridPlayBtn"); if(b) b.click(); maj(); });
+    q("#ueStop").addEventListener("click",()=>{ const b=document.getElementById("gridStopBtn"); if(b && !b.disabled) b.click(); else if(_gridPlayOn) stopGridPlay(); vis=null; montrer(0); maj(); });
+    q("#ueTempo").addEventListener("click",()=>{ popT=!popT; q(".ue-tempo-pop").classList.toggle("ouvert",popT); E.querySelector("#ueTempo").setAttribute("aria-expanded",popT?"true":"false"); });
+    q(".ue-tempo-pop input").addEventListener("input",e=>regleTempo(+e.target.value));
+    E.querySelectorAll(".ue-tempo-pop button").forEach(b=>b.addEventListener("click",()=>{ const d=+b.dataset.d; regleTempo(d ? bpm()+d : (G().tempo||80)); }));
+    q("#ueRegl").addEventListener("click",e=>{ e.stopPropagation(); if(window._couchesOuvrir) window._couchesOuvrir(document.getElementById("couchesPanel").classList.contains("hidden")); });
+    const cs=q(".ue-couches"); COUCHES.forEach((c,k)=>{ const b=document.createElement("button"); b.type="button"; b.className="ue-c"+(c[3]?" or":""); b.dataset.k=k;
+      b.addEventListener("click",()=>{ initAudio(); c[2](!c[1]()); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); maj(); }); cs.appendChild(b); });
+    const cg=document.getElementById("chordGrid"); if(cg && window.MutationObserver){ obs=new MutationObserver(()=>{ cle=""; plusTard(); }); obs.observe(cg,{childList:true,subtree:true}); }   // Note en tête change la forme dans la carte
+    const pan=document.getElementById("couchesPanel"); if(pan && pan.parentNode!==document.body) document.body.appendChild(pan);
+  }
+  function plusTard(){ if(prevu) return; prevu=requestAnimationFrame(()=>{ prevu=0; maj(); }); }
+  const bpm=()=>_gridPlayOn ? Math.round(backingBpm) : Math.round(tempoDe(G()));
+  function tempoDe(g){ return (tempo && tempo.gr===g) ? tempo.bpm : (g && g.tempo) || backingBpm; }
+  function regleTempo(v){ v=Math.max(40,Math.min(220,Math.round(v))); tempo={gr:G(), bpm:v}; backingBpm=v; const s=document.getElementById("tempoSlider"), t=document.getElementById("tempoVal"); if(s) s.value=Math.min(200,v); if(t) t.textContent=v+" bpm"; maj(); }
+  function montrer(i){ const c=G().chords[i]; if(!c || _gridPlayOn) return; _gridAudibleIdx=i;
+    if(_fbArpMode>0){ _fbArp=_fbArpDepuisAccord(c); if(_fbArp) _fbArp._ch=c; }
+    if(c.scale && SCALES[c.scale.family]) _gridMontrerGamme(c); else if(typeof renderFretboard==="function") renderFretboard(); }
+  function toucher(i, arp){ const c=G().chords[i]; initAudio(); const tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
+    playMidiNotes(voicingToMidi(_parseVoicing(c.voicing),tun), chordSoundMode==="block"?"block":"sweep", "guitar");
+    if(arp){ if(_fbArpMode===0) _fbArpMode=2; } else _fbArpMode=0;
+    if(!_gridPlayOn){ vis=i; montrer(i); } else { if(_fbArpMode>0){ _fbArp=_fbArpDepuisAccord(c); if(_fbArp) _fbArp._ch=c; } renderFretboard(); }
+    if(typeof _syncArpBtn==="function") _syncArpBtn(); maj(); }
+  function gestes(el,i){ let t=0, fait=false; const long=()=>{ if(fait) return; clearTimeout(t); fait=true; toucher(i,true); };   // comme les cartes : toucher = accord et gamme, appui long = son arpège
+    el.addEventListener("pointerdown",()=>{ fait=false; clearTimeout(t); t=setTimeout(long,400); }); ["pointerup","pointerleave"].forEach(v=>el.addEventListener(v,()=>clearTimeout(t)));
+    el.addEventListener("touchmove",()=>clearTimeout(t),{passive:true}); el.addEventListener("contextmenu",e=>{ e.preventDefault(); long(); });
+    el.addEventListener("click",()=>{ clearTimeout(t); if(fait){ fait=false; return; } toucher(i,false); }); }
+  const taille=(n,l,max)=>Math.max(8.5,Math.min(max,l/(Math.max(3,n)*0.55)));
+  function base(l,max){ const T=G().chords.map(c=>_accFr(c.name).length).sort((a,b)=>a-b); return taille(T[Math.floor((T.length-1)*0.8)],l,max); }   // une seule taille pour la rangée ; seuls les noms très longs rétrécissent
+  function ajuste(el,l,max){ el.style.fontSize=taille(el.textContent.length,l,max).toFixed(1)+"px"; }
+  // Le diagramme de la carte. Avec une corde à vide et la main plus haut, la carte part du sillet et les doigts deviennent minuscules : ici on part de la main, la corde à vide reste marquée ○ en haut.
+  function diagramme(c){ const src=_gridCarteDe(c), w=src && src.querySelector(".chord-diagram-wrap"); if(w && w.querySelector(".nt-forme")) return w.cloneNode(true);
+    const v=_parseVoicing(c.voicing), F=v.map(x=>x.fret).filter(f=>f>0), tun=[...INSTRUMENTS[appState.instrument].tunings].reverse(), cr=_degRootPc(c.name.split("/")[0]), haut=F.length && Math.min(...F)>=3 && v.some(x=>x.fret===0);
+    const svg=buildChordDiagramSVG(haut?v.map(x=>x.fret===0?Object.assign({},x,{fret:null}):x):v,{rootString:v.findIndex(x=>x.fret!==null),highlightTuning:tun,cmLabelMode:_diagLabelMode(),rolesRootPc:cr?cr.pc:null});
+    if(haut){ const pas=80/(v.length-1), X=[...svg.querySelectorAll("text")].filter(t=>t.textContent==="\u00d7"); v.forEach((x,k)=>{ if(x.fret!==0) return; const t=X.find(t=>Math.abs(+t.getAttribute("x")-(26+k*pas))<1); if(!t) return;
+      const o=document.createElementNS("http://www.w3.org/2000/svg","circle"); o.setAttribute("cx",26+k*pas); o.setAttribute("cy",17); o.setAttribute("r",4); o.setAttribute("fill","none"); o.setAttribute("stroke","#c9cdd6"); o.setAttribute("stroke-width",1.5); t.replaceWith(o); }); }
+    { const n=svg.querySelector('text[text-anchor="end"]'); if(n) n.setAttribute("x",14); }   // le numéro de case ne passe plus sous un doigt posé sur la corde grave
+    svg.setAttribute("viewBox","-9 6 125 "+(+svg.getAttribute("viewBox").split(" ")[3]-10)); return svg; }
+  function carte(i,ici,l,max){ const g=G(), c=g.chords[i], b=document.createElement("button"); b.type="button"; b.className="ue-carte"+(ici?" ici":""); b.dataset.i=i;
+    const n=document.createElement("span"); n.className="ue-nom"; n.textContent=_accFr(c.name); ajuste(n,l,max); b.appendChild(n);
+    const d=document.createElement("span"); d.className="ue-dia"; d.appendChild(diagramme(c)); b.appendChild(d);
+    gestes(b,i); return b; }
+  function changerVue(v){ vue=v; try{ localStorage.setItem("gmmUeVue",v); }catch(e){} maj(true); }
+  function suivre(boite,el){ if(!boite || !el || boite.scrollHeight<=boite.clientHeight+2) return; boite.scrollTop=Math.max(0, el.offsetTop-boite.offsetTop*(el.offsetParent===boite?0:1)-(boite.clientHeight-el.offsetHeight)/2); }
+  function accords(i){ const g=G(), L=g.chords.length, A=E.querySelector(".ue-accords"), N=E.querySelector("#ueNoms"), W=A.clientWidth;
+    N.style.display=vue==="A"?"":"none"; const bs=E.querySelector("#ueBascule"); bs.innerHTML=vue==="A"?IC.grille:IC.duo; bs.setAttribute("aria-label",vue==="A"?"Voir tous les diagrammes":"Voir l'accord en grand");
+    if(vue==="A"){
+      const cols=L<=4?L:L<=8?4:L<=12?6:7, lc=(W-(cols-1)*4)/cols, k=g.id+"|"+cols+"|"+Math.round(W)+"|"+g.chords.map(c=>c.name).join();
+      if(k!==cleN){ cleN=k; N.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))"; N.innerHTML=""; const bz=base(lc-4,14); g.chords.forEach(c=>{ const s=document.createElement("span"); s.textContent=_accFr(c.name); ajuste(s,lc-4,bz); N.appendChild(s); }); }
+      [...N.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); suivre(N,N.children[i]);
+      const D=document.createElement("div"); D.className="ue-duo"; if(L===1) D.style.gridTemplateColumns="1fr"; D.appendChild(carte(i,true,(W-8)/2-12,20)); if(L>1) D.appendChild(carte((i+1)%L,false,(W-8)/2-12,20));
+      A.innerHTML=""; A.appendChild(D);
+    } else {
+      const H=A.clientHeight; let m=null; for(let c=Math.min(L,2);c<=7;c++){ const r=Math.ceil(L/c), w=(W-(c-1)*5)/c, h=Math.max(82,(H-(r-1)*5)/r), t=Math.min(w/125,(h-20)/130), tient=r*82+(r-1)*5<=H; const s=t+(tient?10:0); if(!m||s>m.s) m={c,r,w,h,s}; }
+      if(!m || m.s<10){ const c=Math.min(L,5), w=(W-(c-1)*5)/c; m={c,w,h:Math.max(82,H/2.35)}; }   // trop d'accords pour un écran : 5 par rangée, la liste défile et suit l'accord en cours
+      const old=A.querySelector(".ue-tout"), k=[g.id,W,H,m.c].join(); let T=old && old.dataset.k===k && cle!=="" ? old : null;
+      if(!T){ T=document.createElement("div"); T.className="ue-tout"; T.dataset.k=k; T.style.gridTemplateColumns="repeat("+m.c+",minmax(0,1fr))"; T.style.gridAutoRows=m.h.toFixed(1)+"px"; g.chords.forEach((c,j)=>T.appendChild(carte(j,false,m.w-6,base(m.w-6,16)))); A.innerHTML=""; A.appendChild(T); }
+      [...T.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); const el=T.children[i]; if(el && T.scrollHeight>T.clientHeight+2) T.scrollTop=Math.max(0,el.offsetTop-(T.clientHeight-el.offsetHeight)/2);
+    } }
+  function mode(i){ const g=G(), c=g.chords[i], sc=(c.scale && SCALES[c.scale.family]) ? c.scale : appState.source, m=sc && SCALES[sc.family] && SCALES[sc.family].modes[sc.idx]; if(!m) return ["",""];
+    const nom=_racineAffichee(sc.root,c.name); let n=String(m.name).replace(/ \((Majeur|Mineur[^)]*)\)$/,""); if(c.pays) n=n.replace(/ \([^)]*\)$/,""); n=n.charAt(0).toLowerCase()+n.slice(1);
+    const rp=NOTES.indexOf(sc.root), s=_caracSemis(m.formula)[0], note=(s!==undefined && rp>=0) ? _noteFr(_spellPc(rp+s,nom,m.formula)) : "";
+    return [(c.pays?c.pays+" · ":"")+_noteFr(nom)+" "+n, note?(c.pays?note:"la couleur : "+note):""]; }
+  function poser(){ if(!E) return; const H=window.innerHeight, W=E.clientWidth-12, h=Math.round(Math.min(W*340/406, H*(H<720?0.345:0.375))); document.body.style.setProperty("--ue-bh",h+"px");
+    const p=E.querySelector(".ue-place").getBoundingClientRect(); document.body.style.setProperty("--ue-bt",Math.round(p.top)+"px"); document.body.style.setProperty("--ue-rt",Math.round(p.bottom+7)+"px"); cle=""; cleN=""; }
+  function maj(force){
+    document.body.classList.toggle("ue-non", magic());
+    if(!visible()) return; if(!E) return;
+    const g=G(); if(force===true){ cle=""; cleN=""; cleM=""; cleB=""; cleL=""; }
+    if(_gridPlayOn) vis=null;
+    if(etait && !_gridPlayOn && _gridReprise===null && vis===null){ etait=false; montrer(0); } etait=_gridPlayOn || (etait && _gridReprise!==null);
+    const l=[g.id,window.innerHeight,window.innerWidth,document.body.classList.contains("at-ruban")].join(); if(l!==cleL){ if(cleL && cleL.split(",")[0]!==String(g.id)) vis=null; cleL=l; poser(); titre(g); }
+    const i=indice(), k=[g.id,i,vue,_labelMode].join(); if(k!==cle){ const v=cle; accords(i); cle=k; }
+    const M=mode(i), km=M.join("|"); if(km!==cleM){ cleM=km; E.querySelector(".ue-mode b").textContent=M[0]; E.querySelector(".ue-mode em").textContent=M[1]; }
+    const ex=Array.isArray(g.aToi), et=COUCHES.map(c=>(c[3] && !ex)?"-":(typeof c[0]==="function"?c[0]():c[0])+(c[1]()?1:0)), t=bpm(), kb=[et,_gridPlayOn,_gridReprise!==null,t,g.tempo].join();
+    if(kb!==cleB){ cleB=kb; const cs=E.querySelector(".ue-couches"); cs.style.gridTemplateColumns="repeat("+(ex?4:3)+",minmax(0,1fr))";
+      [...cs.children].forEach((b,j)=>{ const c=COUCHES[j]; b.style.display=(c[3] && !ex)?"none":""; const o=!!c[1](); b.textContent=typeof c[0]==="function"?c[0]():c[0]; b.classList.toggle("on",o); b.setAttribute("aria-pressed",o?"true":"false"); });
+      E.querySelector("#ueJouer").innerHTML=_gridPlayOn ? IC.pause+"<span>Pause</span>" : IC.play+"<span>"+(_gridReprise!==null?"Reprendre":"Jouer")+"</span>";
+      E.querySelector("#ueTempo").textContent="♩ "+t; E.querySelector(".ue-tempo-pop input").value=t; E.querySelector(".ue-t0").textContent="♩ "+(g.tempo||80); E.querySelector(".ue-t0").setAttribute("aria-label","Tempo d'origine"); } }
+  function titre(g){ E.querySelector(".ue-titre span").textContent=String(g.name||"").split(" — ")[0]; const s=E.querySelector("#ueGrilles"), L=(typeof _currentFamily!=="undefined" && _currentFamily && _currentFamily.grids)||[];
+    s.innerHTML=""; L.forEach((x,j)=>{ const o=new Option(x.name,j); if(x===g) o.selected=true; s.appendChild(o); }); s.disabled=L.length<2; E.querySelector(".ue-titre i").style.display=L.length<2?"none":""; }
+  function ouvrir(){ if(!G() || magic()) return; if(!E) construire(); on=true; vis=null;
+    const t=document.querySelector('#tabBar .tab-btn[data-target="manche"]'); if(t && !t.classList.contains("active")) t.click();
+    const a=document.getElementById("accChords"); if(a) a.open=true; if(window._couchesOuvrir) window._couchesOuvrir(false);
+    document.body.classList.add("ue"); window.scrollTo(0,0); if(!_gridPlayOn && _gridReprise===null && debout()) montrer(0); maj(true); if(window._boardZoom) window._boardZoom(); }
+  function fermer(){ on=false; document.body.classList.remove("ue"); if(window._couchesOuvrir) window._couchesOuvrir(false); window.scrollTo(0,0); }
+  function bouton(){ const h=document.getElementById("homeBtn"); if(!h || document.getElementById("ueBtn")) return; const b=document.createElement("button"); b.type="button"; b.id="ueBtn"; b.title="Tout en un écran"; b.setAttribute("aria-label","Tout en un écran"); b.innerHTML=IC.entrer; b.addEventListener("click",ouvrir); h.parentNode.insertBefore(b,h); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bouton); else bouton();
+  setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
+  let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
+  return {ouvrir, fermer, maj, tempoDe, etat:()=>({on, vue, visible:visible(), i:G()?indice():null})};
+})();

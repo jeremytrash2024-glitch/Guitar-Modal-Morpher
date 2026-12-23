@@ -1,0 +1,81 @@
+/* v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12), téléphone debout. Le manche est le vrai #boardScroll, posé par-dessus ; tout est en px : la vue tient avec le texte agrandi. */
+#ueVue{display:none;}
+#ueBtn{display:none;}
+@media (orientation:portrait){
+body.in-app.grid-mode.gm-grille:not(.ue-non) #ueBtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:45px;flex:none;padding:0;border:0;border-radius:12px;background:#2f66dc;color:#fff;cursor:pointer;}
+body.in-app.grid-mode.gm-grille .app-header .header-actions{flex-wrap:nowrap;gap:8px;}
+body.in-app.grid-mode.gm-grille.ue{overflow:hidden;}
+body.in-app.grid-mode.gm-grille.ue #ueVue{display:flex;flex-direction:column;gap:7px;position:fixed;inset:0;z-index:970;box-sizing:border-box;background:#000;color:#f2f4f8;
+ padding:calc(5px + env(safe-area-inset-top,0px)) 8px calc(9px + env(safe-area-inset-bottom,0px));font-family:inherit;font-size:15px;line-height:1.2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+body.in-app.grid-mode.gm-grille.ue #boardScroll{position:fixed;left:6px;right:6px;top:var(--ue-bt,54px);height:var(--ue-bh,280px);width:auto;z-index:971;margin:0;padding:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+body.in-app.grid-mode.gm-grille.ue svg#board{width:auto !important;height:100% !important;flex:0 1 auto;border-radius:8px;max-width:100%;max-height:100% !important;min-width:0;margin:0;}
+body.in-app.grid-mode.gm-grille.ue.at-ruban #atRuban{position:fixed;left:8px;right:8px;top:var(--ue-rt,340px);z-index:971;margin:0;}
+body.in-app.grid-mode.gm-grille.ue #tabBar,body.in-app.grid-mode.gm-grille.ue #appBackBtn,body.in-app.grid-mode.gm-grille.ue #transportFlottant,body.in-app.grid-mode.gm-grille.ue #paysLabel{display:none !important;}
+}
+#ueVue button{font-family:inherit;margin:0;-webkit-tap-highlight-color:transparent;cursor:pointer;}
+#ueVue .ue-tete{display:flex;align-items:center;gap:8px;height:44px;flex:none;}
+#ueVue .ue-rond{width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:#17191f;color:#f2f4f8;font-size:22px;display:flex;align-items:center;justify-content:center;}
+#ueVue .ue-bleu{color:#7aa5ff;}
+#ueVue .ue-titre{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:6px;}
+#ueVue .ue-titre span{min-width:0;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-titre i{flex:none;font-style:normal;font-size:12px;color:#8d95a8;}
+#ueVue .ue-titre select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;}
+#ueVue .ue-place{flex:none;height:var(--ue-bh,280px);}
+#ueVue .ue-rubplace{flex:none;height:22px;display:none;}
+body.at-ruban #ueVue .ue-rubplace{display:block;}
+#ueVue .ue-mode{display:flex;align-items:center;justify-content:center;gap:9px;height:28px;flex:none;position:relative;padding:0 46px;white-space:nowrap;}
+#ueVue .ue-mode b{font-size:17px;font-weight:700;color:#f5c518;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-mode em{font-style:normal;font-size:14px;color:#c3a6ff;flex:none;}
+#ueVue .ue-bascule{position:absolute;right:0;top:-4px;width:44px;height:36px;padding:0;border:0;border-radius:10px;background:#17191f;color:#7aa5ff;display:flex;align-items:center;justify-content:center;}
+#ueVue .ue-accords{flex:1;min-height:0;position:relative;}
+#ueVue .ue-duo{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#ueVue .ue-carte{min-width:0;min-height:0;box-sizing:border-box;padding:5px 4px 4px;border:2px solid #14161c;border-radius:14px;background:#14161c;color:#a9b0c0;display:flex;flex-direction:column;align-items:center;overflow:hidden;}
+#ueVue .ue-carte.ici{border-color:#3f78e8;color:#fff;}
+#ueVue .ue-carte .ue-nom{font-weight:700;white-space:nowrap;line-height:1.15;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-dia{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+#ueVue .ue-dia .chord-diagram-wrap{width:100%;height:100%;margin:0;padding:0;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;}
+#ueVue .ue-dia svg{width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;margin:0 !important;}
+#ueVue .ue-dia .nt-forme{width:100%;height:100%;}
+#ueVue .ue-tout{position:absolute;inset:0;display:grid;gap:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
+#ueVue .ue-tout .ue-carte .ue-nom{letter-spacing:-.3px;}
+#ueVue .ue-tout .ue-carte{border-radius:9px;padding:2px 1px;color:#c9cedb;}
+#ueVue .ue-tout .ue-carte.ici{color:#fff;}
+#ueVue .ue-noms{flex:none;display:grid;gap:4px;padding:0;border:0;background:transparent;max-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;width:100%;}
+#ueVue .ue-noms span{height:28px;box-sizing:border-box;border-radius:8px;background:#17191f;color:#c9cedb;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;}
+#ueVue .ue-noms span.ici{background:#3f78e8;color:#fff;}
+#ueVue .ue-couches{display:grid;gap:6px;flex:none;}
+#ueVue .ue-c{height:44px;padding:0 2px;border:1.5px solid #3b4050;border-radius:12px;background:#000;color:#a9b0c0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-c.on{border-color:#3f78e8;background:#234a9c;color:#fff;}
+#ueVue .ue-c.or.on{border-color:#ff9d3c;background:#ff9d3c;color:#1a1000;}
+#ueVue .ue-bas{display:flex;align-items:center;gap:8px;height:54px;flex:none;}
+#ueVue .ue-bas button{height:54px;border:0;border-radius:27px;background:#17191f;color:#f2f4f8;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:650;}
+#ueVue .ue-bas .ue-jouer{flex:1;min-width:0;background:#2f66dc;color:#fff;font-size:19px;font-weight:700;}
+#ueVue .ue-tempo-pop{position:absolute;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:2;display:none;align-items:center;gap:8px;height:94px;box-sizing:border-box;padding:0 10px;border:1px solid #3a4152;border-radius:18px;background:#0f1320;box-shadow:0 -4px 24px rgba(0,0,0,.8);}
+#ueVue .ue-tempo-pop.ouvert{display:flex;}
+#ueVue .ue-tempo-pop button{height:40px;min-width:44px;border:0;border-radius:12px;background:#262a35;color:#f2f4f8;font-size:19px;font-weight:700;padding:0 8px;white-space:nowrap;}
+#ueVue .ue-tempo-pop .ue-t0{font-size:14px;}
+#ueVue .ue-tempo-pop input{flex:1;min-width:0;height:40px;margin:0;}
+@media (orientation:portrait) and (max-height:719px){
+#ueVue{gap:5px !important;}
+#ueVue .ue-tempo-pop{height:86px;bottom:calc(62px + env(safe-area-inset-bottom,0px));} #ueVue .ue-c{height:40px;} #ueVue .ue-bas,#ueVue .ue-bas button{height:48px;}
+#ueVue .ue-noms span{height:25px;} #ueVue .ue-noms{max-height:54px;}
+}
+@media (orientation:portrait){
+@@PANNEAU@@
+body.in-app.grid-mode.gm-grille.ue #couchesPanel:not(.hidden){display:flex;position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));top:auto;z-index:975;flex-wrap:wrap;gap:8px;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;align-content:flex-start;padding:10px;border:1px solid #3a4152;border-radius:18px;background:#0f1320;box-shadow:0 -6px 30px rgba(0,0,0,.7);}
+body.ue #couchesPanel .cp-tete{position:static;margin:0;padding:0 0 8px;}
+body.ue #couchesPanel .cp-tete .cp-ch{font-size:14px;padding:9px 12px;}
+body.ue #couchesPanel .cp-tete .cp-outils .cp-ch{font-size:13px;padding:8px 10px;}
+body.ue #couchesPanel .cp-ouvre.cp-ouvre1{margin-left:0;}
+body.ue #couchesPanel .cp-ch.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+body.ue #couchesPanel .cp-ch.at-orange.on{background:#ff9d3c;border-color:#ff9d3c;color:#1a1000;}
+body.ue #couchesPanel .cp-nom{flex-basis:100%;font-size:15px;color:#fff;margin-top:4px;}
+body.ue #couchesPanel .cp-voix{flex:1 1 44%;max-width:none;min-width:0;font-size:14px;padding:9px 10px;border-radius:10px;}
+body.ue #couchesPanel .cp-vol{flex:1 1 100%;justify-content:space-between;font-size:14px;border-radius:10px;}
+body.ue #couchesPanel .cp-pm{width:40px;height:38px;}
+body.ue #couchesPanel .cp-titre{font-size:12px;}
+body.ue #couchesPanel .cp-diag{display:none;}
+body.ue #couchesPanel .nappe-rac-lb{font-size:13px;}
+body.ue #couchesPanel .nappe-rac-b{flex:1 1 0;font-size:13px !important;padding:8px 2px !important;}
+body.ue #couchesPanel .nappe-rac-b.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+}

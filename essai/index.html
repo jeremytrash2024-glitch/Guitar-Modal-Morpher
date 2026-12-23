@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1826 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1827 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -17659,6 +17659,7 @@ if(typeof _paysageSuivre==="function") _paysageSuivre(cc);   // v905 : la vue Ac
 _gridAudibleIdx=chordIdx % gr.chords.length;   // point de reprise pour la pause
 _gridTourAudible=Math.floor(chordIdx/gr.chords.length)-(gr.intro|0);   // v1577
 _allumerPuce(_gridAudibleIdx);
+if(window._ue) setTimeout(()=>window._ue.maj(),0);   // v1827
 if(window._aToi) setTimeout(()=>window._aToi.maj(),0);   // v1821
 if(gr && gr.id==="magic-custom" && typeof _magicLandSuivre==="function") _magicLandSuivre(_gridAudibleIdx+(_magicBoucle?_magicBoucle.debut:0));   // v1092 (v1093 : décalage de la boucle)
 if(typeof _paysAfficher==="function") _paysAfficher(chord);   // v1038
@@ -18364,7 +18365,7 @@ if(grv==="funkJB"||grv==="funk"||grv==="disco"||grv==="funkrock"){
 _setDrumBus("funk");
 }
 if(gr.tempo){
-backingBpm=gr.tempo;
+backingBpm=window._ue ? window._ue.tempoDe(gr) : gr.tempo;   // v1827 : le tempo réglé sur l'écran de la grille tient à la reprise
 const ts=document.getElementById("tempoSlider"); if(ts) ts.value=Math.min(200,gr.tempo);
 const tv=document.getElementById("tempoVal"); if(tv) tv.textContent=backingBpm+" bpm";
 }
@@ -24351,6 +24352,7 @@ const d=document.getElementById("accDrums");
 if(c && d && d.parentNode && c.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_PRECEDING){
 d.parentNode.insertBefore(c, d);
 }
+try{ if(window._ue) window._ue.ouvrir(); }catch(e){ console.warn(e); }   // v1827 : une grille s'ouvre en un écran (debout)
 }
 function enterApp(){
 document.getElementById("homeScreen").classList.add("hidden");
@@ -30871,6 +30873,239 @@ window._rafG={programmer, placer, dessinerPetit, dessinerGrand, effacer, renouve
   const cm=document.getElementById("chordMelodyPanel"), t=cm && cm.querySelector(".home-sub"); if(t && !document.getElementById("nappeRacChordMelody")) t.after(_nappeRacEcran("cm","Pad doux","nappeRacChordMelody"));
  }catch(e){} }
  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",poser); else poser(); })();
+</script>
+<style>/* v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12), téléphone debout. Le manche est le vrai #boardScroll, posé par-dessus ; tout est en px : la vue tient avec le texte agrandi. */
+#ueVue{display:none;}
+#ueBtn{display:none;}
+@media (orientation:portrait){
+body.in-app.grid-mode.gm-grille:not(.ue-non) #ueBtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:45px;flex:none;padding:0;border:0;border-radius:12px;background:#2f66dc;color:#fff;cursor:pointer;}
+body.in-app.grid-mode.gm-grille .app-header .header-actions{flex-wrap:nowrap;gap:8px;}
+body.in-app.grid-mode.gm-grille.ue{overflow:hidden;}
+body.in-app.grid-mode.gm-grille.ue #ueVue{display:flex;flex-direction:column;gap:7px;position:fixed;inset:0;z-index:970;box-sizing:border-box;background:#000;color:#f2f4f8;
+ padding:calc(5px + env(safe-area-inset-top,0px)) 8px calc(9px + env(safe-area-inset-bottom,0px));font-family:inherit;font-size:15px;line-height:1.2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+body.in-app.grid-mode.gm-grille.ue #boardScroll{position:fixed;left:6px;right:6px;top:var(--ue-bt,54px);height:var(--ue-bh,280px);width:auto;z-index:971;margin:0;padding:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+body.in-app.grid-mode.gm-grille.ue svg#board{width:auto !important;height:100% !important;flex:0 1 auto;border-radius:8px;max-width:100%;max-height:100% !important;min-width:0;margin:0;}
+body.in-app.grid-mode.gm-grille.ue.at-ruban #atRuban{position:fixed;left:8px;right:8px;top:var(--ue-rt,340px);z-index:971;margin:0;}
+body.in-app.grid-mode.gm-grille.ue #tabBar,body.in-app.grid-mode.gm-grille.ue #appBackBtn,body.in-app.grid-mode.gm-grille.ue #transportFlottant,body.in-app.grid-mode.gm-grille.ue #paysLabel{display:none !important;}
+}
+#ueVue button{font-family:inherit;margin:0;-webkit-tap-highlight-color:transparent;cursor:pointer;}
+#ueVue .ue-tete{display:flex;align-items:center;gap:8px;height:44px;flex:none;}
+#ueVue .ue-rond{width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:#17191f;color:#f2f4f8;font-size:22px;display:flex;align-items:center;justify-content:center;}
+#ueVue .ue-bleu{color:#7aa5ff;}
+#ueVue .ue-titre{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:6px;}
+#ueVue .ue-titre span{min-width:0;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-titre i{flex:none;font-style:normal;font-size:12px;color:#8d95a8;}
+#ueVue .ue-titre select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;}
+#ueVue .ue-place{flex:none;height:var(--ue-bh,280px);}
+#ueVue .ue-rubplace{flex:none;height:22px;display:none;}
+body.at-ruban #ueVue .ue-rubplace{display:block;}
+#ueVue .ue-mode{display:flex;align-items:center;justify-content:center;gap:9px;height:28px;flex:none;position:relative;padding:0 46px;white-space:nowrap;}
+#ueVue .ue-mode b{font-size:17px;font-weight:700;color:#f5c518;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-mode em{font-style:normal;font-size:14px;color:#c3a6ff;flex:none;}
+#ueVue .ue-bascule{position:absolute;right:0;top:-4px;width:44px;height:36px;padding:0;border:0;border-radius:10px;background:#17191f;color:#7aa5ff;display:flex;align-items:center;justify-content:center;}
+#ueVue .ue-accords{flex:1;min-height:0;position:relative;}
+#ueVue .ue-duo{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#ueVue .ue-carte{min-width:0;min-height:0;box-sizing:border-box;padding:5px 4px 4px;border:2px solid #14161c;border-radius:14px;background:#14161c;color:#a9b0c0;display:flex;flex-direction:column;align-items:center;overflow:hidden;}
+#ueVue .ue-carte.ici{border-color:#3f78e8;color:#fff;}
+#ueVue .ue-carte .ue-nom{font-weight:700;white-space:nowrap;line-height:1.15;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-dia{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+#ueVue .ue-dia .chord-diagram-wrap{width:100%;height:100%;margin:0;padding:0;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;}
+#ueVue .ue-dia svg{width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;margin:0 !important;}
+#ueVue .ue-dia .nt-forme{width:100%;height:100%;}
+#ueVue .ue-tout{position:absolute;inset:0;display:grid;gap:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
+#ueVue .ue-tout .ue-carte .ue-nom{letter-spacing:-.3px;}
+#ueVue .ue-tout .ue-carte{border-radius:9px;padding:2px 1px;color:#c9cedb;}
+#ueVue .ue-tout .ue-carte.ici{color:#fff;}
+#ueVue .ue-noms{flex:none;display:grid;gap:4px;padding:0;border:0;background:transparent;max-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;width:100%;}
+#ueVue .ue-noms span{height:28px;box-sizing:border-box;border-radius:8px;background:#17191f;color:#c9cedb;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;}
+#ueVue .ue-noms span.ici{background:#3f78e8;color:#fff;}
+#ueVue .ue-couches{display:grid;gap:6px;flex:none;}
+#ueVue .ue-c{height:44px;padding:0 2px;border:1.5px solid #3b4050;border-radius:12px;background:#000;color:#a9b0c0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-c.on{border-color:#3f78e8;background:#234a9c;color:#fff;}
+#ueVue .ue-c.or.on{border-color:#ff9d3c;background:#ff9d3c;color:#1a1000;}
+#ueVue .ue-bas{display:flex;align-items:center;gap:8px;height:54px;flex:none;}
+#ueVue .ue-bas button{height:54px;border:0;border-radius:27px;background:#17191f;color:#f2f4f8;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:650;}
+#ueVue .ue-bas .ue-jouer{flex:1;min-width:0;background:#2f66dc;color:#fff;font-size:19px;font-weight:700;}
+#ueVue .ue-tempo-pop{position:absolute;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:2;display:none;align-items:center;gap:8px;height:94px;box-sizing:border-box;padding:0 10px;border:1px solid #3a4152;border-radius:18px;background:#0f1320;box-shadow:0 -4px 24px rgba(0,0,0,.8);}
+#ueVue .ue-tempo-pop.ouvert{display:flex;}
+#ueVue .ue-tempo-pop button{height:40px;min-width:44px;border:0;border-radius:12px;background:#262a35;color:#f2f4f8;font-size:19px;font-weight:700;padding:0 8px;white-space:nowrap;}
+#ueVue .ue-tempo-pop .ue-t0{font-size:14px;}
+#ueVue .ue-tempo-pop input{flex:1;min-width:0;height:40px;margin:0;}
+@media (orientation:portrait) and (max-height:719px){
+#ueVue{gap:5px !important;}
+#ueVue .ue-tempo-pop{height:86px;bottom:calc(62px + env(safe-area-inset-bottom,0px));} #ueVue .ue-c{height:40px;} #ueVue .ue-bas,#ueVue .ue-bas button{height:48px;}
+#ueVue .ue-noms span{height:25px;} #ueVue .ue-noms{max-height:54px;}
+}
+@media (orientation:portrait){
+#couchesPanel .cp-ch{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#9aa3b5;font-size:.8rem;font-weight:700;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#couchesPanel .cp-ch.on{background:#f5c518;border-color:#f5c518;color:#111;}
+#couchesPanel .nappe-rac{flex:0 0 100%;flex-wrap:nowrap;margin:0 0 2px;}
+#couchesPanel .nappe-rac-lb{flex:0 0 auto;margin:0 4px 0 0;font-size:.66rem;}
+#couchesPanel .nappe-rac-b{flex:0 0 auto;padding:3px 12px !important;border-radius:999px;font-weight:700;font-size:.6rem !important;line-height:1.1;min-height:0 !important;}   /* v1753 : plus petits */
+#couchesPanel .nappe-rac-b.on{background:#f5c518;border-color:#f5c518;color:#111;}
+#couchesPanel .cp-voix{padding:6px 8px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#e6e9f0;font-size:.8rem;max-width:150px;}
+#couchesPanel .cp-voix:disabled{opacity:.4;}
+#couchesPanel .cp-sep{flex-basis:100%;height:0;}
+#couchesPanel .cp-groupe{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:2px;}
+#couchesPanel .cp-groupe+.cp-groupe{border-top:1px solid #2a3040;padding-top:8px;margin-top:2px;}
+#couchesPanel .cp-br{flex-basis:100%;height:0;}
+#couchesPanel .cp-titre{flex-basis:100%;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f5c518;opacity:.85;}
+#couchesPanel .cp-vol{display:inline-flex;align-items:center;gap:6px;padding:2px 4px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#e6e9f0;font-size:.8rem;}
+#couchesPanel .cp-vol.dim{opacity:.4;}
+#couchesPanel .cp-pm{width:30px;height:30px;border-radius:50%;border:1px solid #3a4152;background:#232838;color:#e6e9f0;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;}
+body.in-app.grid-mode.gm-grille.ue #couchesPanel:not(.hidden){display:flex;position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));top:auto;z-index:975;flex-wrap:wrap;gap:8px;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;align-content:flex-start;padding:10px;border:1px solid #3a4152;border-radius:18px;background:#0f1320;box-shadow:0 -6px 30px rgba(0,0,0,.7);}
+body.ue #couchesPanel .cp-tete{position:static;margin:0;padding:0 0 8px;}
+body.ue #couchesPanel .cp-tete .cp-ch{font-size:14px;padding:9px 12px;}
+body.ue #couchesPanel .cp-tete .cp-outils .cp-ch{font-size:13px;padding:8px 10px;}
+body.ue #couchesPanel .cp-ouvre.cp-ouvre1{margin-left:0;}
+body.ue #couchesPanel .cp-ch.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+body.ue #couchesPanel .cp-ch.at-orange.on{background:#ff9d3c;border-color:#ff9d3c;color:#1a1000;}
+body.ue #couchesPanel .cp-nom{flex-basis:100%;font-size:15px;color:#fff;margin-top:4px;}
+body.ue #couchesPanel .cp-voix{flex:1 1 44%;max-width:none;min-width:0;font-size:14px;padding:9px 10px;border-radius:10px;}
+body.ue #couchesPanel .cp-vol{flex:1 1 100%;justify-content:space-between;font-size:14px;border-radius:10px;}
+body.ue #couchesPanel .cp-pm{width:40px;height:38px;}
+body.ue #couchesPanel .cp-titre{font-size:12px;}
+body.ue #couchesPanel .cp-diag{display:none;}
+body.ue #couchesPanel .nappe-rac-lb{font-size:13px;}
+body.ue #couchesPanel .nappe-rac-b{flex:1 1 0;font-size:13px !important;padding:8px 2px !important;}
+body.ue #couchesPanel .nappe-rac-b.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+}
+</style>
+<script>
+// v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12). Téléphone debout, une grille s'ouvre ici : manche, accords, interrupteurs, lecture, sans défiler.
+// Vue A : l'accord en cours et le suivant en grand, les autres par leur nom ; toucher la rangée de noms → vue B : tous les diagrammes.
+// ⤡ rend la page complète, le bouton bleu en haut y ramène. Rien n'est recréé côté son : on pilote les mêmes drapeaux et les mêmes boutons.
+window._ue=(function(){
+  let on=false, vue="A", E=null, vis=null, tempo=null, cle="", cleN="", cleM="", cleB="", cleL="", etait=false, popT=false, prevu=0, obs=null;
+  try{ vue=localStorage.getItem("gmmUeVue")==="B"?"B":"A"; }catch(e){}
+  const SVG=(d,t)=>'<svg width="'+(t||22)+'" height="'+(t||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const IC={ sortir:SVG('<path d="M10 4v6H4M14 20v-6h6M10 10L3 3M14 14l7 7"/>'), entrer:SVG('<path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/>'),
+    grille:SVG('<rect x="3" y="4" width="5" height="7" rx="1"/><rect x="10" y="4" width="5" height="7" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/><rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="14" width="5" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
+    duo:SVG('<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>'),
+    regl:SVG('<path d="M6 4v7M6 17v3M12 4v3M12 13v7M18 4v9M18 19v1"/><circle cx="6" cy="14" r="2.5"/><circle cx="12" cy="10" r="2.5"/><circle cx="18" cy="16" r="2.5"/>',24),
+    stop:'<svg width="18" height="18" aria-hidden="true"><rect width="18" height="18" rx="3" fill="currentColor"/></svg>',
+    play:'<svg width="17" height="19" viewBox="0 0 17 19" aria-hidden="true"><path d="M1 1l15 8.5L1 18z" fill="currentColor"/></svg>',
+    pause:'<svg width="16" height="18" aria-hidden="true"><rect width="5.5" height="18" rx="1.5" fill="currentColor"/><rect x="10.5" width="5.5" height="18" rx="1.5" fill="currentColor"/></svg>' };
+  const G=()=>(typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.chords) && _activeGrid.chords.length) ? _activeGrid : null;
+  const debout=()=>{ try{ return window.matchMedia("(orientation: portrait)").matches; }catch(e){ return true; } };
+  const magic=()=>(typeof homeMode!=="undefined" && homeMode==="magic");
+  const visible=()=>{ const c=document.body.classList; return on && !!G() && c.contains("in-app") && c.contains("grid-mode") && debout(); };
+  function indice(){ const L=G().chords.length; if(_gridPlayOn) return ((_gridAudibleIdx%L)+L)%L; if(vis!==null && vis<L) return vis; return _gridReprise!==null ? ((_gridAudibleIdx%L)+L)%L : 0; }
+  const COUCHES=[
+    ["Basse",()=>_gridBassOn,v=>{ _gridBassOn=v; }],
+    ["Nappe",()=>_gridNappeOn,v=>{ _gridNappeOn=v; _nappeLock=v; }],
+    ["Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }],
+    ["Solo",()=>_gridSoloOn,v=>{ _gridSoloOn=v; if(v) _soloReset(); else _soloEffacerTraces(); }],
+    [()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }],
+    ["Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(window._rafG){ if(v) window._rafG.renouveler(); else window._rafG.effacer(); } }],
+    ["Exercice",()=>_gridAToi,v=>window._aToi.regler(v),1],
+    ["À toi",()=>_gridAToi && window._aToi.moi(),v=>{ if(v && !_gridAToi) window._aToi.regler(true); window._aToi.moi(v); },1]];
+  function construire(){
+    E=document.createElement("div"); E.id="ueVue"; E.setAttribute("role","group"); E.setAttribute("aria-label","La grille en un écran");
+    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><span></span><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
+     +'<div class="ue-place"></div><div class="ue-rubplace"></div><div class="ue-mode"><b></b><em></em><button type="button" class="ue-bascule" id="ueBascule"></button></div>'
+     +'<div class="ue-accords"></div><button type="button" class="ue-noms" id="ueNoms" aria-label="Voir tous les diagrammes"></button>'
+     +'<div class="ue-tempo-pop"><button type="button" data-d="-2" aria-label="Moins vite">−</button><input type="range" min="40" max="220" aria-label="Tempo"><button type="button" data-d="2" aria-label="Plus vite">+</button><button type="button" class="ue-t0" data-d="0"></button></div>'
+     +'<div class="ue-couches"></div><div class="ue-bas"><button type="button" id="ueStop" style="width:54px" aria-label="Arrêter">'+IC.stop+'</button><button type="button" class="ue-jouer" id="ueJouer"></button><button type="button" id="ueTempo" style="width:70px"></button><button type="button" id="ueRegl" style="width:54px" aria-label="Tous les réglages">'+IC.regl+'</button></div>';
+    document.body.appendChild(E);
+    const q=s=>E.querySelector(s);
+    q("#ueRetour").addEventListener("click",()=>document.getElementById("appBackBtn").click());
+    q("#ueSortir").addEventListener("click",fermer);
+    q("#ueBascule").addEventListener("click",()=>changerVue(vue==="A"?"B":"A"));
+    q("#ueNoms").addEventListener("click",()=>changerVue("B"));
+    q("#ueGrilles").addEventListener("change",e=>{ const j=_gridPlayOn; _switchVamp(+e.target.value); maj(true); if(j) setTimeout(()=>{ const b=document.getElementById("gridPlayBtn"); if(b && !_gridPlayOn) b.click(); maj(); },120); });
+    q("#ueJouer").addEventListener("click",()=>{ const b=document.getElementById("gridPlayBtn"); if(b) b.click(); maj(); });
+    q("#ueStop").addEventListener("click",()=>{ const b=document.getElementById("gridStopBtn"); if(b && !b.disabled) b.click(); else if(_gridPlayOn) stopGridPlay(); vis=null; montrer(0); maj(); });
+    q("#ueTempo").addEventListener("click",()=>{ popT=!popT; q(".ue-tempo-pop").classList.toggle("ouvert",popT); E.querySelector("#ueTempo").setAttribute("aria-expanded",popT?"true":"false"); });
+    q(".ue-tempo-pop input").addEventListener("input",e=>regleTempo(+e.target.value));
+    E.querySelectorAll(".ue-tempo-pop button").forEach(b=>b.addEventListener("click",()=>{ const d=+b.dataset.d; regleTempo(d ? bpm()+d : (G().tempo||80)); }));
+    q("#ueRegl").addEventListener("click",e=>{ e.stopPropagation(); if(window._couchesOuvrir) window._couchesOuvrir(document.getElementById("couchesPanel").classList.contains("hidden")); });
+    const cs=q(".ue-couches"); COUCHES.forEach((c,k)=>{ const b=document.createElement("button"); b.type="button"; b.className="ue-c"+(c[3]?" or":""); b.dataset.k=k;
+      b.addEventListener("click",()=>{ initAudio(); c[2](!c[1]()); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); maj(); }); cs.appendChild(b); });
+    const cg=document.getElementById("chordGrid"); if(cg && window.MutationObserver){ obs=new MutationObserver(()=>{ cle=""; plusTard(); }); obs.observe(cg,{childList:true,subtree:true}); }   // Note en tête change la forme dans la carte
+    const pan=document.getElementById("couchesPanel"); if(pan && pan.parentNode!==document.body) document.body.appendChild(pan);
+  }
+  function plusTard(){ if(prevu) return; prevu=requestAnimationFrame(()=>{ prevu=0; maj(); }); }
+  const bpm=()=>_gridPlayOn ? Math.round(backingBpm) : Math.round(tempoDe(G()));
+  function tempoDe(g){ return (tempo && tempo.gr===g) ? tempo.bpm : (g && g.tempo) || backingBpm; }
+  function regleTempo(v){ v=Math.max(40,Math.min(220,Math.round(v))); tempo={gr:G(), bpm:v}; backingBpm=v; const s=document.getElementById("tempoSlider"), t=document.getElementById("tempoVal"); if(s) s.value=Math.min(200,v); if(t) t.textContent=v+" bpm"; maj(); }
+  function montrer(i){ const c=G().chords[i]; if(!c || _gridPlayOn) return; _gridAudibleIdx=i;
+    if(_fbArpMode>0){ _fbArp=_fbArpDepuisAccord(c); if(_fbArp) _fbArp._ch=c; }
+    if(c.scale && SCALES[c.scale.family]) _gridMontrerGamme(c); else if(typeof renderFretboard==="function") renderFretboard(); }
+  function toucher(i, arp){ const c=G().chords[i]; initAudio(); const tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
+    playMidiNotes(voicingToMidi(_parseVoicing(c.voicing),tun), chordSoundMode==="block"?"block":"sweep", "guitar");
+    if(arp){ if(_fbArpMode===0) _fbArpMode=2; } else _fbArpMode=0;
+    if(!_gridPlayOn){ vis=i; montrer(i); } else { if(_fbArpMode>0){ _fbArp=_fbArpDepuisAccord(c); if(_fbArp) _fbArp._ch=c; } renderFretboard(); }
+    if(typeof _syncArpBtn==="function") _syncArpBtn(); maj(); }
+  function gestes(el,i){ let t=0, fait=false; const long=()=>{ if(fait) return; clearTimeout(t); fait=true; toucher(i,true); };   // comme les cartes : toucher = accord et gamme, appui long = son arpège
+    el.addEventListener("pointerdown",()=>{ fait=false; clearTimeout(t); t=setTimeout(long,400); }); ["pointerup","pointerleave"].forEach(v=>el.addEventListener(v,()=>clearTimeout(t)));
+    el.addEventListener("touchmove",()=>clearTimeout(t),{passive:true}); el.addEventListener("contextmenu",e=>{ e.preventDefault(); long(); });
+    el.addEventListener("click",()=>{ clearTimeout(t); if(fait){ fait=false; return; } toucher(i,false); }); }
+  const taille=(n,l,max)=>Math.max(8.5,Math.min(max,l/(Math.max(3,n)*0.55)));
+  function base(l,max){ const T=G().chords.map(c=>_accFr(c.name).length).sort((a,b)=>a-b); return taille(T[Math.floor((T.length-1)*0.8)],l,max); }   // une seule taille pour la rangée ; seuls les noms très longs rétrécissent
+  function ajuste(el,l,max){ el.style.fontSize=taille(el.textContent.length,l,max).toFixed(1)+"px"; }
+  // Le diagramme de la carte. Avec une corde à vide et la main plus haut, la carte part du sillet et les doigts deviennent minuscules : ici on part de la main, la corde à vide reste marquée ○ en haut.
+  function diagramme(c){ const src=_gridCarteDe(c), w=src && src.querySelector(".chord-diagram-wrap"); if(w && w.querySelector(".nt-forme")) return w.cloneNode(true);
+    const v=_parseVoicing(c.voicing), F=v.map(x=>x.fret).filter(f=>f>0), tun=[...INSTRUMENTS[appState.instrument].tunings].reverse(), cr=_degRootPc(c.name.split("/")[0]), haut=F.length && Math.min(...F)>=3 && v.some(x=>x.fret===0);
+    const svg=buildChordDiagramSVG(haut?v.map(x=>x.fret===0?Object.assign({},x,{fret:null}):x):v,{rootString:v.findIndex(x=>x.fret!==null),highlightTuning:tun,cmLabelMode:_diagLabelMode(),rolesRootPc:cr?cr.pc:null});
+    if(haut){ const pas=80/(v.length-1), X=[...svg.querySelectorAll("text")].filter(t=>t.textContent==="\u00d7"); v.forEach((x,k)=>{ if(x.fret!==0) return; const t=X.find(t=>Math.abs(+t.getAttribute("x")-(26+k*pas))<1); if(!t) return;
+      const o=document.createElementNS("http://www.w3.org/2000/svg","circle"); o.setAttribute("cx",26+k*pas); o.setAttribute("cy",17); o.setAttribute("r",4); o.setAttribute("fill","none"); o.setAttribute("stroke","#c9cdd6"); o.setAttribute("stroke-width",1.5); t.replaceWith(o); }); }
+    { const n=svg.querySelector('text[text-anchor="end"]'); if(n) n.setAttribute("x",14); }   // le numéro de case ne passe plus sous un doigt posé sur la corde grave
+    svg.setAttribute("viewBox","-9 6 125 "+(+svg.getAttribute("viewBox").split(" ")[3]-10)); return svg; }
+  function carte(i,ici,l,max){ const g=G(), c=g.chords[i], b=document.createElement("button"); b.type="button"; b.className="ue-carte"+(ici?" ici":""); b.dataset.i=i;
+    const n=document.createElement("span"); n.className="ue-nom"; n.textContent=_accFr(c.name); ajuste(n,l,max); b.appendChild(n);
+    const d=document.createElement("span"); d.className="ue-dia"; d.appendChild(diagramme(c)); b.appendChild(d);
+    gestes(b,i); return b; }
+  function changerVue(v){ vue=v; try{ localStorage.setItem("gmmUeVue",v); }catch(e){} maj(true); }
+  function suivre(boite,el){ if(!boite || !el || boite.scrollHeight<=boite.clientHeight+2) return; boite.scrollTop=Math.max(0, el.offsetTop-boite.offsetTop*(el.offsetParent===boite?0:1)-(boite.clientHeight-el.offsetHeight)/2); }
+  function accords(i){ const g=G(), L=g.chords.length, A=E.querySelector(".ue-accords"), N=E.querySelector("#ueNoms"), W=A.clientWidth;
+    N.style.display=vue==="A"?"":"none"; const bs=E.querySelector("#ueBascule"); bs.innerHTML=vue==="A"?IC.grille:IC.duo; bs.setAttribute("aria-label",vue==="A"?"Voir tous les diagrammes":"Voir l'accord en grand");
+    if(vue==="A"){
+      const cols=L<=4?L:L<=8?4:L<=12?6:7, lc=(W-(cols-1)*4)/cols, k=g.id+"|"+cols+"|"+Math.round(W)+"|"+g.chords.map(c=>c.name).join();
+      if(k!==cleN){ cleN=k; N.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))"; N.innerHTML=""; const bz=base(lc-4,14); g.chords.forEach(c=>{ const s=document.createElement("span"); s.textContent=_accFr(c.name); ajuste(s,lc-4,bz); N.appendChild(s); }); }
+      [...N.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); suivre(N,N.children[i]);
+      const D=document.createElement("div"); D.className="ue-duo"; if(L===1) D.style.gridTemplateColumns="1fr"; D.appendChild(carte(i,true,(W-8)/2-12,20)); if(L>1) D.appendChild(carte((i+1)%L,false,(W-8)/2-12,20));
+      A.innerHTML=""; A.appendChild(D);
+    } else {
+      const H=A.clientHeight; let m=null; for(let c=Math.min(L,2);c<=7;c++){ const r=Math.ceil(L/c), w=(W-(c-1)*5)/c, h=Math.max(82,(H-(r-1)*5)/r), t=Math.min(w/125,(h-20)/130), tient=r*82+(r-1)*5<=H; const s=t+(tient?10:0); if(!m||s>m.s) m={c,r,w,h,s}; }
+      if(!m || m.s<10){ const c=Math.min(L,5), w=(W-(c-1)*5)/c; m={c,w,h:Math.max(82,H/2.35)}; }   // trop d'accords pour un écran : 5 par rangée, la liste défile et suit l'accord en cours
+      const old=A.querySelector(".ue-tout"), k=[g.id,W,H,m.c].join(); let T=old && old.dataset.k===k && cle!=="" ? old : null;
+      if(!T){ T=document.createElement("div"); T.className="ue-tout"; T.dataset.k=k; T.style.gridTemplateColumns="repeat("+m.c+",minmax(0,1fr))"; T.style.gridAutoRows=m.h.toFixed(1)+"px"; g.chords.forEach((c,j)=>T.appendChild(carte(j,false,m.w-6,base(m.w-6,16)))); A.innerHTML=""; A.appendChild(T); }
+      [...T.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); const el=T.children[i]; if(el && T.scrollHeight>T.clientHeight+2) T.scrollTop=Math.max(0,el.offsetTop-(T.clientHeight-el.offsetHeight)/2);
+    } }
+  function mode(i){ const g=G(), c=g.chords[i], sc=(c.scale && SCALES[c.scale.family]) ? c.scale : appState.source, m=sc && SCALES[sc.family] && SCALES[sc.family].modes[sc.idx]; if(!m) return ["",""];
+    const nom=_racineAffichee(sc.root,c.name); let n=String(m.name).replace(/ \((Majeur|Mineur[^)]*)\)$/,""); if(c.pays) n=n.replace(/ \([^)]*\)$/,""); n=n.charAt(0).toLowerCase()+n.slice(1);
+    const rp=NOTES.indexOf(sc.root), s=_caracSemis(m.formula)[0], note=(s!==undefined && rp>=0) ? _noteFr(_spellPc(rp+s,nom,m.formula)) : "";
+    return [(c.pays?c.pays+" · ":"")+_noteFr(nom)+" "+n, note?(c.pays?note:"la couleur : "+note):""]; }
+  function poser(){ if(!E) return; const H=window.innerHeight, W=E.clientWidth-12, h=Math.round(Math.min(W*340/406, H*(H<720?0.345:0.375))); document.body.style.setProperty("--ue-bh",h+"px");
+    const p=E.querySelector(".ue-place").getBoundingClientRect(); document.body.style.setProperty("--ue-bt",Math.round(p.top)+"px"); document.body.style.setProperty("--ue-rt",Math.round(p.bottom+7)+"px"); cle=""; cleN=""; }
+  function maj(force){
+    document.body.classList.toggle("ue-non", magic());
+    if(!visible()) return; if(!E) return;
+    const g=G(); if(force===true){ cle=""; cleN=""; cleM=""; cleB=""; cleL=""; }
+    if(_gridPlayOn) vis=null;
+    if(etait && !_gridPlayOn && _gridReprise===null && vis===null){ etait=false; montrer(0); } etait=_gridPlayOn || (etait && _gridReprise!==null);
+    const l=[g.id,window.innerHeight,window.innerWidth,document.body.classList.contains("at-ruban")].join(); if(l!==cleL){ if(cleL && cleL.split(",")[0]!==String(g.id)) vis=null; cleL=l; poser(); titre(g); }
+    const i=indice(), k=[g.id,i,vue,_labelMode].join(); if(k!==cle){ const v=cle; accords(i); cle=k; }
+    const M=mode(i), km=M.join("|"); if(km!==cleM){ cleM=km; E.querySelector(".ue-mode b").textContent=M[0]; E.querySelector(".ue-mode em").textContent=M[1]; }
+    const ex=Array.isArray(g.aToi), et=COUCHES.map(c=>(c[3] && !ex)?"-":(typeof c[0]==="function"?c[0]():c[0])+(c[1]()?1:0)), t=bpm(), kb=[et,_gridPlayOn,_gridReprise!==null,t,g.tempo].join();
+    if(kb!==cleB){ cleB=kb; const cs=E.querySelector(".ue-couches"); cs.style.gridTemplateColumns="repeat("+(ex?4:3)+",minmax(0,1fr))";
+      [...cs.children].forEach((b,j)=>{ const c=COUCHES[j]; b.style.display=(c[3] && !ex)?"none":""; const o=!!c[1](); b.textContent=typeof c[0]==="function"?c[0]():c[0]; b.classList.toggle("on",o); b.setAttribute("aria-pressed",o?"true":"false"); });
+      E.querySelector("#ueJouer").innerHTML=_gridPlayOn ? IC.pause+"<span>Pause</span>" : IC.play+"<span>"+(_gridReprise!==null?"Reprendre":"Jouer")+"</span>";
+      E.querySelector("#ueTempo").textContent="♩ "+t; E.querySelector(".ue-tempo-pop input").value=t; E.querySelector(".ue-t0").textContent="♩ "+(g.tempo||80); E.querySelector(".ue-t0").setAttribute("aria-label","Tempo d'origine"); } }
+  function titre(g){ E.querySelector(".ue-titre span").textContent=String(g.name||"").split(" — ")[0]; const s=E.querySelector("#ueGrilles"), L=(typeof _currentFamily!=="undefined" && _currentFamily && _currentFamily.grids)||[];
+    s.innerHTML=""; L.forEach((x,j)=>{ const o=new Option(x.name,j); if(x===g) o.selected=true; s.appendChild(o); }); s.disabled=L.length<2; E.querySelector(".ue-titre i").style.display=L.length<2?"none":""; }
+  function ouvrir(){ if(!G() || magic()) return; if(!E) construire(); on=true; vis=null;
+    const t=document.querySelector('#tabBar .tab-btn[data-target="manche"]'); if(t && !t.classList.contains("active")) t.click();
+    const a=document.getElementById("accChords"); if(a) a.open=true; if(window._couchesOuvrir) window._couchesOuvrir(false);
+    document.body.classList.add("ue"); window.scrollTo(0,0); if(!_gridPlayOn && _gridReprise===null && debout()) montrer(0); maj(true); if(window._boardZoom) window._boardZoom(); }
+  function fermer(){ on=false; document.body.classList.remove("ue"); if(window._couchesOuvrir) window._couchesOuvrir(false); window.scrollTo(0,0); }
+  function bouton(){ const h=document.getElementById("homeBtn"); if(!h || document.getElementById("ueBtn")) return; const b=document.createElement("button"); b.type="button"; b.id="ueBtn"; b.title="Tout en un écran"; b.setAttribute("aria-label","Tout en un écran"); b.innerHTML=IC.entrer; b.addEventListener("click",ouvrir); h.parentNode.insertBefore(b,h); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bouton); else bouton();
+  setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
+  let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
+  return {ouvrir, fermer, maj, tempoDe, etat:()=>({on, vue, visible:visible(), i:G()?indice():null})};
+})();
 </script>
 </body>
 </html>
