@@ -8,6 +8,7 @@ fs.writeFileSync(__dirname+'/../cadre-test.html','<!DOCTYPE html><html><head><me
     for(let y=690;y>=200;y-=20){ await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:200,y}]}); await p.waitForTimeout(8);} await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await p.waitForTimeout(700); }
   // 1. cadre à hauteur de contenu (aperçu de l'app Claude)
   const c=await b.newPage(vp); await c.goto('http://127.0.0.1:8766/cadre-test.html',{waitUntil:'load'}); await c.waitForTimeout(4000);
+  await c.frames()[1].evaluate(()=>{const a=document.getElementById('acAide');if(a)a.click();}); await c.waitForTimeout(1500);   // v1833 : l'accueil tient en un écran, on ouvre ? pour avoir de quoi défiler
   const h0=await c.evaluate(()=>document.getElementById('f').style.height); await glisse(c); await c.waitForTimeout(1200);
   const rc=await c.evaluate(()=>({y:scrollY, h:document.getElementById('f').style.height}));
   ok(rc.y>300,'cadre de l\'app Claude : le doigt fait descendre l\'accueil ('+rc.y+' px)');
@@ -15,6 +16,7 @@ fs.writeFileSync(__dirname+'/../cadre-test.html','<!DOCTYPE html><html><head><me
   // 2. page normale
   const p=await b.newPage(vp); const err=[]; p.on('pageerror',e=>err.push(String(e)));
   await p.goto('http://127.0.0.1:8766/'+U,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+  await p.evaluate(()=>{const a=document.getElementById('acAide');if(a)a.click();}); await p.waitForTimeout(300);   // v1833
   await glisse(p); const y1=await p.evaluate(()=>scrollY); ok(y1>300,'page normale : l\'accueil défile ('+y1+' px)');
   const dessous=await p.evaluate(()=>{ const hs=document.getElementById('homeScreen'); const pts=[[20,100],[206,400],[390,780],[206,810],[30,790]]; return pts.filter(([x,y])=>{const e=document.elementFromPoint(x,y); return !(e && (e===hs||hs.contains(e)));}).map(([x,y])=>x+','+y+':'+(document.elementFromPoint(x,y)||{}).id); });
   ok(dessous.length===0,'rien de l\'app ne passe par-dessus l\'accueil '+dessous);

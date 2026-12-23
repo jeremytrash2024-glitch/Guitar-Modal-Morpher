@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1832 · 23/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1833 · 23/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24253,6 +24253,7 @@ _fbArp=null;   // v1542 : l'arpège affiché suit la nouvelle grille
 try{ _paysageNomGrille(gr); }catch(e){}   // v1288
 _activeGrid=gr;                    // 8b : la section Accords affichera cette grille
 _selectedGrid=gr;                  // garde la sélection cohérente si on ressort
+try{ if(window._accueil && window._accueil.noter) window._accueil.noter(gr); }catch(e){}   // v1833 : ▶ Reprendre
 _gridBandOn=false;                 // chaque grille s'ouvre sur son groove de famille
 _gridArpOn=!!gr.arp;               // et sur sa rythmique plaquée, sauf grille écrite en arpège (v929)
 if(!_bassTimbreManuel && typeof STYLE_FAMILIES!=="undefined"){   // v960 : son de basse par défaut de la famille (Höfner en Fusion et Jazz)
@@ -31233,6 +31234,75 @@ window._rang=(function(){
     const lb=document.getElementById("chordModeLabel"); if(!lb) return; let S=document.getElementById("sousManche"); if(!S){ S=document.createElement("div"); S.id="sousManche"; }
     lb.after(S); S.textContent=""; const b=card && card.querySelector("#gridPlayBtn"); if(b) S.appendChild(b.parentNode); }
   return {ranger, jouer, vider:()=>{ const S=document.getElementById("sousManche"); if(S) S.textContent=""; }};
+})();
+</script>
+<style>/* v1833 — ACCUEIL EN TUILES, tout en un écran (maquette B, choix de Jérémy). .ac = l'accueil lui-même ; un outil ouvert garde son écran d'avant, sans le mot d'accueil. */
+#homeScreen .ac-tete,#homeScreen .ac-court,#acReprendre{display:none;}
+#homeScreen:not(.ac)>.home-title,#homeScreen:not(.ac)>.home-sub{display:none;}
+#homeScreen.ac{padding:0 2px 24px;gap:0;background:#000;align-items:stretch;text-align:left;}
+#homeScreen.ac>*{width:100%;max-width:420px;margin-left:auto;margin-right:auto;}
+#homeScreen.ac>.home-title,#homeScreen.ac>.home-sub{display:none;}
+#homeScreen.ac .ac-tete{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.ac-nom{flex:1;min-width:0;font-size:1.18rem;font-weight:600;color:#fff;line-height:1.15;}
+.ac-nom small{display:block;font-size:.7rem;font-weight:500;color:#6d95ea;margin-top:2px;}
+#acAide{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#1b1f2a;color:#c9cedb;font-family:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;}
+#acAide[aria-pressed=true]{background:#234a9c;color:#fff;}
+#homeScreen.ac .home-cards:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#homeScreen.ac .home-groupe{grid-column:1/-1;margin:3px 2px -4px;font-size:.8rem;line-height:1.25;letter-spacing:0;text-transform:none;color:#8d95a8;opacity:1;}
+#homeScreen.ac .home-groupe:first-of-type{display:none;}
+#homeScreen.ac .home-card,#homeScreen.ac #acReprendre{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-content:center;align-items:center;min-height:50px;margin:0;padding:4px 8px 4px 10px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;text-align:left;cursor:pointer;}
+#homeScreen.ac .hc-emoji{font-size:min(1.35rem,24px);margin:0;text-align:center;line-height:1;grid-row:1/span 2;}
+#homeScreen.ac .hc-title{font-size:min(.94rem,16px);font-weight:600;line-height:1.15;margin:0;overflow-wrap:break-word;}
+#homeScreen.ac .hc-desc{display:none;}
+#homeScreen.ac .home-card:not(#homeStyle) .hc-title{grid-row:1/span 2;}
+#homeScreen.ac #homeStyle,#homeScreen.ac #acReprendre{grid-column:1/-1;min-height:58px;padding:5px 14px;border-radius:14px;}
+#homeScreen.ac #homeStyle .hc-title,#homeScreen.ac #acReprendre .hc-title{font-size:1.06rem;align-self:end;}
+#homeScreen.ac .ac-court{display:block;align-self:start;font-size:.82rem;line-height:1.25;color:#9aa2b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#homeScreen.ac #acReprendre{background:#234a9c;border-color:#3f78e8;}
+#homeScreen.ac #acReprendre .ac-court{color:#c5d3f5;}
+#homeScreen.ac #acReprendre.vide{display:none;}
+#homeScreen.ac .home-card:active,#homeScreen.ac #acReprendre:active{transform:scale(.98);border-color:#7aa5ff;}
+/* le conseil de la première fois prend la place de Reprendre, et revient avec ? */
+#homeScreen.ac>.home-sub.home-premiere{margin:0 auto 10px;font-size:min(.86rem,14.5px);line-height:1.35;}
+#homeScreen.ac.premiere>.home-premiere,#homeScreen.ac.aide>.home-premiere{display:block;}
+/* ? : les explications d'avant, une carte par ligne */
+#homeScreen.ac.aide .home-cards:not(.hidden){grid-template-columns:minmax(0,1fr);}
+#homeScreen.ac.aide .home-card,#homeScreen.ac.aide #homeStyle{padding:10px 14px 10px 10px;}
+#homeScreen.ac.aide .home-card .hc-title,#homeScreen.ac.aide .home-card:not(#homeStyle) .hc-title{grid-row:auto;align-self:center;font-size:1.02rem;}
+#homeScreen.ac.aide .home-card .hc-emoji{grid-row:1;}
+#homeScreen.ac.aide .home-card .ac-court{display:none;}
+#homeScreen.ac.aide .home-card .hc-desc{display:block;grid-column:2;margin-top:3px;font-size:.84rem;line-height:1.4;color:#a9b0c0;}
+#homeScreen.ac .home-credits{margin-top:26px;}
+@media (min-width:600px){#homeScreen.ac>*{max-width:900px;}
+  #homeScreen.ac .home-cards:not(.hidden){grid-template-columns:repeat(4,minmax(0,1fr));}
+  #homeScreen.ac #homeStyle,#homeScreen.ac #acReprendre,#homeScreen.ac #homeMagic,#homeScreen.ac #homeKoto{grid-column:span 2;}
+  #homeScreen.ac.premiere #homeStyle{grid-column:1/-1;}
+  #homeScreen.ac.aide .home-cards:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr));}
+  #homeScreen.ac.aide .home-card,#homeScreen.ac.aide #acReprendre{grid-column:auto !important;}}
+body.home-open #landBarBtn{display:none !important;}
+</style>
+<script>
+// v1833 — ACCUEIL EN TUILES. Les 15 cartes existantes restent (mêmes ids, mêmes écouteurs) ; en plus : ▶ Reprendre (dernière grille ouverte), ? (les explications d'avant), la version.
+window._accueil=(function(){
+  const hs=document.getElementById("homeScreen"), box=document.getElementById("homeCards"), CLE="gmmDerniereGrille"; if(!hs || !box) return {};
+  const trouver=id=>{ for(const f of STYLE_FAMILIES){ if(f.nouveautes || !f.grids) continue; const g=f.grids.find(g=>g.id===id); if(g) return {f,g}; } return null; };
+  const derniere=()=>{ try{ const id=localStorage.getItem(CLE); return id ? trouver(id) : null; }catch(e){ return null; } };
+  function noter(gr){ if(gr && gr.id && trouver(gr.id)) try{ localStorage.setItem(CLE,gr.id); }catch(e){} }
+  const T=document.createElement("div"); T.className="ac-tete"; T.innerHTML='<div class="ac-nom">Guitar Modal Morpher<small id="acVersion"></small></div><button type="button" id="acAide" aria-pressed="false" aria-label="Expliquer chaque outil">?</button>';
+  hs.prepend(T);
+  const R=document.createElement("button"); R.type="button"; R.id="acReprendre"; R.innerHTML='<span class="hc-emoji">▶</span><span class="hc-title">Reprendre</span><span class="ac-court"></span>';
+  const c=document.createElement("span"); c.className="ac-court"; c.textContent="Choisir une grille et improviser"; document.querySelector("#homeStyle .hc-title").after(c);
+  T.querySelector("#acAide").addEventListener("click",()=>{ const v=hs.classList.toggle("aide"); document.getElementById("acAide").setAttribute("aria-pressed",v?"true":"false"); });
+  R.addEventListener("click",()=>{ const d=derniere(); if(!d) return; document.getElementById("homeStyle").click();   // même chemin que « Jouer sur un style » : tout l'état est remis comme il faut
+    _currentFamily=d.f; _selectedGrid=d.g; enterPlay(); });
+  function maj(){ const ici=!box.classList.contains("hidden"); if(hs.classList.contains("ac")!==ici) hs.classList.toggle("ac",ici); if(!ici) return;
+    if(box.firstElementChild!==R) box.prepend(R);
+    const d=derniere(), t=d ? d.g.name.split(" — ")[0] : "", s=R.querySelector(".ac-court"); if(s.textContent!==t) s.textContent=t;
+    R.classList.toggle("vide",!d); if(hs.classList.contains("premiere")===!!d) hs.classList.toggle("premiere",!d);
+    const v=document.getElementById("versionBadge"), n=document.getElementById("acVersion"), vt=v?v.textContent.trim():""; if(n.textContent!==vt) n.textContent=vt; }
+  const mo=new MutationObserver(maj); mo.observe(box,{attributes:true,attributeFilter:["class"]}); mo.observe(hs,{attributes:true,attributeFilter:["class"]});
+  maj(); setTimeout(maj,1600);
+  return {noter, maj, derniere};
 })();
 </script>
 </body>
