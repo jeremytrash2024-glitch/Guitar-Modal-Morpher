@@ -14,7 +14,7 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  [1,2,3].forEach(p=>[1,-1].forEach(sens=>{ Object.assign(w._raf.etat,{palier:p,sens}); const N=w._raf.PALIERS[p-1];
   G.forEach(gr=>{ if(!gr.chords||!gr.chords.length) return; const L=gr.chords.length;
    gr.chords.forEach((ch,i)=>{ const bb=(ch.sig||4), beats=ch.beats||bb; if(beats<bb) return; const fin=beats-bb;
-     const ev=w._rafBar(ch,gr,i,fin,bb).filter(e=>e.raf==="rafale"); const nx=gr.chords[(i+1)%L], cible=w._rafCible(nx); if(cible===null) return; n++;
+     const ev=w._rafBar(ch,gr,i,fin,bb).filter(e=>e.raf==="rafale"); const nx=gr.chords[(i+1)%L], cible=w._rafCibleDe?w._rafCibleDe(gr,i+1):w._rafCible(nx); if(cible===null) return; n++;
      const pcs=new Set(w._soloScalePcs(ch,gr)); const k=w.kvParseChord(nx.name); const tons=new Set(k.iv.map(x=>(k.root+x)%12));
      const der=ev[ev.length-1];
      const bon= ev.length===N && Math.abs(der.beat+0.25-bb)<1e-9 && ev.every(e=>pcs.has(e.midi%12)) && ev.every((e,j)=>!j || (sens>0 ? e.midi>ev[j-1].midi : e.midi<ev[j-1].midi))
