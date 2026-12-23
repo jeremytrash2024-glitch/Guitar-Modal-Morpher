@@ -17,6 +17,6 @@ setTimeout(()=>{ const w=dom.window; try{
    _activeGrid=STYLE_FAMILIES.find(f=>f.id==="prog").grids[0]; _kotoNoteGrille(64,0,1); const b=gain.gain.value;
    _kotoBuffer=kb; _kotoSortie=ks; _activeGrid=ag; audioCtx=ac; return [a,b]; })()`);
  ok(Math.abs(20*Math.log10(g[0]/g[1])-gr.kotoDb)<0.01,'kotoDb appliqué au koto ('+(20*Math.log10(g[0]/g[1])).toFixed(2)+' dB)');
- ok(/v16(69|[7-9]\d) · /.test(w.document.body.innerHTML),'badge ≥ v1669');
+ ok(/v1(669|6[7-9]\d|[7-9]\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1669');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

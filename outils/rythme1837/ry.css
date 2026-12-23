@@ -1,0 +1,75 @@
+/* v1837 — ONGLET RYTHME (maquette A, choix de Jérémy) : une barre de trois boutons, ▶ et le tempo toujours en haut, un écran à la fois. */
+#ryBarre,#ryJeu{display:none;}
+body.ry-barre #ryBarre{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 12px;}
+body.ry-barre #ryJeu{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,min(62px,17vw)) 48px;gap:8px;align-items:center;margin:0 0 12px;}
+body.ry-barre.in-app .acc.ry-off.ry-off.ry-off,body.ry-barre.in-app #boardScaleNow,.ry-cache.ry-cache{display:none !important;}
+body.ry-barre .acc[data-tab=rythme]{border:0;background:none;box-shadow:none;margin:0;overflow:visible;}
+body.ry-barre .acc[data-tab=rythme]>summary{display:none;}
+body.ry-barre .acc[data-tab=rythme]>.acc-body{padding:0;}
+#ryBarre button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:4px 0;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.8rem,13.5px,3.7vw);font-weight:600;line-height:1.1;cursor:pointer;}
+#ryBarre button i{font-style:normal;font-size:min(1.2rem,20px);line-height:1;}
+#ryBarre button.on,#ryFam button.on,.ry-tuile.on,#ryMoities button.on,.ry-seg button.on{background:#234a9c !important;border-color:#3f78e8 !important;color:#fff !important;}
+#ryJeu .rythme-toggle{width:100%;min-width:0 !important;min-height:50px;padding:0 4px;border:1px solid #3450b0;border-radius:12px;background:#1d2b6b;color:#fff;font-family:inherit;font-size:min(1.05rem,17px,4.7vw) !important;font-weight:600;white-space:nowrap;}
+#ryJeu .rythme-toggle.on{background:#8f1f2b;border-color:#c23a49;}
+#ryJeu .rythme-toggle::after{content:" " attr(data-mot);}
+#ryJeu .ry-pm{min-width:0;min-height:50px;padding:0;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:1.3rem;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+#ryTempo{text-align:center;font-size:min(1rem,17px);font-weight:600;white-space:nowrap;}
+/* Rythmes : une famille, puis on touche */
+#ryFam{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none;} #ryFam::-webkit-scrollbar{display:none;}
+#ryFam button{flex:none;min-height:44px;padding:0 14px;border:1px solid #2a3040;border-radius:22px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.88rem,16px);font-weight:600;cursor:pointer;}
+#ryTuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.ry-tuile{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:56px;padding:6px 10px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.94rem,16.5px);font-weight:600;line-height:1.2;text-align:left;overflow-wrap:anywhere;cursor:pointer;}
+.ry-tuile small,.ry-gros small{display:block;margin-top:2px;font-size:min(.76rem,13.5px);font-weight:400;color:#9aa2b5;} .ry-tuile.on small{color:#c5d3f5;}
+.ry-tuile.joue::after{content:"";height:3px;margin-top:5px;border-radius:2px;background:#ffcf4d;}
+.ry-gros{display:block;width:100%;min-height:50px;margin:10px 0 0;padding:8px 14px;border:1px solid #2a3040;border-radius:12px;background:#0c0e14;color:#c9cedb;font-family:inherit;font-size:min(.94rem,16.5px);font-weight:600;line-height:1.25;text-align:left;cursor:pointer;}
+.ry-or{border-color:#7a6420;color:#ffd76a;}
+#accDrums .ry-ligne,#accGuitar .ry-ligne{display:grid;grid-template-columns:min(5.2rem,96px) minmax(0,1fr);gap:8px;align-items:center;margin:10px 0 0;}
+.ry-ligne>label,.ry-ligne>b{font-size:min(.88rem,16px) !important;font-weight:600;color:#a9b0c0 !important;min-width:0 !important;}
+.ry-ligne>select,#ryPartir select{width:100%;min-width:0 !important;min-height:48px;padding:0 12px !important;border:1px solid #2a3040 !important;border-radius:12px !important;background:#12151d !important;color:#fff !important;font-family:inherit;font-size:min(.92rem,16.5px) !important;text-overflow:ellipsis;}
+.ry-ligne>select,#ryPartir select{-webkit-appearance:none;appearance:none;padding-right:34px !important;background:#12151d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%237aa5ff' stroke-width='2' fill='none'/></svg>") no-repeat right 14px center !important;}
+.ry-ligne>input[type=range]{width:100%;min-width:0;} .ry-ligne.ry-3{grid-template-columns:min(5.2rem,96px) minmax(0,1fr) 44px !important;}
+.ry-seg{display:grid !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;}
+#accDrums .ry-seg button,#accGuitar .ry-seg button{width:100%;min-width:0;height:auto;min-height:46px;padding:2px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.84rem,15px,3.7vw);font-weight:600;line-height:1.15;}
+/* Ma batterie : deux temps à la fois, des cases pour le doigt */
+#seqPanel{margin:0;padding:0;border:0;} #seqPanel>summary{display:none;}
+#ryMoities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px;}
+#ryMoities button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:50px;padding:4px 8px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.84rem,15px);font-weight:600;line-height:1.1;cursor:pointer;}
+#ryMoities svg{display:block;width:min(116px,100%);height:20px;}
+#seqPanel .seq-row{gap:6px;margin:0 0 6px;} #seqPanel .seq-cells{gap:4px;}
+#seqPanel .seq-lb{flex:0 0 min(3.4rem,56px,16vw);font-size:min(.8rem,13.5px,3.7vw);font-weight:600;color:#c9cedb;text-align:left;}
+#seqPanel .seq-cell{height:44px;border:1px solid #2a3040;border-radius:8px;background-color:#12151d;}
+#seqPanel .seq-cell.oddbeat{background-color:#1a1e29;background-image:none;}
+#seqPanel .seq-cell.ghost{background-color:#24407a;border-color:#2f5196;opacity:1;} #seqPanel .seq-cell.norm{background-color:#3f78e8;border-color:#3f78e8;} #seqPanel .seq-cell.acc{background-color:#ff8a2b;border-color:#ff8a2b;}
+#seqPanel .seq-cell.bass{font-size:.95rem;} #seqPanel .seq-cell.bass.ghost{background-color:#1f5a4a;border-color:#1f5a4a;color:#e6fff7;} #seqPanel .seq-cell.bass.norm{background-color:#2e9c7a;border-color:#2e9c7a;} #seqPanel .seq-cell.bass.acc{background-color:#46d3a3;border-color:#46d3a3;}
+#seqPanel .seq-cell.now{box-shadow:0 0 0 2px #ffcf4d inset;border-color:#ffcf4d;}
+#seqPanel .seq-tick{font-size:min(.76rem,13px);color:#7a8296;} #seqPanel .seq-tick.strong{font-size:min(.95rem,16px);color:#fff;}
+#ryBasse{display:flex;gap:6px;align-items:flex-start;} #ryBasse #seqBassGrid{flex:1;min-width:0;} #ryBasse #seqBassGrid .seq-lb{display:none;}
+#seqBassPlayBtn{flex:0 0 min(3.4rem,56px,16vw);min-width:0 !important;height:44px;padding:0;border:1px solid #2a3040;border-radius:8px;background:#12151d;color:#c9cedb;font-family:inherit;font-size:min(.78rem,13px,3.5vw) !important;font-weight:600;line-height:1.15;}
+#seqBassPlayBtn::after{content:"\A Basse";white-space:pre;} #seqBassPlayBtn.on{background:#1f5a4a;border-color:#2e9c7a;color:#fff;}
+#accDrums #seqBassBrush{gap:6px;margin:0 0 8px;} #accDrums #seqBassBrush button{flex:1;width:auto;min-width:0;height:44px;border:1px solid #2a3040;border-radius:10px;background:#12151d;font-family:inherit;font-size:.95rem;font-weight:700;} #accDrums #seqBassBrush button.on{background:#1f5a4a;border-color:#2e9c7a;color:#fff;}
+#ryLegende{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 2px 0;font-size:min(.78rem,13.5px);color:#9aa2b5;} #ryLegende i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:4px;vertical-align:-1px;}
+#ryActions{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 52px;gap:8px;margin:12px 0 0;}
+#ryActions button,#ryPartir .pill-btn,#ryPlus .pill-btn{width:100%;min-width:0;min-height:48px;padding:2px 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#c9cedb;font-family:inherit;font-size:min(.86rem,15px,3.8vw);font-weight:600;line-height:1.2;cursor:pointer;}
+#ryActions button[aria-expanded=true]{border-color:#3f78e8;color:#fff;}
+#ryPartir,#ryPlus{margin:10px 0 0;padding:10px;border:1px solid #20242f;border-radius:14px;} #ryPartir .ry-deux,#ryPlus .ry-deux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;} #ryPlus .ry-ligne:first-child{margin-top:0;}
+#seqHint{font-size:min(.8rem,14px);} #seqBassDiag{font-size:min(.76rem,13px);}
+/* Guitare */
+#rythmeProgInfo{margin:6px 2px 0;font-size:min(.78rem,13.5px) !important;line-height:1.35;} #ampPanel{margin-top:12px !important;border-radius:12px !important;padding:0 12px !important;} #ampPanel>summary{display:flex;align-items:center;min-height:48px;font-size:min(.92rem,16px) !important;} #ampPanel[open]{padding-bottom:12px !important;} #ampPanel .pill-btn{min-height:46px;}
+/* couché : au milieu, à l'écart des boutons de côté ; la mesure entière tient, plus de moitiés */
+@media (orientation:landscape) and (max-height:600px){
+  body.ry-barre #ryBarre,body.ry-barre #ryJeu,body.ry-barre .acc[data-tab=rythme]{width:min(600px,calc(100vw - 170px));box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;}
+  body.ry-barre #ryBarre button{flex-direction:row;min-height:44px;gap:8px;} #ryTuiles{grid-template-columns:repeat(3,minmax(0,1fr));} #ryMoities{display:none;} #seqPanel .seq-cells{gap:2px;} #seqPanel .seq-cell{height:36px;}
+}
+@media not all and (orientation:landscape) and (max-height:600px){
+  #seqPanel[data-moitie="1"][data-pas="16"] .seq-cells>:nth-child(n+9),#seqPanel[data-moitie="2"][data-pas="16"] .seq-cells>:nth-child(-n+8),
+  #seqPanel[data-moitie="1"][data-pas="12"] .seq-cells>:nth-child(n+7),#seqPanel[data-moitie="2"][data-pas="12"] .seq-cells>:nth-child(-n+6){display:none;}
+}
+/* debout : la flèche ← couvrait la ligne de basse ; elle prend la place du titre, en haut à gauche */
+@media (orientation:portrait){
+  body.ry-barre.in-app:not(.etude-sousvue) #appBackBtn{position:absolute !important;top:var(--ry-haut,26px) !important;left:16px !important;bottom:auto !important;right:auto !important;width:44px;height:44px;opacity:1 !important;pointer-events:auto !important;transform:none !important;}
+  body.ry-barre.in-app:not(.etude-sousvue) .app-title-compact{visibility:hidden;}
+}
+/* la pastille « ♫ basse : … » allongeait l'en-tête dès la première note : tout descendait sous le doigt */
+body.ry-barre #panneBox.info{display:none !important;}
+/* téléphone tourné : la grille restait au-dessus de l'onglet Rythme */
+body.ry-barre.in-app #accChords:not(.tab-active){display:none !important;}
