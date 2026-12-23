@@ -1,0 +1,27 @@
+/* v1832 — PAGE COMPLÈTE RANGÉE (Jérémy : « l'ancienne est bien mais il faut du rangement, par exemple basse »). Un instrument par ligne ; ▾ ouvre ses réglages. */
+.grid-toggles .rg{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.rg-t{font-size:13px;font-weight:700;color:#8d95a8;margin:6px 2px 0;}
+.rg-l{border:1px solid #2a3040;border-radius:14px;background:#12151d;overflow:hidden;}
+.rg-h{display:flex;align-items:center;min-height:52px;}
+.rg-h>.grid-toggle{flex:0 0 104px;min-width:0;height:40px;margin:6px 0 6px 6px;padding:0 4px;border-radius:10px;border:1.5px solid #3b4050;background:#000;color:#a9b0c0;font-size:0;text-align:center;}
+.rg-h>.grid-toggle::after{content:attr(data-nom);font-size:15px;font-weight:700;}
+.rg-h>.grid-toggle.on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+.rg-o{flex:1;min-width:0;height:52px;margin:0;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;border:0;background:none;color:#c9cedb;font-family:inherit;font-size:14px;text-align:left;cursor:pointer;}
+.rg-o span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rg-o b{flex:1;font-size:15px;}
+.rg-o i{flex:none;font-style:normal;color:#7aa5ff;font-size:16px;}
+.rg-d{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 8px;border-top:1px solid #2a3040;}
+.rg-l.ouvert .rg-d{display:grid;}
+.rg-e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.rg-d>.grid-toggle,.rg-e>.grid-toggle{width:100%;max-width:none;min-width:0;min-height:42px;margin:0;padding:0 6px;border-radius:10px;font-size:13px;line-height:1.2;text-align:center;white-space:normal;}
+.rg-d>select.grid-toggle,.rg-d>.rg-large{grid-column:1/-1;}
+.rg-d>select.grid-toggle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;text-align:left;padding:0 34px 0 12px;}
+.rg-voix{display:flex;gap:8px;}
+.rg-voix>.grid-toggle{flex:0 0 44px !important;width:44px !important;min-width:44px !important;min-height:42px;padding:0 !important;border-radius:10px;font-size:20px !important;}
+.rg-voix>.grid-inst-select{flex:1 1 auto !important;max-width:none !important;min-width:0;min-height:42px;border-radius:10px !important;font-size:15px !important;padding:0 12px !important;}
+.rg-e>.at-aide,.rg-e>.rfg-manche,.rg-d>#diagSonTxt,.rg-d>#diagSonTxt~.at-aide{grid-column:1/-1;}
+.rg-d>#diagSonTxt:empty{display:none;}
+#sousManche{margin:8px 0 14px;}
+#sousManche:empty{display:none;}
+#sousManche>div{margin-top:0 !important;}
+body.capture-mode #sousManche{display:none;}

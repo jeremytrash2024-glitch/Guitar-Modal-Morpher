@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1831 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1832 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14592,7 +14592,9 @@ _rgcInterrupteurs(gr,card);
 _rgcAvis(gr,card);
 _rgcInstruments(gr,card);
 _rgcPompe(gr,card);
+if(window._rang) window._rang.jouer(card);
 progBox.appendChild(card);
+if(window._rang) setTimeout(()=>{ try{ if(card.isConnected) window._rang.ranger(gr,card); }catch(e){ console.warn(e); } },0);   // v1832 : après les boutons posés en différé (niveau et voix du Solo)
 }
 // Sélecteur ◁ grille ▷ de la famille (caché s'il n'y a qu'une grille)
 function _rgcSelecteurVamp(gr){
@@ -20264,6 +20266,7 @@ toggleGridPlay(gr, btn);        // démarre le moteur ; btn devient Stop
 }
 function renderChords(){
 if(_activeGrid){ renderGridChords(_activeGrid); return; }
+if(window._rang) window._rang.vider();   // v1832 : plus de grille, plus de ▶ sous le manche
 const _mb=document.getElementById("magicBuilder");
 if(_mb && !_mb.classList.contains("hidden") && appState.source){
 appState.source.root=appState.root;
@@ -31142,6 +31145,88 @@ window._ue=(function(){
   setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
   let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
   return {ouvrir, entree, fermer, maj, tempoDe, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
+})();
+</script>
+<style>/* v1832 — PAGE COMPLÈTE RANGÉE (Jérémy : « l'ancienne est bien mais il faut du rangement, par exemple basse »). Un instrument par ligne ; ▾ ouvre ses réglages. */
+.grid-toggles .rg{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.rg-t{font-size:13px;font-weight:700;color:#8d95a8;margin:6px 2px 0;}
+.rg-l{border:1px solid #2a3040;border-radius:14px;background:#12151d;overflow:hidden;}
+.rg-h{display:flex;align-items:center;min-height:52px;}
+.rg-h>.grid-toggle{flex:0 0 104px;min-width:0;height:40px;margin:6px 0 6px 6px;padding:0 4px;border-radius:10px;border:1.5px solid #3b4050;background:#000;color:#a9b0c0;font-size:0;text-align:center;}
+.rg-h>.grid-toggle::after{content:attr(data-nom);font-size:15px;font-weight:700;}
+.rg-h>.grid-toggle.on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+.rg-o{flex:1;min-width:0;height:52px;margin:0;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;border:0;background:none;color:#c9cedb;font-family:inherit;font-size:14px;text-align:left;cursor:pointer;}
+.rg-o span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rg-o b{flex:1;font-size:15px;}
+.rg-o i{flex:none;font-style:normal;color:#7aa5ff;font-size:16px;}
+.rg-d{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 8px;border-top:1px solid #2a3040;}
+.rg-l.ouvert .rg-d{display:grid;}
+.rg-e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.rg-d>.grid-toggle,.rg-e>.grid-toggle{width:100%;max-width:none;min-width:0;min-height:42px;margin:0;padding:0 6px;border-radius:10px;font-size:13px;line-height:1.2;text-align:center;white-space:normal;}
+.rg-d>select.grid-toggle,.rg-d>.rg-large{grid-column:1/-1;}
+.rg-d>select.grid-toggle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;text-align:left;padding:0 34px 0 12px;}
+.rg-voix{display:flex;gap:8px;}
+.rg-voix>.grid-toggle{flex:0 0 44px !important;width:44px !important;min-width:44px !important;min-height:42px;padding:0 !important;border-radius:10px;font-size:20px !important;}
+.rg-voix>.grid-inst-select{flex:1 1 auto !important;max-width:none !important;min-width:0;min-height:42px;border-radius:10px !important;font-size:15px !important;padding:0 12px !important;}
+.rg-e>.at-aide,.rg-e>.rfg-manche,.rg-d>#diagSonTxt,.rg-d>#diagSonTxt~.at-aide{grid-column:1/-1;}
+.rg-d>#diagSonTxt:empty{display:none;}
+#sousManche{margin:8px 0 14px;}
+#sousManche:empty{display:none;}
+#sousManche>div{margin-top:0 !important;}
+body.capture-mode #sousManche{display:none;}
+</style>
+<script>
+// v1832 — PAGE COMPLÈTE RANGÉE. On déplace les boutons existants (mêmes écouteurs, mêmes ids) : rien n'est recréé, rien ne disparaît.
+// Un instrument par ligne : le bouton allume ou coupe, son réglage principal est écrit à côté, ▾ ouvre le reste. Ce qui n'est rangé nulle part tombe dans « Autres réglages ».
+window._rang=(function(){
+  let ouvert="";   // la ligne ouverte reste ouverte quand on change de grille
+  const tx=e=>String(e.tagName==="SELECT" ? ((e.selectedOptions[0]||{}).textContent||"") : e.textContent).trim();
+  const OUI="(?:ON|OFF|oui|non)$", court=s=>s.replace(/^[^:]*:\s*/,"").replace(/^./,x=>x.toUpperCase());
+  function ranger(gr,card){
+    const T=card.querySelector(".grid-toggles"), I=card.querySelector(".grid-inst-row"); if(!T || !I || T.querySelector(".rg")) return;
+    const avis=[...card.children].find(x=>x!==T && x.classList.contains("grid-toggles")), R=document.createElement("div"); R.className="rg";
+    const reste=()=>[...T.children,...I.children].filter(e=>e!==R), prendre=rx=>reste().filter(e=>!e.dataset.rg && rx.test(tx(e))).map(e=>{ e.dataset.rg="1"; return e; });
+    const nu=e=>{ const d=e.style.display; e.removeAttribute("style"); if(d) e.style.display=d; return e; }, resumes=[];
+    const titre=t=>{ const d=document.createElement("div"); d.className="rg-t"; d.textContent=t; R.appendChild(d); };
+    function boite(cle,tete,details,resume){
+      const l=document.createElement("div"), h=document.createElement("div"), o=document.createElement("button"), f=document.createElement("i"), d=document.createElement("div");
+      l.className="rg-l"; l.dataset.cle=cle; h.className="rg-h"; o.type="button"; o.className="rg-o"; d.className="rg-d"; if(tete) h.appendChild(tete);
+      if(resume){ const s=document.createElement("span"); o.appendChild(s); resumes.push(()=>{ const t=resume(); if(s.textContent!==t) s.textContent=t; }); } else { const b=document.createElement("b"); b.textContent=cle; o.appendChild(b); }
+      o.appendChild(f); h.appendChild(o); details.forEach(e=>d.appendChild(e)); l.append(h,d); R.appendChild(l);
+      l._maj=()=>{ const v=ouvert===cle && details.length>0; l.classList.toggle("ouvert",v); f.textContent=details.length?(v?"▴":"▾"):""; o.setAttribute("aria-expanded",v?"true":"false"); o.setAttribute("aria-label",(resume?"Réglages : ":"")+cle); };
+      o.addEventListener("click",()=>{ if(!details.length) return; ouvert=ouvert===cle?"":cle; R.querySelectorAll(".rg-l").forEach(x=>x._maj()); }); l._maj();
+    }
+    function ligne(cle,rx,rxs,resume,avant){ const t=prendre(new RegExp("^"+rx+" : "+OUI))[0]; if(!t) return; const nom=tx(t).replace(/ :.*/,""), D=(avant||[]).concat(rxs.flatMap(r=>prendre(r)).map(nu)); nu(t).dataset.nom=nom; boite(cle,t,D,resume?()=>resume(D):()=>""); }
+    const premier=D=>D.length?court(tx(D[0])):"";
+
+    titre("Le groupe");
+    const V=document.createElement("div"); V.className="rg-voix rg-large"; [...I.children].filter(e=>e.classList.contains("grid-inst-select") || /^[‹›]$/.test(tx(e))).forEach(e=>{ e.dataset.rg="1"; V.appendChild(e); });
+    ligne("Rythmique","Rythmique",[/^Rythmique :/,/^Articulation :/,/^Notes :/,/^Clavier :/,/^Arpège :/],()=>tx(V.querySelector("select")),[V]);
+    ligne("Basse","Basse",[/^Son basse :/,/^Basse :/,/^Basse HP/],premier);
+    ligne("Batterie","Batterie",[/^Batterie :/,/^Feel :/,/^Taiko :/],premier);
+    ligne("Nappe","Nappe",[/^Son nappe/,/^Nappe :/],premier);
+    ligne("Chœur","Chœur",[/^Chœur :/,/^Voyelle :/,/^Niveau chœur :/],premier);
+    titre("Les solistes");
+    ligne("Solo","Solo",[/^Solo :/,/^Niveau solo :/,/^Voix solo :/,/^(?:Registre|Solo libre|Position)/],D=>{ const e=D.find(x=>/^Solo :/.test(tx(x)) && x.style.display!=="none"); return e?court(tx(e)):"Improvisé"; });
+    ligne("Phrase","(?:Sax|Phrase|Synthé|Shakuhachi)",[/^Niveau (?:sax|phrase|synthé|shakuhachi) :/i,/^Phrase libre :/],premier);
+    ligne("Koto","Koto",[]);
+    titre("Pour s'entraîner");
+    const ent=document.createElement("div"); ent.className="rg-e"; R.appendChild(ent);
+    [e=>/^🎷/.test(tx(e)), e=>e.id==="aToiMoi", e=>e.classList.contains("at-aide"), e=>/^Note en tête/.test(tx(e)), e=>/^📖/.test(tx(e)), e=>/^⚡ Rafales/.test(tx(e)), e=>/^rfg/.test(e.id||"")].forEach(f=>reste().filter(e=>!e.dataset.rg && f(e)).forEach(e=>{ e.dataset.rg="1"; ent.appendChild(e); }));
+
+    const autres=reste().filter(e=>!e.dataset.rg && !/^grid-inst-break/.test(e.className) && (e.tagName!=="DIV" || e.childNodes.length)).map(e=>{ e.dataset.rg="1"; return e.id==="diagSonTxt" ? e : nu(e); });
+    if(avis){ avis.classList.add("rg-large"); avis.style.marginTop="0"; autres.push(avis); }
+    boite("Autres réglages",null,autres,null);
+    T.prepend(R); I.style.display="none";
+    // les menus disent ce qu'ils règlent, sans répéter le nom de l'instrument
+    [["Basse",/^Son basse : /,"Son : "],["Basse",/^Basse : /,"Jeu : "],["Rythmique",/^Rythmique : /,"Niveau : "],["Batterie",/^Batterie : /,"Niveau : "],["Nappe",/^Nappe : /,"Niveau : "]].forEach(([c,rx,mot])=>R.querySelectorAll('.rg-l[data-cle="'+c+'"] .rg-d option').forEach(o=>{ if(rx.test(o.textContent)) o.textContent=o.textContent.replace(rx,mot); }));
+    const maj=()=>resumes.forEach(f=>{ try{ f(); }catch(e){} }); maj(); setTimeout(maj,60);   // 60 ms : après la mise en français
+    R.addEventListener("click",()=>setTimeout(maj,0)); R.addEventListener("change",()=>setTimeout(maj,0)); _gridToggleSync.push({b:R, paint:()=>setTimeout(maj,0)});
+  }
+  function jouer(card){   // ▶ 🛑 🖨️ 📋 juste sous le manche
+    const lb=document.getElementById("chordModeLabel"); if(!lb) return; let S=document.getElementById("sousManche"); if(!S){ S=document.createElement("div"); S.id="sousManche"; }
+    lb.after(S); S.textContent=""; const b=card && card.querySelector("#gridPlayBtn"); if(b) S.appendChild(b.parentNode); }
+  return {ranger, jouer, vider:()=>{ const S=document.getElementById("sousManche"); if(S) S.textContent=""; }};
 })();
 </script>
 </body>
