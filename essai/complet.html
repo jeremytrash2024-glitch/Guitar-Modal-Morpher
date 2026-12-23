@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1823 · 23/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1824 · 23/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14472,7 +14472,7 @@ if(_tourI<0 && !_gridRafOn) return;   // v1811 : les Rafales jouent même pendan
 let evs;
 const _cyc3=!!(gr && gr.phrase3), _tour3=_cyc3 && _tourI%3===2;   // v1644 : grille à trois tours (phrase3) : au 3e, la guitare se tait, le sax chante seul
 const _tour2=!!(gr && gr.chords && gr.chords.length && (_cyc3 ? _tourI%3===1 : _tourI%2===1) && (Array.isArray(ch.soloEcrit2) || gr.soloTour2Muet));   // v1557 : soloTour2Muet = la guitare se tait aux tours impairs (le sax y joue)   // v1367 : un tour sur deux, le Solo écrit joue sa variante (soloEcrit2), à la guitare
-if(_at){ if(((_tourI%2)+2)%2===1) return; const _ce=_aToiEx(gr,chordIdx,ch); evs=_ce.length ? _soloEcritBar(Object.assign({},ch,{soloEcrit:_ce}),barBeats,barDansAccord,debutDansAccord) : []; }   // v1821 : un tour montré, un tour au joueur
+if(_at){ if(window._aToi.joueur(gr,chordIdx)) return; const _ce=_aToiEx(gr,chordIdx,ch); evs=_ce.length ? _soloEcritBar(Object.assign({},ch,{soloEcrit:_ce}),barBeats,barDansAccord,debutDansAccord) : []; }   // v1821 : un tour montré, un tour au joueur
 else if(_gridRafOn && gr && Array.isArray(gr.chords) && gr.chords.length) evs=_rafBar(ch, gr, chordIdx, (typeof debutDansAccord==="number")?debutDansAccord:barDansAccord*barBeats, barBeats);   // v1697 : ⚡ Rafales
 else if(_soloMode==="ecrit" && _tour3) evs=[];
 else if(_soloMode==="ecrit" && _tour2) evs=_soloEcritBar(Object.assign({},ch,{soloEcrit:ch.soloEcrit2||[]}),barBeats,barDansAccord,debutDansAccord);
@@ -15444,14 +15444,18 @@ window.addEventListener("message",e=>{ const d=e.data||{};
 });
 /* v1821 — 🎤 À toi : où en est-on, et ce que le manche montre */
 window._aToi=(function(){
+  let ex=true; try{ ex=localStorage.getItem("gmmAToiEx")!=="0"; }catch(e){}   // v1824 : 👂 Exemples
+  const EX={};   // la valeur au moment où l'accord a été programmé : le son et l'affichage changent ensemble, à l'accord suivant
+  const joueur=(g,ci)=>((Math.floor(ci/g.chords.length)-(g.intro|0))%2+2)%2===1 || !((ci in EX)?EX[ci]:ex);
+  function exemples(v){ if(v===undefined) return ex; ex=!!v; try{ localStorage.setItem("gmmAToiEx", ex?"1":"0"); }catch(e){} maj(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); return ex; }
   const TXT={question:"🎷 question", exemple:"👂 exemple", prepare:"🎤 bientôt à toi", toi:"🎤 À TOI"};
   function phase(){ const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!_aToiActif(g) || !(_gridPlayOn || _gridReprise!==null)) return null;
-    const L=g.chords.length, i=((_gridAudibleIdx|0)%L+L)%L, joueur=(((_gridTourAudible|0)%2)+2)%2===1, rep=!!g.aToi[i], c=rep?g.aToi[i]:g.aToi[(i+1)%L];
-    return {etat:rep?(joueur?"toi":"exemple"):(joueur?"prepare":"question"), pc:NOTES.indexOf(c[0]), nom:c[1]}; }
+    const L=g.chords.length, i=((_gridAudibleIdx|0)%L+L)%L, moi=joueur(g,((_gridTourAudible|0)+(g.intro|0))*L+i), rep=!!g.aToi[i], c=rep?g.aToi[i]:g.aToi[(i+1)%L];
+    return {etat:rep?(moi?"toi":"exemple"):(moi?"prepare":"question"), pc:NOTES.indexOf(c[0]), nom:c[1]}; }
   function maj(){ const svg=document.getElementById("board"), bar=document.getElementById("boardScaleNow"), p=phase();
     if(bar){ if(p) bar.dataset.atoi=TXT[p.etat]+" · "+p.nom; else delete bar.dataset.atoi; bar.classList.toggle("at-moi", !!p && p.etat==="toi"); }
     if(!svg) return; const old=svg.querySelector("#atLayer"); if(old) old.remove();
-    svg.classList.toggle("at-pale", !!p && p.etat==="toi"); if(!p || p.etat==="question") return;
+    svg.classList.toggle("at-pale", !!p && p.etat==="toi"); if(!p) return;
     const NS="http://www.w3.org/2000/svg", lay=document.createElementNS(NS,"g"), plein=p.etat==="toi", R=(window._FW||50)===80?23:18; lay.id="atLayer"; lay.setAttribute("pointer-events","none");
     svg.querySelectorAll("g.note-hit").forEach(n=>{ if((((+n.getAttribute("data-midi"))%12)+12)%12!==p.pc) return; const c0=n.querySelector("circle"); if(!c0) return;
       const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",c0.getAttribute("cx")); c.setAttribute("cy",c0.getAttribute("cy")); c.setAttribute("r",R); c.setAttribute("fill",plein?"#ff8a2b":"none"); c.setAttribute("stroke",plein?"#ffd9b8":"#ff8a2b"); c.setAttribute("stroke-width",plein?3:4); lay.appendChild(c);
@@ -15461,7 +15465,7 @@ window._aToi=(function(){
     if(typeof renderFretboard==="function") renderFretboard(); maj(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); }
   /* v1823 : le ruban — le rythme de la phrase du sax, 8 temps de large ; il défile sous la question, puis de nouveau pendant la réponse */
   let F=[], raf=0, cle="";
-  function planifier(g,ci,t0,beats,bs){ F=F.filter(f=>f.t0+f.beats*f.bs>audioCtx.currentTime-1); F.push({g,ci,t0,beats,bs}); if(!raf) raf=requestAnimationFrame(tic); }
+  function planifier(g,ci,t0,beats,bs){ F=F.filter(f=>f.t0+f.beats*f.bs>audioCtx.currentTime-1); EX[ci]=ex; F.push({g,ci,t0,beats,bs}); if(!raf) raf=requestAnimationFrame(tic); }
   function rythme(g,i){ let q=i; const L=g.chords.length; if(g.aToi[i]) q=(i-1+L)%L; const s=_phraseDebutAccord(g,q), n=_chordBeats(g.chords[q],_chordSig(g,g.chords[q]));
     const E=_phraseDe(g,0).filter(e=>e[1]>=s-1e-6 && e[1]<s+n-1e-6).map(e=>({t:(e[1]-s)/n, d:Math.min(e[2]/n,1-(e[1]-s)/n)})), m=Math.max(0,...E.map(e=>e.d)); let vu=false; E.forEach(e=>{ if(!vu && e.d===m){ e.but=true; vu=true; } }); return {E,n}; }
   function ruban(){ let R=document.getElementById("atRuban"); if(!R){ R=document.createElement("div"); R.id="atRuban"; R.setAttribute("aria-hidden","true"); const b=document.getElementById("boardScroll"); b.parentElement.insertBefore(R,b); } return R; }
@@ -15469,15 +15473,15 @@ window._aToi=(function(){
   function tic(){ raf=0; const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!_aToiActif(g)){ F=[]; oter(); return; }
     if(!_gridPlayOn){ F=[]; if(_gridReprise===null) oter(); return; }
     const now=audioCtx.currentTime-0.04, f=F.find(x=>x.g===g && x.t0<=now && now<x.t0+x.beats*x.bs);
-    if(f){ const L=g.chords.length, i=((f.ci%L)+L)%L, rep=!!g.aToi[i], joueur=((Math.floor(f.ci/L)-(g.intro|0))%2+2)%2===1, k=i+(rep&&joueur?"t":rep?"e":"q"), R=ruban(), x=(now-f.t0)/(f.beats*f.bs);
-      if(k!==cle){ const {E,n}=rythme(g,i), c=g.aToi[i]||g.aToi[(i+1)%L]; R.className=rep?(joueur?"toi":"exemple"):"question"; R.textContent="";
+    if(f){ const L=g.chords.length, i=((f.ci%L)+L)%L, rep=!!g.aToi[i], moi=joueur(g,f.ci), k=i+(rep&&moi?"t":rep?"e":"q"), R=ruban(), x=(now-f.t0)/(f.beats*f.bs);
+      if(k!==cle){ const {E,n}=rythme(g,i), c=g.aToi[i]||g.aToi[(i+1)%L]; R.className=rep?(moi?"toi":"exemple"):"question"; R.textContent="";
         for(let z=1;z<n;z++){ const u=document.createElement("i"); u.style.left=(100*z/n)+"%"; if(z%4===0) u.className="barre"; R.appendChild(u); }
-        E.forEach(e=>{ const u=document.createElement("b"); u.style.left=(100*e.t)+"%"; u.style.width="calc("+(100*e.d)+"% - 3px)"; u.dataset.t=e.t; u.dataset.d=e.d; if(e.but){ u.className="but"; if(rep) u.textContent=c[1]; } R.appendChild(u); });
-        const u=document.createElement("em"); R.appendChild(u); document.body.classList.add("at-ruban"); cle=k; }
+        E.forEach(e=>{ const u=document.createElement("b"); u.style.left=(100*e.t)+"%"; u.style.width="calc("+(100*e.d)+"% - 3px)"; u.dataset.t=e.t; u.dataset.d=e.d; if(e.but){ u.className="but"; u.textContent=c[1]; } R.appendChild(u); });
+        const u=document.createElement("em"); R.appendChild(u); document.body.classList.add("at-ruban"); cle=k; maj0(); }
       R.lastChild.style.left=(100*x)+"%"; R.querySelectorAll("b").forEach(b=>b.classList.toggle("joue", x>=+b.dataset.t && x<+b.dataset.t+ +b.dataset.d)); }
     raf=requestAnimationFrame(tic); }
   const maj0=maj; maj=function(){ maj0(); if(!phase()){ F=[]; oter(); } };
-  return {phase, maj:()=>maj(), regler, planifier};
+  return {phase, maj:()=>maj(), regler, planifier, joueur, exemples};
 })();
 function _rgcInterrupteurs(gr,card){
 const toggles=document.createElement("div");
@@ -15506,9 +15510,11 @@ if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteu
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
 if(gr && Array.isArray(gr.aToi)){   // v1821 : 🎤 À toi, en tête, avec une ligne d'explication
   const ba=mk("🎤 À toi",()=>_gridAToi,v=>window._aToi.regler(v)); ba.id="aToiB"; ba.classList.add("at-orange");
-  const ad=document.createElement("div"); ad.className="at-aide"; const pa=()=>{ ba.classList.add("at-orange"); ad.style.display=_gridAToi?"":"none"; };
-  ad.textContent="Le sax joue une phrase. Reprends son rythme avec d'autres notes du mode ; la note longue tombe sur l'orange. 1er tour : la guitare te montre. 2e tour : à toi."; pa(); _gridToggleSync.push({b:ad, paint:pa});
-  ba.addEventListener("click",pa); toggles.insertBefore(ad, toggles.firstChild); toggles.insertBefore(ba, toggles.firstChild); }
+  const ad=document.createElement("div"); ad.className="at-aide"; const pa=()=>{ ba.classList.add("at-orange"); ad.style.display=_gridAToi?"":"none"; be.classList.add("at-orange"); be.style.display=_gridAToi?"":"none";
+    ad.textContent="Le sax joue une phrase. Reprends son rythme avec d'autres notes du mode ; la note longue tombe sur l'orange. "+(window._aToi.exemples()?"1er tour : la guitare te montre. 2e tour : à toi.":"Sans exemple : c'est à toi à chaque fois."); };
+  const be=mk("👂 Exemples",()=>window._aToi.exemples(),v=>window._aToi.exemples(v)); be.id="aToiEx"; be.addEventListener("click",()=>pa());
+  pa(); _gridToggleSync.push({b:ad, paint:pa});
+  ba.addEventListener("click",pa); toggles.insertBefore(ad, toggles.firstChild); toggles.insertBefore(be, toggles.firstChild); toggles.insertBefore(ba, toggles.firstChild); }
 { const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
   // v1700 : les réglages de la carte Rafales, ici, visibles quand ⚡ Rafales est sur oui
   const RFo=()=>(window._raf && window._raf.etat) || {}, sauveRF=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RFo())); }catch(e){} };
@@ -22237,7 +22243,10 @@ function _couchesInit(){
     { const ab=document.createElement("button"); ab.type="button"; ab.className="cp-ch at-orange"; ab.id="cpAToi"; ab.textContent="🎤 À toi";   // v1821
       const paintA=()=>{ ab.style.display=(typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.aToi))?"":"none"; ab.classList.toggle("on", !!_gridAToi); ab.setAttribute("aria-pressed", _gridAToi?"true":"false"); };
       ab.addEventListener("click",e=>{ e.stopPropagation(); window._aToi.regler(!_gridAToi); paintA(); });
-      paintA(); queueMicrotask(()=>{ rangee.insertBefore(ab, rangee.firstChild); _gridToggleSync.push({b:ab, paint:paintA}); paintA(); }); }
+      const xb=document.createElement("button"); xb.type="button"; xb.className="cp-ch at-orange"; xb.id="cpAToiEx"; xb.textContent="👂 Exemples";   // v1824
+      const paintX=()=>{ const v=window._aToi.exemples(); xb.style.display=(typeof _activeGrid!=="undefined" && _aToiActif(_activeGrid))?"":"none"; xb.classList.toggle("on", v); xb.setAttribute("aria-pressed", v?"true":"false"); };
+      xb.addEventListener("click",e=>{ e.stopPropagation(); window._aToi.exemples(!window._aToi.exemples()); paintX(); }); ab.addEventListener("click",paintX);
+      paintA(); queueMicrotask(()=>{ rangee.insertBefore(xb, rangee.firstChild); _gridToggleSync.push({b:xb, paint:paintX}); paintX(); rangee.insertBefore(ab, rangee.firstChild); _gridToggleSync.push({b:ab, paint:paintA}); paintA(); }); }
     { const okG=()=>!!(window._nt && typeof _activeGrid!=="undefined" && _activeGrid && window._nt.grilleOk(_activeGrid));   // v1692 : Note en tête et Formes, en tête du panneau, en rose
       const nb=document.createElement("button"); nb.type="button"; nb.className="cp-ch nt-rose"; nb.id="cpNoteTete"; nb.textContent="Note en tête";
       const fb=document.createElement("button"); fb.type="button"; fb.className="cp-ch nt-rose"; fb.id="cpFormes"; fb.textContent="📖 Formes";
@@ -30747,7 +30756,7 @@ svg#board.at-pale g.note-hit{opacity:.92;}
 #atRuban.toi{border-color:#ff8a2b;box-shadow:0 0 0 1px #ff8a2b;}
 #atRuban i{position:absolute;top:0;bottom:0;width:1px;background:#28324a;} #atRuban i.barre{background:#5b6a8d;width:2px;}
 #atRuban b{position:absolute;top:3px;bottom:3px;box-sizing:border-box;border-radius:4px;background:#4a78d6;color:#2b1200;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-#atRuban.question b{background:#b8588a;} #atRuban b.but{background:#ff8a2b;} #atRuban b.joue{outline:2px solid #fff;outline-offset:-2px;filter:brightness(1.3);}
+#atRuban.question b{background:#b8588a;} #atRuban b.but, #atRuban.question b.but{background:#ff8a2b;} #atRuban b.joue{outline:2px solid #fff;outline-offset:-2px;filter:brightness(1.3);}
 #atRuban em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;}
 @media (orientation:landscape) and (max-height:600px){ body.grid-mode.at-ruban #atRuban{position:fixed;z-index:900;left:108px;right:108px;top:34px;height:16px;margin:0;} body.grid-mode.at-ruban #atRuban b{top:2px;bottom:2px;font-size:10px;} body.in-app.grid-mode.at-ruban #boardScroll{border-top:18px solid #000;box-sizing:border-box;} body.in-app.grid-mode.at-ruban #boardScroll svg#board{height:calc(100dvh - 54px) !important;max-height:calc(100dvh - 54px) !important;} body.pv-accords #atRuban{display:none;} }
 .rfg-titre{color:#c9d3e6;font-size:.85rem;text-align:center;padding:6px 4px 2px;}
