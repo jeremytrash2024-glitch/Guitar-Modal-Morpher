@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1817 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1818 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -7481,9 +7481,17 @@ chords:[{name:"Cm9",beats:8,voicing:"x-3-1-3-3-x",scale:"C:1"},{name:"Dm7b5",bea
 {id:"bossa-porte", lecons:{cadences:2}, root:"D#", scale:"D#:0", name:"Portes dérobées", tempo:128, groove:"bossa",
 desc:"Le geste : Lab maj7, Réb 9, Mib maj9, puis Solb 13, Fa mineur 7, Sib mineur 11, Sib altéré et Mib 6/9, en formes serrées. À écouter : deux façons d'arriver sur Mib sans passer par le Sib 7 : le Réb 9, la porte de derrière, et le Sib mineur 11 qui se tend en Sib altéré sur la même fondamentale. Pour improviser : la gamme affichée sous chaque accord ; la tension monte sur le Sib altéré et se pose sur le Mib.",
 chords:[{name:"Abmaj7",beats:4,voicing:"4-x-5-5-4-x",scale:"G#:3"},{name:"Db9",beats:4,voicing:"x-4-3-4-4-x",scale:"C#:melodicMinor:3"},{name:"Ebmaj9",beats:4,voicing:"x-6-5-7-6-x",scale:"D#:0"},{name:"Gb13",beats:4,voicing:"2-x-2-3-4-x",scale:"F#:melodicMinor:3"},{name:"Fm7",beats:4,voicing:"1-x-1-1-1-x",scale:"F:1"},{name:"Bbm11",beats:4,voicing:"6-x-6-6-4-x",scale:"A#:1"},{name:"Bb alt",beats:4,voicing:"6-x-6-7-7-x",scale:"A#:melodicMinor:6"},{name:"Eb6/9",beats:4,voicing:"x-6-5-5-6-x",scale:"D#:0"}]},
-{id:"bossa-vamp-iv", lecons:{couleurs:2}, root:"D#", scale:"D#:0", name:"Le IV qui s'assombrit", tempo:128, groove:"bossa",
-desc:"Le geste : Lab maj7, Lab mineur 6, puis Mib maj9 ; la basse Lab ne bouge pas sur les deux premiers. À écouter : le IV qui s'assombrit ; la tierce Do descend d'un demi-ton vers Dob, et le Sol descend au Fa. Le geste central de la bossa, isolé. Pour improviser : Lab lydien, Lab mineur mélodique, puis Mib ionien.",
-chords:[{name:"Abmaj7",beats:4,voicing:"4-x-5-5-4-x",scale:"G#:3"},{name:"Abm6",beats:4,voicing:"4-x-3-4-4-x",scale:"G#:melodicMinor:0"},{name:"Ebmaj9",beats:8,voicing:"x-6-5-7-6-x",scale:"D#:0"}]},
+{id:"bossa-vamp-iv", bossaNet:{doigts:0.42, long:1.2, rel:0.04}, lecons:{couleurs:2}, root:"D#", scale:"D#:0", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:-4.2, basseDbSynth:12.6, basseSortieDb:11.2, soloDb:0.5, phraseDb:1.7,   /* v1818 : première Bossa réécrite ; doigts détachés, contrebasse, sax et guitare claire */
+name:"Le IV qui s'assombrit", tempo:128, groove:"bossa",
+desc:"Le geste : Lab maj7, puis Lab m6, la basse ne bouge pas, deux doigts reculent ; puis Mib maj9. La mélodie suit le doigt qui s'assombrit : Do, Dob, et elle se repose sur le Sib. Pour improviser : Lab lydien, Lab mineur mélodique, puis Mib ionien.",
+phrase:[["A#4",0.5,0.5],["C5",1.0,2.5,"vib"],["A#4",4.5,0.5],["B4",5.0,2.5,"vib"],["C5",24.5,0.5],["D5",25.0,0.5],["F5",25.5,0.5],["G5",26.0,2.0,"vib"],["F5",28.5,0.5],["D5",29.0,0.5],["C5",29.5,0.5],["A#4",30.0,1.5]],
+phrase2:[["D5",8.5,0.5],["C5",9.0,0.5],["A#4",9.5,2.0,"vib"],["D5",12.0,0.5],["F5",12.5,0.5],["A#5",13.0,0.5],["G5",13.5,2.0,"vib"],["F5",16.5,0.5],["G5",17.0,1.5,"vib"],["D#5",19.0,0.5],["C5",19.5,0.5],["F5",20.5,0.5],["G#5",21.0,1.5,"vib"],["D#5",23.0,0.5],["B4",23.5,0.5]],
+chords:[{name:"Abmaj7",beats:4,voicing:"4-x-5-5-4-x",scale:"G#:3",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,7,1.3],[3.5,0,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,7,0.9],[3,4,0.4],[3.5,0,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"D#5",0.5],[0.5,"G5",0.5],[1.5,"F5",0.5],[2.0,"C5",1.5,"vib"]]},
+{name:"Abm6",beats:4,voicing:"4-x-3-4-4-x",scale:"G#:melodicMinor:0",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,7,1.3],[3.5,6,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,7,0.9],[3,3,0.4],[3.5,6,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"D#5",0.5],[0.5,"F5",0.5],[1.5,"C#5",0.5],[2.0,"B4",1.5,"vib"]]},
+{name:"Ebmaj9",beats:8,voicing:"x-6-5-7-6-x",scale:"D#:0",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,-5,1.3],[3.5,-5,0.4],[4,0,1.3],[5.5,0,0.4],[6,-5,1.3],[7.5,-8,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,-5,0.9],[3,-3,0.4],[3.5,-1,0.4],[4,0,1.2],[5.5,0,0.4],[6,-5,0.9],[7,-6,0.4],[7.5,-8,0.4]],soloEcrit:[[0.0,"A#4",2.5,"vib"],[3.0,"C5",0.5],[3.5,"D5",0.5],[4.0,"F5",1.0],[5.5,"D5",0.5],[6.0,"C5",0.5],[6.5,"A#4",1.5]],soloEcrit2:[]},
+{name:"Abmaj7",beats:4,voicing:"4-x-5-5-4-x",scale:"G#:3",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,7,1.3],[3.5,0,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,7,0.9],[3,4,0.4],[3.5,0,0.4]],soloEcrit:[[0.5,"G5",0.5],[1.0,"D#5",0.5],[1.5,"C5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Abm6",beats:4,voicing:"4-x-3-4-4-x",scale:"G#:melodicMinor:0",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,7,1.3],[3.5,6,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,7,0.9],[3,3,0.4],[3.5,6,0.4]],soloEcrit:[[0.5,"F5",0.5],[1.0,"D#5",0.5],[1.5,"B4",2.0,"vib"]],soloEcrit2:[]},
+{name:"Ebmaj9",beats:8,voicing:"x-6-5-7-6-x",scale:"D#:0",basseLigne:[[0,0,1.3],[1.5,0,0.4],[2,-5,1.3],[3.5,-5,0.4],[4,0,1.3],[5.5,0,0.4],[6,-5,1.3],[7.5,-8,0.4]],basseLigne2:[[0,0,1.2],[1.5,0,0.4],[2,-5,0.9],[3,-3,0.4],[3.5,-1,0.4],[4,0,1.2],[5.5,0,0.4],[6,-5,0.9],[7,-6,0.4],[7.5,-8,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"A#4",1.0],[1.5,"D5",0.5],[2.0,"F5",1.5,"vib"],[4.0,"G5",0.5],[4.5,"F5",0.5],[5.0,"D5",0.5],[5.5,"A#4",2.0,"vib"]]}]},
 {id:"bossa-la", lecons:{"cordes-vides":1, cadences:2}, root:"A", scale:"A:0", name:"Bossa en La", tempo:124, groove:"bossa",
 desc:"Le geste : le tour en La majeur, en bas du manche avec des cordes à vide. À écouter : le Do 9 de la neuvième mesure est l'étranger, un accord venu de nulle part qui repart aussitôt ; c'est lui qu'on attend au deuxième tour. Pour improviser : La ionien, Mi altéré sur le Mi 7#9, Do lydien dominant sur le Do 9.",
 chords:[{name:"Amaj9",beats:8,voicing:"x-0-6-4-2-x",scale:"A:0"},{name:"Bm7",beats:4,voicing:"x-2-0-2-0-2",scale:"B:1"},{name:"E7#9",beats:4,voicing:"0-x-0-1-3-3",scale:"E:melodicMinor:6"},{name:"Amaj9",beats:4,voicing:"x-0-6-4-2-x",scale:"A:0"},{name:"F#m9",beats:4,voicing:"2-0-2-1-2-0",scale:"F#:5"},{name:"Bm7",beats:4,voicing:"x-2-0-2-0-2",scale:"B:1"},{name:"E7#9",beats:4,voicing:"0-x-0-1-3-3",scale:"E:melodicMinor:6"},{name:"D6/9",beats:4,voicing:"x-5-4-2-0-0",scale:"D:3"},{name:"C9",beats:4,voicing:"x-3-2-3-3-x",scale:"C:melodicMinor:3"},{name:"Amaj9",beats:4,voicing:"x-0-6-4-2-x",scale:"A:0"},{name:"F#m9",beats:4,voicing:"2-0-2-1-2-0",scale:"F#:5"},{name:"Bm7",beats:4,voicing:"x-2-0-2-0-2",scale:"B:1"},{name:"E7#9",beats:4,voicing:"0-x-0-1-3-3",scale:"E:melodicMinor:6"},{name:"Amaj9",beats:8,voicing:"x-0-6-4-2-x",scale:"A:0"}]},
@@ -11236,7 +11244,10 @@ const t0=rel(beat);
 if(kind==="b"){
 playGuitarMidi(grave, 1.6*beatSec, t0, vel(0.52,beat));
 } else {
-aigus.forEach((m,i)=>playGuitarMidi(m, 0.85*beatSec, t0+i*0.003, vel(0.38,beat)));
+const _bn=(_isGrid && g===G.guitar && typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.bossaNet) || null;   // v1818 — bossaNet:{doigts, long, rel} en temps : les doigts se relèvent tôt ; le dernier accord de la 2e mesure du motif sonne
+if(_bn){ const d=((barIdx|0)%2===1 && beat===2.5) ? _bn.long : _bn.doigts; _coupNet=true; _coupNetRel=_bn.rel||0.04;
+  try{ aigus.forEach((m,i)=>playGuitarMidi(m, Math.max(0.04, d*beatSec-_coupNetRel), t0+i*0.003, vel(0.42,beat))); } finally{ _coupNet=false; } }
+else aigus.forEach((m,i)=>playGuitarMidi(m, 0.85*beatSec, t0+i*0.003, vel(0.38,beat)));
 }
 });
 } else if(g.mode==="boogie"){
@@ -23490,6 +23501,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["bossa-vamp-iv","v1818 : le IV qui s'assombrit — la première Bossa écrite ; la mélodie suit le doigt, Do, Dob, Sib (Bossa)"],   // v1818
 ["fus-gospel-g","v1817 : ballade gospel en Sol — nylon, accords posés ; le Si tient trois accords, puis cède en Sib (Fusion)"],   // v1817
 ["fus-gardiner-cm-tour","v1816 : tour fusion en Do mineur — nylon sec ; une seule note, le Fa, va avec les huit accords (Fusion)"],   // v1816
 ["fk-paspalj-funk-lam","v1813 : funk serré en La mineur — nylon net ; la mélodie revient sur le Mi, qui ne cède qu'une fois (Funk)"],   // v1813
