@@ -2,7 +2,7 @@
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']});let ko=0;const ok=(c,t)=>{console.log((c?'OK   ':'FAIL ')+t);if(!c)ko++},err=[];
 const fin=async()=>{console.log(ko?'ROUGE':'VERT');await b.close();process.exit(ko?1:0)};
-const p=await b.newPage({viewport:{width:393,height:760},hasTouch:true,isMobile:true});p.setDefaultTimeout(5000);p.on('pageerror',e=>err.push(e.message));
+const p=await b.newPage({viewport:{width:393,height:760},hasTouch:true,isMobile:true});p.setDefaultTimeout(5000);await p.addInitScript(()=>{if(!localStorage.getItem('gmmVue'))localStorage.setItem('gmmVue','un')});p.on('pageerror',e=>err.push(e.message));
 await p.goto('http://127.0.0.1:8766/'+process.argv[2],{waitUntil:'load',timeout:120000});await p.waitForTimeout(1200);
 if(!await p.evaluate(()=>!!window._ue)){ok(false,"la vue n'existe pas");return fin();}
 const ouvre=id=>p.evaluate(id=>{const f=STYLE_FAMILIES.find(f=>!f.nouveautes&&f.grids.some(g=>g.id===id));_currentFamily=f;homeMode='style';_selectedGrid=f.grids.find(g=>g.id===id);enterPlay()},id);

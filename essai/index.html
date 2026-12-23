@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1830 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1831 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24352,7 +24352,7 @@ const d=document.getElementById("accDrums");
 if(c && d && d.parentNode && c.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_PRECEDING){
 d.parentNode.insertBefore(c, d);
 }
-try{ if(window._ue) window._ue.ouvrir(); }catch(e){ console.warn(e); }   // v1827 : une grille s'ouvre en un écran (debout)
+try{ if(window._ue) window._ue.entree(); }catch(e){ console.warn(e); }   // v1831 : l'interface choisie la dernière fois
 }
 function enterApp(){
 document.getElementById("homeScreen").classList.add("hidden");
@@ -30894,6 +30894,7 @@ body.in-app.grid-mode.gm-grille.ue #tabBar,body.in-app.grid-mode.gm-grille.ue #a
 #ueVue .ue-bleu{color:#7aa5ff;}
 #ueVue .ue-titre{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:6px;}
 #ueVue .ue-titre span{min-width:0;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-tt{min-width:0;display:flex;flex-direction:column;} #ueVue .ue-tt small{font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap;}
 #ueVue .ue-titre i{flex:none;font-style:normal;font-size:12px;color:#8d95a8;}
 #ueVue .ue-titre select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;}
 #ueVue .ue-place{flex:none;height:var(--ue-bh,280px);}
@@ -30981,7 +30982,8 @@ body.ue #couchesPanel .nappe-rac-b.on{background:#2f66dc;border-color:#2f66dc;co
 }
 </style>
 <script>
-// v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12). Téléphone debout, une grille s'ouvre ici : manche, accords, interrupteurs, lecture, sans défiler.
+// v1831 — deux interfaces au choix (Jérémy : « l'ancienne me plaisait plus, il faudrait pouvoir switcher ») : la grille s'ouvre sur la dernière utilisée, la page complète la première fois.
+// v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12). Téléphone debout : manche, accords, interrupteurs, lecture, sans défiler.
 // v1828 — la taille des accords au choix, du plus gros au plus petit (un bouton qui tourne) : Par 1, Par 2 (l'accord et le suivant), Par 4, Par 8, Tout.
 // En Par 1 et Par 2 les autres accords restent là par leur nom, sur une ligne qui suit la lecture ; toucher cette ligne → Tout.
 // v1829 — à l'arrêt ou en pause : ‹ › autour du nom du mode, ou glisser le doigt sur le manche ou les accords, tourne les écrans ; le manche suit et ▶ part de l'accord encadré.
@@ -31013,15 +31015,16 @@ window._ue=(function(){
     ["À toi",()=>_gridAToi && window._aToi.moi(),v=>{ if(v && !_gridAToi) window._aToi.regler(true); window._aToi.moi(v); },1]];
   function construire(){
     E=document.createElement("div"); E.id="ueVue"; E.setAttribute("role","group"); E.setAttribute("aria-label","La grille en un écran");
-    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><span></span><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
+    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><div class="ue-tt"><span></span><small></small></div><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
      +'<div class="ue-place"></div><div class="ue-rubplace"></div><div class="ue-mode"><button type="button" class="ue-fl" id="uePrec" aria-label="Accords précédents">‹</button><div class="ue-lib"><b><i></i> <span></span></b><em></em></div><button type="button" class="ue-fl" id="ueSuiv" aria-label="Accords suivants">›</button><button type="button" class="ue-bascule" id="ueBascule"></button></div>'
      +'<div class="ue-accords"></div><button type="button" class="ue-noms" id="ueNoms" aria-label="Voir tous les diagrammes"></button>'
      +'<div class="ue-tempo-pop"><button type="button" data-d="-2" aria-label="Moins vite">−</button><input type="range" min="40" max="220" aria-label="Tempo"><button type="button" data-d="2" aria-label="Plus vite">+</button><button type="button" class="ue-t0" data-d="0"></button></div>'
      +'<div class="ue-couches"></div><div class="ue-bas"><button type="button" id="ueStop" style="width:54px" aria-label="Arrêter">'+IC.stop+'</button><button type="button" class="ue-jouer" id="ueJouer"></button><button type="button" id="ueTempo" style="width:70px"></button><button type="button" id="ueRegl" style="width:54px" aria-label="Tous les réglages">'+IC.regl+'</button></div>';
     document.body.appendChild(E);
+    { const v=document.getElementById("versionBadge"), t=E.querySelector(".ue-tt small"); if(v){ t.textContent=v.textContent.trim(); t.style.color=getComputedStyle(v).color; } }   // la version, comme sur la page complète
     const q=s=>E.querySelector(s);
     q("#ueRetour").addEventListener("click",()=>document.getElementById("appBackBtn").click());
-    q("#ueSortir").addEventListener("click",fermer);
+    q("#ueSortir").addEventListener("click",()=>{ retenir("page"); fermer(); });
     q("#ueBascule").addEventListener("click",()=>{ const T=tailles(); choisir(T[(T.indexOf(par())+1)%T.length]); });
     q("#uePrec").addEventListener("click",()=>feuilleter(-1)); q("#ueSuiv").addEventListener("click",()=>feuilleter(1));
     glisser(q(".ue-accords")); glisser(document.getElementById("boardScroll"));
@@ -31126,8 +31129,10 @@ window._ue=(function(){
     const t=document.querySelector('#tabBar .tab-btn[data-target="manche"]'); if(t && !t.classList.contains("active")) t.click();
     const a=document.getElementById("accChords"); if(a) a.open=true; if(window._couchesOuvrir) window._couchesOuvrir(false);
     document.body.classList.add("ue"); window.scrollTo(0,0); if(!_gridPlayOn && _gridReprise===null && debout()) montrer(0); maj(true); if(window._boardZoom) window._boardZoom(); }
+  function retenir(v){ try{ localStorage.setItem("gmmVue",v); }catch(e){} }
+  function entree(){ let v="page"; try{ v=localStorage.getItem("gmmVue")||"page"; }catch(e){} if(v==="un") ouvrir(); else if(on) fermer(); }   // à l'ouverture d'une grille
   function fermer(){ on=false; document.body.classList.remove("ue"); if(window._couchesOuvrir) window._couchesOuvrir(false); window.scrollTo(0,0); }
-  function bouton(){ const h=document.getElementById("homeBtn"); if(!h || document.getElementById("ueBtn")) return; const b=document.createElement("button"); b.type="button"; b.id="ueBtn"; b.title="Tout en un écran"; b.setAttribute("aria-label","Tout en un écran"); b.innerHTML=IC.entrer; b.addEventListener("click",ouvrir); h.parentNode.insertBefore(b,h); }
+  function bouton(){ const h=document.getElementById("homeBtn"); if(!h || document.getElementById("ueBtn")) return; const b=document.createElement("button"); b.type="button"; b.id="ueBtn"; b.title="Tout en un écran"; b.setAttribute("aria-label","Tout en un écran"); b.innerHTML=IC.entrer; b.addEventListener("click",()=>{ retenir("un"); ouvrir(); }); h.parentNode.insertBefore(b,h); }
   // « La » et « dorien » de deux couleurs partout où une grille annonce sa gamme : bandeau du haut (debout et couché) et ligne sous ▶
   const TON=/^(\s*🎯\s*)((?:Do|Ré|Mi|Fa|Sol|La|Si|[A-G])[#♯b♭]?) ([^→]+)$/;
   function deuxCouleurs(el){ if(!el || el.querySelector(".ton")) return; const m=TON.exec(el.textContent); if(!m) return; el.textContent=m[1]; [["ton",m[2]],["mod",m[3]]].forEach(([c,t],k)=>{ if(k) el.append(" "); const x=document.createElement("span"); x.className=c; x.textContent=t; el.append(x); }); }
@@ -31136,7 +31141,7 @@ window._ue=(function(){
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>{ bouton(); surveiller(); }); else { bouton(); surveiller(); }
   setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
   let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
-  return {ouvrir, fermer, maj, tempoDe, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
+  return {ouvrir, entree, fermer, maj, tempoDe, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
 })();
 </script>
 </body>
