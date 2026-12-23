@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1810 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1811 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14204,7 +14204,7 @@ function _gesteAppliquer(pr, base, t, tenue){
 /* v1697 — ⚡ Rafales sur une grille : la cible = une note de l'accord (3, sinon 7, 5, 1) près du Si4 ;
    la rafale = n notes de la gamme de l'accord en cours qui mènent à la cible, en double-croches, collées à la barre. */
 function _rafCible(c){
-  const k=(typeof kvParseChord==="function") ? kvParseChord(c && c.name) : null; if(!k) return null;
+  const k=_sfAcc(c); if(!k) return null;
   const iv=new Set(k.iv.map(x=>((x%12)+12)%12)); const pref=[4,3,11,10,7,6,8,0].find(x=>iv.has(x)); const pc=(k.root+(pref===undefined?0:pref))%12;
   let best=null; for(let m=64;m<=76;m++) if(m%12===pc && (best===null || Math.abs(m-71)<Math.abs(best-71))) best=m; return best;
 }
@@ -14215,7 +14215,7 @@ function _rafApproche(cible, pcs, n, sens){
 }
 /* v1798 — les notes que la rafale peut prendre sur un accord, et la cible de l'accord i : la rafale de l'accord d'avant doit tenir sous la case 12 (Mi5), sinon tout descend d'une octave */
 function _rafPcs(ch, gr){
-  const RF=(window._raf && window._raf.etat) || {}, _arp=(RF.matiere==="triade"||RF.matiere==="7e"), _k=_arp && typeof kvParseChord==="function" ? kvParseChord(ch.name) : null;   // v1699 : en arpège, les notes de l'accord en cours
+  const RF=(window._raf && window._raf.etat) || {}, _arp=(RF.matiere==="triade"||RF.matiere==="7e"), _k=_arp ? _sfAcc(ch) : null;   // v1699 : en arpège, les notes de l'accord en cours
   if(_k){ const iv=[...new Set(_k.iv.map(x=>((x%12)+12)%12))], sus=!iv.includes(3)&&!iv.includes(4);   // v1798 : accord sus : sa 2 ou sa 4 remplace la tierce ; accord de puissance (2 notes) : la gamme
     const a5=iv.includes(7), a3=iv.includes(4);   // v1804 : une seule tierce, une seule quinte (Sol maj7#11 : R 3 5 7, le #11 n'y est pas)
     const P=iv.filter(x=>x===0||(x===3&&!a3)||x===4||x===7||(!a5&&(x===6||(x===8&&!iv.includes(6))))||(sus&&(x===2||x===5))||(RF.matiere==="7e"&&((x===10&&!iv.includes(11))||x===11||(x===9&&!iv.includes(10)&&!iv.includes(11))))).map(x=>(_k.root+x)%12); if(P.length>=3) return P; }
@@ -14414,7 +14414,7 @@ function _scheduleSoloBar(barStart,ch,gr,chordIdx,barDansAccord,barBeats,beatSec
 try{ if(!barDansAccord && gr && gr.chords && gr.chords.some(c=>c.wah)){ const w=!!(ch&&ch.wah); setTimeout(()=>{ if(_wahGrilleCur!==w){ _wahGrilleCur=w; _planchesAppliquer(); } }, Math.max(0,(barStart-audioCtx.currentTime)*1000-20)); } }catch(e){}   // v1358 : la wah écrite s'allume pile au début de l'accord
 if((!_gridSoloOn && !_gridRafOn)||!ch)return;
 const _tourI=(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0;   // v1485 — intro:N = N tours de rythmique seule avant le Solo (Jérémy : « il faut d'abord écouter la rythmique »)
-if(_tourI<0) return;
+if(_tourI<0 && !_gridRafOn) return;   // v1811 : les Rafales jouent même pendant l'intro (Jérémy)
 let evs;
 const _cyc3=!!(gr && gr.phrase3), _tour3=_cyc3 && _tourI%3===2;   // v1644 : grille à trois tours (phrase3) : au 3e, la guitare se tait, le sax chante seul
 const _tour2=!!(gr && gr.chords && gr.chords.length && (_cyc3 ? _tourI%3===1 : _tourI%2===1) && (Array.isArray(ch.soloEcrit2) || gr.soloTour2Muet));   // v1557 : soloTour2Muet = la guitare se tait aux tours impairs (le sax y joue)   // v1367 : un tour sur deux, le Solo écrit joue sa variante (soloEcrit2), à la guitare
@@ -15412,7 +15412,7 @@ if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteu
   const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle nt-rose"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr));   // v1690 : le guide des formes
   toggles.insertBefore(bg, toggles.firstChild); toggles.insertBefore(bn, toggles.firstChild); }
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
-{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
+{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
   // v1700 : les réglages de la carte Rafales, ici, visibles quand ⚡ Rafales est sur oui
   const RFo=()=>(window._raf && window._raf.etat) || {}, sauveRF=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RFo())); }catch(e){} };
   const MAT=[["gamme","⚡ Gamme"],["triade","⚡ Arpège triade"],["7e","⚡ Arpège 7e"]];
@@ -22132,7 +22132,7 @@ function _couchesInit(){
       paintD(); _gridToggleSync.push({b:db, paint:paintD}); queueMicrotask(()=>outils.appendChild(db)); }
     { const rb=document.createElement("button"); rb.type="button"; rb.className="cp-ch"; rb.id="cpRafales"; rb.textContent="⚡ Rafales";   // v1697
       const paintR=()=>{ rb.classList.toggle("on", !!_gridRafOn); rb.setAttribute("aria-pressed", _gridRafOn?"true":"false"); };
-      rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); });
+      rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } });
       paintR(); queueMicrotask(()=>{ outils.insertBefore(rb, outils.firstChild); _gridToggleSync.push({b:rb, paint:paintR}); paintR(); }); }
     { const okG=()=>!!(window._nt && typeof _activeGrid!=="undefined" && _activeGrid && window._nt.grilleOk(_activeGrid));   // v1692 : Note en tête et Formes, en tête du panneau, en rose
       const nb=document.createElement("button"); nb.type="button"; nb.className="cp-ch nt-rose"; nb.id="cpNoteTete"; nb.textContent="Note en tête";
@@ -30659,7 +30659,7 @@ function placer(midis){
 }
 function rootOf(c){ const k=(typeof kvParseChord==="function")?kvParseChord(c && c.name):null; return k?k.root:null; }
 /* v1804 — ce qu'il faut dessiner : la rafale qui mène de l'accord i au suivant */
-function lab(m, c){ const k=(typeof kvParseChord==="function")?kvParseChord(c && c.name):null; if(!k) return ""; const d=((m-k.root)%12+12)%12, iv=k.iv.map(x=>((x%12)+12)%12);
+function lab(m, c){ const k=_sfAcc(c); if(!k) return ""; const d=((m-k.root)%12+12)%12, iv=k.iv.map(x=>((x%12)+12)%12);
  return d===6 ? ((iv.includes(6)&&!iv.includes(7))?"b5":"#4") : LAB[d]; }
 function construire(gr, i, raf){
  const L=gr.chords.length; i=((i%L)+L)%L; const ch=gr.chords[i], nx=gr.chords[(i+1)%L];
