@@ -1,0 +1,19 @@
+// Maquette du manche de l'Étude modale debout (pas l'app). _maqM("A") = manche entier ; ("B") = une forme en grand. Vraies gammes et vraies formes de l'app.
+window._maqM=function(v,arrive){
+  const inst=INSTRUMENTS.guitar6||INSTRUMENTS[appState.instrument], tun=[...inst.tunings].reverse(), ton=NOTES.indexOf(appState.root), A=modeOf(appState.chain[0]), B=modeOf(appState.chain[1]), M=arrive?B:A, X=arrive?A:B, pcs=tun.map(t=>typeof t==="number"?t%12:NOTES.indexOf(String(t.note||t).replace(/\d/g,"")));
+  const lab=iv=>iv===0?"R":_degLabelFromScale(iv,M), P=all3npsPositions(M,appState.root), pos=P[(arrive?0:0)];
+  let pts=[]; if(v==="A"){ pcs.forEach((o,s)=>{ for(let f=0;f<=12;f++){ const iv=(o+f-ton+24)%12; if(M.formula.includes(iv)) pts.push({s,f,iv}); } }); }
+  else pos.frets.forEach((L,s)=>L.forEach(f=>pts.push({s,f,iv:(pcs[s]+f-ton+24)%12})));
+  const deux=[A,B].flatMap(m=>all3npsPositions(m,appState.root)[0].frets.flat()), f0=v==="A"?0:Math.min(...deux), f1=v==="A"?12:Math.max(f0+4,...deux), vide=f0===0, W=328, x0=vide?(v==="A"?30:42):8, n=f1-Math.max(1,f0)+1, L=(W-x0-6)/n, H=v==="A"?27:42, r=v==="A"?10.5:16, y=s=>r+6+(5-s)*H, x=f=>f===0?(v==="A"?13:19):x0+(f-Math.max(1,f0)+.5)*L, bas=y(0)+r+20;
+  let g=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${bas+4}">`;
+  for(let i=0;i<=n;i++) g+=`<line x1="${x0+i*L}" y1="${y(5)}" x2="${x0+i*L}" y2="${y(0)}" stroke="${i===0&&vide?"#cfd6e4":"#2f3647"}" stroke-width="${i===0&&vide?3.5:1.3}"/>`;
+  for(let s=0;s<6;s++) g+=`<line x1="${x0}" y1="${y(s)}" x2="${W-6}" y2="${y(s)}" stroke="#7d869a" stroke-width="${.8+.28*(5-s)}"/>`;
+  for(let f=Math.max(1,f0);f<=f1;f++){ const gros=[3,5,7,9,12].includes(f); g+=`<text x="${x(f)}" y="${bas}" text-anchor="middle" font-size="${v==="A"?11:14}" font-weight="${gros?700:400}" fill="${gros?"#fff":"#7d869a"}">${f}</text>`; }
+  pts.forEach(p=>{ const ch=!X.formula.includes(p.iv), R=p.iv===0; g+=`<circle cx="${x(p.f)}" cy="${y(p.s)}" r="${r}" fill="${ch?"#ff8a2b":"#3f78e8"}" stroke="${R?"#f5c518":"none"}" stroke-width="${v==="A"?2.4:3}"/><text x="${x(p.f)}" y="${y(p.s)+(v==="A"?3.6:5.2)}" text-anchor="middle" font-size="${v==="A"?10:14.5}" font-weight="700" fill="${ch?"#2b1200":"#fff"}">${lab(p.iv)}</text>`; });
+  g+="</svg>";
+  const nh=document.getElementById("neckHead"); [...nh.children].forEach(c=>c.style.setProperty("display","none","important")); const h=document.createElement("div"); h.className="mm"; nh.prepend(h);
+  const nom=m=>m.name.replace(/ \(.*/,""), ch=X===B?A.formula.filter(i=>!B.formula.includes(i)):B.formula.filter(i=>!A.formula.includes(i));
+  h.innerHTML=`<div class="mm-m"><b class="${arrive?"":"on"}">${nom(A)}</b><b class="${arrive?"on":""}">${nom(B)}</b></div>${g}<div class="mm-l"><i></i>ce qui change : ${ch.map(lab).join(", ")}</div><div class="mm-b">${v==="B"?'<b>‹</b><span>Forme 1</span><b>›</b>':""}<b class="j">▶${v==="B"?"":" Gamme"}</b><b>⋯</b></div>`;
+  const st=document.createElement("style"); st.textContent=`.mm{margin-bottom:12px;} .mm-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;} .mm-m b{min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-size:15px;font-weight:600;} .mm-m .on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+  .mm-l{display:flex;align-items:center;gap:8px;margin:6px 2px 12px;font-size:14px;color:#c9cedb;} .mm-l i{width:14px;height:14px;border-radius:50%;background:#ff8a2b;} .mm-b{display:flex;align-items:center;gap:8px;} .mm-b b{min-width:48px;height:46px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #2a3040;background:#12151d;color:#fff;font-size:16px;font-weight:600;} .mm-b .j{flex:1;background:#1d2b6b;border-color:#3450b0;} .mm-b span{font-size:15px;font-weight:600;min-width:64px;text-align:center;}`; document.head.appendChild(st);
+};
