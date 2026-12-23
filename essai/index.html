@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1825 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1826 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13514,9 +13514,9 @@ function _boardZoom(){
  if(paysage && (window._FB||12)>12 && typeof _npsVue!=="undefined" && _npsVue){   // v1820 : couché, on garde 12 cases à l'écran, décalées vers la forme, numérotées
    const [,,W0,HT]=full.split(/\s+/).map(Number), fw=(window._FW||50), a=window._FB-11, x0=46+(a-1)*fw-3, L=12*fw+6, NS="http://www.w3.org/2000/svg";
    svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
-   const nom=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>HT-60), yb=nom?HT-44:HT; if(nom) nom.setAttribute("x", x0+L/2);
-   for(let f=a; f<=window._FB; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x",46+(f-0.5)*fw); t.setAttribute("y",yb+7); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","13"); t.setAttribute("fill","#9aa0ab"); t.textContent=f; svg.appendChild(t); }
-   svg.classList.remove("board-zoom"); svg.classList.add("board-decale"); svg.setAttribute("viewBox", `${x0} 0 ${L} ${nom?HT:HT+12}`); return; }
+   const nom=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>HT-60), yb=nom?HT-44:HT; if(nom){ nom.setAttribute("x", x0+L/2); nom.setAttribute("y", HT+4); nom.setAttribute("font-size", Math.min(21, L/((nom.textContent||"").length*0.56))); }
+   for(let f=a; f<=window._FB; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x",46+(f-0.5)*fw); t.setAttribute("y",yb+13); t.setAttribute("text-anchor","middle"); const rp=[3,5,7,9,12,15,17,19].includes(f); t.setAttribute("font-size",rp?"22":"18"); t.setAttribute("font-weight",rp?"800":"500"); t.setAttribute("fill",rp?"#f2f5fc":"#aab1c0"); t.textContent=f; svg.appendChild(t); }
+   svg.classList.remove("board-zoom"); svg.classList.add("board-decale"); svg.setAttribute("viewBox", `${x0} 0 ${L} ${nom?HT+13:HT+18}`); return; }
  svg.classList.remove("board-decale");
  const w=paysage ? null : _boardZoomFenetre(svg); if(!w){ if(svg.classList.contains("board-zoom")) svg.setAttribute("viewBox", full); svg.classList.remove("board-zoom"); svg.querySelectorAll(".bz-num").forEach(e=>e.remove()); return; }
  const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=(window._FW||50);
@@ -13528,10 +13528,10 @@ function _boardZoom(){
  if(!yb) yb=(nomT ? H-44 : H)-26;
  const H0=yb+14;
  svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
- for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+16);
-   t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","15"); t.setAttribute("fill","#9aa0ab"); t.textContent=f; svg.appendChild(t); }   // numéros de case, comme l'outil Arpèges
- if(nomT){ const larg=x1-x0, txt=nomT.textContent||""; nomT.setAttribute("x", x0+larg/2); nomT.setAttribute("y", H0+44);   /* v1710 : sous les numéros */ nomT.setAttribute("font-size", Math.max(8, Math.min(22, larg/(txt.length*0.56)))); }
- svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H0+(nomT?54:26)}`); svg.classList.add("board-zoom");
+ for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+26);
+   t.setAttribute("text-anchor","middle"); const rp=[3,5,7,9,12,15,17,19].includes(f); t.setAttribute("font-size",rp?"27":"22"); t.setAttribute("font-weight",rp?"800":"500"); t.setAttribute("fill",rp?"#f2f5fc":"#aab1c0"); t.textContent=f; svg.appendChild(t); }   // v1826 — numéros de case, comme l'outil Arpèges
+ if(nomT){ const larg=x1-x0, txt=nomT.textContent||""; nomT.setAttribute("x", x0+larg/2); nomT.setAttribute("y", H0+54);   /* v1710 : sous les numéros */ nomT.setAttribute("font-size", Math.max(8, Math.min(22, larg/(txt.length*0.56)))); }
+ svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H0+(nomT?64:34)}`); svg.classList.add("board-zoom");
 }
 window._boardZoom=_boardZoom;
 /* v1707 — une lettre par degré depuis la fondamentale de l'arpège (Sol m11 : Si♭, pas La#) */
@@ -13582,11 +13582,11 @@ stroke:f===0?"#8a8f9c":"#4a5062","stroke-width":f===0?4:2}));
 }
 const midY=8+(H-16)/2;
 [3,5,7,9].forEach(f=>{
-svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:6,fill:"#565b6c",opacity:0.7}));
+svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
 });
-svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY-rowH*0.7,r:6,fill:"#565b6c",opacity:0.7}));
-svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY+rowH*0.7,r:6,fill:"#565b6c",opacity:0.7}));
-[15,17,19].forEach(f=>{ if(frets>=f) svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:6,fill:"#565b6c",opacity:0.7})); });   // v1681, v1820
+svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY-rowH*(nStr%2?1.5:1),r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
+svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY+rowH*(nStr%2?1.5:1),r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
+[15,17,19].forEach(f=>{ if(frets>=f) svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:9,fill:"#757e97",opacity:0.9,class:"fb-point"})); });   // v1681, v1820
 for(let s=0;s<nStr;s++){
 const y=padTop+s*rowH;
 svg.appendChild(el("line",{x1:boardX,y1:y,x2:boardX+boardW,y2:y,
