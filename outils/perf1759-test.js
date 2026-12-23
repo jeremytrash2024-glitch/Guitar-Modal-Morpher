@@ -29,7 +29,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
   ok(/La 7\(♭9\)|La 7/.test(r.accord) && r.accord.includes("↔"), 'accords du vamp ('+r.accord+')');
   ok(/Ionien/.test(r.titre2) && r.b2.labels.join(" ")===["2","3","4","5","6","7","R"].sort().join(" ") && r.b2.pointilles===0, 'mode précédent : Ionien seul ('+r.titre2+' : '+r.b2.labels.join(" ")+')');
   ok(/La maj7/.test(r.accord2) && r.accord2.includes("↔"), 'Ionien : '+r.accord2);
-  ok(r.b3.pointilles>0, 'hors plein écran : les deux modes du passage reviennent ('+r.b3.pointilles+' pointillés)');
+  ok(r.b3.pointilles===0, 'hors plein écran : un seul mode aussi (v1836) ('+r.b3.pointilles+' pointillés)');
   ok(r.badge, 'badge ≥ v1759'); ok(!errs.length, 'aucune erreur de page'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));
  }catch(e){ console.log('FAIL exception', e.message); fail++; }
  await b.close(); if(SAB) try{ fs.unlinkSync('essai/_sab1759.html'); }catch(e){}

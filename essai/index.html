@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1835 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1836 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13381,6 +13381,9 @@ return svg;
 // main de l'accord en cours (moyenne des cases frettées de son doigté) ; ‹ › en choisissent une autre, et rallumer l'interrupteur revient à l'auto.
 let _npsVue=false, _npsForme=null, _npsDerniere={n:0, i:0, auto:0, par:3};
 try{ _npsVue=localStorage.getItem("gmmNpsVue")==="1"; }catch(e){}
+let _epGrand=true; try{ _epGrand=localStorage.getItem("gmmEpGrand")!=="0"; }catch(e){}   // v1836 : l'Étude debout, une forme en grand (ou tout le manche)
+function _epDebout(){ try{ if(_activeGrid) return false; }catch(e){} const c=document.body.classList; let p=false; try{ p=window.matchMedia("(orientation: landscape)").matches; }catch(e){} return !p && c.contains("in-app") && !c.contains("grid-mode") && !c.contains("perf-on"); }
+function _npsActif(){ return _epDebout() ? _epGrand : _npsVue; }
 function _npsAccordCourant(){
   const g=(typeof _activeGrid!=="undefined" && _activeGrid)||null; if(!g || !Array.isArray(g.chords)) return null;
   const src=modeOf(appState.source), root=effSrcRoot();
@@ -13402,8 +13405,16 @@ function _npsCibles(ch){   // v1685 — ce que la position doit contenir : la fo
     return out.length ? {midis:out} : null;
   }catch(e){ return null; }
 }
+function _epFormes(src,tgt,morph){   // v1836
+  try{ const PA=all3npsPositions(src,effSrcRoot()); if(!PA || !PA.length) return null; const n=PA.length, i=_npsForme===null ? 0 : ((_npsForme%n)+n)%n, moy=fr=>{ const a=fr.flat(); return a.reduce((x,y)=>x+y,0)/a.length; };
+    _npsDerniere={n, i, auto:0, par:src.formula.length>=7?3:2}; const A=PA[i].frets; if(!morph) return {A, B:A};
+    const PB=all3npsPositions(tgt,effTgtRoot()), c=moy(A); if(!PB || !PB.length) return {A, B:A}; let b=PB[0], d=1e9; PB.forEach(q=>{ const e=Math.abs(moy(q.frets)-c); if(e<d-1e-6){ d=e; b=q; } }); return {A, B:b.frets}; }catch(e){ return null; } }
+function _epFenetre(){   // le même cadre pour les deux modes : seules les pastilles bougent
+  if(!_epGrand) return {a:1, n:12};
+  const morph=refVal(appState.source)!==refVal(appState.target) || effSrcRoot()!==effTgtRoot(), x=_epFormes(modeOf(appState.source),modeOf(appState.target),morph); if(!x) return {a:1, n:12};
+  const F=x.A.flat().concat(x.B.flat()), lo=Math.max(1,Math.min(...F)), hi=Math.max(...F); return {a:lo, n:Math.max(5,hi-lo+1), vide:F.includes(0)}; }
 function _npsVueCases(src, inst, tgt, p){
-  if(!_npsVue || !src || !src.formula) return null;
+  if(!_npsActif() || !src || !src.formula) return null;
   // v1065 — MORPHING (onglet Théorie). La forme se construit sur la gamme qu'on voit : la source avant 50 %, la cible après.
   // Les notes de l'autre gamme qui ne sont pas dans celle-ci (celles qui arrivent ou s'en vont) restent visibles si elles tombent
   // sur la même corde, à une case de la forme : c'est le geste du morphing, un doigt qui glisse d'une case.
@@ -13412,6 +13423,7 @@ function _npsVueCases(src, inst, tgt, p){
   const autre = morph ? (base===tgt ? src : tgt) : null, autreRoot = morph ? (base===tgt ? effSrcRoot() : effTgtRoot()) : null;
   let P; try{ P=all3npsPositions(base, baseRoot); }catch(e){ return null; }
   if(!P || !P.length) return null;
+  if(_epDebout()){ const x=_epFormes(src,tgt,morph); if(!x) return null; const nS=inst.tunings.length, G=new Set(); (base===tgt && morph ? x.B : x.A).forEach((fr,k)=>fr.forEach(f=>G.add((nS-1-k)+":"+f))); return G; }   // v1836
   const moy=fr=>{ const a=fr.flat(); return a.reduce((x,y)=>x+y,0)/a.length; };
   let auto=0; const ch=_npsAccordCourant();
   const cib=(typeof _npsCibles==="function") ? _npsCibles(ch) : null;   // v1685 : la position suit ce qui est joué (forme de Note en tête, ou Solo et sax écrits)
@@ -13477,13 +13489,14 @@ function _caracResolution(formula, semi){
 }
 /* v1704 — en portrait, avec une grille : le manche cadré sur 5 cases (la rafale si ⚡ est allumé, sinon le doigté de l'accord en cours) */
 function _boardZoomFenetre(svg){   // v1709 : sur ce qui est dessiné, dans tous les modes
+ if(_epDebout()) return _epFenetre();   // v1836
  const g0=(typeof _activeGrid!=="undefined" && _activeGrid) || null; if(!svg || !g0 || !Array.isArray(g0.chords) || !g0.chords.length) return null;
  const caseDe=cx=>Math.max(0, Math.round((cx-46)/(window._FW||50)+0.5)), max=window._FB||12; let N=5;
  const tous=[], forts=[];
  svg.querySelectorAll("g.note-hit").forEach(gg=>{ const c=gg.querySelector("circle"); if(!c) return; const m=+gg.getAttribute("data-midi"), o=parseFloat(gg.getAttribute("opacity")||"1");
    const x={f:caseDe(+c.getAttribute("cx")), pc:((m%12)+12)%12}; tous.push(x); if(o>=0.9) forts.push(x); });
  const obl=[]; svg.querySelectorAll("#ntLayer circle, #rfgLayer circle").forEach(c=>obl.push(caseDe(+c.getAttribute("cx"))));
- const nps=(typeof _npsVue!=="undefined" && _npsVue && tous.length);   // v1820 : en vue 3nps, le cadre prend toute la forme (6 ou 7 cases)
+ const nps=(typeof _npsVue!=="undefined" && _npsActif() && tous.length);   // v1820 : en vue 3nps, le cadre prend toute la forme (6 ou 7 cases)
  if(nps){ const F=tous.map(x=>x.f).filter(f=>f>0); if(F.length) N=Math.max(5, Math.min(9, Math.max(...F)-Math.min(...F)+1)); }
  const vus=(nps || !forts.length) ? tous : forts; if(!vus.length && !obl.length) return null;   // rien de dessiné : manche entier
  const i=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx:0, ch=g0.chords[((i%g0.chords.length)+g0.chords.length)%g0.chords.length];
@@ -13520,13 +13533,13 @@ function _boardZoom(){
  svg.classList.remove("board-decale");
  const w=paysage ? null : _boardZoomFenetre(svg); if(!w){ if(svg.classList.contains("board-zoom")) svg.setAttribute("viewBox", full); svg.classList.remove("board-zoom"); svg.querySelectorAll(".bz-num").forEach(e=>e.remove()); return; }
  const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=(window._FW||50);
- const x0=(w.a===1) ? 0 : boardX+(w.a-1)*fretW-3, x1=boardX+(w.a-1+w.n)*fretW+3;
+ const _eg=_epDebout() && _epGrand, x0=(w.a===1) ? (_eg?-5:0) : boardX+(w.a-1)*fretW-3, x1=boardX+(w.a-1+w.n)*fretW+3;
  const nomT=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>H-60);   // le nom de l'arpège, sous le manche
  const NS="http://www.w3.org/2000/svg";
  // v1710 : on se règle sur la dernière corde dessinée (et non sur la hauteur du dessin)
  let yb=0; svg.querySelectorAll("line").forEach(l=>{ const y1=+l.getAttribute("y1"), y2=+l.getAttribute("y2"), lg=Math.abs((+l.getAttribute("x2"))-(+l.getAttribute("x1"))); if(y1===y2 && lg>150 && y1>yb) yb=y1; });
  if(!yb) yb=(nomT ? H-44 : H)-26;
- const H0=yb+14;
+ const H0=yb+(_eg?30:14);
  svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
  for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+26);
    t.setAttribute("text-anchor","middle"); const rp=[3,5,7,9,12,15,17,19].includes(f); t.setAttribute("font-size",rp?"27":"22"); t.setAttribute("font-weight",rp?"800":"500"); t.setAttribute("fill",rp?"#f2f5fc":"#aab1c0"); t.textContent=f; svg.appendChild(t); }   // v1826 — numéros de case, comme l'outil Arpèges
@@ -13549,14 +13562,14 @@ function _arpEpeler(an, o, s){
 }
 var _FW=50;   // v1711 : largeur d'une case du manche (80 quand le portrait est cadré)
 function renderFretboard(){
-try{ let p=false; try{ p=window.matchMedia("(orientation: landscape)").matches; }catch(e){} window._FW=(!p && typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.chords) && _activeGrid.chords.length) ? 80 : 50; }catch(e){ window._FW=50; }
+try{ let p=false; try{ p=window.matchMedia("(orientation: landscape)").matches; }catch(e){} window._FW=(_epDebout() ? _epGrand : !p && typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.chords) && _activeGrid.chords.length) ? 80 : 50; }catch(e){ window._FW=50; }
 try{ _iiviApercuMaj(); }catch(x){}   // v1130 : l'aperçu des cadences suit le ton et le mode
 const svg=document.getElementById("board");
 svg.innerHTML="";
 const inst=INSTRUMENTS[appState.instrument];
 const nStr=inst.tunings.length;
 let frets=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1681 : Note en tête — une forme de 4 cases tient toujours entre 1 et 15
-try{ if(_npsVue){ const _c=_npsVueCases(modeOf(appState.source), inst, modeOf(appState.target), appState.morphProgress/100); if(_c && _c.size) frets=Math.max(frets, ...[..._c].map(k=>+k.split(":")[1])); } }catch(e){}   // v1820 : la forme 3nps entière, même au-delà de la case 12 (Jérémy : « souvent on en perd »)
+try{ if(_epDebout() && _epGrand){ const w=_epFenetre(); frets=Math.max(12,w.a+w.n-1); } if(_npsActif()){ const _c=_npsVueCases(modeOf(appState.source), inst, modeOf(appState.target), appState.morphProgress/100); if(_c && _c.size) frets=Math.max(frets, ...[..._c].map(k=>+k.split(":")[1])); } }catch(e){}   // v1820 : la forme 3nps entière, même au-delà de la case 12 (Jérémy : « souvent on en perd »)
 window._FB=frets; svg.classList.remove("board-zoom","board-decale");
 const openW=38;              // zone des cordes à vide, hors manche
 const fretW=(window._FW||50);   // v1711 : 80 quand le portrait est cadré (comme l'outil Arpèges)
@@ -13631,8 +13644,9 @@ const cx = f===0 ? openW/2+4 : boardX+(f-0.5)*fretW;
 let label, fill, stroke, strokeW, dash="", textOpacity=1;
 const p=appState.morphProgress; // 0..100
 const _perfSeul=document.body.classList.contains("perf-on");   // v1759 : plein écran = le mode seul
-const _paysSeul=!_perfSeul && document.body.classList.contains("ep-pays");   // v1767 : l'Étude en paysage, un mode à la fois
-const _paysAccent=_paysSeul && window._epOnglet!==4 && !(typeof backingOn!=="undefined" && backingOn);
+const _epD=_epDebout();   // v1836
+const _paysSeul=!_perfSeul && (_epD || document.body.classList.contains("ep-pays"));   // v1767 : l'Étude en paysage, un mode à la fois
+const _paysAccent=_paysSeul && (_epD || window._epOnglet!==4 && !(typeof backingOn!=="undefined" && backingOn));
 if((_perfSeul||_paysSeul) && !(p<50 ? inS : inT)) continue;
 const isRoot = p<50 ? semiS===0 : semiT===0;
 let srcLabel = inS ? src.intervals[src.formula.indexOf(semiS)] : null;
@@ -13646,7 +13660,7 @@ if(inT) tgtLabel=String(f);
 }
 if(_paysSeul){   // bleu ; à gauche du curseur, en orange les notes qui vont changer ; à droite, en vert celles qui sont arrivées
 label = p<50 ? srcLabel : tgtLabel; fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2;
-if(_paysAccent && !(inS&&inT)){ if(p<50){ fill="#f0851f"; stroke="#f5a623"; } else { fill="#2fb36a"; stroke="#5fd08e"; } }
+if(_paysAccent && !(inS&&inT)){ if(_epD){ fill="#ff8a2b"; stroke="#ff8a2b"; } else if(p<50){ fill="#f0851f"; stroke="#f5a623"; } else { fill="#2fb36a"; stroke="#5fd08e"; } }
 } else if((inS&&inT) || _magicSeul || _perfSeul){
 label = _magicSeul ? srcLabel : (p<50 ? srcLabel : tgtLabel);
 fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2;
@@ -13699,7 +13713,7 @@ const circAttrs={cx:cx,cy:y,r:R,fill:fill,stroke:stroke,"stroke-width":strokeW};
 if(dash) circAttrs["stroke-dasharray"]=dash;
 g.appendChild(el("circle",circAttrs));
 const t=el("text",{x:cx,y:y+4,"text-anchor":"middle","font-size":11,
-                "font-weight":"700",fill:"#ffffff","font-family":"inherit",opacity:textOpacity});
+                "font-weight":"700",fill:(_epD && fill==="#ff8a2b")?"#2b1200":"#ffffff","font-family":"inherit",opacity:textOpacity});
 t.textContent=label;
 g.appendChild(t);
 g.addEventListener("click",()=>{
@@ -13728,7 +13742,7 @@ Array.from(sustainedNotes.keys()).forEach(m=>{ if(!visibleMidis.has(m)) stopSust
 }
 if(typeof _leconDessiner==="function") _leconDessiner();   // v1635
 if(window._nt && window._nt.dessinerManche) window._nt.dessinerManche(); if(window._rafG) window._rafG.dessinerGrand(); if(window._aToi) window._aToi.maj();   // v1702 ; v1821
-try{ _boardZoom(); }catch(e){}   // v1704   // v1681 : la forme de « Note en tête » : le chemin du lick reste par-dessus le manche
+try{ _boardZoom(); }catch(e){} try{ if(window._epManche) window._epManche.maj(); }catch(e){}   // v1836   // v1704   // v1681 : la forme de « Note en tête » : le chemin du lick reste par-dessus le manche
 const _bsn=document.getElementById("boardScaleNow");
 if(typeof _magicSyncPicker==="function") _magicSyncPicker();   // v1091
 if(_bsn){
@@ -21519,20 +21533,14 @@ box.appendChild(card);
 let _loadedStudyName=null, _studyOuverte="";
 function applyStudy(study){
 _loadedStudyName=study.name;
-const enGrille=document.body.classList.contains("grid-mode");   // v1835 : la grille se ferme et laisse la place à l'étude
-if(enGrille){ document.body.classList.remove("onglet-sans-manche"); applyHomeChoice("study"); }   // avant la chaîne : l'Étude modale remet d'abord celle de la dernière fois
+document.body.classList.remove("onglet-sans-manche"); applyHomeChoice("study");   // v1835 : avant la chaîne, l'Étude modale remet d'abord celle de la dernière fois ; v1836 : toujours, d'où qu'on vienne
 appState.root=study.root;
 document.getElementById("rootSelect").value=study.root;
 appState.chain=study.chain.map(m=>({family:m.family, idx:m.idx, ...(m.root?{root:m.root}:{})}));
 appState.chainStep=0;
 saveConfig();
 onChainChanged({resetMorph:true});   // re-rend aussi les cartes → badge "Chargée"
-if(enGrille){ window.scrollTo(0,0); return; }
-if(window._showTab) window._showTab("manche");
-setTimeout(()=>{
-const b=document.getElementById("board");
-if(b && b.scrollIntoView) b.scrollIntoView({behavior:"smooth", block:"center"});
-}, 80);
+window.scrollTo(0,0);
 }
 const MELODY_STEPS=[0,2,4,6,7,4,0];
 function playModeMelody(mode){
@@ -31412,6 +31420,66 @@ body.in-app #npsSingle svg{height:auto;}   /* Duo : plus de grand vide autour de
     if(v===vu) return; vu=v; e.hidden=!ok; if(ok){ const fr=t=>typeof _frTraduire==="function" ? _frTraduire(t) : t; e.querySelector("span").textContent="Étude : "+s.name; e.querySelector("p").textContent=fr(s.degrees.replace(/^Étude par degrés : /,"").replace(/^./,x=>x.toUpperCase())); e.classList.remove("ouvert"); e.querySelector("i").textContent="▾"; }
   };
 })();
+</script>
+<style>/* v1836 — LE MANCHE DE L'ÉTUDE MODALE, debout (maquette B, choix de Jérémy) : un mode à la fois, une forme en grand, deux couleurs ; le reste derrière ⋯ */
+#epHaut,#epBas{display:none;}
+body.ep-debout.in-app #epHaut,body.ep-debout.in-app #epBas{display:block;}
+body.ep-debout #neckHead .play-row,body.ep-debout #neckHead #aideBoutons,body.ep-debout #neckHead .legend,body.ep-debout #neckHead #boardMorphProg,body.ep-debout #neckHead #epLegende,body.ep-debout.in-app #boardScaleNow,body.ep-debout svg#board .fb-point{display:none !important;}
+body.ep-debout #boardScroll{overflow:hidden;margin:0 0 6px;}
+body.ep-debout svg#board{min-width:0 !important;width:100% !important;max-width:460px;height:auto !important;max-height:none !important;margin:0 auto;display:block;}
+body.ep-debout svg#board>rect{fill:#000;}
+#epHaut{margin:0 0 10px;} #epHaut>div{display:grid;gap:8px;}
+#epHaut button{min-width:0;min-height:46px;padding:4px 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16px);font-weight:600;line-height:1.15;cursor:pointer;}
+#epHaut button.on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#epBas{margin:0 0 12px;} .em-leg{display:flex;align-items:center;gap:8px;min-height:22px;margin:0 2px 10px;font-size:min(.88rem,16px);line-height:1.3;color:#c9cedb;} .em-leg i{flex:none;width:14px;height:14px;border-radius:50%;background:#ff8a2b;}
+.em-jeu{display:grid;grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1.3fr) 48px;gap:8px;align-items:center;} .em-jeu.tout{grid-template-columns:minmax(0,1fr) 48px;} .em-jeu.tout .em-f{display:none;}
+.em-jeu span{text-align:center;font-size:min(.94rem,16px);font-weight:600;color:#fff;}
+#epBas button{min-width:0;min-height:46px;padding:4px 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.94rem,16px);font-weight:600;cursor:pointer;} #epBas .em-fl{font-size:1.3rem;} #epBas #emJouer{background:#1d2b6b;border-color:#3450b0;}
+.em-plus{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;} #epBas.ouvert .em-plus{display:grid;} #epBas .em-plus button{color:#c9cedb;font-size:min(.88rem,15px);} #epBas button[aria-pressed=true],#epBas button[aria-expanded=true]{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#board .note-hit.em-joue circle{stroke:#fff;stroke-width:5;}
+body.ep-debout.ep-grand svg#board.board-zoom g.note-hit circle{r:23.5px;} body.ep-debout.ep-grand svg#board.board-zoom g.note-hit text{font-size:21px;transform:translateY(3.5px);}
+#epHaut .trois button{padding:4px 3px;font-size:min(.94rem,3.6vw,16px);}
+</style>
+<script>
+// v1836 — commandes du manche de l'Étude modale debout. Le manche lui-même est dessiné par renderFretboard (_epDebout) ; ici : les modes au-dessus, la légende, ‹ Forme › ▶ ⋯ dessous. Les réglages de ⋯ passent par les anciens boutons.
+window._epManche=(function(){
+  const $=id=>document.getElementById(id), nh=$("neckHead"), bs=$("boardScroll"); if(!nh || !bs) return null;
+  const H=document.createElement("div"), B=document.createElement("div"); H.id="epHaut"; B.id="epBas"; H.setAttribute("data-nofr",""); B.setAttribute("data-nofr",""); H.innerHTML='<div role="group" aria-label="Le mode montré"></div>';
+  B.innerHTML='<div class="em-leg"><i></i><span></span></div><div class="em-jeu"><button type="button" class="em-fl em-f" id="emPrec" aria-label="Forme précédente">‹</button><span class="em-f" id="emForme"></span><button type="button" class="em-fl em-f" id="emSuiv" aria-label="Forme suivante">›</button><button type="button" id="emJouer" aria-label="Écouter la gamme"></button><button type="button" id="emPlus" aria-expanded="false" aria-label="Autres réglages du manche">⋯</button></div><div class="em-plus"></div>';
+  bs.before(H); bs.after(B);
+  const clic=id=>{ const b=$(id); if(b) b.click(); }, FR=n=>typeof _noteFr==="function" ? _noteFr(n) : n, rac=r=>(r && r.root) || appState.root, court=r=>modeOf(r).name.replace(/ \((?:Majeur|Mineur nat\.|Altéré|Mineur naturel)\)$/,"");
+  const PLUS=[["grand",()=>_epGrand ? "Tout le manche" : "Une forme en grand",()=>{ _epGrand=!_epGrand; try{ localStorage.setItem("gmmEpGrand",_epGrand?"1":"0"); }catch(e){} renderFretboard(); },null],
+    ["note",()=>"Écrit : "+({deg:"degrés",note:"notes",fret:"cases"})[_labelMode],()=>clic("boardLabelBtn"),null],
+    ["penta",()=>"✦ Penta",()=>clic("pentaSimplifyBtn"),()=>pentaSimplifyOn],["isole",()=>"🔍 Seulement ce qui change",()=>clic("morphIsolateBtn"),()=>_morphIsolate],["suite",()=>"⏯ Les modes à la suite",()=>clic($("epJoueTous")?"epJoueTous":"chainScaleBtn"),null]];
+  PLUS.forEach(([k,,f])=>{ const b=document.createElement("button"); b.type="button"; b.dataset.k=k; b.addEventListener("click",()=>{ f(); setTimeout(maj,0); }); B.querySelector(".em-plus").appendChild(b); });
+  $("emPrec").addEventListener("click",()=>_npsDecaler(-1)); $("emSuiv").addEventListener("click",()=>_npsDecaler(1)); $("emJouer").addEventListener("click",jouer);
+  // ▶ : les notes affichées, du grave à l'aigu, chacune s'allume ; tout le manche : la gamme sur une octave
+  let to=null; const fin=()=>{ if(to) to.forEach(clearTimeout); to=null; document.querySelectorAll("#board .em-joue").forEach(e=>e.classList.remove("em-joue")); maj(); };
+  function jouer(){ if(to){ fin(); return; } initAudio(); to=[]; const M=appState.chain[montre()], base=getNoteMidi(rac(M),appState.instrument==="bass4"?3:4);
+    const L=_epGrand ? [...new Set([...document.querySelectorAll("#board g.note-hit")].map(g=>+g.dataset.midi))].sort((a,b)=>a-b) : [...effFormula(modeOf(M)),12].map(x=>base+x), pas=260;
+    L.forEach((m,i)=>to.push(setTimeout(()=>{ try{ playSoloTouche(m); }catch(e){} document.querySelectorAll("#board .em-joue").forEach(e=>e.classList.remove("em-joue")); document.querySelectorAll('#board g.note-hit[data-midi="'+m+'"]').forEach(e=>e.classList.add("em-joue")); },60+i*pas))); to.push(setTimeout(fin,60+L.length*pas+500)); maj(); }
+  $("emPlus").addEventListener("click",()=>{ const v=B.classList.toggle("ouvert"); $("emPlus").setAttribute("aria-expanded",v?"true":"false"); });
+  const montre=()=>appState.morphProgress<50 ? appState.chainStep : Math.min(appState.chain.length-1, appState.chainStep+1);
+  // l'orange compare toujours avec le mode d'où l'on vient
+  function choisir(i){ const k=montre(), n=appState.chain.length; if(i===k || !window._etudeParcours) return; const v=window._etudeParcours.versPassage; if(i===k-1 || (i===0 && n>1)) v(i,0); else v(i-1,100); }
+  let sig="";
+  function maj(){
+    const oui=_epDebout(); if(document.body.classList.contains("ep-debout")!==oui) document.body.classList.toggle("ep-debout",oui); if(document.body.classList.contains("ep-grand")!==(oui && _epGrand)) document.body.classList.toggle("ep-grand",oui && _epGrand); if(!oui){ if(to){ to.forEach(clearTimeout); to=null; } return; }
+    const c=appState.chain, k=montre(), G=H.firstElementChild, s=JSON.stringify([c,appState.root]), racines=new Set(c.map(rac)).size>1;
+    if(s!==sig){ sig=s; G.innerHTML=""; G.style.gridTemplateColumns="repeat("+(c.length===4?2:Math.min(3,c.length))+",minmax(0,1fr))"; G.classList.toggle("trois",c.length>2 && c.length!==4); c.forEach((r,i)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=court(r)+(racines?" ("+FR(rac(r))+")":""); b.addEventListener("click",()=>choisir(i)); G.appendChild(b); }); }
+    [...G.children].forEach((b,i)=>{ b.classList.toggle("on",i===k); b.setAttribute("aria-pressed",i===k?"true":"false"); });
+    const M=c[k], j=k===appState.chainStep ? k+1 : k-1, X=c[j], L=B.querySelector(".em-leg"), t=L.querySelector("span"), pt=L.querySelector("i"); let txt="";
+    if(X){ const pcs=r=>new Set(effFormula(modeOf(r)).map(x=>(NOTES.indexOf(rac(r))+x)%12)), Y=pcs(X), m=modeOf(M), r0=NOTES.indexOf(rac(M)), ch=effFormula(m).filter(x=>!Y.has((r0+x)%12)), nom=x=>_labelMode==="note" ? FR(_spellPc((r0+x)%12,rac(M),m.formula)) : m.intervals[m.formula.indexOf(x)];
+      pt.style.display=ch.length?"":"none"; txt=ch.length ? (c.length>2?"change avec "+court(X)+(racines?" ("+FR(rac(X))+")":""):"ce qui change")+" : "+ch.map(nom).join(", ") : rac(M)!==rac(X) ? "Mêmes notes, la tonique passe de "+FR(rac(X))+" à "+FR(rac(M)) : "Mêmes notes"; }
+    L.style.display=X?"":"none"; if(t.textContent!==txt) t.textContent=txt;
+    B.querySelector(".em-jeu").classList.toggle("tout",!_epGrand); $("emForme").textContent="Forme "+(_npsDerniere.i+1); $("emJouer").textContent=to?"■":_epGrand?"▶":"▶ Gamme";
+    PLUS.forEach(([q,lib,,on])=>{ const b=B.querySelector('[data-k="'+q+'"]'); b.textContent=lib(); if(on) b.setAttribute("aria-pressed",on()?"true":"false"); });
+  }
+  let att=0; const suivre=()=>{ if(att) return; att=1; Promise.resolve().then(()=>{ att=0; if(_epDebout()!==document.body.classList.contains("ep-debout")) renderFretboard(); }); };
+  new MutationObserver(suivre).observe(document.body,{attributes:true,attributeFilter:["class"]}); window.addEventListener("resize",()=>setTimeout(suivre,120));
+  return {maj, choisir, montre};
+})();
+if(window._epManche) try{ renderFretboard(); }catch(e){}
 </script>
 </body>
 </html>

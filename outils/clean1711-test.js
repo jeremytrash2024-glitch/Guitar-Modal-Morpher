@@ -14,7 +14,7 @@ if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('_activeGrid.ch
     const corde=5-Math.round((cy-26)/54), fret=midi-[40,45,50,55,59,64][corde];
     _gridRafOn=true; window._rafG.montrer([{midi, corde, fret, lab:"R", arr:false}]); const rc=+s.querySelector('#rfgLayer circle').getAttribute('cx'); window._rafG.effacer(); _gridRafOn=false;
     return {sans, avec:window._FW, w:vb[2], nums, rr, cx, rc}; });
-  ok(r.sans===50,'sans grille : cases de 50 (manche entier)');
+  ok(r.sans===80,'sans grille : le manche en grand de l\'Étude modale (v1836)');
   ok(r.avec===80 && r.nums===5 && r.w<=46+5*80+10,'portrait avec grille : cases de 80, 5 cases (comme l\'outil Arpèges)');
   ok(r.rr==="17px",'pastilles r 17, comme l\'outil');
   ok(Math.abs(r.cx-r.rc)<0.5,'la rafale tombe sur la même case que la pastille');

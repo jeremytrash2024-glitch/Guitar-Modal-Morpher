@@ -1,0 +1,18 @@
+/* v1836 — LE MANCHE DE L'ÉTUDE MODALE, debout (maquette B, choix de Jérémy) : un mode à la fois, une forme en grand, deux couleurs ; le reste derrière ⋯ */
+#epHaut,#epBas{display:none;}
+body.ep-debout.in-app #epHaut,body.ep-debout.in-app #epBas{display:block;}
+body.ep-debout #neckHead .play-row,body.ep-debout #neckHead #aideBoutons,body.ep-debout #neckHead .legend,body.ep-debout #neckHead #boardMorphProg,body.ep-debout #neckHead #epLegende,body.ep-debout.in-app #boardScaleNow,body.ep-debout svg#board .fb-point{display:none !important;}
+body.ep-debout #boardScroll{overflow:hidden;margin:0 0 6px;}
+body.ep-debout svg#board{min-width:0 !important;width:100% !important;max-width:460px;height:auto !important;max-height:none !important;margin:0 auto;display:block;}
+body.ep-debout svg#board>rect{fill:#000;}
+#epHaut{margin:0 0 10px;} #epHaut>div{display:grid;gap:8px;}
+#epHaut button{min-width:0;min-height:46px;padding:4px 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16px);font-weight:600;line-height:1.15;cursor:pointer;}
+#epHaut button.on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#epBas{margin:0 0 12px;} .em-leg{display:flex;align-items:center;gap:8px;min-height:22px;margin:0 2px 10px;font-size:min(.88rem,16px);line-height:1.3;color:#c9cedb;} .em-leg i{flex:none;width:14px;height:14px;border-radius:50%;background:#ff8a2b;}
+.em-jeu{display:grid;grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1.3fr) 48px;gap:8px;align-items:center;} .em-jeu.tout{grid-template-columns:minmax(0,1fr) 48px;} .em-jeu.tout .em-f{display:none;}
+.em-jeu span{text-align:center;font-size:min(.94rem,16px);font-weight:600;color:#fff;}
+#epBas button{min-width:0;min-height:46px;padding:4px 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.94rem,16px);font-weight:600;cursor:pointer;} #epBas .em-fl{font-size:1.3rem;} #epBas #emJouer{background:#1d2b6b;border-color:#3450b0;}
+.em-plus{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;} #epBas.ouvert .em-plus{display:grid;} #epBas .em-plus button{color:#c9cedb;font-size:min(.88rem,15px);} #epBas button[aria-pressed=true],#epBas button[aria-expanded=true]{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#board .note-hit.em-joue circle{stroke:#fff;stroke-width:5;}
+body.ep-debout.ep-grand svg#board.board-zoom g.note-hit circle{r:23.5px;} body.ep-debout.ep-grand svg#board.board-zoom g.note-hit text{font-size:21px;transform:translateY(3.5px);}
+#epHaut .trois button{padding:4px 3px;font-size:min(.94rem,3.6vw,16px);}

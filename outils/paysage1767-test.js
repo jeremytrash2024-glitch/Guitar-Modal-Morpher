@@ -46,7 +46,7 @@ const lire=()=>{ const g=[...document.querySelectorAll("#board g.note-hit")].fil
   const q=await b.newPage({viewport:{width:393,height:850},isMobile:true,hasTouch:true}); q.on('pageerror',e=>errs.push(e.message));
   await q.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await q.waitForTimeout(2000); await prep(q);
   const s=await q.evaluate(lireS=>{ const lire=eval(lireS); return { pays:document.body.classList.contains("ep-pays"), cartes:["epC1","epC2","epC3","epC4"].filter(id=>document.getElementById(id).offsetParent!==null).length, x:lire() }; }, lire.toString());
-  ok(!s.pays && s.cartes===4 && /Dans les deux modes/.test(s.x.leg) && s.x.tirets>0, 'portrait inchangé (4 étapes, légende longue, pointillés)');
+  ok(!s.pays && s.cartes===4 && s.x.tirets===0, 'debout : 4 étapes, un seul mode sur le manche (v1836)');
   ok(r.badge, 'badge ≥ v1767'); ok(!errs.length, 'aucune erreur de page'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));
  }catch(e){ console.log('FAIL exception', e.message); fail++; }
  await b.close(); if(SAB) try{ fs.unlinkSync('essai/_sab1767.html'); }catch(e){}
