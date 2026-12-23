@@ -54,7 +54,7 @@ Accueil : 15 cartes très hautes, il faut 5 écrans pour voir la dernière ; ell
 ## Contraintes techniques
 
 - Honor 90 Smart, Chrome, **texte agrandi** dans la fenêtre Claude : tester aussi avec `html{font-size:20px}`, debout 412 × 690 et couché 925 × 300.
-- Un seul fichier de travail, `essai/complet.html` ; un script `outils/patchNNNN.py` par étape ; rien en stable sans « passe en stable ». Stable = v1818, essai = v1826.
+- Un seul fichier de travail, `essai/complet.html` ; un script `outils/patchNNNN.py` par étape ; rien en stable sans « passe en stable ». Stable = v1826, essai = v1826 (23/12).
 - Beaucoup de tests cherchent des boutons par leur texte ou leur id (`gridPlayBtn`, `aToiB`, `boardScaleNow`, `boardScroll`…) : **déplacer** les éléments existants plutôt que les recréer.
 - Tous les interrupteurs passent par `_gridToggleSync` (portrait et paysage restent d'accord) ; construction dans `_rgcInterrupteurs(gr,card)`. Le panneau 🎚 du paysage a ses propres boutons (`cp-ch`).
 - `renderGridChords` reconstruit la carte de la grille : tout ce qui y est ajouté à la main disparaît au changement de grille.

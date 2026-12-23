@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1818 · 23/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1826 · 23/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5020,7 +5020,7 @@ function _guitEchPrepare(id){
 }
 function _guitEchPour(elec){ return !elec ? "acier" : ((_gridDrive||_gridCrunch) ? "saturee" : "claire"); }
 function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
-  const st=_guitEch[id]; if(!st || st.ctx!==audioCtx){ _guitEchPrepare(id); return false; }
+  const st=_guitEch[id]; if(!st || st.ctx!==audioCtx){ _guitEchPrepare(id); return !!(window._aToiNote && window._aToi.moi()); }
   const m=Math.round(midi); let best=null; for(const k in st.bufs){ const d=Math.abs(+k-m); if(best===null || d<Math.abs(best-m)) best=+k; }
   if(best===null || Math.abs(best-m)>3) return false;
   const b=st.bufs[best], src=audioCtx.createBufferSource(); src.buffer=b; src.playbackRate.value=Math.pow(2,(midi-best)/12);
@@ -5040,7 +5040,7 @@ function _guitEchJouer(id, midi, t, tenueMax, vel, dest, atk){
       g2.gain.setValueAtTime(0,tk); g2.gain.linearRampToValueAtTime(v,tk+0.0015); g2.gain.setValueAtTime(v,fin); g2.gain.exponentialRampToValueAtTime(0.0001,fin+0.014);
       s2.connect(g2); g2.connect(entree); s2.start(tk,deb); s2.stop(fin+0.036); s2.onended=()=>{ try{ g2.disconnect(); s2.disconnect(); }catch(e){} }; }
   }catch(e){} }
-  src.connect(g); g.connect(_guitEchEntree(id,dest)); src.start(t,deb); src.stop(t+tenue+rel+0.02);
+  src.connect(g); g.connect(window._aToiNote ? window._aToi.porte(_guitEchEntree(id,dest)) : _guitEchEntree(id,dest)); src.start(t,deb); src.stop(t+tenue+rel+0.02);
   src.onended=()=>{ try{ g.disconnect(); src.disconnect(); }catch(e){} };
   return true;
 }
@@ -8899,6 +8899,25 @@ chords:[{name:"Gmaj7#11",beats:8,voicing:"3-x-4-4-2-x",scale:"G:3",basseLigne:[[
 {name:"Em9",beats:8,voicing:"0-7-5-7-7-x",scale:"E:1",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[[0.5,"B4",0.5],[1.0,"D5",0.5],[1.5,"E5",0.5],[2.0,"F#5",2.0,"vib"],[4.5,"A5",0.5],[5.0,"F#5",0.5],[5.5,"E5",0.5],[6.0,"D5",1.5]],soloEcrit2:[]},
 {name:"A7alt",beats:8,voicing:"5-x-5-6-6-x",scale:"A:melodicMinor:6",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,10,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,10,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,10,0.5],[3,8,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,10,0.5],[7,8,0.5],[7.5,4,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"G5",0.5],[1.0,"F5",0.5],[1.5,"D#5",0.5],[2.0,"C#5",1.0],[3.0,"D#5",0.5],[3.5,"F5",1.5,"vib"],[5.5,"G5",0.5],[6.0,"F5",1.5]]},
 {name:"D6/9",beats:8,voicing:"x-5-4-4-5-5",scale:"D:pentatonic:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,9,0.5],[7.5,-6,0.5]],soloEcrit:[[0.0,"E5",2.0,"vib"],[2.5,"F#5",0.5],[3.0,"A5",0.5],[3.5,"F#5",0.5],[4.0,"E5",0.5],[4.5,"D5",0.5],[5.0,"A4",2.5,"vib"]],soloEcrit2:[]}]},
+{id:"fus-lumiere-baisse", aToi:[null,["D#","Ré#",[[1.0,"B4",1.0],[2.0,"C#5",0.5],[2.5,"D#5",2.0,"vib"],[5.0,"C#5",0.5],[5.5,"B4",0.5],[6.0,"G#4",1.5]]],null,["D","Ré",[[1.0,"D5",1.0],[2.0,"E5",0.5],[2.5,"D5",2.0,"vib"],[5.0,"C#5",0.5],[5.5,"B4",0.5],[6.0,"A4",1.5]]],null,["G","Sol",[[1.0,"B5",1.0],[2.0,"A5",0.5],[2.5,"G5",2.0,"vib"],[5.0,"E5",0.5],[5.5,"D5",0.5],[6.0,"B4",1.5]]],null,["F#","Fa#",[[1.0,"D5",1.0],[2.0,"E5",0.5],[2.5,"F#5",2.0,"vib"],[5.0,"A5",0.5],[5.5,"F#5",0.5],[6.0,"E5",1.5]]],null,["F","Fa",[[1.0,"A4",1.0],[2.0,"G4",0.5],[2.5,"F4",2.0,"vib"],[5.0,"G4",0.5],[5.5,"A4",0.5],[6.0,"C5",1.5]]],null,["A#","Si♭",[[0.0,"F5",1.0],[1.0,"D5",0.5],[1.5,"C5",0.5],[2.0,"A#4",2.5,"vib"],[5.0,"C5",0.5],[5.5,"A#4",0.5],[6.0,"G4",1.5]]],null,["D#","Mi♭",[[1.0,"G5",1.0],[2.0,"F5",0.5],[2.5,"D#5",2.0,"vib"],[5.0,"C5",0.5],[5.5,"D5",0.5],[6.0,"D#5",1.5]]]], coupsNets:{sec:0.14, balai:0.012, alterne:true, frappes:[[[0,1.6],[1.75,0],[2.25,0,"u"],[2.75,0.5],[3.5,0,"u"]],[[0,0.6],[0.75,0,"u"],[1.5,0.9],[2.75,0],[3.25,0,"u"],[3.5,0]],[[0,1.35],[1.5,0,"u"],[1.75,0.6],[2.75,0],[3.5,0.35,"u"]],[[0,0.6],[0.75,0,"u"],[1.5,0],[1.75,0.85],[3,0],[3.25,0,"u"],[3.75,0]]]}, basseSon:"fingerReel", basseHauteurReelle:true, lecons:{modal:3, immobile:3}, root:"A", scale:"A:0", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:13.6, basseDbSynth:12.6, basseSortieDb:8.8, soloDb:2.8, phraseDb:1.5,   /* v1819 : nouvelle grille, doigtés validés par Jérémy */
+name:"La lumière qui baisse — les sept modes sur un La", tempo:76, groove:"lentPose",
+desc:"Le geste : la corde de La sonne à vide du début à la fin, la main reste entre les cases 3 et 6. Quatre mesures par mode, une note descend à chaque étape : lydien, ionien, mixolydien, dorien, éolien, phrygien, locrien. Tout au bout, le Mib du locrien ne bouge pas : il devient le Ré# du lydien, et la lumière revient. Pour improviser : La, et le mode affiché ; pose-toi sur la note qui vient de changer.",
+phrase:[["E5",1.0,1.0],["F#5",2.0,0.5],["G#5",2.5,2.0,"vib"],["F#5",5.0,0.5],["E5",5.5,0.5],["C#5",6.0,1.5],["E5",17.0,1.0],["F#5",18.0,0.5],["E5",18.5,2.0,"vib"],["D5",21.0,0.5],["C#5",21.5,0.5],["B4",22.0,1.5],["C#5",33.0,1.0],["E5",34.0,0.5],["G5",34.5,2.0,"vib"],["F#5",37.0,0.5],["E5",37.5,0.5],["C#5",38.0,1.5],["C5",49.0,1.0],["D5",50.0,0.5],["E5",50.5,2.0,"vib"],["G5",53.0,0.5],["E5",53.5,0.5],["D5",54.0,1.5],["E5",65.0,1.0],["D5",66.0,0.5],["C5",66.5,2.0,"vib"],["D5",69.0,0.5],["E5",69.5,0.5],["G5",70.0,1.5],["G5",80.0,1.0],["E5",81.0,0.5],["D5",81.5,0.5],["C5",82.0,2.5,"vib"],["D5",85.0,0.5],["C5",85.5,0.5],["A4",86.0,1.5],["C5",97.0,1.0],["D5",98.0,0.5],["D#5",98.5,2.0,"vib"],["F5",101.0,0.5],["D#5",101.5,0.5],["C5",102.0,1.5]],
+phrase2:[["F#5",8.0,1.0],["G#5",9.0,0.5],["F#5",9.5,0.5],["D#5",10.0,2.5,"vib"],["C#5",13.0,0.5],["D#5",13.5,2.0,"vib"],["F#5",24.0,1.0],["E5",25.0,0.5],["C#5",25.5,0.5],["D5",26.0,2.5,"vib"],["B4",29.0,0.5],["D5",29.5,2.0,"vib"],["B4",40.0,1.0],["D5",41.0,0.5],["F#5",41.5,0.5],["G5",42.0,2.5,"vib"],["A5",45.0,0.5],["G5",45.5,2.0,"vib"],["A5",56.0,1.0],["E5",57.0,0.5],["D5",57.5,0.5],["F#5",58.0,2.5,"vib"],["E5",61.0,0.5],["F#5",61.5,2.0,"vib"],["A5",72.0,1.0],["G5",73.0,0.5],["E5",73.5,0.5],["F5",74.0,2.5,"vib"],["E5",77.0,0.5],["F5",77.5,2.0,"vib"],["D5",88.0,1.0],["F5",89.0,0.5],["C5",89.5,0.5],["A#4",90.0,2.5,"vib"],["C5",93.0,0.5],["A#4",93.5,2.0,"vib"],["G5",104.0,1.0],["F5",105.0,0.5],["C5",105.5,0.5],["D#5",106.0,5.5,"vib"]],
+chords:[{name:"Amaj7",beats:8,voicing:"x-0-6-6-5-x",scale:"A:3",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,11,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,11,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,11,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,11,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,11,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,11,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"D#5",0.75],[0.75,"E5",2.25,"vib"],[3.5,"F#5",0.5],[4.0,"G#5",1.0],[5.0,"F#5",0.5],[5.5,"C#5",2.0,"vib"]]},
+{name:"B/A",beats:8,voicing:"x-0-4-4-4-x",scale:"A:3",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"B4",0.5],[1.0,"C#5",0.5],[1.5,"F#5",0.5],[2.0,"D#5",3.0,"vib"],[5.5,"C#5",0.5],[6.0,"B4",1.5]],soloEcrit2:[]},
+{name:"Amaj7",beats:8,voicing:"x-0-6-6-5-x",scale:"A:0",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,11,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,11,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,11,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,11,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,11,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,11,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C#5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"G#5",2.0,"vib"],[4.5,"F#5",0.5],[5.0,"E5",2.5,"vib"]]},
+{name:"Bm/A",beats:8,voicing:"x-0-4-4-3-x",scale:"A:0",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"B4",0.5],[1.0,"C#5",0.5],[1.5,"F#5",0.5],[2.0,"D5",3.0,"vib"],[5.5,"E5",0.5],[6.0,"F#5",1.5]],soloEcrit2:[]},
+{name:"A7",beats:8,voicing:"x-0-5-6-5-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"E5",0.5],[1.0,"F#5",0.5],[1.5,"E5",0.5],[2.0,"C#5",2.0,"vib"],[4.5,"B4",0.5],[5.0,"A4",2.5,"vib"]]},
+{name:"G/A",beats:8,voicing:"x-0-5-4-3-x",scale:"A:4",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"G5",3.0,"vib"],[5.5,"E5",0.5],[6.0,"D5",1.5]],soloEcrit2:[]},
+{name:"Am7",beats:8,voicing:"x-0-5-5-5-x",scale:"A:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A5",0.5],[1.0,"G5",0.5],[1.5,"E5",0.5],[2.0,"D5",2.0,"vib"],[4.5,"C5",0.5],[5.0,"E5",2.5,"vib"]]},
+{name:"D7/A",beats:8,voicing:"x-0-4-5-3-x",scale:"A:1",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"A5",0.5],[2.0,"F#5",3.0,"vib"],[5.5,"E5",0.5],[6.0,"D5",1.5]],soloEcrit2:[]},
+{name:"Am7",beats:8,voicing:"x-0-5-5-5-x",scale:"A:5",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1.0,"D5",0.5],[1.5,"E5",0.5],[2.0,"G5",2.0,"vib"],[4.5,"F5",0.5],[5.0,"E5",2.5,"vib"]]},
+{name:"Dm7/A",beats:8,voicing:"x-0-3-5-3-x",scale:"A:5",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"D5",0.5],[1.0,"E5",0.5],[1.5,"G5",0.5],[2.0,"F5",3.0,"vib"],[5.5,"D5",0.5],[6.0,"C5",1.5]],soloEcrit2:[]},
+{name:"Am7",beats:8,voicing:"x-0-5-5-5-x",scale:"A:2",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,7,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,7,0.4],[3,10,0.2],[3.25,7,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,7,0.5],[6.5,0,0.4],[7,7,0.2],[7.25,10,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A4",0.5],[1.0,"C5",0.5],[1.5,"D5",0.5],[2.0,"E5",2.0,"vib"],[4.5,"D5",0.5],[5.0,"C5",2.5,"vib"]]},
+{name:"Bb/A",beats:8,voicing:"x-0-3-3-3-x",scale:"A:2",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"F5",0.5],[1.0,"D5",0.5],[1.5,"C5",0.5],[2.0,"A#4",3.0,"vib"],[5.5,"C5",0.5],[6.0,"D5",1.5]],soloEcrit2:[]},
+{name:"Am7b5",beats:8,voicing:"x-0-5-5-4-x",scale:"A:6",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,10,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,10,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,10,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,10,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,10,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,10,0.2],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"G5",0.5],[1.0,"F5",0.5],[1.5,"D#5",0.5],[2.0,"C5",2.0,"vib"],[4.5,"D5",0.5],[5.0,"D#5",2.5,"vib"]]},
+{name:"Ebsus2/A",beats:8,voicing:"x-0-3-3-4-x",scale:"A:6",basseLigne:[[0,0,0.75],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.5],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.75],[4.75,0,0.2],[5.75,12,0.5],[6.5,12,0.5],[7,0,0.4],[7.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.2],[1.25,12,0.2],[1.5,12,0.2],[1.75,0,0.5],[2.5,12,0.4],[3,12,0.2],[3.25,12,0.2],[3.5,12,0.4],[4,0,0.5],[4.75,12,0.2],[5.5,12,0.2],[5.75,12,0.5],[6.5,0,0.4],[7,12,0.2],[7.25,12,0.2],[7.5,0,0.5]],soloEcrit:[[0.5,"F5",0.5],[1.0,"G5",0.5],[1.5,"F5",0.5],[2.0,"D#5",5.5,"vib"]],soloEcrit2:[]}]},
 {id:"fus-neosoul-dm", coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, basseSon:"fingerReel", basseHauteurReelle:true, lecons:{cadences:1, lydien:2}, root:"D", scale:"D:1", feel:"droit", fondamentale:"nom", voix:"nylon", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:1.2, basseDbSynth:12.6, basseSortieDb:5.8, soloDb:2.2, phraseDb:0.4,   /* v1803 : réécrite, modèle v1789, basse aux doigts */
 name:"Vamp Néo-Soul en Ré (respirant)", tempo:82, groove:"lentPose",
 desc:"Le geste : Ré m9, Sol maj7#11, Mi m9, La 13 ; dans les accords, une voix monte et revient : Do, Do#, Ré, Do#. Au premier tour, la mélodie la suit ; au deuxième, elle se pose sur le Si, commun aux quatre gammes. Pour improviser : Ré dorien, Sol lydien, Mi dorien, La mixolydien.",
@@ -13375,9 +13394,9 @@ function _npsCibles(ch){   // v1685 — ce que la position doit contenir : la fo
     if(typeof _gridNtOn!=="undefined" && _gridNtOn && window._nt){ const k=window._nt.courant(); if(k && k.forme){ const fr=k.forme.frets; return {midis:k.forme.midis.slice(), centre:fr.reduce((a,b)=>a+b,0)/fr.length}; } }
     const g=(typeof _activeGrid!=="undefined" && _activeGrid)||null; if(!g || !_gridPlayOn || !Array.isArray(g.chords) || !g.chords.length) return null;
     const i=((_gridAudibleIdx|0)%g.chords.length+g.chords.length)%g.chords.length, c=g.chords[i]; if(!c) return null;
-    const impair=((_gridTourAudible|0)%2)===1, out=[];
-    if(_gridSoloOn){ const L=(impair && Array.isArray(c.soloEcrit2)) ? c.soloEcrit2 : c.soloEcrit; (L||[]).forEach(x=>{ const m=_phraseMidi(x[1]); if(m!==null) out.push(m); }); }
-    if(typeof _gridPhraseOn!=="undefined" && _gridPhraseOn && Array.isArray(g.phrase)){ const P=(impair && Array.isArray(g.phrase2)) ? g.phrase2 : g.phrase;
+    const _at=_aToiActif(g), impair=!_at && ((_gridTourAudible|0)%2)===1, out=[];   // v1821 : la position contient la question et la réponse écrites
+    if(_gridSoloOn || _at){ const L=_at ? _aToiEx(g,i,c) : (impair && Array.isArray(c.soloEcrit2)) ? c.soloEcrit2 : c.soloEcrit; (L||[]).forEach(x=>{ const m=_phraseMidi(x[1]); if(m!==null) out.push(m); }); }
+    if(typeof _gridPhraseOn!=="undefined" && (_gridPhraseOn || _at) && Array.isArray(g.phrase)){ const P=(impair && Array.isArray(g.phrase2)) ? g.phrase2 : g.phrase;
       let s0=0; for(let k=0;k<i;k++) s0+=_chordBeats(g.chords[k],_chordSig(g,g.chords[k])); const b=_chordBeats(c,_chordSig(g,c));
       P.forEach(x=>{ if(x[1]>=s0-1e-6 && x[1]<s0+b-1e-6){ const m=_phraseMidi(x[0]); if(m!==null) out.push(m); } }); }
     return out.length ? {midis:out} : null;
@@ -13459,12 +13478,14 @@ function _caracResolution(formula, semi){
 /* v1704 — en portrait, avec une grille : le manche cadré sur 5 cases (la rafale si ⚡ est allumé, sinon le doigté de l'accord en cours) */
 function _boardZoomFenetre(svg){   // v1709 : sur ce qui est dessiné, dans tous les modes
  const g0=(typeof _activeGrid!=="undefined" && _activeGrid) || null; if(!svg || !g0 || !Array.isArray(g0.chords) || !g0.chords.length) return null;
- const caseDe=cx=>Math.max(0, Math.round((cx-46)/(window._FW||50)+0.5)), N=5, max=(typeof _gridNtOn!=="undefined" && _gridNtOn)?15:12;
+ const caseDe=cx=>Math.max(0, Math.round((cx-46)/(window._FW||50)+0.5)), max=window._FB||12; let N=5;
  const tous=[], forts=[];
  svg.querySelectorAll("g.note-hit").forEach(gg=>{ const c=gg.querySelector("circle"); if(!c) return; const m=+gg.getAttribute("data-midi"), o=parseFloat(gg.getAttribute("opacity")||"1");
    const x={f:caseDe(+c.getAttribute("cx")), pc:((m%12)+12)%12}; tous.push(x); if(o>=0.9) forts.push(x); });
  const obl=[]; svg.querySelectorAll("#ntLayer circle, #rfgLayer circle").forEach(c=>obl.push(caseDe(+c.getAttribute("cx"))));
- const vus=forts.length ? forts : tous; if(!vus.length && !obl.length) return null;   // rien de dessiné : manche entier
+ const nps=(typeof _npsVue!=="undefined" && _npsVue && tous.length);   // v1820 : en vue 3nps, le cadre prend toute la forme (6 ou 7 cases)
+ if(nps){ const F=tous.map(x=>x.f).filter(f=>f>0); if(F.length) N=Math.max(5, Math.min(9, Math.max(...F)-Math.min(...F)+1)); }
+ const vus=(nps || !forts.length) ? tous : forts; if(!vus.length && !obl.length) return null;   // rien de dessiné : manche entier
  const i=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx:0, ch=g0.chords[((i%g0.chords.length)+g0.chords.length)%g0.chords.length];
  let ctr=null; try{ const F=_parseVoicing(ch.voicing||"").map(v=>v.fret).filter(f=>f!==null&&f>0); if(F.length) ctr=F.reduce((a,b)=>a+b,0)/F.length; }catch(e){}
  if(ctr===null){ const F=vus.map(x=>x.f).concat(obl); ctr=F.reduce((a,b)=>a+b,0)/F.length; }
@@ -13488,8 +13509,15 @@ function _boardZoomFenetreDoigte(){
 }
 function _boardZoom(){
  const svg=document.getElementById("board"); if(!svg) return;
- const full=(svg.classList.contains("board-zoom") && svg.dataset.vbFull) ? svg.dataset.vbFull : svg.getAttribute("viewBox"); if(!full) return; svg.dataset.vbFull=full;   // recadrage sans redessin : on repart du manche entier
+ const full=((svg.classList.contains("board-zoom") || svg.classList.contains("board-decale")) && svg.dataset.vbFull) ? svg.dataset.vbFull : svg.getAttribute("viewBox"); if(!full) return; svg.dataset.vbFull=full;   // recadrage sans redessin : on repart du manche entier
  let paysage=false; try{ paysage=window.matchMedia("(orientation: landscape)").matches; }catch(e){}
+ if(paysage && (window._FB||12)>12 && typeof _npsVue!=="undefined" && _npsVue){   // v1820 : couché, on garde 12 cases à l'écran, décalées vers la forme, numérotées
+   const [,,W0,HT]=full.split(/\s+/).map(Number), fw=(window._FW||50), a=window._FB-11, x0=46+(a-1)*fw-3, L=12*fw+6, NS="http://www.w3.org/2000/svg";
+   svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
+   const nom=[...svg.querySelectorAll("text")].find(t=>t.getAttribute("fill")==="#f5c518" && +t.getAttribute("y")>HT-60), yb=nom?HT-44:HT; if(nom){ nom.setAttribute("x", x0+L/2); nom.setAttribute("y", HT+4); nom.setAttribute("font-size", Math.min(21, L/((nom.textContent||"").length*0.56))); }
+   for(let f=a; f<=window._FB; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x",46+(f-0.5)*fw); t.setAttribute("y",yb+13); t.setAttribute("text-anchor","middle"); const rp=[3,5,7,9,12,15,17,19].includes(f); t.setAttribute("font-size",rp?"22":"18"); t.setAttribute("font-weight",rp?"800":"500"); t.setAttribute("fill",rp?"#f2f5fc":"#aab1c0"); t.textContent=f; svg.appendChild(t); }
+   svg.classList.remove("board-zoom"); svg.classList.add("board-decale"); svg.setAttribute("viewBox", `${x0} 0 ${L} ${nom?HT+13:HT+18}`); return; }
+ svg.classList.remove("board-decale");
  const w=paysage ? null : _boardZoomFenetre(svg); if(!w){ if(svg.classList.contains("board-zoom")) svg.setAttribute("viewBox", full); svg.classList.remove("board-zoom"); svg.querySelectorAll(".bz-num").forEach(e=>e.remove()); return; }
  const [,,W,H]=full.split(/\s+/).map(Number), boardX=46, fretW=(window._FW||50);
  const x0=(w.a===1) ? 0 : boardX+(w.a-1)*fretW-3, x1=boardX+(w.a-1+w.n)*fretW+3;
@@ -13500,10 +13528,10 @@ function _boardZoom(){
  if(!yb) yb=(nomT ? H-44 : H)-26;
  const H0=yb+14;
  svg.querySelectorAll(".bz-num").forEach(e=>e.remove());
- for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+16);
-   t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","15"); t.setAttribute("fill","#9aa0ab"); t.textContent=f; svg.appendChild(t); }   // numéros de case, comme l'outil Arpèges
- if(nomT){ const larg=x1-x0, txt=nomT.textContent||""; nomT.setAttribute("x", x0+larg/2); nomT.setAttribute("y", H0+44);   /* v1710 : sous les numéros */ nomT.setAttribute("font-size", Math.max(8, Math.min(22, larg/(txt.length*0.56)))); }
- svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H0+(nomT?54:26)}`); svg.classList.add("board-zoom");
+ for(let f=w.a; f<w.a+w.n; f++){ const t=document.createElementNS(NS,"text"); t.setAttribute("class","bz-num"); t.setAttribute("x", boardX+(f-0.5)*fretW); t.setAttribute("y", H0+26);
+   t.setAttribute("text-anchor","middle"); const rp=[3,5,7,9,12,15,17,19].includes(f); t.setAttribute("font-size",rp?"27":"22"); t.setAttribute("font-weight",rp?"800":"500"); t.setAttribute("fill",rp?"#f2f5fc":"#aab1c0"); t.textContent=f; svg.appendChild(t); }   // v1826 — numéros de case, comme l'outil Arpèges
+ if(nomT){ const larg=x1-x0, txt=nomT.textContent||""; nomT.setAttribute("x", x0+larg/2); nomT.setAttribute("y", H0+54);   /* v1710 : sous les numéros */ nomT.setAttribute("font-size", Math.max(8, Math.min(22, larg/(txt.length*0.56)))); }
+ svg.setAttribute("viewBox", `${x0} 0 ${x1-x0} ${H0+(nomT?64:34)}`); svg.classList.add("board-zoom");
 }
 window._boardZoom=_boardZoom;
 /* v1707 — une lettre par degré depuis la fondamentale de l'arpège (Sol m11 : Si♭, pas La#) */
@@ -13527,7 +13555,9 @@ const svg=document.getElementById("board");
 svg.innerHTML="";
 const inst=INSTRUMENTS[appState.instrument];
 const nStr=inst.tunings.length;
-const frets=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1681 : Note en tête — une forme de 4 cases tient toujours entre 1 et 15
+let frets=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1681 : Note en tête — une forme de 4 cases tient toujours entre 1 et 15
+try{ if(_npsVue){ const _c=_npsVueCases(modeOf(appState.source), inst, modeOf(appState.target), appState.morphProgress/100); if(_c && _c.size) frets=Math.max(frets, ...[..._c].map(k=>+k.split(":")[1])); } }catch(e){}   // v1820 : la forme 3nps entière, même au-delà de la case 12 (Jérémy : « souvent on en perd »)
+window._FB=frets; svg.classList.remove("board-zoom","board-decale");
 const openW=38;              // zone des cordes à vide, hors manche
 const fretW=(window._FW||50);   // v1711 : 80 quand le portrait est cadré (comme l'outil Arpèges)
 const rowH=54;
@@ -13552,11 +13582,11 @@ stroke:f===0?"#8a8f9c":"#4a5062","stroke-width":f===0?4:2}));
 }
 const midY=8+(H-16)/2;
 [3,5,7,9].forEach(f=>{
-svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:6,fill:"#565b6c",opacity:0.7}));
+svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
 });
-svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY-rowH*0.7,r:6,fill:"#565b6c",opacity:0.7}));
-svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY+rowH*0.7,r:6,fill:"#565b6c",opacity:0.7}));
-if(frets>=15) svg.appendChild(el("circle",{cx:boardX+14.5*fretW,cy:midY,r:6,fill:"#565b6c",opacity:0.7}));   // v1681
+svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY-rowH*(nStr%2?1.5:1),r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
+svg.appendChild(el("circle",{cx:boardX+11.5*fretW,cy:midY+rowH*(nStr%2?1.5:1),r:9,fill:"#757e97",opacity:0.9,class:"fb-point"}));
+[15,17,19].forEach(f=>{ if(frets>=f) svg.appendChild(el("circle",{cx:boardX+(f-0.5)*fretW,cy:midY,r:9,fill:"#757e97",opacity:0.9,class:"fb-point"})); });   // v1681, v1820
 for(let s=0;s<nStr;s++){
 const y=padTop+s*rowH;
 svg.appendChild(el("line",{x1:boardX,y1:y,x2:boardX+boardW,y2:y,
@@ -13697,7 +13727,7 @@ const visibleMidis=new Set(Array.from(svg.querySelectorAll(".note-hit")).map(g=>
 Array.from(sustainedNotes.keys()).forEach(m=>{ if(!visibleMidis.has(m)) stopSustainedNote(m); });
 }
 if(typeof _leconDessiner==="function") _leconDessiner();   // v1635
-if(window._nt && window._nt.dessinerManche) window._nt.dessinerManche(); if(window._rafG) window._rafG.dessinerGrand();   // v1702
+if(window._nt && window._nt.dessinerManche) window._nt.dessinerManche(); if(window._rafG) window._rafG.dessinerGrand(); if(window._aToi) window._aToi.maj();   // v1702 ; v1821
 try{ _boardZoom(); }catch(e){}   // v1704   // v1681 : la forme de « Note en tête » : le chemin du lick reste par-dessus le manche
 const _bsn=document.getElementById("boardScaleNow");
 if(typeof _magicSyncPicker==="function") _magicSyncPicker();   // v1091
@@ -14395,7 +14425,7 @@ function _soloPosAffichee(midi, dern){   // v1558 : dern = la note précédente 
   if(dern===undefined) dern=_soloDernPos;   // v1553 (Jérémy : « l'arpège ne joue pas toujours comme c'est affiché ») : d'abord une pastille déjà dessinée, la plus proche de la note précédente
   try{ const svg=document.getElementById("board"); if(!svg) return null; const openW=38,fretW=(window._FW||50),rowH=54,padTop=26,boardX=openW+8, tun=INSTRUMENTS[appState.instrument].tunings;
     const dots=[...svg.querySelectorAll("circle")].filter(c=>!c.closest("#soloLiveLayer") && +c.getAttribute("r")>=10).map(c=>[+c.getAttribute("cx"),+c.getAttribute("cy")]);
-    const _fMax=(typeof _gridNtOn!=="undefined" && _gridNtOn) ? 15 : 12;   // v1685 : le manche a 15 cases avec Note en tête
+    const _fMax=window._FB||12;   // v1685 : le manche a 15 cases avec Note en tête
     for(const m of [Math.round(midi), Math.round(midi)-12, Math.round(midi)+12, Math.round(midi)-24]){ let best=null;   // v1685 : aussi une octave plus haut
       tun.forEach((o,s)=>{ const f=m-o; if(f<0||f>_fMax) return; const cx=f===0?openW/2+4:boardX+(f-0.5)*fretW, cy=padTop+s*rowH;
         if(!dots.some(d=>Math.abs(d[0]-cx)<2 && Math.abs(d[1]-cy)<2)) return;
@@ -14429,13 +14459,15 @@ g.appendChild(c);g.appendChild(tx);layer.appendChild(g);const ph=layer.querySele
 }
 function _scheduleSoloBar(barStart,ch,gr,chordIdx,barDansAccord,barBeats,beatSec,debutDansAccord){
 try{ if(!barDansAccord && gr && gr.chords && gr.chords.some(c=>c.wah)){ const w=!!(ch&&ch.wah); setTimeout(()=>{ if(_wahGrilleCur!==w){ _wahGrilleCur=w; _planchesAppliquer(); } }, Math.max(0,(barStart-audioCtx.currentTime)*1000-20)); } }catch(e){}   // v1358 : la wah écrite s'allume pile au début de l'accord
-if((!_gridSoloOn && !_gridRafOn)||!ch)return;
+const _at=_aToiActif(gr);   // v1821
+if((!_gridSoloOn && !_gridRafOn && !_at)||!ch)return;
 const _tourI=(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0;   // v1485 — intro:N = N tours de rythmique seule avant le Solo (Jérémy : « il faut d'abord écouter la rythmique »)
 if(_tourI<0 && !_gridRafOn) return;   // v1811 : les Rafales jouent même pendant l'intro (Jérémy)
 let evs;
 const _cyc3=!!(gr && gr.phrase3), _tour3=_cyc3 && _tourI%3===2;   // v1644 : grille à trois tours (phrase3) : au 3e, la guitare se tait, le sax chante seul
 const _tour2=!!(gr && gr.chords && gr.chords.length && (_cyc3 ? _tourI%3===1 : _tourI%2===1) && (Array.isArray(ch.soloEcrit2) || gr.soloTour2Muet));   // v1557 : soloTour2Muet = la guitare se tait aux tours impairs (le sax y joue)   // v1367 : un tour sur deux, le Solo écrit joue sa variante (soloEcrit2), à la guitare
-if(_gridRafOn && gr && Array.isArray(gr.chords) && gr.chords.length) evs=_rafBar(ch, gr, chordIdx, (typeof debutDansAccord==="number")?debutDansAccord:barDansAccord*barBeats, barBeats);   // v1697 : ⚡ Rafales
+if(_at){ const _ce=_aToiEx(gr,chordIdx,ch); evs=_ce.length ? _soloEcritBar(Object.assign({},ch,{soloEcrit:_ce}),barBeats,barDansAccord,debutDansAccord) : []; }   // v1825 : l'exemple, toujours programmé ; la porte de _aToi le laisse passer ou non
+else if(_gridRafOn && gr && Array.isArray(gr.chords) && gr.chords.length) evs=_rafBar(ch, gr, chordIdx, (typeof debutDansAccord==="number")?debutDansAccord:barDansAccord*barBeats, barBeats);   // v1697 : ⚡ Rafales
 else if(_soloMode==="ecrit" && _tour3) evs=[];
 else if(_soloMode==="ecrit" && _tour2) evs=_soloEcritBar(Object.assign({},ch,{soloEcrit:ch.soloEcrit2||[]}),barBeats,barDansAccord,debutDansAccord);
 else if(_soloMode==="ecrit" && Array.isArray(ch.soloEcrit) && ch.soloEcrit.length) evs=_soloEcritBar(ch,barBeats,barDansAccord,debutDansAccord);
@@ -14451,7 +14483,7 @@ else {
 }
 const relBase=barStart-audioCtx.currentTime;
 if(_gridRafOn && window._rafG) try{ window._rafG.programmer(evs, relBase, beatSec, ch, gr, chordIdx); }catch(e){}   // v1702 : la rafale se voit
-evs.forEach(e=>{const rel=Math.max(0.09,relBase+e.beat*beatSec+_swingLag(e.beat,beatSec,ch));const _tonR=_gridGuitarTone, _tonS=_soloTon(), _crR=_gridCrunch; try{ _gridGuitarTone=_tonS; if(gr && gr.soloSon) _gridCrunch=(gr.soloSon==="saturee"); _pedSource="solo"; _geste=e.geste||null; if(!_tour2 && _soloShami(ch,gr)) _shamiNote(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()); else { playGuitarMidi(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()*((ch&&ch.wah)?1.41:1)); if(gr && gr.soloSon==="legere"){ _gridCrunch=true; playGuitarMidi(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()*0.45); } }   /* v1498 : soloSon:"legere" = son clair + un peu de son saturé dessous (Jérémy : « saturé léger ») */ _effaceNote(audioCtx.currentTime+rel, audioCtx.currentTime+rel+e.dur*beatSec); }catch(err){}   /* v1359 : +3 dB sur les accords à wah écrite, la wah creuse le son */ finally{ _gridGuitarTone=_tonR; _gridCrunch=_crR; _pedSource="rythme"; _geste=null; } /* v1299 : le Solo joue sa guitare ; v1489 : soloSon:"saturee"|"claire" lui donne son propre son (Jérémy : « le solo se confond avec la rythmique ») */if(e.echo)return;const visualDelay=Math.max(0,rel*1000)+40;/* v1553 : 40 ms après, pour que le manche ait déjà changé d'accord */const tm=setTimeout(()=>{if(_gridPlayOn&&_gridSoloOn)_soloShowFret(e.midi);},visualDelay);_gridPlayTimers.push(tm);});
+evs.forEach(e=>{const rel=Math.max(0.09,relBase+e.beat*beatSec+_swingLag(e.beat,beatSec,ch));const _tonR=_gridGuitarTone, _tonS=_soloTon(), _crR=_gridCrunch; try{ _gridGuitarTone=_tonS; if(gr && gr.soloSon) _gridCrunch=(gr.soloSon==="saturee"); _pedSource="solo"; _geste=e.geste||null; window._aToiNote=_at; if(!_tour2 && _soloShami(ch,gr)) _shamiNote(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()); else { playGuitarMidi(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()*((ch&&ch.wah)?1.41:1)); if(gr && gr.soloSon==="legere"){ _gridCrunch=true; playGuitarMidi(e.midi,e.dur*beatSec,rel,e.vel*_soloGain()*0.45); } }   /* v1498 : soloSon:"legere" = son clair + un peu de son saturé dessous (Jérémy : « saturé léger ») */ _effaceNote(audioCtx.currentTime+rel, audioCtx.currentTime+rel+e.dur*beatSec); }catch(err){}   /* v1359 : +3 dB sur les accords à wah écrite, la wah creuse le son */ finally{ _gridGuitarTone=_tonR; _gridCrunch=_crR; _pedSource="rythme"; _geste=null; window._aToiNote=false; } /* v1299 : le Solo joue sa guitare ; v1489 : soloSon:"saturee"|"claire" lui donne son propre son (Jérémy : « le solo se confond avec la rythmique ») */if(e.echo)return;const visualDelay=Math.max(0,rel*1000)+40;/* v1553 : 40 ms après, pour que le manche ait déjà changé d'accord */const tm=setTimeout(()=>{if(_gridPlayOn&&(_at?(_aToiActif(gr)&&!window._aToi.moi()):_gridSoloOn))_soloShowFret(e.midi);},visualDelay);_gridPlayTimers.push(tm);});
 }
 function _soloReset(){_soloLastMidi=72;_soloPhraseSeed=(Math.random()*0xffffffff)>>>0;_soloMotif=null;_soloMotifBar=0;}
 // v893 — renderGridChords découpée en sections nommées. Comportement identique (photographie jsdom des 234 grilles).
@@ -15404,6 +15436,50 @@ window.addEventListener("message",e=>{ const d=e.data||{};
     e.source.postMessage({type:"gmm-started", epoch:Date.now()+(a0+0.10+_GRID_LEAD-audioCtx.currentTime)*1000},"*"); }
   if(d.type==="gmm-stop"){ try{ if(_gridPlayOn) stopGridPlay(); }catch(_){} if(_gsoUneMesure!==null){ _gridUneMesure=_gsoUneMesure; _gsoUneMesure=null; } }
 });
+/* v1821 — 🎤 À toi : où en est-on, et ce que le manche montre */
+window._aToi=(function(){
+  let _moi=false; try{ _moi=localStorage.getItem("gmmAToiEx")==="0"; }catch(e){}   // v1825 : 🎤 À toi — vrai = le joueur répond, faux = l'exemple joue ; à chaque tour
+  let P={ctx:null, m:new Map()};   // les portes de l'exemple, une par sortie
+  function porte(dest){ if(P.ctx!==audioCtx) P={ctx:audioCtx, m:new Map()}; let g=P.m.get(dest); if(!g){ g=audioCtx.createGain(); g.gain.value=_moi?0:1; g.connect(dest); P.m.set(dest,g); } return g; }
+  function moi(v){ if(v===undefined) return _moi; _moi=!!v; try{ localStorage.setItem("gmmAToiEx", _moi?"0":"1"); }catch(e){}
+    if(P.ctx && P.ctx===audioCtx) P.m.forEach(g=>{ const t=audioCtx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(_moi?0:1, t, 0.012); });
+    if(_moi) document.querySelectorAll("#board .solo-live-note").forEach(n=>n.remove());
+    maj(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); return _moi; }
+  const TXT={question:"🎷 question", exemple:"👂 exemple", prepare:"🎤 bientôt à toi", toi:"🎤 À TOI"};
+  function phase(){ const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!_aToiActif(g) || !(_gridPlayOn || _gridReprise!==null)) return null;
+    const L=g.chords.length, i=((_gridAudibleIdx|0)%L+L)%L, rep=!!g.aToi[i], c=rep?g.aToi[i]:g.aToi[(i+1)%L];
+    return {etat:rep?(_moi?"toi":"exemple"):(_moi?"prepare":"question"), pc:NOTES.indexOf(c[0]), nom:c[1]}; }
+  function maj(){ const svg=document.getElementById("board"), bar=document.getElementById("boardScaleNow"), p=phase();
+    if(bar){ if(p) bar.dataset.atoi=TXT[p.etat]+" · "+p.nom; else delete bar.dataset.atoi; bar.classList.toggle("at-moi", !!p && p.etat==="toi"); }
+    if(!svg) return; const old=svg.querySelector("#atLayer"); if(old) old.remove();
+    svg.classList.toggle("at-pale", !!p && p.etat==="toi"); if(!p) return;
+    const NS="http://www.w3.org/2000/svg", lay=document.createElementNS(NS,"g"), plein=p.etat==="toi", R=(window._FW||50)===80?23:18; lay.id="atLayer"; lay.setAttribute("pointer-events","none");
+    svg.querySelectorAll("g.note-hit").forEach(n=>{ if((((+n.getAttribute("data-midi"))%12)+12)%12!==p.pc) return; const c0=n.querySelector("circle"); if(!c0) return;
+      const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",c0.getAttribute("cx")); c.setAttribute("cy",c0.getAttribute("cy")); c.setAttribute("r",R); c.setAttribute("fill",plein?"#ff8a2b":"none"); c.setAttribute("stroke",plein?"#ffd9b8":"#ff8a2b"); c.setAttribute("stroke-width",plein?3:4); lay.appendChild(c);
+      if(plein){ const t=document.createElementNS(NS,"text"); t.setAttribute("x",c0.getAttribute("cx")); t.setAttribute("y",c0.getAttribute("cy")); t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central"); t.setAttribute("font-size",R===23?17:14); t.setAttribute("font-weight","800"); t.setAttribute("fill","#2b1200"); t.textContent=p.nom; lay.appendChild(t); } });
+    const live=svg.querySelector("#soloLiveLayer"); if(live) svg.insertBefore(lay, live); else svg.appendChild(lay); }
+  function regler(v){ _gridAToi=!!v; if(v){ _gridRafOn=false; if(window._rafG) window._rafG.effacer(); if(typeof _soloReset==="function") _soloReset(); }
+    if(typeof renderFretboard==="function") renderFretboard(); maj(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); }
+  /* v1823 : le ruban — le rythme de la phrase du sax, 8 temps de large ; il défile sous la question, puis de nouveau pendant la réponse */
+  let F=[], raf=0, cle="";
+  function planifier(g,ci,t0,beats,bs){ F=F.filter(f=>f.t0+f.beats*f.bs>audioCtx.currentTime-1); F.push({g,ci,t0,beats,bs}); if(!raf) raf=requestAnimationFrame(tic); }
+  function rythme(g,i){ let q=i; const L=g.chords.length; if(g.aToi[i]) q=(i-1+L)%L; const s=_phraseDebutAccord(g,q), n=_chordBeats(g.chords[q],_chordSig(g,g.chords[q]));
+    const E=_phraseDe(g,0).filter(e=>e[1]>=s-1e-6 && e[1]<s+n-1e-6).map(e=>({t:(e[1]-s)/n, d:Math.min(e[2]/n,1-(e[1]-s)/n)})), m=Math.max(0,...E.map(e=>e.d)); let vu=false; E.forEach(e=>{ if(!vu && e.d===m){ e.but=true; vu=true; } }); return {E,n}; }
+  function ruban(){ let R=document.getElementById("atRuban"); if(!R){ R=document.createElement("div"); R.id="atRuban"; R.setAttribute("aria-hidden","true"); const b=document.getElementById("boardScroll"); b.parentElement.insertBefore(R,b); } return R; }
+  function oter(){ const R=document.getElementById("atRuban"); if(R) R.remove(); document.body.classList.remove("at-ruban"); cle=""; }
+  function tic(){ raf=0; const g=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!_aToiActif(g)){ F=[]; oter(); return; }
+    if(!_gridPlayOn){ F=[]; if(_gridReprise===null) oter(); return; }
+    const now=audioCtx.currentTime-0.04, f=F.find(x=>x.g===g && x.t0<=now && now<x.t0+x.beats*x.bs);
+    if(f){ const L=g.chords.length, i=((f.ci%L)+L)%L, rep=!!g.aToi[i], k=i+(rep&&_moi?"t":rep?"e":"q"), R=ruban(), x=(now-f.t0)/(f.beats*f.bs);
+      if(k!==cle){ const {E,n}=rythme(g,i), c=g.aToi[i]||g.aToi[(i+1)%L]; R.className=rep?(_moi?"toi":"exemple"):"question"; R.textContent="";
+        for(let z=1;z<n;z++){ const u=document.createElement("i"); u.style.left=(100*z/n)+"%"; if(z%4===0) u.className="barre"; R.appendChild(u); }
+        E.forEach(e=>{ const u=document.createElement("b"); u.style.left=(100*e.t)+"%"; u.style.width="calc("+(100*e.d)+"% - 3px)"; u.dataset.t=e.t; u.dataset.d=e.d; if(e.but){ u.className="but"; u.textContent=c[1]; } R.appendChild(u); });
+        const u=document.createElement("em"); R.appendChild(u); document.body.classList.add("at-ruban"); cle=k; maj0(); }
+      R.lastChild.style.left=(100*x)+"%"; R.querySelectorAll("b").forEach(b=>b.classList.toggle("joue", x>=+b.dataset.t && x<+b.dataset.t+ +b.dataset.d)); }
+    raf=requestAnimationFrame(tic); }
+  const maj0=maj; maj=function(){ maj0(); if(!phase()){ F=[]; oter(); } };
+  return {phase, maj:()=>maj(), regler, planifier, moi, porte, portes:()=>[...P.m.values()]};
+})();
 function _rgcInterrupteurs(gr,card){
 const toggles=document.createElement("div");
 toggles.className="grid-toggles";
@@ -15429,6 +15505,13 @@ if(window._nt && window._nt.grilleOk(gr)){   // v1691 : en tête des interrupteu
   const bg=document.createElement("button"); bg.type="button"; bg.className="grid-toggle nt-rose"; bg.textContent="📖 Formes"; bg.addEventListener("click",()=>window._nt.guide(gr));   // v1690 : le guide des formes
   toggles.insertBefore(bg, toggles.firstChild); toggles.insertBefore(bn, toggles.firstChild); }
 toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }));   // v988
+if(gr && Array.isArray(gr.aToi)){   // v1821 : 🎤 À toi, en tête, avec une ligne d'explication
+  const ba=mk("🎷 Exercice",()=>_gridAToi,v=>window._aToi.regler(v)); ba.id="aToiB"; ba.classList.add("at-orange");
+  const ad=document.createElement("div"); ad.className="at-aide"; const pa=()=>{ ba.classList.add("at-orange"); ad.style.display=_gridAToi?"":"none"; be.classList.add("at-orange"); be.style.display=_gridAToi?"":"none";
+    ad.textContent="Le sax joue une phrase. On reprend son rythme avec d'autres notes du mode, et la note longue tombe sur l'orange. "+(window._aToi.moi()?"C'est toi qui réponds.":"L'exemple répond ; appuie sur À toi pour prendre sa place."); };
+  const be=mk("🎤 À toi",()=>window._aToi.moi(),v=>window._aToi.moi(v)); be.id="aToiMoi"; be.addEventListener("click",()=>pa());
+  pa(); _gridToggleSync.push({b:ad, paint:pa});
+  ba.addEventListener("click",pa); toggles.insertBefore(ad, toggles.firstChild); toggles.insertBefore(be, toggles.firstChild); toggles.insertBefore(ba, toggles.firstChild); }
 { const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
   // v1700 : les réglages de la carte Rafales, ici, visibles quand ⚡ Rafales est sur oui
   const RFo=()=>(window._raf && window._raf.etat) || {}, sauveRF=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RFo())); }catch(e){} };
@@ -16190,7 +16273,7 @@ let _boucleChoix=null;     // en cours de choix par les cartes : {gr, a}
 let _boucleRalenti=true, _boucleSolo=true, _boucleF=1, _boucleT=0;
 function _boucleTait(gr){ return !!(_gridBoucle && _gridBoucle.gr===gr && !_boucleSolo); }
 let _gridGuitarOn=true, _gridBassOn=true, _gridDrumsOn=true, _gridSlapBass=false;
-let _gridNtOn=false, _ntSubst=false, _gridRafOn=false;   // v1697 : _gridRafOn = interrupteur ⚡ Rafales
+let _gridNtOn=false, _ntSubst=false, _gridRafOn=false, _gridAToi=false;   /* v1821 : 🎤 À toi */ const _aToiActif=gr=>!!(_gridAToi && gr && Array.isArray(gr.aToi)); const _aToiEx=(gr,i,ch)=>{ const L=gr.chords.length, a=gr.aToi[((i%L)+L)%L]; return (a && Array.isArray(a[2])) ? a[2] : (Array.isArray(ch.soloEcrit)?ch.soloEcrit:[]); };   // v1697 : _gridRafOn = interrupteur ⚡ Rafales
    // v1689 : _ntSubst = la mesure que _scheduleGuitarBar va jouer vient de Note en tête
 function _ntCoups(B){ if(B<2) return [[0,B]]; const s2=Math.round(B*0.625*2)/2; return [[0,s2],[s2,B-s2]]; }   // v1689 : deux coups qui tiennent (4/4 : 1 et 2½)
 // v1680 : « Note en tête » (formes de la carte Chaque note en tête, une par mesure)
@@ -17576,6 +17659,7 @@ if(typeof _paysageSuivre==="function") _paysageSuivre(cc);   // v905 : la vue Ac
 _gridAudibleIdx=chordIdx % gr.chords.length;   // point de reprise pour la pause
 _gridTourAudible=Math.floor(chordIdx/gr.chords.length)-(gr.intro|0);   // v1577
 _allumerPuce(_gridAudibleIdx);
+if(window._aToi) setTimeout(()=>window._aToi.maj(),0);   // v1821
 if(gr && gr.id==="magic-custom" && typeof _magicLandSuivre==="function") _magicLandSuivre(_gridAudibleIdx+(_magicBoucle?_magicBoucle.debut:0));   // v1092 (v1093 : décalage de la boucle)
 if(typeof _paysAfficher==="function") _paysAfficher(chord);   // v1038
 _fbArp=_fbArpDepuisAccord(chord); if(_fbArp) _fbArp._ch=chord;   // v1708
@@ -17747,7 +17831,7 @@ function _rudessNote(midi, t, dur, vel, G){
   try{ const st=os[0].stop.bind(os[0]); os[0].stop=(tt)=>{ os.slice(1).concat([pb]).forEach(n=>{ try{ n.stop(tt); }catch(e){} }); st(tt); }; }catch(e){}   // couper la Phrase coupe toute la voix
 }
 function _phraseNote(midi, t, dur, vel, geste){
-try{ if(typeof _gridPlayOn!=="undefined" && _gridPlayOn){ const _m=midi; setTimeout(()=>{ if(_gridPlayOn && _gridPhraseOn) _phraseShowFret(_m); }, Math.max(0,(t-audioCtx.currentTime)*1000)+40); } }catch(e){}   // v1558 : le sax en rose sur le manche
+try{ if(typeof _gridPlayOn!=="undefined" && _gridPlayOn){ const _m=midi; setTimeout(()=>{ if(_gridPlayOn && (_gridPhraseOn || _aToiActif(_activeGrid))) _phraseShowFret(_m); }, Math.max(0,(t-audioCtx.currentTime)*1000)+40); } }catch(e){}   // v1558 : le sax en rose sur le manche
 try{ _phraseDiag.n++; if(t<audioCtx.currentTime-0.005) _phraseDiag.tard++; _effaceNote(t, t+dur); }catch(e){}   // v1351 : le diagnostic compte les notes de la Phrase
 if(_phraseSonGrille==="shakuhachi"){ try{ _shakuNote(midi, t, dur, vel); return; }catch(e){} }   // v1329
 if(_phraseSonGrille==="rudess"){ try{ _rudessNote(midi, t, dur, vel, _gesteDe(String(geste||"").split(/\s+/))); return; }catch(e){} }   // v1481
@@ -17782,7 +17866,7 @@ const _acc=gr.chords[chordIdx%Math.max(1,gr.chords.length)], _sonAv=_phraseSonGr
 if(_acc && _acc.flute===false && _phraseSonGrille==="shakuhachi") _phraseSonGrille=null;
 try{
 const _tourP=Math.floor(chordIdx/Math.max(1,gr.chords.length))-(gr.intro|0); if(_tourP<0) return;   // v1485 : pendant l'intro, la Phrase se tait aussi
-_phraseDe(gr, _tourP).forEach(([m,t,d,g])=>{
+_phraseDe(gr, _aToiActif(gr) ? 0 : _tourP).forEach(([m,t,d,g])=>{
 if(t<s-1e-6 || t>=s+chordBeats-1e-6) return;
 try{ _phraseNote(m, startTime+(t-s)*beatSec+_swingLag(t-s,beatSec,_acc), d*beatSec, 0.2*_nuance(g), g); }catch(e){}   /* v1570 : nuances */
 });
@@ -18053,7 +18137,8 @@ const beatSec=60/(backingBpm*tempoX*_boucleF);   // v1634 : ralenti de la boucle
 const sig=_chordSig(gr, chord);          // v582 : l'accord d'abord, la grille ensuite
 const chordBeats=_chordBeats(chord, sig);
 const chordDur=chordBeats*beatSec;
-if(_gridPhraseOn && gr && !_boucleTait(gr)) _phrasePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v900 — phrase-guide
+if(_aToiActif(gr)) window._aToi.planifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v1823 : le ruban de rythme
+if((_gridPhraseOn || _aToiActif(gr)) && gr && !_boucleTait(gr)) _phrasePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v900 — phrase-guide
 if(typeof _kotoGuidePlanifier==="function") _kotoGuidePlanifier(gr, chordIdx, startTime, chordBeats, beatSec);   // v1328 — la Phrase s'allume sur le koto
 _nuancePlanifier(chord, startTime);   // v917
 try{ if(_bassTabA2(gr) && gr.chords && gr.chords.length){ const _bx=document.getElementById("bassTab"); if(_bx){   // v1732 : la tablature montre le tour qui joue
@@ -18176,6 +18261,7 @@ if(typeof onChainChanged==="function") onChainChanged();
 if(typeof _magicLandRendre==="function" && document.body.classList.contains("magic-land")) _magicLandRendre();
 }
 function stopGridPlay(pause){
+try{ if(window._aToi) setTimeout(()=>window._aToi.maj(),0); }catch(e){}   // v1821
 try{ if(window._rafG){ if(pause) window._rafG.figer(); else window._rafG.effacer(); } }catch(e){}   // v1702 ; v1801 : en pause, la rafale reste affichée
 try{ if(window._nt) window._nt.effacer(); }catch(e){}   // v1681
 try{ _sonsMessage(false); }catch(e){}   // v1646
@@ -22151,6 +22237,13 @@ function _couchesInit(){
       const paintR=()=>{ rb.classList.toggle("on", !!_gridRafOn); rb.setAttribute("aria-pressed", _gridRafOn?"true":"false"); };
       rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } });
       paintR(); queueMicrotask(()=>{ outils.insertBefore(rb, outils.firstChild); _gridToggleSync.push({b:rb, paint:paintR}); paintR(); }); }
+    { const ab=document.createElement("button"); ab.type="button"; ab.className="cp-ch at-orange"; ab.id="cpAToi"; ab.textContent="🎷 Exercice";   // v1821
+      const paintA=()=>{ ab.style.display=(typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.aToi))?"":"none"; ab.classList.toggle("on", !!_gridAToi); ab.setAttribute("aria-pressed", _gridAToi?"true":"false"); };
+      ab.addEventListener("click",e=>{ e.stopPropagation(); window._aToi.regler(!_gridAToi); paintA(); });
+      const xb=document.createElement("button"); xb.type="button"; xb.className="cp-ch at-orange"; xb.id="cpAToiMoi"; xb.textContent="🎤 À toi";   // v1825
+      const paintX=()=>{ const v=window._aToi.moi(); xb.style.display=(typeof _activeGrid!=="undefined" && _aToiActif(_activeGrid))?"":"none"; xb.classList.toggle("on", v); xb.setAttribute("aria-pressed", v?"true":"false"); };
+      xb.addEventListener("click",e=>{ e.stopPropagation(); window._aToi.moi(!window._aToi.moi()); paintX(); }); ab.addEventListener("click",paintX);
+      paintA(); queueMicrotask(()=>{ rangee.insertBefore(xb, rangee.firstChild); _gridToggleSync.push({b:xb, paint:paintX}); paintX(); rangee.insertBefore(ab, rangee.firstChild); _gridToggleSync.push({b:ab, paint:paintA}); paintA(); }); }
     { const okG=()=>!!(window._nt && typeof _activeGrid!=="undefined" && _activeGrid && window._nt.grilleOk(_activeGrid));   // v1692 : Note en tête et Formes, en tête du panneau, en rose
       const nb=document.createElement("button"); nb.type="button"; nb.className="cp-ch nt-rose"; nb.id="cpNoteTete"; nb.textContent="Note en tête";
       const fb=document.createElement("button"); fb.type="button"; fb.className="cp-ch nt-rose"; fb.id="cpFormes"; fb.textContent="📖 Formes";
@@ -23501,6 +23594,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-lumiere-baisse","v1819 : nouvelle : la lumière qui baisse — les sept modes sur un La à vide, du lydien au locrien, puis la lumière revient (Fusion)"],   // v1819
 ["bossa-vamp-iv","v1818 : le IV qui s'assombrit — la première Bossa écrite ; la mélodie suit le doigt, Do, Dob, Sib (Bossa)"],   // v1818
 ["fus-gospel-g","v1817 : ballade gospel en Sol — nylon, accords posés ; le Si tient trois accords, puis cède en Sib (Fusion)"],   // v1817
 ["fus-gardiner-cm-tour","v1816 : tour fusion en Do mineur — nylon sec ; une seule note, le Fa, va avec les huit accords (Fusion)"],   // v1816
@@ -30649,6 +30743,19 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 <style>/* v1702 — la rafale sur la grille */
 .rfg-manche{flex-basis:100%;width:100%;background:#000;border-radius:12px;padding:4px 2px;min-height:40px;}
 .rfg-manche svg{display:block;margin:0 auto;}
+.at-orange{border-color:#ff8a2b !important;color:#ffb27a !important;font-weight:700;}   /* v1821 : 🎤 À toi */
+.at-orange.on{background:#ff8a2b !important;color:#2b1200 !important;}
+.at-aide{flex:1 1 100%;font-size:.85rem;line-height:1.4;color:#c9d3e6;padding:2px 4px 6px;}
+#boardScaleNow[data-atoi]::after{content:"  " attr(data-atoi);color:#ffb27a;font-weight:700;white-space:nowrap;margin-left:.5em;}
+#boardScaleNow.at-moi::after{color:#2b1200;background:#ff8a2b;border-radius:999px;padding:.12em .6em;}
+svg#board.at-pale g.note-hit{opacity:.92;}
+#atRuban{position:relative;order:3;flex:none;height:22px;margin:2px 0 6px;background:#10131d;border:1px solid #33405e;border-radius:6px;overflow:hidden;}   /* v1823 : le rythme de la phrase */
+#atRuban.toi{border-color:#ff8a2b;box-shadow:0 0 0 1px #ff8a2b;}
+#atRuban i{position:absolute;top:0;bottom:0;width:1px;background:#28324a;} #atRuban i.barre{background:#5b6a8d;width:2px;}
+#atRuban b{position:absolute;top:3px;bottom:3px;box-sizing:border-box;border-radius:4px;background:#4a78d6;color:#2b1200;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+#atRuban.question b{background:#b8588a;} #atRuban b.but, #atRuban.question b.but{background:#ff8a2b;} #atRuban b.joue{outline:2px solid #fff;outline-offset:-2px;filter:brightness(1.3);}
+#atRuban em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;}
+@media (orientation:landscape) and (max-height:600px){ body.grid-mode.at-ruban #atRuban{position:fixed;z-index:900;left:108px;right:108px;top:34px;height:16px;margin:0;} body.grid-mode.at-ruban #atRuban b{top:2px;bottom:2px;font-size:10px;} body.in-app.grid-mode.at-ruban #boardScroll{border-top:18px solid #000;box-sizing:border-box;} body.in-app.grid-mode.at-ruban #boardScroll svg#board{height:calc(100dvh - 54px) !important;max-height:calc(100dvh - 54px) !important;} body.pv-accords #atRuban{display:none;} }
 .rfg-titre{color:#c9d3e6;font-size:.85rem;text-align:center;padding:6px 4px 2px;}
 .grid-toggle,.rfg-manche,.rfg-manche *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}   /* v1804 : un appui ne sélectionne plus de texte */
 .rfg-manche .rfg-vide{color:#7d8597;font-size:.8rem;text-align:center;padding:10px 4px;}
