@@ -1,0 +1,32 @@
+/* v1839 — ONGLET CHERCHER (maquette A, choix de Jérémy) : manche noir de 5 cases, la première note touchée est la tonique, une réponse en grand. */
+.ch-cache.ch-cache{display:none !important;}
+body.ch-barre #accFinders{border:0;background:none;box-shadow:none;margin:0;overflow:visible;}
+body.ch-barre #accFinders>summary{display:none;} body.ch-barre #accFinders>.acc-body{padding:0;}
+body.ch-barre.in-app #boardScaleNow,body.ch-barre.in-app #accChords:not(.tab-active),body.ch-barre #panneBox.info{display:none !important;}
+#accFinders #finderInner{display:block !important;max-width:none !important;padding:0 !important;border:0 !important;background:none !important;}
+#chOnglets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;}
+#accFinders .finder-tab,#accFinders .ch-btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:50px;padding:4px 8px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16.5px,4.4vw);font-weight:600;line-height:1.2;cursor:pointer;}
+#accFinders .finder-tab.active{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#sfFretboard,#cfFretboard{overflow:visible !important;background:none !important;padding:0 !important;border-radius:0 !important;}
+#sfFretboard svg,#cfFretboard svg{display:block;width:100%;height:auto;margin:0 auto;-webkit-user-select:none;user-select:none;touch-action:manipulation;} #sfFretboard svg{max-width:460px;} #cfFretboard svg{max-width:320px;} .ch-case{fill:transparent;cursor:pointer;}
+.ch-nav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;margin:6px 0 8px;text-align:center;font-size:min(.94rem,16.5px);font-weight:600;color:#fff;} #accFinders .ch-nav .ch-btn{color:#fff;font-size:1.3rem;} #accFinders .ch-nav .ch-btn:disabled{opacity:.35;}
+.ch-etat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:42px;margin:0 2px 8px;font-size:min(.88rem,15.5px);line-height:1.3;color:#a9b0c0;} #accFinders .ch-etat .ch-btn{min-height:42px;padding:4px 14px;font-size:min(.86rem,15px);color:#ff9b9b;border-color:#5a2a32;}
+.ch-gros{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 8px;} .ch-gros>div:last-child{display:flex;gap:8px;} #accFinders .ch-gros .ch-btn{width:52px;min-height:58px;background:#1d2b6b;border-color:#3450b0;color:#fff;font-size:1.05rem;}
+.ch-nom{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:58px;padding:7px 14px;border:1px solid #3f78e8;border-radius:12px;background:#182a56;color:#fff;font-size:min(1.12rem,20px,5.4vw);font-weight:700;line-height:1.2;overflow-wrap:anywhere;} .ch-nom small{margin-top:2px;font-size:min(.78rem,13.5px);font-weight:400;line-height:1.3;color:#b8c6ea;}
+.ch-nom em,.ch-tuile em{font-style:normal;color:#ffd24a;}
+.ch-p{margin:8px 2px 6px;font-size:min(.84rem,15px);color:#a9b0c0;} .ch-tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.ch-tuile{min-width:0;min-height:50px;padding:6px 12px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.92rem,16px,4.2vw);font-weight:600;line-height:1.2;text-align:left;overflow-wrap:anywhere;cursor:pointer;} .ch-tuile small{display:block;margin-top:2px;font-size:min(.76rem,13px);font-weight:400;color:#ffb27a;}
+#accFinders .ch-plus{width:100%;margin-top:8px;}
+#chRetour{display:none;} body.ch-voir #chRetour{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:4px 14px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16.5px,4.3vw);font-weight:600;cursor:pointer;} #chRetour span{color:#fff;text-align:right;} #chRetour em{font-style:normal;color:#ffd24a;}
+body.ch-voir #epHaut>div,body.ch-voir #epBas .em-leg{display:none !important;}
+#sfResults,#cfResults{display:block !important;max-height:none !important;overflow:visible !important;}
+@media (orientation:portrait){
+  body.ch-barre.in-app #appBackBtn{position:absolute !important;top:var(--ry-haut,26px) !important;left:16px !important;bottom:auto !important;right:auto !important;width:44px;height:44px;opacity:1 !important;pointer-events:auto !important;transform:none !important;}
+  body.ch-barre.in-app .app-title-compact{visibility:hidden;}
+}
+/* couché : le manche à gauche, la réponse à droite */
+@media (orientation:landscape) and (max-height:600px){
+  body.ch-barre.in-app #accFinders{width:min(680px,calc(100vw - 170px));box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;}
+  #accFinders #finderTabScale,#accFinders #finderTabChord{min-height:42px;} #chOnglets{margin-bottom:8px;}
+  .ch-volet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;} .ch-tuiles{grid-template-columns:minmax(0,1fr);} #accFinders .ch-nav .ch-btn{min-height:42px;} .ch-nav{margin-bottom:0;} #sfFretboard svg{max-width:calc((100vh - 118px) * 1.26);} #cfFretboard svg{max-width:calc((100vh - 118px) * 1.21);}
+}

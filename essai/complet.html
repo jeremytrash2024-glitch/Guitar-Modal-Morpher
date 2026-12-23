@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1838 · 24/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1839 · 24/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -31762,6 +31762,123 @@ window._theorie=(function(){
     maj(); }
   const obs=new MutationObserver(sync); [S,document.body].forEach(x=>obs.observe(x,{attributes:true,attributeFilter:["class"]})); sync();
   return {maj, paire, lire, compare, phrase, pose:()=>!!pose};
+})();
+</script>
+<style>/* v1839 — ONGLET CHERCHER (maquette A, choix de Jérémy) : manche noir de 5 cases, la première note touchée est la tonique, une réponse en grand. */
+.ch-cache.ch-cache{display:none !important;}
+body.ch-barre #accFinders{border:0;background:none;box-shadow:none;margin:0;overflow:visible;}
+body.ch-barre #accFinders>summary{display:none;} body.ch-barre #accFinders>.acc-body{padding:0;}
+body.ch-barre.in-app #boardScaleNow,body.ch-barre.in-app #accChords:not(.tab-active),body.ch-barre #panneBox.info{display:none !important;}
+#accFinders #finderInner{display:block !important;max-width:none !important;padding:0 !important;border:0 !important;background:none !important;}
+#chOnglets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;}
+#accFinders .finder-tab,#accFinders .ch-btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:50px;padding:4px 8px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16.5px,4.4vw);font-weight:600;line-height:1.2;cursor:pointer;}
+#accFinders .finder-tab.active{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#sfFretboard,#cfFretboard{overflow:visible !important;background:none !important;padding:0 !important;border-radius:0 !important;}
+#sfFretboard svg,#cfFretboard svg{display:block;width:100%;height:auto;margin:0 auto;-webkit-user-select:none;user-select:none;touch-action:manipulation;} #sfFretboard svg{max-width:460px;} #cfFretboard svg{max-width:320px;} .ch-case{fill:transparent;cursor:pointer;}
+.ch-nav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;margin:6px 0 8px;text-align:center;font-size:min(.94rem,16.5px);font-weight:600;color:#fff;} #accFinders .ch-nav .ch-btn{color:#fff;font-size:1.3rem;} #accFinders .ch-nav .ch-btn:disabled{opacity:.35;}
+.ch-etat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:42px;margin:0 2px 8px;font-size:min(.88rem,15.5px);line-height:1.3;color:#a9b0c0;} #accFinders .ch-etat .ch-btn{min-height:42px;padding:4px 14px;font-size:min(.86rem,15px);color:#ff9b9b;border-color:#5a2a32;}
+.ch-gros{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 8px;} .ch-gros>div:last-child{display:flex;gap:8px;} #accFinders .ch-gros .ch-btn{width:52px;min-height:58px;background:#1d2b6b;border-color:#3450b0;color:#fff;font-size:1.05rem;}
+.ch-nom{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:58px;padding:7px 14px;border:1px solid #3f78e8;border-radius:12px;background:#182a56;color:#fff;font-size:min(1.12rem,20px,5.4vw);font-weight:700;line-height:1.2;overflow-wrap:anywhere;} .ch-nom small{margin-top:2px;font-size:min(.78rem,13.5px);font-weight:400;line-height:1.3;color:#b8c6ea;}
+.ch-nom em,.ch-tuile em{font-style:normal;color:#ffd24a;}
+.ch-p{margin:8px 2px 6px;font-size:min(.84rem,15px);color:#a9b0c0;} .ch-tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.ch-tuile{min-width:0;min-height:50px;padding:6px 12px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.92rem,16px,4.2vw);font-weight:600;line-height:1.2;text-align:left;overflow-wrap:anywhere;cursor:pointer;} .ch-tuile small{display:block;margin-top:2px;font-size:min(.76rem,13px);font-weight:400;color:#ffb27a;}
+#accFinders .ch-plus{width:100%;margin-top:8px;}
+#chRetour{display:none;} body.ch-voir #chRetour{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:4px 14px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.94rem,16.5px,4.3vw);font-weight:600;cursor:pointer;} #chRetour span{color:#fff;text-align:right;} #chRetour em{font-style:normal;color:#ffd24a;}
+body.ch-voir #epHaut>div,body.ch-voir #epBas .em-leg{display:none !important;}
+#sfResults,#cfResults{display:block !important;max-height:none !important;overflow:visible !important;}
+@media (orientation:portrait){
+  body.ch-barre.in-app #appBackBtn{position:absolute !important;top:var(--ry-haut,26px) !important;left:16px !important;bottom:auto !important;right:auto !important;width:44px;height:44px;opacity:1 !important;pointer-events:auto !important;transform:none !important;}
+  body.ch-barre.in-app .app-title-compact{visibility:hidden;}
+}
+/* couché : le manche à gauche, la réponse à droite */
+@media (orientation:landscape) and (max-height:600px){
+  body.ch-barre.in-app #accFinders{width:min(680px,calc(100vw - 170px));box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;}
+  #accFinders #finderTabScale,#accFinders #finderTabChord{min-height:42px;} #chOnglets{margin-bottom:8px;}
+  .ch-volet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;} .ch-tuiles{grid-template-columns:minmax(0,1fr);} #accFinders .ch-nav .ch-btn{min-height:42px;} .ch-nav{margin-bottom:0;} #sfFretboard svg{max-width:calc((100vh - 118px) * 1.26);} #cfFretboard svg{max-width:calc((100vh - 118px) * 1.21);}
+}
+</style>
+<script>
+// v1839 — ONGLET CHERCHER : on touche des notes sur 5 cases, la première est la tonique ; une réponse en grand (▶, 👁 sur le manche), le reste en dessous. Mêmes données qu'avant (sfSel, cfFrets),
+// plus les modes de l'app ; les gammes aux mêmes intervalles ne font plus qu'une, avec leurs autres noms.
+window._chercher=(function(){
+  const $=id=>document.getElementById(id), S=$("accFinders"), I=$("finderInner"), SP=$("sfPane"), CP=$("cfPane"); if(!S || !I || !SP || !CP) return {};
+  const el=(t,cl,h)=>{ const e=document.createElement(t); if(cl) e.className=cl; if(h!==undefined) e.innerHTML=h; if(t==="button") e.type="button"; return e; }, cls=(e,c,v)=>{ if(e.classList.contains(c)!==!!v) e.classList.toggle(c,!!v); };
+  // ---- les gammes : une entrée par suite d'intervalles
+  const SEULES={nap_min:"mineur napolitain",nap_maj:"majeur napolitain",bayati:"bayati",perse:"persane",pelog:"pelog",prometheus:"Prométhée",lyd_2_6:"majeur hongrois",ion_aug2:"ionien #2",loc_bb3bb7:"locrien bb3",hung_verbunk:"verbunkos",bop_dor1:"bebop dorienne 1",bop_dor2:"bebop dorienne 2",bop_phry_dom:"bebop phrygienne dominante",bop_harm_min:"bebop mineure harmonique",bop_mel_min:"bebop mineure mélodique (b7 et 7)",pent_sus:"penta suspendue",voodoo_blues:"voodoo blues"};
+  const AUSSI={hung_natur:"hongrois naturel",nahawand:"nahawand",dor_b2:"phrygien #6",saba:"saba",loc_nat2:"demi-diminuée",superlocrian:"altérée",gitan_roum:"gitane roumaine",hung_gypsy:"tsigane, klezmer",hijaz:"hijaz",gitan_esp:"gitane espagnole",gitan_hon:"gitane hongroise",mix_b2b5:"mixolydien b2 b5",hijaz_kar:"hijaz kar",chahargah:"chahargah",byzantine:"byzantine",shur:"shur",lyd_2_6:"lydien #2 #6",octatonic:"octatonique",pent_min_sus:"penta suspendue mineure",hung_pentat:"penta hongroise"};
+  const court=n=>{ n=n.replace(/ \((Majeur|Mineur nat\.|gamme arabe|Altéré|2e mode)\)$/,""); return n.charAt(0).toLowerCase()+n.slice(1); };
+  const G=(()=>{ const M=new Map(), k=a=>a.slice().sort((x,y)=>x-y).join(); for(const f in SCALES) SCALES[f].modes.forEach((m,i)=>{ const c=k(m.formula); if(M.has(c)) M.get(c).aussi.push(court(m.name)); else M.set(c,{cle:c, iv:m.formula.slice(), nom:court(m.name), ref:{family:f,idx:i}, aussi:[], fam:20}); });
+    SF_SCALES.forEach(s=>{ const c=k(s.intervals); let g=M.get(c); if(!g){ g={cle:c, iv:s.intervals.slice(), nom:SEULES[s.id]||s.name, ref:null, aussi:[], fam:20}; M.set(c,g); } g.fam=Math.max(g.fam,sfFamiliarity(s.id)); const a=AUSSI[s.id]; if(a && g.nom!==a && !g.aussi.includes(a)) g.aussi.push(a); }); return [...M.values()]; })();
+  // ---- les noms de notes : la tonique en # ou en b, ce qui demande le moins d'altérations
+  const versNOTES=pc=>(pc+NOTES.indexOf("A"))%12, BEM={"C#":"Db","D#":"Eb","F#":"Gb","G#":"Ab","A#":"Bb"};   // sfSel compte depuis La
+  const fr=n=>{ const m=String(n).match(/^([A-G])(bb|##|#|b)?$/); return m ? _noteFr(m[1])+({bb:"♭♭","##":"##","#":"#",b:"♭"}[m[2]]||"") : _noteFr(n); };
+  function noms(t,g){ const r=NOTES[versNOTES(t)], ecrit=x=>g.iv.map(iv=>_spellPc((versNOTES(t)+iv)%12,x,g.iv)), cout=L=>L.join("").replace(/[A-G]/g,"").length; let c=ecrit(r); if(BEM[r]){ const d=ecrit(BEM[r]); if(cout(d)<cout(c)) c=d; } const T={}; g.iv.forEach((iv,i)=>T[(t+iv)%12]=fr(c[i])); return {t:T[t], n:T}; }
+  function trouver(){ const L=[...sfSel]; if(L.length<5) return []; const R=[]; L.forEach(t=>G.forEach(g=>{ if(g.iv.length>L.length+3) return; const s=new Set(g.iv.map(iv=>(t+iv)%12)); if(L.every(p=>s.has(p))) R.push({t, g, plus:g.iv.map(iv=>(t+iv)%12).filter(p=>!sfSel.has(p)), id:t+"|"+g.cle}); })); const o=L[0];
+    return R.sort((a,b)=>(b.t===o)-(a.t===o) || a.plus.length-b.plus.length || b.g.fam-a.g.fam || L.indexOf(a.t)-L.indexOf(b.t)); }
+  // ---- l'écran
+  I.setAttribute("data-nofr",""); [...I.children].forEach(e=>{ if(e.contains($("finderTitle"))) e.classList.add("ch-cache"); });
+  const O=$("finderTabScale").parentNode; O.id="chOnglets"; O.removeAttribute("style"); $("finderTabScale").textContent="🎼 Une gamme"; $("finderTabChord").textContent="🎸 Un accord";
+  const nav=(f)=>{ const d=el("div","ch-nav"), a=el("button","ch-btn","‹"), t=el("span"), b=el("button","ch-btn","›"); a.setAttribute("aria-label","Cases plus bas"); b.setAttribute("aria-label","Cases plus haut"); a.addEventListener("click",()=>f(-1)); b.addEventListener("click",()=>f(1)); d.append(a,t,b); return d; };
+  const etat=(id,b)=>{ const d=el("div","ch-etat"), t=el("span"); t.id=id; b.className="ch-btn"; b.removeAttribute("style"); d.append(t,b); return d; };
+  const volet=(P,manche,n,e,r)=>{ const v=[...P.children]; const V=el("div","ch-volet"), g=el("div"), d=el("div"); g.append(manche,n); d.append(e,r); V.append(g,d); P.prepend(V); v.forEach(x=>{ if(x.parentNode===P) x.classList.add("ch-cache"); }); };
+  let base=0, choisi="", tout={};
+  const NS=nav(d=>{ base=Math.max(0,Math.min(2,base+d)); sfRenderFretboard(); }), NC=nav(d=>cfShiftBase(d)), eff=[...CP.querySelectorAll("button")].find(b=>/cfClear/.test(b.getAttribute("onclick")||""));
+  volet(SP,$("sfFretboard"),NS,etat("chEtatG",$("sfClearBtn")),$("sfResults")); volet(CP,$("cfFretboard"),NC,etat("chEtatA",eff),$("cfResults"));
+  const son=m=>{ try{ initAudio(); playSoloTouche(m, audioCtx.currentTime, 1.4, 0.95); }catch(e){} };
+  let T=[]; const joue=(L,pas)=>{ T.forEach(clearTimeout); T=L.map((m,i)=>setTimeout(()=>{ son(m); allume((m-69+120)%12); },i*pas)); T.push(setTimeout(()=>allume(-1),L.length*pas+150)); }, allume=pc=>$("sfFretboard").querySelectorAll("circle[data-pc]").forEach(c=>{ const o=+c.dataset.pc===pc; c.setAttribute("stroke",o?"#fff":c.dataset.bord); c.setAttribute("stroke-width",o?4:c.dataset.bord==="none"?0:3); });
+  const gros=(t,n,s,b)=>'<div class="ch-gros"><div class="ch-nom"><span><em>'+t+"</em> "+n+"</span><small>"+s+"</small></div><div>"+b+"</div></div>";
+  // ---- une gamme
+  sfRenderFretboard=function(){ const o=[...sfSel][0], R=trouver(), m=R.find(x=>x.id===choisi)||R[0], N=m ? noms(m.t,m.g).n : {}, f0=base*5, nom=pc=>N[pc]||fr(NOTES[versNOTES(pc)]), X=f=>f===f0 && !f0 ? 17 : 34+(f-f0-.5)*58; let g='<svg viewBox="0 0 330 262" role="group" aria-label="Manche, cases '+(f0+1)+" à "+(f0+5)+'">';
+    for(let f=0;f<=5;f++) g+='<line x1="'+(34+f*58)+'" x2="'+(34+f*58)+'" y1="20" y2="220" stroke="'+(f||f0?"#3a3f4c":"#8a8f9c")+'" stroke-width="'+(f||f0?1.5:3)+'"/>';
+    for(let s=0;s<6;s++) g+='<line x1="34" x2="326" y1="'+(20+s*40)+'" y2="'+(20+s*40)+'" stroke="#d7dae2" stroke-width="'+(1+s*.28).toFixed(2)+'"/>';
+    for(let f=f0+1;f<=f0+5;f++){ const r=[3,5,7,9,12,15].includes(f); g+='<text x="'+X(f)+'" y="258" text-anchor="middle" fill="'+(r?"#fff":"#8a91a5")+'" font-size="'+(r?16:13)+'" font-weight="700">'+f+"</text>"; }
+    for(let s=0;s<6;s++) for(let f=f0?f0+1:0;f<=f0+5;f++){ const midi=SF_OPEN_MIDI[s]+f, pc=sfMidiToPc(midi), on=sfSel.has(pc), x=X(f), y=20+s*40, n=nom(pc), b=pc===o?"#f5c518":"none"; g+=on ? '<circle data-pc="'+pc+'" data-bord="'+b+'" cx="'+x+'" cy="'+y+'" r="16" fill="#3f78e8" stroke="'+b+'" stroke-width="'+(b==="none"?0:3)+'"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" fill="#fff" font-size="'+(n.length>3?10:12.5)+'" font-weight="700">'+n+"</text>" : '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#4b5368"/>';
+      g+='<rect class="ch-case" data-pc="'+pc+'" data-m="'+midi+'" x="'+(f?x-29:0)+'" y="'+(y-20)+'" width="'+(f?58:34)+'" height="40"><title>'+n+"</title></rect>"; }
+    $("sfFretboard").innerHTML=g+"</svg>"; NS.children[1].textContent="Cases "+(f0+1)+" à "+(f0+5); NS.children[0].disabled=!base; NS.children[2].disabled=base===2; };
+  $("sfFretboard").addEventListener("click",e=>{ const r=e.target.closest(".ch-case"); if(r) sfToggle(+r.dataset.pc,+r.dataset.m); });
+  sfToggle=function(pc,midi){ if(sfSel.has(pc)) sfSel.delete(pc); else { sfSel.add(pc); son(midi); } choisi=""; tout={}; T.forEach(clearTimeout); sfRenderFretboard(); sfRenderResults(); };
+  sfClear=function(){ sfSel.clear(); choisi=""; tout={}; T.forEach(clearTimeout); sfRenderFretboard(); sfRenderResults(); };
+  let R=[]; const jouerGamme=x=>{ const b=versNOTES(x.t), m=getNoteMidi(NOTES[b],3); joue([...x.g.iv,12].map(iv=>m+iv),SCALE_STEP_MS); };
+  sfRenderResults=function(){ const n=sfSel.size, box=$("sfResults"), E=$("chEtatG"); R=trouver(); cls($("sfClearBtn"),"ch-cache",!n);
+    if(n<5){ box.innerHTML=""; E.textContent=n ? n+(n>1?" notes":" note")+", encore "+(5-n) : "Touche au moins 5 notes. La première sera la tonique."; return; }
+    if(!R.length){ box.innerHTML=""; E.textContent="Aucune gamme ne contient ces "+n+" notes ensemble. Enlève-en une en la touchant."; return; }
+    const o=[...sfSel][0], m=R.find(x=>x.id===choisi)||R[0], nm=noms(m.t,m.g); E.textContent=n+" notes · tonique "+(R.some(x=>x.t===o) ? nom1(o,R.find(x=>x.t===o).g) : fr(NOTES[versNOTES(o)]));
+    const det=x=>{ const q=noms(x.t,x.g).n; return x.plus.length ? "+ "+x.plus.map(p=>q[p]).join(", ") : ""; }, tu=x=>'<button type="button" class="ch-tuile" data-id="'+x.id+'"><em>'+nom1(x.t,x.g)+"</em> "+x.g.nom+(det(x)?"<small>"+det(x)+"</small>":"")+"</button>";
+    const groupe=(k,t,L)=>!L.length ? "" : '<p class="ch-p">'+t+'</p><div class="ch-tuiles">'+(tout[k]?L:L.slice(0,4)).map(tu).join("")+"</div>"+(L.length>4 && !tout[k] ? '<button type="button" class="ch-btn ch-plus" data-k="'+k+'">Voir les '+(L.length-4)+" autres</button>" : "");
+    const r=R.filter(x=>x!==m), memes=r.filter(x=>x.t!==m.t && !x.plus.length && !m.plus.length), s=(m.plus.length ? "les "+n+" notes, "+det(m).replace("+ ","plus ") : "les "+n+" notes : exacte")+(m.g.aussi.length ? "<br>aussi : "+m.g.aussi.join(", ") : "")+(R.some(x=>x.t===o)?"":"<br>aucune gamme ne part de "+fr(NOTES[versNOTES(o)]));
+    box.innerHTML=gros(nm.t,m.g.nom,s,'<button type="button" class="ch-btn" data-fait="joue" aria-label="Jouer la gamme">▶</button>'+(m.g.ref?'<button type="button" class="ch-btn" data-fait="voir" aria-label="Voir sur le manche">👁</button>':""))
+      +groupe("b","Mêmes notes, autre tonique",memes)+groupe("a","Même tonique, d'autres gammes",r.filter(x=>x.t===m.t))+groupe("c","Autre tonique, avec des notes en plus",r.filter(x=>x.t!==m.t && !memes.includes(x))); };
+  const nom1=(t,g)=>noms(t,g).t;
+  $("sfResults").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.k){ tout[b.dataset.k]=1; sfRenderResults(); return; }
+    const m=R.find(x=>x.id===(b.dataset.id||choisi))||R[0]; if(b.dataset.id){ choisi=b.dataset.id; sfRenderFretboard(); sfRenderResults(); $("sfResults").scrollIntoView({block:"nearest"}); } if(b.dataset.fait==="voir") voir(m); else jouerGamme(m); });
+  const retour=el("button"); retour.id="chRetour"; retour.addEventListener("click",()=>{ window._etudeParcours.sousVue("finders",["accFinders"],"accueil"); scrollTo(0,0); });   // une seule gamme sur le manche : pas de boutons de modes, mais le chemin du retour
+  function voir(x){ T.forEach(clearTimeout); const r=NOTES[versNOTES(x.t)], ref={...x.g.ref, root:r};
+    if(_activeGrid){ if(_gridPlayOn) stopGridPlay(true); _gridMontrerGamme({scale:ref, name:noms(x.t,x.g).t}); }   // la grille reste ouverte : son mode revient au prochain accord
+    else { appState.root=r; appState.chain=[{family:ref.family,idx:ref.idx},{family:ref.family,idx:ref.idx}]; appState.chainStep=0; const s=$("rootSelect"); if(s) s.value=r; onChainChanged({resetMorph:true}); const ep=window._etudeParcours; document.body.classList.remove("grid-mode","onglet-sans-manche"); if(ep && ep.sousVue){ ep.sousVue("manche",["accBoard"],"accueil"); const n=noms(x.t,x.g).t; retour.innerHTML="← Chercher<span><em>"+n+"</em> "+x.g.nom+"</span>"; const H=$("epHaut"); if(H && retour.parentNode!==H) H.appendChild(retour); document.body.classList.add("ch-voir"); scrollTo(0,0); return; } }
+    document.querySelector('#tabBar .tab-btn[data-target="manche"]').click(); const b=$("boardScroll"); if(b) b.scrollIntoView({block:"center"}); }
+  // ---- un accord
+  cfRenderFretboard=function(){ const b=cfBaseFret, s0=b===1; let g='<svg viewBox="0 0 330 272" role="group" aria-label="Diagramme, cases '+b+" à "+(b+4)+'">'; const low=cfPlayedPcs().lowestPc;
+    for(let f=0;f<=5;f++) g+='<line x1="45" x2="285" y1="'+(42+f*45)+'" y2="'+(42+f*45)+'" stroke="'+(f||!s0?"#3a3f4c":"#8a8f9c")+'" stroke-width="'+(f||!s0?1.5:4)+'"/>'; for(let s=0;s<6;s++) g+='<line x1="'+(45+s*48)+'" x2="'+(45+s*48)+'" y1="42" y2="267" stroke="#d7dae2" stroke-width="'+(2.5-s*.27).toFixed(2)+'"/>';
+    for(let r=0;r<5;r++){ const f=b+r, q=[3,5,7,9,12,15,17].includes(f); g+='<text x="14" y="'+(70+r*45)+'" text-anchor="middle" fill="'+(q?"#fff":"#8a91a5")+'" font-size="'+(q?17:13)+'" font-weight="700">'+f+"</text>"; }
+    let basse=false; for(let s=0;s<6;s++){ const x=45+s*48, v=cfFrets[s], sym=v===0?["○","#7ff0a8"]:v==="x"?["✕","#ff7b7b"]:v===null?["·","#8a91a5"]:["",""]; if(sym[0]) g+='<text x="'+x+'" y="28" text-anchor="middle" font-size="21" font-weight="700" fill="'+sym[1]+'">'+sym[0]+"</text>"; g+='<rect class="ch-case" data-haut="'+s+'" x="'+(x-24)+'" y="0" width="48" height="41"><title>corde à vide, étouffée ou rien</title></rect>';
+      for(let r=0;r<5;r++){ const f=b+r, y=64.5+r*45; if(v===f){ const pc=sfMidiToPc(CF_TUNING_LOW2HIGH[s]+f), n=fr(NOTES[versNOTES(pc)]), o=!basse && pc===low; g+='<circle cx="'+x+'" cy="'+y+'" r="18.5" fill="#3f78e8" '+(o?'stroke="#f5c518" stroke-width="3"':"")+'/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#fff" font-size="'+(n.length>3?11:13.5)+'" font-weight="700">'+n+"</text>"; } g+='<rect class="ch-case" data-s="'+s+'" data-f="'+f+'" x="'+(x-24)+'" y="'+(42+r*45)+'" width="48" height="45"/>'; } if(v!==null && v!=="x") basse=true; }
+    $("cfFretboard").innerHTML=g+"</svg>"; NC.children[1].textContent="Cases "+b+" à "+(b+4); NC.children[0].disabled=b<=1; NC.children[2].disabled=b>=CF_MAXFRET-CF_ROWS+1; };
+  $("cfFretboard").addEventListener("click",e=>{ const r=e.target.closest(".ch-case"); if(!r) return; if(r.dataset.haut!==undefined) cfCycleTop(+r.dataset.haut); else cfTap(+r.dataset.s,+r.dataset.f); });
+  { const son2=f=>function(){ const p=window.playMidiNotes; let r; try{ playMidiNotes=(L,g)=>{ if(g==="sweep") L.forEach(son); }; r=f.apply(this,arguments); } finally{ playMidiNotes=p; } return r; }; cfTap=son2(cfTap); cfCycleTop=son2(cfCycleTop); }   // la note touchée sonne comme sur les autres manches
+  const nomAccord=m=>{ const x=_accFr(m.name.replace(/ \(.*\)$/,"")+(m.slash?"/"+m.slash:"")), r=fr(NOTES[versNOTES(m.root)]); return {r, s:x.startsWith(r)?x.slice(r.length).trim().replace(/\/(?=[A-ZÉ][a-zé]+[#♭]?$)/," / "):x, sans:(m.name.match(/\((.*)\)$/)||["",""])[1].replace(/\bno/g,"sans ").replace(/,/g,", ")}; };
+  cfRenderVoicing=function(){}; cfRenderResults=function(){ const N=cfFrets.filter(f=>f!==null && f!=="x").length, box=$("cfResults"), E=$("chEtatA"), P=cfPlayedPcs().pcs, L=N<3?[]:cfIdentify(); E.textContent=N<3 ? "Pose au moins 3 notes. En haut : ○ à vide, ✕ étouffée." : cfFrets.map(f=>f===null?"–":f).join(" · "); cls(eff,"ch-cache",cfBaseFret===1 && cfFrets.every(f=>f===0));
+    if(N>=3 && !L.length){ box.innerHTML='<p class="ch-p">'+(P.length<3 ? "Il faut 3 notes différentes : ici, seulement "+P.map(p=>fr(NOTES[versNOTES(p)])).join(" et ")+"." : "Accord non reconnu. Change ou enlève une note.")+"</p>"; return; } if(!L.length){ box.innerHTML=""; return; }
+    const m=L[0], a=nomAccord(m), ns=P.slice().sort((x,y)=>(x-m.root+12)%12-(y-m.root+12)%12).map(p=>fr(NOTES[versNOTES(p)])).join(" ");
+    box.innerHTML=gros(a.r,a.s,ns+(m.exact?" : exact":a.sans?" : "+a.sans:""),'<button type="button" class="ch-btn" aria-label="Jouer l\'accord">▶</button>')+(L.length>1 ? '<p class="ch-p">Les mêmes notes s\'appellent aussi</p><div class="ch-tuiles">'+L.slice(1).map(x=>{ const q=nomAccord(x); return '<button type="button" class="ch-tuile"><em>'+q.r+"</em> "+q.s+(q.sans?"<small>"+q.sans+"</small>":"")+"</button>"; }).join("")+"</div>" : ""); };
+  $("cfResults").addEventListener("click",e=>{ if(!e.target.closest("button")) return; const L=[]; cfFrets.forEach((f,s)=>{ if(f!==null && f!=="x") L.push(CF_TUNING_LOW2HIGH[s]+f); }); if(L.length) try{ playMidiNotes(L,"strum","kit:"+(typeof _chordKit!=="undefined"?_chordKit:"clean")); }catch(x){} });
+  // ---- l'onglet
+  function sync(){ if(document.body.classList.contains("ch-voir") && (!document.body.classList.contains("etude-sousvue") || !document.body.classList.contains("in-app") || !$("accBoard").classList.contains("tab-active") || refVal(appState.source)!==refVal(appState.target))) document.body.classList.remove("ch-voir");
+    const o=document.body.classList.contains("in-app") && S.classList.contains("tab-active") && !S.classList.contains("tab-hidden"); if(!o && document.body.classList.contains("ch-barre")) T.forEach(clearTimeout); cls(document.body,"ch-barre",o); if(!o) return; if(!S.open) S.open=true;
+    const h=$("homeBtn"), f=$("appBackBtn"), op=f && (f.offsetParent||document.body); if(h && f && h.offsetParent){ const r=h.getBoundingClientRect(); document.body.style.setProperty("--ry-haut",Math.round(r.top+(r.height-44)/2-(op===document.body ? -scrollY : op.getBoundingClientRect().top))+"px"); } }
+  const obs=new MutationObserver(sync); [S,$("accBoard"),document.body].forEach(x=>obs.observe(x,{attributes:true,attributeFilter:["class"]}));
+  { const a=onChainChanged; onChainChanged=function(){ const z=a.apply(this,arguments); sync(); return z; }; }   // un autre mode choisi : les boutons de modes reviennent
+  sfRenderFretboard(); sfRenderResults(); cfRenderFretboard(); cfRenderResults(); sync();
+  return {gammes:G, trouver, noms, nomAccord, voir};
 })();
 </script>
 </body>
