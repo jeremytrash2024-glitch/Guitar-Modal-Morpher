@@ -34,7 +34,7 @@ const mesure=async(b,F,son)=>{ const p=await b.newPage();
    const g=document.getElementById("nappeRacGrille"); R.portrait=g?[...g.querySelectorAll(".on")].map(x=>x.dataset.nappe).join():"absent";
    R.couleur=getComputedStyle(row.querySelector(".on")).backgroundColor;
    row.querySelector('[data-nappe="orgueE"]').click(); R.eteint=[_gridNappeOn, R.coucheNappe!==null ? cp.classList.contains("on") : null];
-   R.badge=/v17(5[2-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:5[2-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.la && r.tete, 'raccourci en tête du panneau 🎚 du paysage');
   ok(r.boutons==="Chaude|Cordes|Orgue|Rhodes" && r.visible && r.uneLigne, 'quatre boutons sur une ligne, visibles ('+r.boutons+')');
   ok(r.clic && r.clic.join()==="true,orgueE,orgueE,true" && r.coucheNappe===true, 'toucher Orgue allume la nappe en Orgue, le panneau reste ouvert, « Nappe » s\'allume ('+JSON.stringify(r.clic)+')');

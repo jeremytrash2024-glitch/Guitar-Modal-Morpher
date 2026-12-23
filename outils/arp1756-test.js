@@ -24,7 +24,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    R.chaudeAprès=nv.filter(x=>x.id==="chaudeE" && x.vx).map(x=>({deb:x.t, fin:x.vx.fin})).filter(x=>x.deb<touche+3*bar && x.fin>touche+0.3).length;
    R.chaudeAvant=nv.filter(x=>x.id==="chaudeE").length;
    stopBacking(); window.playGuitarMidi=g0; window._nappEchVoix=v0; R.ev=ev; R.bar=bar;
-   R.badge=/v17(5[6-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:5[6-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.db===-3.5, 'nappe +3 dB ('+r.db+')');
   const ev=r.ev.sort((a,b)=>a.t-b.t), t0=ev.length?ev[0].t:0, bar=r.bar, e8=bar/8;
   const mes=[0,1].map(k=>ev.filter(e=>e.t>=t0+k*bar-0.01 && e.t<t0+(k+1)*bar-0.01));

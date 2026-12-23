@@ -1,0 +1,23 @@
+/* v1835 — POSITIONS : le manche en haut (demande de Jérémy), les réglages dessous, les explications derrière ? */
+#accNps>.acc-body{display:flex;flex-direction:column;}
+#accNps>.acc-body>*{order:9;flex:none;}
+#npsModeSwitch{order:1 !important;gap:6px;margin:0 0 6px !important;} #npsArpTypeSwitch,#npsSkipNotesSwitch,#npsDuoSwitch{order:2 !important;margin:0 0 8px !important;}
+#accNps>.acc-body>.nps-nav:not(#npsDyadeNav){order:3;margin:0 0 4px;} #npsSingle{order:4 !important;margin:0;padding:10px 6px;} #npsDots{order:5 !important;margin:10px 0;}
+#npsDyadeNav{order:6 !important;margin:0 0 8px;} #accNps .nps-ctrl-row{order:7;display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,2.4fr);gap:8px;margin:4px 0 8px;} #npsSwitch{order:8 !important;margin:0 0 8px;} #npsOverlaySwitch{margin:0 0 8px;}
+#npsExplique{order:3 !important;margin:0 0 8px;font-size:.88rem;} #npsModeLabel{order:3 !important;margin:0 0 10px;white-space:normal;font-size:.88rem;line-height:1.45;}
+#accNps:not(.aide) #npsExplique,#accNps:not(.aide) #npsModeLabel{display:none;}
+#npsModeSwitch .nps-switch-btn,#npsArpTypeSwitch .nps-switch-btn,#npsSkipNotesSwitch .nps-switch-btn{min-width:0;padding:10px 4px;font-family:inherit;font-size:min(.9rem,15px);}
+#npsSkipNotesSwitch .nps-switch-btn{flex:1 1 0;padding-left:0;padding-right:0;}
+#npsArpTypeSwitch .nps-switch-btn.active,#npsSkipNotesSwitch .nps-switch-btn.active,#npsOverlayBtn.active{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#accNps .nps-ctrl-row select,#accNps .nps-ctrl-row button{width:100%;max-width:none;min-width:0;min-height:44px;margin:0;font-family:inherit;font-size:min(.94rem,16px);}
+body.in-app #npsSingle svg{height:auto;}   /* Duo : plus de grand vide autour des deux manches */
+@media (orientation:landscape) and (max-height:600px){ #accNps .nps-ctrl-row{grid-template-columns:repeat(4,minmax(0,1fr));} 
+  /* couché : le manche entier d'abord, les six modes juste dessous */
+  body.in-app #npsSingle svg{max-height:calc(100vh - 178px);max-height:calc(100dvh - 178px);} #npsSingle{padding:4px 6px;} #npsSingle>p.analysis{margin:0 !important;font-size:.8rem;line-height:1.3;} #npsDots{margin:6px 0;} body.ent-barre #entBarre{margin-bottom:6px;}
+  #npsModeSwitch,#npsArpTypeSwitch,#npsSkipNotesSwitch,#npsDuoSwitch{order:6 !important;} }
+/* l'étude chargée, en tête de l'Étude modale, à la place de la phrase d'accueil */
+#epEtude{margin:10px 0 8px;border:1px solid #2c5a3a;border-radius:12px;background:#0f1a14;}
+#epEtude[hidden],body.ep-pays #epEtude{display:none !important;} #epEtude:not([hidden])~.ep-intro{display:none;}
+#epEtude button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 12px;border:0;background:none;color:#fff;font-family:inherit;font-size:.94rem;font-weight:600;text-align:left;cursor:pointer;}
+#epEtude span{flex:1;min-width:0;} #epEtude i{font-style:normal;color:#7aa5ff;}
+#epEtude p{margin:0;padding:0 12px 12px;font-size:.88rem;line-height:1.5;color:#c9cedb;} #epEtude:not(.ouvert) p{display:none;}

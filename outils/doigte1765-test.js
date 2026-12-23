@@ -8,7 +8,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
   const r=await p.evaluate(()=>{ const find=n=>{ for(const k in SCALES){ const i=SCALES[k].modes.findIndex(m=>m.name===n); if(i>=0) return {family:k,idx:i}; } };
    const T=[40,45,50,55,59,64], s=f=>f.map(x=>x===null?"x":x).join("-"); appState.root="A";
    const M=_ebPlan([find("Mineur mélodique"),find("Ionien (Majeur)")])[0], d=_ebDoigte(M.A,null);
-   return {nom:M.A.nom, f:d&&s(d.f), notes:d ? d.f.map((x,i)=>x===null?null:(T[i]+x)%12).filter(x=>x!==null).join(",") : null, badge:/v17(6[5-9]|[7-9]\d) · /.test(document.documentElement.innerHTML)}; });
+   return {nom:M.A.nom, f:d&&s(d.f), notes:d ? d.f.map((x,i)=>x===null?null:(T[i]+x)%12).filter(x=>x!==null).join(",") : null, badge:/v(?:1[89]\d\d|17(?:6[5-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML)}; });
   ok(r.nom==="Am6(maj7)" && r.f==="5-x-4-5-5-4", 'La m6(maj7) : 5-x-4-5-5-4 ('+r.f+')');
   ok(r.notes==="9,6,0,4,8", 'il joue La Fa# Do Mi Sol# ('+r.notes+')');
   ok(r.badge, 'badge ≥ v1765');

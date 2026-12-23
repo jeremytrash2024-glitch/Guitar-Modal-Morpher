@@ -19,7 +19,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    await new Promise(r=>setTimeout(r,8000));
    R.btn2=document.getElementById("perfBackingBtn").textContent; R.msg2=!!document.getElementById("sonsAttente"); R.ev2=ev.length;
    document.getElementById("perfBackingBtn").click(); R.btn3=document.getElementById("perfBackingBtn").textContent;
-   window.playGuitarMidi=g0; R.badge=/v17(6\d|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   window.playGuitarMidi=g0; R.badge=/v(?:1[89]\d\d|17(?:6\d|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.btn1==="⏳", 'en attendant les sons : ⏳ ('+r.btn1+')');
   ok(r.msgDansPlein, 'le message de chargement est dans le plein écran ('+(r.msg?'présent':'absent')+')');
   ok(r.btn2==="⏸" && !r.msg2 && r.ev2>r.ev1, 'les sons arrivés : ⏸, l\'accompagnement joue ('+r.btn2+', '+(r.ev2-r.ev1)+' notes de guitare)');

@@ -20,7 +20,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    document.getElementById("perfPrevBtn") ? document.getElementById("perfPrevBtn").click() : setPerfLink(perfIdx-1); await new Promise(r=>setTimeout(r,300));
    R.titre2=document.getElementById("perfModeNow").textContent; R.accord2=[...document.querySelectorAll("#perfDiagram .perf-acc-nom")].map(x=>x.textContent).join(" ↔ ") || document.getElementById("perfChordNow").textContent; R.b2=lire();
    exitPerf(); await new Promise(r=>setTimeout(r,200)); R.b3=lire();
-   R.badge=/v17(59|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:59|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.morphAvant>=50, 'avant : le manche sur le 2e mode ('+r.morphAvant+')');
   ok(/Diminuée/.test(r.titre), 'plein écran : le titre dit le mode montré ('+r.titre+')');
   const dim=["2","3","5","6","R","b2","b3","b7","#4","b5","4","7"]; const okDim=["R","b2","b3","3","#4","5","6","b7"];

@@ -20,7 +20,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    B().click(); await att(200); document.getElementById("perfPrevBtn").click(); await att(200); R.on5=backingOn; R.btn5=B().textContent;
    B().click(); await att(300); R.depart6=_ebSonne; R.titre6=document.getElementById("perfModeNow").textContent;
    B().click(); exitPerf();
-   R.badge=/v17(6[1-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:6[1-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.btn1==="⏸" && r.btn2==="▶" && !r.on2, 'pause : ⏸ puis ▶, l\'accompagnement s\'arrête ('+r.btn1+' → '+r.btn2+')');
   ok(r.sonne===5, 'en pause sur la 2e mesure du 2e mode (mesure '+(r.sonne+1)+')');
   ok(r.on3 && r.depart===r.sonne && r.mode3===1 && /Lydien dominant/.test(r.titre3), '▶ repart de la même mesure ('+(r.depart+1)+', '+r.titre3+')');

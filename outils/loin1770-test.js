@@ -20,7 +20,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
      R.menus.push({nom, n:ouverts.length, vu, pays:document.body.classList.contains("ep-pays")});
      document.getElementById("etudeRetour").click(); await att(500);
    }
-   R.pays1=document.body.classList.contains("ep-pays"); R.badge=/v17(7\d|[89]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.pays1=document.body.classList.contains("ep-pays"); R.badge=/v(?:1[89]\d\d|17(?:7\d|[89]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.pays0, 'paysage : deux colonnes au départ');
   ok(r.menus.length>=4, r.menus.length+' menus dans « Pour aller plus loin »');
   for(const m of r.menus) ok(m.n>0 && m.vu && !m.pays, '« '+m.nom+' » : son contenu se voit');

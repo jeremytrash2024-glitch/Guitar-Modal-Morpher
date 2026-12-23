@@ -34,7 +34,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    const stop=document.getElementById("epBacking")||document.getElementById("backingBtn"); stop.click();
    window.playGuitarMidi=g0; window._playGridBass=b0; window.playNappeEchNote=n0; window.playPadNote=pd; window.startDrums=d0;
    R.ev=ev; R.tambours=tambours; R.etapes=etapes; R.bar=bar;
-   R.badge=/v17(5[5-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:5[5-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.bpm===200, 'tempo réglé à 200 ('+r.bpm+')');
   const att=["A7 | G/A","A7#11 | B/A","A7(b9,b13) | A7#9"];
   ok(r.plan && r.plan.join(" ; ")===att.join(" ; "), 'vamps : '+(r.plan?r.plan.join(" ; "):"aucun"));

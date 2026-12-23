@@ -8,7 +8,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
   const r=await p.evaluate(()=>{ const find=n=>{ for(const k in SCALES){ const i=SCALES[k].modes.findIndex(m=>m.name===n); if(i>=0) return {family:k,idx:i}; } };
    const T=[40,45,50,55,59,64], s=f=>f.map(x=>x===null?"x":x).join("-"); appState.root="A";
    const M=_ebPlan([find("Lydien augmenté"),find("Ionien (Majeur)")])[0], d=_ebDoigte(M.A,null);
-   return {nom:M.A.nom, f:d&&s(d.f), notes:d ? d.f.map((x,i)=>x===null?null:(T[i]+x)%12).filter(x=>x!==null).join(",") : null, badge:/v17(6[6-9]|[7-9]\d) · /.test(document.documentElement.innerHTML)}; });
+   return {nom:M.A.nom, f:d&&s(d.f), notes:d ? d.f.map((x,i)=>x===null?null:(T[i]+x)%12).filter(x=>x!==null).join(",") : null, badge:/v(?:1[89]\d\d|17(?:6[6-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML)}; });
   ok(r.nom==="Amaj7#5#11" && r.f==="5-x-6-6-6-x", 'La maj7#5#11 : 5-x-6-6-6-x ('+r.f+')');
   ok(r.notes==="9,8,1,5", 'il joue La Sol# Do# Fa ('+r.notes+')');
   ok(r.badge, 'badge ≥ v1766');

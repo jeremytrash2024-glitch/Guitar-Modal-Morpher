@@ -30,7 +30,7 @@ const entrer=async(p,modes)=>p.evaluate(async(modes)=>{ document.documentElement
   await q.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await q.waitForTimeout(1500);
   const s=await entrer(q,["Mineur mélodique","Ionien (Majeur)"]);
   ok(s.side.vis && s.now.vis, 'portrait inchangé (grandes flèches et nom de l\'accord)');
-  const badge=await q.evaluate(()=>/v17(69|[7-9]\d) · /.test(document.documentElement.innerHTML)); ok(badge,'badge ≥ v1769');
+  const badge=await q.evaluate(()=>/v(?:1[89]\d\d|17(?:69|[7-9]\d)) · /.test(document.documentElement.innerHTML)); ok(badge,'badge ≥ v1769');
   ok(!errs.length, 'aucune erreur de page'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));
  }catch(e){ console.log('FAIL exception', e.message); fail++; }
  await b.close(); if(SAB) try{ fs.unlinkSync('essai/_sab1769.html'); }catch(e){}

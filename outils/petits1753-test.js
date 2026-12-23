@@ -13,7 +13,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1753.html', fs.readF
    const raf=[...document.querySelectorAll("#couchesPanel button")].find(x=>/Rafales/.test(x.textContent)).getBoundingClientRect();
    const ch=[...document.querySelectorAll("#couchesPanel .cp-ch")].find(x=>/Rythmique/.test(x.textContent)).getBoundingClientRect();
    const bs=[...row.querySelectorAll("button")]; return {h:nb.height, raf:raf.height, ch:ch.height, w:Math.round(row.getBoundingClientRect().width), entier:bs.every(x=>x.scrollWidth<=x.clientWidth+1), ligne:bs.every(x=>Math.abs(x.getBoundingClientRect().top-nb.top)<2),
-    badge:/v17(5[3-9]|[6-9]\d) · /.test(document.documentElement.innerHTML)}; });
+    badge:/v(?:1[89]\d\d|17(?:5[3-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML)}; });
   ok(!!r,'raccourci présent');
   ok(r && r.h<=r.raf+1.5, 'hauteur des boutons de nappe ≤ celle de « Rafales » ('+(r&&r.h.toFixed(1))+' / '+(r&&r.raf.toFixed(1))+' px ; Rythmique '+(r&&r.ch.toFixed(1))+')');
   ok(r && r.entier && r.ligne, 'texte entier, sur une ligne');

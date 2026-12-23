@@ -29,7 +29,7 @@ const lire=()=>{ const g=[...document.querySelectorAll("#board g.note-hit")].fil
    R.diag=document.querySelectorAll("#epVamp .ep-acc svg").length; R.noms=[...document.querySelectorAll("#epVamp .ep-acc b")].map(x=>x.textContent);
    R.backing=box("epBacking");
    document.getElementById("epBacking").click(); await att(2200); R.d=lire(); R.joue=[...document.querySelectorAll("#epVamp .ep-acc.joue b")].map(x=>x.textContent); document.getElementById("epBacking").click(); await att(200);
-   R.badge=/v17(6[7-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; }, lire.toString());
+   R.badge=/v(?:1[89]\d\d|17(?:6[7-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; }, lire.toString());
   const W=919,H=411;
   ok(r.pays, 'paysage : l\'Étude passe en deux colonnes');
   ok(r.cartes.length===1 && r.cartes[0]==="epC3", 'onglet 3 : seule l\'étape 3 est montrée ('+r.cartes.join(",")+')');

@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1834 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1835 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2433,7 +2433,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,dep,depMode,depart:depart(),ivAff:i
             <button class="nps-switch-btn active" data-skipn="3">3 notes/corde</button>
             <button class="nps-switch-btn" data-skipn="4">4 notes/corde</button>
         </div>
-        <div class="nps-switch" id="npsOverlaySwitch"><button class="nps-switch-btn" id="npsOverlayBtn">Aucun</button></div><div class="nps-nav" id="npsDyadeNav" style="display:none;"><button class="nps-nav-btn" id="npsDyadePrev" aria-label="Dyade précédente">&#8592;</button><div class="nps-nav-label" id="npsDyadeLabel">Dyade 1 / 1</div><button class="nps-nav-btn" id="npsDyadeNext" aria-label="Dyade suivante">&#8594;</button></div><div class="nps-switch" id="npsDuoSwitch" style="display:none;"><button class="nps-switch-btn active" id="npsDuoBtn">Sixtes</button></div>
+        <div class="nps-switch" id="npsOverlaySwitch"><button class="nps-switch-btn" id="npsOverlayBtn">Harmoniser : non</button></div><div class="nps-nav" id="npsDyadeNav" style="display:none;"><button class="nps-nav-btn" id="npsDyadePrev" aria-label="Dyade précédente">&#8592;</button><div class="nps-nav-label" id="npsDyadeLabel">Dyade 1 / 1</div><button class="nps-nav-btn" id="npsDyadeNext" aria-label="Dyade suivante">&#8594;</button></div><div class="nps-switch" id="npsDuoSwitch" style="display:none;"><button class="nps-switch-btn active" id="npsDuoBtn">Sixtes</button></div>
         <p class="analysis" id="npsModeLabel"></p>
         <div class="nps-switch" id="npsSwitch">
             <button class="nps-switch-btn active" data-side="source">Avant</button>
@@ -21519,12 +21519,15 @@ box.appendChild(card);
 let _loadedStudyName=null, _studyOuverte="";
 function applyStudy(study){
 _loadedStudyName=study.name;
+const enGrille=document.body.classList.contains("grid-mode");   // v1835 : la grille se ferme et laisse la place à l'étude
+if(enGrille){ document.body.classList.remove("onglet-sans-manche"); applyHomeChoice("study"); }   // avant la chaîne : l'Étude modale remet d'abord celle de la dernière fois
 appState.root=study.root;
 document.getElementById("rootSelect").value=study.root;
 appState.chain=study.chain.map(m=>({family:m.family, idx:m.idx, ...(m.root?{root:m.root}:{})}));
 appState.chainStep=0;
 saveConfig();
 onChainChanged({resetMorph:true});   // re-rend aussi les cartes → badge "Chargée"
+if(enGrille){ window.scrollTo(0,0); return; }
 if(window._showTab) window._showTab("manche");
 setTimeout(()=>{
 const b=document.getElementById("board");
@@ -23139,7 +23142,7 @@ const OVERLAY_TEXTE={aucune:"Aucun",tierce:"Tierces",sixte:"Sixtes"};
 function _majBtnOverlay(){
 const b=document.getElementById("npsOverlayBtn");
 if(!b) return;
-b.textContent=OVERLAY_TEXTE[_duoOverlay];
+b.textContent={aucune:"Harmoniser : non",tierce:"Harmoniser : à la tierce",sixte:"Harmoniser : à la sixte"}[_duoOverlay];   // v1835 : « Aucun » ne disait pas de quoi
 b.classList.toggle("active", _duoOverlay!=="aucune");
 }
 function _majBtnDuo(){
@@ -29789,6 +29792,7 @@ function paysage(){   // téléphone couché : l'Étude passe en deux colonnes
 window.addEventListener("resize",()=>setTimeout(paysage,80));
 window.addEventListener("orientationchange",()=>setTimeout(paysage,200));
 function rendreEtat(){
+ try{ if(window._etudeChargee) window._etudeChargee(); }catch(e){}   // v1835
  if(!$("etudeParcours")) return;
  if(document.body.classList.contains("ep-pays")) legendePays();
  const d=$("epDrone"); d.innerHTML=isDronePlaying?"❚❚ Drone : oui":"▶ Drone : non"; d.classList.toggle("primary",!isDronePlaying);
@@ -31367,6 +31371,46 @@ window._entrain=(function(){
   tete(S[1].querySelector(".acc-body"),"Mémoire d'oreille",()=>$("memBody")); tete(S[3].querySelector(".acc-body"),"Études de guitaristes",()=>S[3].querySelector(".acc-body"));
   sync();
   return {choisir, aide, etat:()=>cur};
+})();
+</script>
+<style>/* v1835 — POSITIONS : le manche en haut (demande de Jérémy), les réglages dessous, les explications derrière ? */
+#accNps>.acc-body{display:flex;flex-direction:column;}
+#accNps>.acc-body>*{order:9;flex:none;}
+#npsModeSwitch{order:1 !important;gap:6px;margin:0 0 6px !important;} #npsArpTypeSwitch,#npsSkipNotesSwitch,#npsDuoSwitch{order:2 !important;margin:0 0 8px !important;}
+#accNps>.acc-body>.nps-nav:not(#npsDyadeNav){order:3;margin:0 0 4px;} #npsSingle{order:4 !important;margin:0;padding:10px 6px;} #npsDots{order:5 !important;margin:10px 0;}
+#npsDyadeNav{order:6 !important;margin:0 0 8px;} #accNps .nps-ctrl-row{order:7;display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,2.4fr);gap:8px;margin:4px 0 8px;} #npsSwitch{order:8 !important;margin:0 0 8px;} #npsOverlaySwitch{margin:0 0 8px;}
+#npsExplique{order:3 !important;margin:0 0 8px;font-size:.88rem;} #npsModeLabel{order:3 !important;margin:0 0 10px;white-space:normal;font-size:.88rem;line-height:1.45;}
+#accNps:not(.aide) #npsExplique,#accNps:not(.aide) #npsModeLabel{display:none;}
+#npsModeSwitch .nps-switch-btn,#npsArpTypeSwitch .nps-switch-btn,#npsSkipNotesSwitch .nps-switch-btn{min-width:0;padding:10px 4px;font-family:inherit;font-size:min(.9rem,15px);}
+#npsSkipNotesSwitch .nps-switch-btn{flex:1 1 0;padding-left:0;padding-right:0;}
+#npsArpTypeSwitch .nps-switch-btn.active,#npsSkipNotesSwitch .nps-switch-btn.active,#npsOverlayBtn.active{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#accNps .nps-ctrl-row select,#accNps .nps-ctrl-row button{width:100%;max-width:none;min-width:0;min-height:44px;margin:0;font-family:inherit;font-size:min(.94rem,16px);}
+body.in-app #npsSingle svg{height:auto;}   /* Duo : plus de grand vide autour des deux manches */
+@media (orientation:landscape) and (max-height:600px){ #accNps .nps-ctrl-row{grid-template-columns:repeat(4,minmax(0,1fr));} 
+  /* couché : le manche entier d'abord, les six modes juste dessous */
+  body.in-app #npsSingle svg{max-height:calc(100vh - 178px);max-height:calc(100dvh - 178px);} #npsSingle{padding:4px 6px;} #npsSingle>p.analysis{margin:0 !important;font-size:.8rem;line-height:1.3;} #npsDots{margin:6px 0;} body.ent-barre #entBarre{margin-bottom:6px;}
+  #npsModeSwitch,#npsArpTypeSwitch,#npsSkipNotesSwitch,#npsDuoSwitch{order:6 !important;} }
+/* l'étude chargée, en tête de l'Étude modale, à la place de la phrase d'accueil */
+#epEtude{margin:10px 0 8px;border:1px solid #2c5a3a;border-radius:12px;background:#0f1a14;}
+#epEtude[hidden],body.ep-pays #epEtude{display:none !important;} #epEtude:not([hidden])~.ep-intro{display:none;}
+#epEtude button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 12px;border:0;background:none;color:#fff;font-family:inherit;font-size:.94rem;font-weight:600;text-align:left;cursor:pointer;}
+#epEtude span{flex:1;min-width:0;} #epEtude i{font-style:normal;color:#7aa5ff;}
+#epEtude p{margin:0;padding:0 12px 12px;font-size:.88rem;line-height:1.5;color:#c9cedb;} #epEtude:not(.ouvert) p{display:none;}
+</style>
+<script>
+// v1835 — « ? » de Positions ; l'étude de guitariste chargée, rappelée en tête de l'Étude modale (on touche pour relire quoi travailler)
+(function(){
+  const a=document.getElementById("accNps"), n=document.getElementById("npsNextBtn");
+  if(a && n){ const b=document.createElement("button"); b.type="button"; b.className="en-aide"; b.id="npsAide"; b.textContent="?"; b.setAttribute("aria-label","Expliquer"); b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{ const v=a.classList.toggle("aide"); b.setAttribute("aria-pressed",v?"true":"false"); }); n.after(b); }
+  let vu=null;
+  window._etudeChargee=function(){
+    const box=document.getElementById("etudeParcours"); if(!box) return; let e=document.getElementById("epEtude");
+    if(!e){ e=document.createElement("div"); e.id="epEtude"; e.hidden=true; e.innerHTML='<button type="button" aria-expanded="false">🎓<span></span><i>▾</i></button><p></p>'; box.prepend(e);
+      e.querySelector("button").addEventListener("click",()=>{ const o=e.classList.toggle("ouvert"); e.querySelector("i").textContent=o?"▴":"▾"; e.querySelector("button").setAttribute("aria-expanded",o?"true":"false"); }); }
+    const s=_loadedStudyName && STYLE_STUDIES.find(x=>x.name===_loadedStudyName), sig=L=>L.map(m=>[m.family,m.idx,m.root||""].join()).join("|"), ok=!!s && appState.root===s.root && sig(appState.chain)===sig(s.chain), v=ok?s.name:"";   // on a changé un mode ou la tonique : ce n'est plus l'étude
+    if(v===vu) return; vu=v; e.hidden=!ok; if(ok){ const fr=t=>typeof _frTraduire==="function" ? _frTraduire(t) : t; e.querySelector("span").textContent="Étude : "+s.name; e.querySelector("p").textContent=fr(s.degrees.replace(/^Étude par degrés : /,"").replace(/^./,x=>x.toUpperCase())); e.classList.remove("ouvert"); e.querySelector("i").textContent="▾"; }
+  };
 })();
 </script>
 </body>

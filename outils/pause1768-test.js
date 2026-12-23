@@ -21,7 +21,7 @@ const prep=async(p)=>p.evaluate(async()=>{ initAudio(); await audioCtx.resume();
    B().click(); await att(300); R.t2=B().textContent; R.on2=backingOn; R.rep=_ebReprise; R.tete2=tete();
    B().click(); await att(300); for(let i=0;i<40 && !backingOn;i++) await att(100); R.on3=backingOn; R.mode3=_ebEtat.mode; R.depart=_ebSonne;
    B().click(); await att(200);
-   R.badge=/v17(6[8-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:6[8-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.t0==="▶ Jouer" && r.nav===2, 'étape 4 en paysage : « ▶ Jouer » et ‹ › autour du mode ('+r.t0+')');
   ok(/^‹Hirajoshi›$/.test(r.tete1.replace(/\s/g,"")), '› à l\'arrêt : on choisit Hirajoshi ('+r.tete1+')');
   ok(r.on1 && r.t1==="⏸ Pause" && r.mode1===1, 'lecture : part du mode choisi, le bouton devient ⏸ Pause');

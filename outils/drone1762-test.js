@@ -19,7 +19,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    // 2. la sortie coupée par ailleurs : l'accompagnement la rouvre
    const g=_amGains.master.gain, n=audioCtx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(0.0001,n); await att(200);
    document.getElementById("epBacking").click(); R.rms=await rms(4000); R.master2=_amGains.master.gain.value; document.getElementById("epBacking").click();
-   R.badge=/v17(6[2-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:6[2-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.master1>0.7, 'après l\'arrière-plan, la sortie générale est rouverte ('+r.master1.toFixed(4)+')');
   ok(r.master2>0.7 && r.rms>-40, 'l\'accompagnement rouvre la sortie et s\'entend ('+r.rms.toFixed(1)+' dB)');
   ok(r.badge, 'badge ≥ v1762'); ok(!errs.length, 'aucune erreur de page'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));

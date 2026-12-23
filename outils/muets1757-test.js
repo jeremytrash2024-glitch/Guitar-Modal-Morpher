@@ -23,7 +23,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    document.getElementById("epArp").click(); R.arpRms=await rms(3500); R.arp=solo.splice(0).map(x=>x.m);
    R.pad=(typeof arpPadVoices!=="undefined") ? arpPadVoices.map(v=>Math.round(v.osc.frequency.value)) : [];
    document.getElementById("epArp").click(); window.playSoloTouche=s0; window.playNappeEchNote=n0;
-   R.badge=/v17(5[7-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:5[7-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.step===1, 'passage 2 : Lydien b3 → Diminuée ('+r.step+')');
   ok(r.anim.length===2 && r.anim[0].m%12===11 && r.anim[1].m%12===10 && r.anim[1].t-r.anim[0].t>0.6 && r.anim.every(x=>x.m>=64 && x.m<=76), 'Animer : Si tenu, puis La# quand le manche bascule ('+r.anim.map(x=>x.m+'@'+x.t.toFixed(2)).join(' ')+')');
   ok(r.animNappe>0, 'Animer : la nappe joue ('+r.animNappe+' notes)');

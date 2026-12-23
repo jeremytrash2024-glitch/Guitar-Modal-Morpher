@@ -11,7 +11,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    const T=[40,45,50,55,59,64], s=f=>f.map(x=>x===null?"x":x).join("-");
    const run=root=>{ appState.root=root; const M=_ebPlan([find("Ionien (Majeur)"),find("Diminuée (demi-ton)")])[1]; const dA=_ebDoigte(M.A,null), dB=_ebDoigte(M.B,dA?dA.moy:null);
      return {A:M.A.nom, B:M.B.nom, fA:dA&&s(dA.f), fB:dB&&s(dB.f), notesA:dA ? [...new Set(dA.f.map((x,i)=>x===null?null:(T[i]+x)%12).filter(x=>x!==null))].sort((a,b)=>a-b).join(",") : null}; };
-   R.la=run("A"); R.do=run("C"); R.badge=/v17(6[4-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.la=run("A"); R.do=run("C"); R.badge=/v(?:1[89]\d\d|17(?:6[4-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.la.A==="A7(b9,#11)" && r.la.fA==="x-6-7-6-8-6", 'La 7(♭9,#11) : x-6-7-6-8-6 ('+r.la.fA+')');
   ok(r.la.notesA==="1,3,7,9,10", 'il joue La Do# Ré# Sol Si♭');
   ok(r.la.B==="A7#9" && r.la.fB==="x-x-7-6-8-8", 'La 7#9 à côté : x-x-7-6-8-8 ('+r.la.fB+')');

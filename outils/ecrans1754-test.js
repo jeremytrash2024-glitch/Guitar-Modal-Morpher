@@ -36,7 +36,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1754.html', fs.readF
    R.lecture=(typeof _nappEch!=="undefined" && _nappEch.orgueE && _nappEch.orgueE.fini) ? "décodé" : "non";
    if(r3) r3.querySelector('[data-nappe="orgueE"]').click(); vus.length=0; if(acc) acc.click(); R.vuRetour=vus.slice();
    R.garde=localStorage.getItem("gmmEcranNappe");
-   R.badge=/v17(5[4-9]|[6-9]\d) · /.test(document.documentElement.innerHTML); window.playMidiNotes=pm; return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:5[4-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); window.playMidiNotes=pm; return R; });
   ok(r.rangs.every(x=>x && x.startsWith("Chaude|Cordes|Orgue|Rhodes")), 'raccourcis Couleurs modales et Chord Melody ('+r.rangs.join(" ; ")+')');
   ok(r.mcHaut && r.cmHaut, 'en haut des deux écrans (Chord Melody : sous le titre)');
   ok(r.mcDef==="pad", 'rien de choisi : Couleurs modales reste au Pad doux');

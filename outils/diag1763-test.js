@@ -21,7 +21,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    document.getElementById("perfBackingBtn").click(); await att((0.5*bar+0.3)*1000); R.m1=lire(); R.t1=document.getElementById("perfChordNow").textContent;
    await att(bar*1000); R.m2=lire(); R.t2=document.getElementById("perfChordNow").textContent;
    document.getElementById("perfBackingBtn").click(); exitPerf();
-   R.badge=/v17(6[3-9]|[7-9]\d) · /.test(document.documentElement.innerHTML); return R; });
+   R.badge=/v(?:1[89]\d\d|17(?:6[3-9]|[7-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   ok(r.res>100 && r.resMauvais===0, 'réserve : '+r.res+' doigtés des grilles, aucune corde à vide, main dans 4 cases ('+r.resMauvais+' de travers)');
   ok(r.arret.length===2 && r.arret[0].nom==="La 7#11" && r.arret[1].nom==="Si/La" && r.arret.every(x=>x.svg), 'Lydien dominant : La 7#11 et Si/La, avec leurs diagrammes ('+r.arret.map(x=>x.nom+(x.svg?"✓":"—")).join(", ")+')');
   ok(r.notesA && r.notesA.join(",")===[1,7,3,9].sort((a,b)=>a-b).join(","), 'le doigté de La 7#11 joue La Do# Ré# Sol ('+(r.fA||[]).map(x=>x===null?"x":x).join("-")+')');

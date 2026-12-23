@@ -34,7 +34,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1751.html', fs.readF
    R.joue={son:_nappeVoixCourante, voix:(typeof _nappEchTenue!=="undefined" && _nappEchTenue) ? _nappEchTenue.voix.length : 0, boucle:(typeof _nappEchTenue!=="undefined" && _nappEchTenue) ? _nappEchTenue.voix.every(v=>v.src.loop) : false};
    try{ stopGridPlay(true); }catch(e){}
    R.credits=(document.getElementById("homeCredits")||{}).textContent||"";
-   R.badge=/v17(5[1-9]|[6-9]\d) · /.test(document.documentElement.innerHTML);
+   R.badge=/v(?:1[89]\d\d|17(?:5[1-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML);
    return R; });
   ok(r.liste.slice(0,5).join("|")==="Auto|Nappe chaude|Cordes|Orgue|Rhodes", 'liste : Auto puis les 4 en tête ('+r.liste.slice(0,5).join(", ")+')');
   ok(["Pad doux","Rhodes (synthé)","Wurli","Orgue Hammond","Pad synth","Piano","Chœur aah","Chœur ooh","Shō"].every(x=>r.liste.includes(x)), 'les anciennes nappes restent ('+r.liste.length+' sons)');
