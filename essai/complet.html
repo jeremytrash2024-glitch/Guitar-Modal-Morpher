@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1833 · 23/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1834 · 23/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2414,7 +2414,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,dep,depMode,depart:depart(),ivAff:i
     </details>
 
     <details class="acc" id="accNps" data-tab="entrainement">
-        <summary aria-label="Entraînement" title="Entraînement">🎯 <span class="acc-lbl" id="npsSectionTitle">Entraînement</span></summary>
+        <summary aria-label="Positions" title="Positions">🎯 <span class="acc-lbl" id="npsSectionTitle">Positions</span></summary>
         <div class="acc-body">
         <div class="nps-switch" id="npsModeSwitch" style="margin-top:6px;margin-bottom:10px;">
             <button class="nps-switch-btn active" data-mode="scale">3nps</button>
@@ -21486,34 +21486,21 @@ const scored=STYLE_STUDIES.map((s,i)=>({s,i,score:studyRelevance(s)}))
 .sort((a,b)=> b.score-a.score || a.i-b.i);
 scored.forEach(({s,score},rank)=>{
 const card=document.createElement("div");
-card.className="study-card";
+card.className="study-card"+(s.name===_studyOuverte?" ouvert":"");   // v1834 : une ligne par étude, on touche pour l'ouvrir
 if(s.name===_loadedStudyName) card.classList.add("loaded");
-const head=document.createElement("div");
-head.className="study-head";
-head.innerHTML=`<span class="study-name">${s.name}</span><span class="study-tags">${s.tags}</span>`;
-if(s.progression){
-const pb=document.createElement("span");
-pb.className="study-badge";
-pb.style.background="#3a2a10"; pb.style.color="#f0b35f";
-pb.textContent="Progression";
-head.appendChild(pb);
-}
-if(s.name===_loadedStudyName){
-const lb=document.createElement("span");
-lb.className="study-badge loaded-badge";
-lb.textContent="✓ Chargée";
-head.appendChild(lb);
-}
-if(score>0){
-const badge=document.createElement("span");
-badge.className="study-badge";
-badge.textContent = rank===0 ? "Recommandé" : "Pertinent";
-head.appendChild(badge);
-}
-card.appendChild(head);
+const head=document.createElement("button");
+head.type="button"; head.className="study-head"; head.setAttribute("aria-expanded",s.name===_studyOuverte?"true":"false");
+head.innerHTML=`<span><span class="study-name">${s.name}</span><span class="study-tags">${s.tags}</span></span>`;
+const badge=(t,c)=>{ const b=document.createElement("span"); b.className="study-badge"+(c||""); b.textContent=t; head.appendChild(b); };
+if(s.name===_loadedStudyName) badge("✓ Chargée"," loaded-badge"); else if(score>0 && rank===0) badge("Conseillée");
+const fl=document.createElement("i"); fl.textContent=s.name===_studyOuverte?"▴":"▾"; head.appendChild(fl);
+const corps=document.createElement("div"); corps.className="study-corps";
+head.addEventListener("click",()=>{ _studyOuverte=_studyOuverte===s.name?"":s.name; [...box.children].forEach(c=>{ const o=c===card && !!_studyOuverte; c.classList.toggle("ouvert",o); const h=c.querySelector(".study-head"); h.setAttribute("aria-expanded",o?"true":"false"); h.querySelector("i").textContent=o?"▴":"▾"; });
+if(_studyOuverte){ const y=head.getBoundingClientRect().top; if(y<0) scrollBy(0,y-12); } });
+card.append(head,corps);
 const desc=document.createElement("div");
 desc.className="study-desc"; desc.textContent=s.desc;
-card.appendChild(desc);
+corps.appendChild(desc);
 const chips=document.createElement("div");
 chips.className="study-modes";
 s.chain.forEach((m,i)=>{
@@ -21523,19 +21510,19 @@ if(appState.chain.some(c=>c.family===m.family && c.idx===m.idx)) chip.classList.
 chip.textContent=(i>0?"→ ":"")+modeOf(m).name+(m.root?` (${m.root})`:"");
 chips.appendChild(chip);
 });
-card.appendChild(chips);
+corps.appendChild(chips);
 const deg=document.createElement("div");
 deg.className="study-degrees"; deg.textContent=s.degrees;
-card.appendChild(deg);
+corps.appendChild(deg);
 const btn=document.createElement("button");
 btn.className="study-load-btn";
 btn.textContent=`Charger l'étude (${s.root})`;
 btn.addEventListener("click",()=>applyStudy(s));
-card.appendChild(btn);
+corps.appendChild(btn);
 box.appendChild(card);
 });
 }
-let _loadedStudyName=null;
+let _loadedStudyName=null, _studyOuverte="";
 function applyStudy(study){
 _loadedStudyName=study.name;
 appState.root=study.root;
@@ -28467,7 +28454,7 @@ function _memRender(){ const box=document.getElementById("memBody"); if(!box) re
   const O=_memOrdre(), parc='<div class="mem-row"><select id="memParcours" onchange="_memChangerParcours(this.value)">'+MEM_PARCOURS.map(p=>{ const s=p.id===e.parcours?{cercle:e.cercle}:(e.p[p.id]||{cercle:2}); return '<option value="'+p.id+'"'+(p.id===e.parcours?' selected':'')+'>'+p.nom+' — '+s.cercle+'/'+p.ordre.length+'</option>'; }).join("")+'</select></div>';   // v981
   const prog=O.map((i,k)=>'<span class="mem-chip'+(k<c.length?(_memAcquis(i)?' mem-acquis':' mem-in'):' mem-lock')+'">'+(k<c.length?(_memAcquis(i)?'✓ ':''):'🔒 ')+_memNom(i)+'</span>').join("");
   const r10=e.recents.slice(-10), bons=r10.filter(Boolean).length;
-  let h=parc+'<div class="mem-prog">'+prog+'</div><p class="analysis mem-suivi">'+(e.cercle<O.length?('🔒 Le mode suivant s\'ouvre quand 8 de tes 10 dernières réponses sont bonnes : '+bons+'/'+r10.length+'.'):'Tous les modes du parcours sont dans le cercle.')+' Tonique : Mi, puis une autre tonique pour chaque mode acquis (✓).</p>';
+  let h=parc+'<div class="mem-prog">'+prog+'</div><p class="analysis mem-suivi">'+(e.cercle<O.length?'🔒 ':'')+_memProgres()+'</p><p class="analysis mem-long">'+(e.cercle<O.length?('🔒 Le mode suivant s\'ouvre quand 8 de tes 10 dernières réponses sont bonnes : '+bons+'/'+r10.length+'.'):'Tous les modes du parcours sont dans le cercle.')+' Tonique : Mi, puis une autre tonique pour chaque mode acquis (✓).</p>';
   h+='<div class="mem-row"><button class="pill-btn'+(_memMode==="ecouter"?' primary':'')+'" onclick="_memMode=\'ecouter\';_memRender()">👂 Écouter</button><button class="pill-btn'+(_memMode==="deviner"?' primary':'')+'" onclick="_memMode=\'deviner\';_memRender()">🎯 Deviner</button></div>';
   h+='<div class="mem-row"><button class="pill-btn'+(_memSon==="phrase"?' primary':'')+'" onclick="_memSon=\'phrase\';_memRender()">Phrase</button><button class="pill-btn'+(_memSon==="gamme"?' primary':'')+'" onclick="_memSon=\'gamme\';_memRender()">Gamme</button><button class="pill-btn" onclick="_memDrone=!_memDrone;_memRender()">Drone : '+(_memDrone?'oui':'non')+'</button></div>';
   if(_memMode==="guide"){ h+=_memGuideHtml(); }
@@ -28475,12 +28462,12 @@ function _memRender(){ const box=document.getElementById("memBody"); if(!box) re
     if(!c.includes(_memA)) _memA=c[0]; if((!c.includes(_memB)&&!majs.includes(_memB))||_memB===_memA) _memB=c.find(x=>x!==_memA);
     const opt=(L,v)=>L.map(i=>'<option value="'+i+'"'+(i===v?' selected':'')+'>'+_memNom(i)+'</option>').join("");
     const sel=(id,v)=>'<select id="'+id+'" onchange="'+(id==="memSelA"?'_memA':'_memB')+'=+this.value;_memRender()">'+(id==="memSelB"&&horsMaj?'<optgroup label="Le cercle">'+opt(c,v)+'</optgroup><optgroup label="Majeurs, pour comparer">'+opt(majs,v)+'</optgroup>':opt(c,v))+'</select>';
-    h+='<div class="mem-cmp"><div class="mem-col"><b>A</b> '+sel("memSelA",_memA)+'<div class="mem-form">'+_memFormule(_memA,_memB)+'</div><button class="pill-btn primary" aria-label="Écouter A" onclick="_memJouer(_memA,MEM_TON)">▶</button></div>';
-    h+='<div class="mem-col"><b>B</b> '+sel("memSelB",_memB)+'<div class="mem-form">'+_memFormule(_memB,_memA)+'</div><button class="pill-btn primary" aria-label="Écouter B" onclick="_memJouer(_memB,MEM_TON)">▶</button></div></div>';
-    h+='<p class="mem-mini-lbl"><b>A</b> — '+_memNom(_memA)+'</p>'+_memMiniManche(_memA,MEM_TON,_memSeul(_memA,_memB))+'<p class="mem-mini-lbl"><b>B</b> — '+_memNom(_memB)+'</p>'+_memMiniManche(_memB,MEM_TON,_memSeul(_memB,_memA));   // v983
-    h+='<p class="analysis">Ici, rien à deviner : tu choisis deux modes et tu les compares librement, sur le drone de Mi. Les degrés en or sont ceux qui changent, c\'est là que se cache la différence.'+(e.parcours!=="maj"?' En B, tu peux aussi prendre un mode majeur : le meilleur repère pour entendre ce qui change.':'')+' Pour te tester, passe dans 🎯 Deviner.</p><div class="mem-cmp-fin"></div>';
+    h+='<div class="mem-cmp"><div class="mem-col"><b>①</b> '+sel("memSelA",_memA)+'<div class="mem-form">'+_memFormule(_memA,_memB)+'</div><button class="pill-btn primary" aria-label="Écouter le premier mode" onclick="_memJouer(_memA,MEM_TON)">▶</button></div>';
+    h+='<div class="mem-col"><b>②</b> '+sel("memSelB",_memB)+'<div class="mem-form">'+_memFormule(_memB,_memA)+'</div><button class="pill-btn primary" aria-label="Écouter le second mode" onclick="_memJouer(_memB,MEM_TON)">▶</button></div></div>';
+    h+='<p class="mem-mini-lbl"><b>①</b> '+_memNom(_memA)+'</p>'+_memMiniManche(_memA,MEM_TON,_memSeul(_memA,_memB))+'<p class="mem-mini-lbl"><b>②</b> '+_memNom(_memB)+'</p>'+_memMiniManche(_memB,MEM_TON,_memSeul(_memB,_memA));   // v983
+    h+='<p class="analysis mem-long">Ici, rien à deviner : tu choisis deux modes et tu les compares librement, sur le drone de Mi. Les degrés en or sont ceux qui changent, c\'est là que se cache la différence.'+(e.parcours!=="maj"?' En ②, tu peux aussi prendre un mode majeur : le meilleur repère pour entendre ce qui change.':'')+' Pour te tester, passe dans 🎯 Deviner.</p><div class="mem-cmp-fin"></div>';
   } else {
-    h+='<p class="analysis">L\'app choisit un mode du cercle en secret et le joue. Écoute d\'abord la tierce : majeure, mineure (ou pas claire, dans certains parcours) ? Puis cherche la note qui distingue le mode.</p><div class="mem-row"><button class="pill-btn primary" onclick="_memNouvelle()">▶ Nouvelle question</button>'+(_memQ?'<button class="pill-btn" onclick="_memJouer(_memQ.mode,_memQ.tonique)">↻ Réécouter</button>':'')+'</div>';
+    h+='<p class="analysis mem-long">L\'app choisit un mode du cercle en secret et le joue. Écoute d\'abord la tierce : majeure, mineure (ou pas claire, dans certains parcours) ? Puis cherche la note qui distingue le mode.</p><div class="mem-row"><button class="pill-btn primary" onclick="_memNouvelle()">▶ Nouvelle question</button>'+(_memQ?'<button class="pill-btn" onclick="_memJouer(_memQ.mode,_memQ.tonique)">↻ Réécouter</button>':'')+'</div>';
     if(_memQ && _memRep===null && _memEtape===1){ const cat=_memCats(); h+='<p class="analysis">Tonique : '+MEM_FR[_memQ.tonique%12]+'. D\'abord la tierce : '+(cat.includes(null)?'majeure, mineure, ou pas claire ?':'majeure ou mineure ?')+'</p><div class="mem-row mem-choix">'
       +(cat.includes(true)?'<button class="pill-btn" onclick="_memTierce(true)">Majeure (3)</button>':'')+(cat.includes(false)?'<button class="pill-btn" onclick="_memTierce(false)">Mineure (b3)</button>':'')+(cat.includes(null)?'<button class="pill-btn" onclick="_memTierce(null)">Pas claire (ni l\'une ni l\'autre)</button>':'')+'</div>'; }
     else if(_memQ && _memTierceFaux){ const cat=_memCats(), M=_memMajeur(_memQ.mode), lb={true:'Majeure (3)',false:'Mineure (b3)',null:'Pas claire'};   // v982 : la rangée reste, en couleur
@@ -30698,28 +30685,29 @@ function rendre(){
 function construire(){
  if($("rfPanel")) return;
  const p=document.createElement("div"); p.id="rfPanel"; p.className="hidden";
- p.innerHTML=`<h1>⚡ Rafales</h1>
+ p.innerHTML=`<div class="rf-tete"><div><h1>⚡ Rafales</h1><div id="rfRafale"></div></div><button type="button" class="en-aide" id="rfAide" aria-pressed="false" aria-label="Expliquer">?</button></div>
  <p class="rf-p">La méthode de Chris Brooks : on ne monte pas le métronome. On joue un petit morceau du mode <b>à pleine vitesse</b>, on s'arrête sur une note longue, on se tait une mesure. Quand c'est propre, palier suivant : la rafale s'allonge, la vitesse reste.</p>
- <div class="rf-ligne"><label class="rf-dim">Tonique <select id="rfTon"></select></label></div>
- <div class="rf-ligne" id="rfModes"></div>
- <div class="rf-ligne" id="rfMat"></div>
- <div class="rf-ligne" id="rfCordes"></div>
- <div class="rf-ligne"><button class="rf-fl" id="rfPosM" aria-label="Position précédente">‹</button><span class="rf-dim" id="rfPos"></span><button class="rf-fl" id="rfPosP" aria-label="Position suivante">›</button></div>
+ <p class="rf-p rf-dim">Les notes rapides sont des double-croches ; la note d'arrivée (en jaune) tient jusqu'à la barre, puis une mesure de silence. Choisis le tempo où 7 notes seraient juste un peu trop rapides, et ne le change plus : c'est la rafale qui grandit. Pastilles pleines : la rafale ; pâles : le reste des 3 notes par corde ; cerclée d'or : la tonique.</p>
  <div id="rfManche"></div>
- <div id="rfRafale"></div>
- <div class="rf-ligne" id="rfPaliers"></div>
- <div class="rf-ligne"><button class="mc-transport" id="rfGo">&#9654; Rafales</button><button class="mc-transport" id="rfSens"></button></div>
- <div class="rf-ligne"><button class="rf-fl" id="rfTm" aria-label="Moins vite">−</button><span class="rf-dim" id="rfTempo"></span><button class="rf-fl" id="rfTp" aria-label="Plus vite">+</button><button class="mc-transport" id="rfClic"></button></div>
- <p class="rf-p rf-dim">Les notes rapides sont des double-croches ; la note d'arrivée (en jaune, sous le manche) tient jusqu'à la barre, puis une mesure de silence. Choisis le tempo où le palier 3 serait juste un peu trop rapide, et ne le change plus : c'est la rafale qui grandit. Pastilles pleines : la rafale ; pâles : le reste des 3 notes par corde ; cerclée d'or : la tonique.</p>
+ <div class="rf-g rf-jeu"><button class="mc-transport" id="rfGo">&#9654; Rafales</button><button class="mc-transport" id="rfSens"></button></div>
+ <div class="rf-g rf-tps"><button class="rf-fl" id="rfTm" aria-label="Moins vite">−</button><span class="rf-dim" id="rfTempo"></span><button class="rf-fl" id="rfTp" aria-label="Plus vite">+</button><button class="mc-transport" id="rfClic"></button></div>
+ <div class="rf-g" id="rfPaliers"></div>
+ <div class="rf-g rf-dep"><span class="rf-dim" id="rfPos"></span><button class="rf-fl" id="rfPosM" aria-label="Position précédente">‹</button><button class="rf-fl" id="rfPosP" aria-label="Position suivante">›</button></div>
+ <div class="rf-titre">La gamme</div>
+ <div class="rf-g"><select id="rfTon" aria-label="Tonique"></select></div>
+ <div class="rf-g" id="rfModes"></div>
+ <div class="rf-titre">Ce qu'on joue</div>
+ <div class="rf-g" id="rfMat"></div>
+ <div class="rf-g" id="rfCordes"></div>
  <button class="back-fab" id="rfBackBtn" aria-label="Retour">&#8592;</button>`;
  const ref=$("emotionsPanel");
  (ref && ref.parentNode ? ref.parentNode : document.body).insertBefore(p, ref ? ref.nextSibling : null);
  const st=$("rfTon"); NOTES.forEach((n,i)=>st.appendChild(new Option(NOMS[i], n))); st.value=RF.ton;
  st.addEventListener("change",()=>{ RF.ton=st.value; sauver(); rendre(); });
  MODES.forEach((m,i)=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.m=i; b.textContent=m; b.addEventListener("click",()=>{ RF.mode=i; sauver(); rendre(); }); $("rfModes").appendChild(b); });
- [0,1,2,3].forEach(c=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.c=c; b.textContent=[CORDE[c],CORDE[c+1],CORDE[c+2]].map(x=>x.split(" ")[0]).join(" · "); b.addEventListener("click",()=>{ RF.corde=c; sauver(); rendre(); }); $("rfCordes").appendChild(b); });
- PALIERS.forEach((n,i)=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.p=i+1; b.textContent="Palier "+(i+1)+" · "+n+" notes"; b.addEventListener("click",()=>{ RF.palier=i+1; sauver(); rendre(); }); $("rfPaliers").appendChild(b); });
- [["gamme","Gamme"],["triade","Arpège · triade"],["7e","Arpège · 7e"]].forEach(([x,t])=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.x=x; b.textContent=t; b.addEventListener("click",()=>{ RF.matiere=x; sauver(); rendre(); }); $("rfMat").appendChild(b); });   // v1699
+ [0,1,2,3].forEach(c=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.c=c; b.textContent=[CORDE[c],CORDE[c+1],CORDE[c+2]].map(x=>x.split(" ")[0]).join(" "); b.addEventListener("click",()=>{ RF.corde=c; sauver(); rendre(); }); $("rfCordes").appendChild(b); });
+ PALIERS.forEach((n,i)=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.p=i+1; b.textContent=n+" notes"; b.setAttribute("aria-label","Palier "+(i+1)+" : "+n+" notes"); b.addEventListener("click",()=>{ RF.palier=i+1; sauver(); rendre(); }); $("rfPaliers").appendChild(b); });
+ [["gamme","Gamme"],["triade","Arpège triade"],["7e","Arpège 7e"]].forEach(([x,t])=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.x=x; b.textContent=t; b.addEventListener("click",()=>{ RF.matiere=x; sauver(); rendre(); }); $("rfMat").appendChild(b); });   // v1699
  $("rfPosM").addEventListener("click",()=>{ RF.pos=(RF.pos+6)%7; sauver(); rendre(); });
  $("rfPosP").addEventListener("click",()=>{ RF.pos=(RF.pos+1)%7; sauver(); rendre(); });
  $("rfSens").addEventListener("click",()=>{ RF.sens=-RF.sens; sauver(); rendre(); });
@@ -30727,6 +30715,7 @@ function construire(){
  $("rfTp").addEventListener("click",()=>{ RF.tempo=Math.min(200,RF.tempo+4); sauver(); rendre(); });
  $("rfClic").addEventListener("click",()=>{ RF.clic=!RF.clic; sauver(); rendre(); });
  $("rfGo").addEventListener("click", lancer);
+ $("rfAide").addEventListener("click",()=>{ const v=p.classList.toggle("aide"); $("rfAide").setAttribute("aria-pressed",v?"true":"false"); });   // v1834
  $("rfBackBtn").addEventListener("click", fermer);
 }
 function ouvrir(){
@@ -31303,6 +31292,87 @@ window._accueil=(function(){
   const mo=new MutationObserver(maj); mo.observe(box,{attributes:true,attributeFilter:["class"]}); mo.observe(hs,{attributes:true,attributeFilter:["class"]});
   maj(); setTimeout(maj,1600);
   return {noter, maj, derniere};
+})();
+</script>
+<style>/* v1834 — ONGLET ENTRAÎN. (maquette B, choix de Jérémy) : une barre de cinq outils, un seul à la fois, debout et couché. */
+#entBarre{display:none;}
+.en-tete{display:flex;align-items:center;gap:8px;margin:0 0 8px;}
+.en-tete>b{flex:1;min-width:0;font-size:1.1rem;color:#fff;}
+.en-aide{flex:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:12px;background:#1b1f2a;color:#c9cedb;font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;}
+.en-aide[aria-pressed=true]{background:#234a9c;color:#fff;}
+#memBody:not(.aide) .mem-long,#accStudies .acc-body:not(.aide)>.analysis,#rfPanel:not(.aide) .rf-p{display:none;}
+#accStudies .acc-body.aide>.analysis,#memBody.aide .mem-long{margin:0 0 12px;font-size:.88rem;line-height:1.45;}
+  body.ent-barre #entBarre{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 14px;}
+  body.ent-barre.in-app .acc.ent-off.ent-off.ent-off:not(#accBoard),body.ent-barre.in-app #boardScaleNow{display:none !important;}
+  body.ent-barre .acc[data-tab=entrainement]{border:0;background:none;box-shadow:none;margin:0;overflow:visible;}
+  body.ent-barre .acc[data-tab=entrainement]>summary{display:none;}
+  body.ent-barre .acc[data-tab=entrainement]>.acc-body{padding:0;}
+  #npsModeSwitch{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));}
+#entBarre button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:4px 0;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#a9b0c0;font-family:inherit;font-size:min(.75rem,12.5px,3.3vw);font-weight:600;line-height:1.1;cursor:pointer;}
+#entBarre button i{font-style:normal;font-size:min(1.2rem,20px);line-height:1;}
+#entBarre button.on{background:#234a9c;border-color:#3f78e8;color:#fff;}
+/* Études : une liste de noms, un seul ouvert */
+#studyList .study-card{background:none;border:0;border-bottom:1px solid #20242f;border-radius:0;box-shadow:none;padding:0;margin:0;}
+#studyList .study-head{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;width:100%;min-height:54px;padding:6px 2px;border:0;background:none;color:#fff;font-family:inherit;text-align:left;cursor:pointer;}
+#studyList .study-head>span:first-child{flex:1;min-width:0;}
+#studyList .study-name{display:block;font-size:.96rem;font-weight:600;}
+#studyList .study-tags{display:block;margin-top:1px;font-size:.8rem;color:#9aa2b5;}
+#studyList .study-badge{flex:none;padding:0;background:none;font-size:.75rem;letter-spacing:0;}
+#studyList .study-head>i{flex:none;font-style:normal;color:#7aa5ff;}
+#studyList .study-corps{display:none;padding:0 2px 16px;}
+#studyList .study-card.ouvert .study-corps{display:block;}
+#studyList .study-desc{margin:0 0 10px;font-size:.88rem;} #studyList .study-degrees{font-size:.88rem;} #studyList .study-mode-chip{font-size:.8rem;}
+#studyList .study-load-btn{width:100%;min-height:48px;margin-top:10px;font-family:inherit;font-size:.96rem;font-weight:600;}
+/* Rafales : le manche et ▶ en haut, ce qu'on règle une fois en bas */
+#rfPanel{gap:8px;} #rfPanel.rf-onglet{padding:0 0 16px;}
+#rfPanel .rf-tete{display:flex;align-items:center;gap:8px;} #rfPanel .rf-tete>div{flex:1;min-width:0;} #rfPanel h1{text-align:left;margin:0 0 4px;}
+#rfRafale{text-align:left;line-height:1.35;} #rfPanel #rfRafale .rf-dim{font-size:min(.8rem,13px);}
+
+#rfManche svg{max-width:460px !important;}
+#rfPanel .rf-g{display:grid;gap:8px;align-items:center;}
+#rfPanel .rf-g button,#rfPanel .rf-g select{width:100%;min-width:0;min-height:44px;margin:0;padding:0 2px;border-radius:12px;font-family:inherit;font-size:min(.86rem,14.5px);font-weight:600;}
+#rfPanel .rf-g select{padding:0 12px;} #rfPanel .rf-g .rf-fl{font-size:1.3rem;}
+#rfPanel .rf-jeu{grid-template-columns:3fr 2fr;} #rfPanel .rf-jeu #rfGo{min-height:52px;font-size:1.02rem;} #rfPanel .rf-jeu #rfSens{min-height:52px;}
+#rfPanel #rfSens,#rfPanel #rfClic{background:#12151d;border:1px solid #2a3040;color:#c9cedb;}
+#rfPanel .rf-tps{grid-template-columns:52px minmax(0,1fr) 52px minmax(0,1.6fr);} #rfPanel .rf-dep{grid-template-columns:minmax(0,1fr) 60px 60px;} #rfPanel .rf-g>span{text-align:center;} #rfPanel #rfPos{text-align:right;padding-right:6px;}
+#rfPaliers,#rfMat{grid-template-columns:repeat(3,minmax(0,1fr));} #rfModes,#rfCordes{grid-template-columns:repeat(4,minmax(0,1fr));}
+#rfPanel #rfModes button{font-size:min(.8rem,13px,3.4vw);}
+#rfPanel .rf-titre{margin:8px 2px 0;font-size:.8rem;font-weight:700;color:#8d95a8;}
+#npsModeSwitch .nps-switch-btn.active{background:#234a9c;border-color:#3f78e8;color:#fff;}   /* on voit enfin lequel est choisi */
+/* couché : au milieu, à l'écart des boutons de côté ; la barre sur une ligne */
+@media (orientation:landscape) and (max-height:600px){
+  body.ent-barre #entBarre,body.ent-barre .acc[data-tab=entrainement]{width:min(600px,calc(100vw - 170px));box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;}
+  body.ent-barre #entBarre button{flex-direction:row;min-height:44px;} #npsModeSwitch{grid-template-columns:repeat(6,minmax(0,1fr));} #npsModeSwitch .nps-switch-btn{min-width:0;padding-left:2px;padding-right:2px;}
+  #rfPanel.rf-onglet{max-width:none;} body.in-app #rfPanel.rf-onglet #rfManche svg{max-height:52vh;}
+}
+</style>
+<script>
+// v1834 — ONGLET ENTRAÎN. : une barre de cinq outils, un seul affiché ; l'onglet rouvre sur le dernier utilisé. Les sections existantes ne bougent pas, on cache les quatre autres.
+window._entrain=(function(){
+  const O=[["accRafales","⚡","Rafales"],["accMemOreille","🧠","Oreille"],["accNps","🎯","Positions"],["accStudies","🎓","Études"],["accQuiz","❓","Quiz"]], $=id=>document.getElementById(id), CLE="gmmEntrain";
+  const S=O.map(o=>$(o[0])); if(S.some(x=>!x)) return {};
+  let cur="accRafales"; try{ const v=localStorage.getItem(CLE); if(O.some(o=>o[0]===v)) cur=v; }catch(e){}
+  const B=document.createElement("div"); B.id="entBarre"; B.setAttribute("role","group"); B.setAttribute("aria-label","Outils d'entraînement");
+  O.forEach(([id,ic,nom])=>{ const b=document.createElement("button"); b.type="button"; b.dataset.id=id; b.innerHTML="<i>"+ic+"</i>"+nom; b.addEventListener("click",()=>{ choisir(id); scrollTo(0,0); }); B.appendChild(b); });
+  S[0].before(B);
+  const cls=(e,c,v)=>{ if(e.classList.contains(c)!==v) e.classList.toggle(c,v); };
+  function sync(){
+    const la=S.filter(s=>s.classList.contains("tab-active") && !s.classList.contains("tab-hidden")), app=document.body.classList.contains("in-app"), barre=app && la.length>1;   // une seule section demandée (raccourci du parcours) : pas de barre
+    const v=!barre ? "" : la.some(s=>s.id===cur) ? cur : la[0].id;
+    cls(document.body,"ent-barre",barre); S.forEach((s,i)=>{ cls(s,"ent-off",barre && s.id!==v); const b=B.children[i], d=la.includes(s)?"":"none"; if(b.style.display!==d) b.style.display=d; cls(b,"on",s.id===v); b.setAttribute("aria-pressed",s.id===v?"true":"false"); });
+    const vu=app && la.some(s=>!barre || s.id===v ? s.id==="accRafales" : false), dans=$("rfPanel") && $("rfAccBody").contains($("rfPanel"));
+    if(vu && !dans && window._raf) window._raf.deplier();   // la carte de l'accueil avait repris le panneau
+    if(!vu && dans && window._raf) window._raf.arreter();   // on quitte les Rafales : elles se taisent
+    if(barre && !$(v).open) $(v).open=true;
+  }
+  function choisir(id){ if(!O.some(o=>o[0]===id)) return; cur=id; try{ localStorage.setItem(CLE,id); }catch(e){} sync(); }
+  const mo=new MutationObserver(sync); S.forEach(s=>mo.observe(s,{attributes:true,attributeFilter:["class"]})); mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+  // « ? » : les longues explications
+  const aide=(btn,cible)=>btn.addEventListener("click",()=>{ const v=cible().classList.toggle("aide"); btn.setAttribute("aria-pressed",v?"true":"false"); });
+  const tete=(corps,titre,cible)=>{ const t=document.createElement("div"); t.className="en-tete"; t.innerHTML="<b>"+titre+'</b><button type="button" class="en-aide" aria-pressed="false" aria-label="Expliquer">?</button>'; corps.prepend(t); aide(t.querySelector("button"),cible); };
+  tete(S[1].querySelector(".acc-body"),"Mémoire d'oreille",()=>$("memBody")); tete(S[3].querySelector(".acc-body"),"Études de guitaristes",()=>S[3].querySelector(".acc-body"));
+  sync();
+  return {choisir, aide, etat:()=>cur};
 })();
 </script>
 </body>
