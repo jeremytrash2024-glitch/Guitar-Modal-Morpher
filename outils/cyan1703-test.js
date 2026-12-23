@@ -13,6 +13,6 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  const raf=pts.filter(c=>c.getAttribute('data-arr')==="0").map(c=>c.getAttribute('fill').toLowerCase()), arr=pts.filter(c=>c.getAttribute('data-arr')==="1").map(c=>c.getAttribute('fill').toLowerCase());
  ok(raf.every(f=>f==="#19e0ff"),'rafale en cyan ('+raf.join()+')'); ok(raf.every(f=>!gamme.includes(f)),'couleur que la gamme n\'utilise pas');
  ok(arr.length===1 && arr[0]==="#f5c518",'arrivée en jaune');
- ok(/v(170[3-9]|17[1-9]\d) · /.test(d.body.innerHTML),'badge ≥ v1703');
+ ok(/v(170[3-9]|17[1-9]\d|1[89]\d\d) · /.test(d.body.innerHTML),'badge ≥ v1703');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);
