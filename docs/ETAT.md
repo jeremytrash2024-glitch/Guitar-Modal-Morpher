@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1826 · 23/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1837 · 23/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1838 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1826 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -31,7 +31,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1837) : une grille en un écran, debout. Ensuite : l'accueil.
+- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1838) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1838 (essai), choix de Jérémy sur maquette (A, les deux gammes en lignes ; au départ, les modes de la grille) → l'onglet Théorie compare deux modes sur un écran : De / Vers avec chacun son ▶ (les notes s'allument), la note qui change en grand (« Ré# → Ré, la #4 descend en 4 »), les deux gammes l'une sous l'autre, en orange ce qui change ; curseur, ▶ Le passage (ancien « Arpège morphé »), 🔁, 👁 Voir sur le manche, volume du drone, notes tenues au toucher (ancien « Sustain »). Avec une grille : mode de l'accord en cours et le suivant qui est différent, suit la lecture ; la paire est prêtée à l'app le temps de jouer puis rendue (`prend` / `rend` dans `outils/theorie1838/th.js`) ; Le passage met la grille en pause. ← en haut à gauche. Test `outils/theorie1838-test.js` (rouge v1837, vert, 3 sabotages rouges).
 - 23/12 — v1837 (essai), choix de Jérémy sur maquette (« les deux » : choisir et dessiner ; A, deux temps en grand ; toucher un rythme = il joue tout de suite) → l'onglet Rythme en trois écrans : **Rythmes** (dix familles, on touche, ça joue ; encore = il se tait ; « ↩ Remettre le rythme de la grille » ; « Retoucher » l'ouvre dans la batterie), **Ma batterie** (temps 1·2 / 3·4 avec aperçu et trait de lecture, cases de 44 px, basse sur sa ligne, « Partir d'un rythme », Vider, ⋯, « ↩ Reprendre le motif d'avant »), **Guitare** (une ligne par réglage). ▶ et tempo − / + en haut partout, au tempo de la grille. La basse dessinée s'allume et s'éteint avec ▶, jamais enregistrée allumée (elle prenait la place des basses écrites). ← en haut à gauche dans cet onglet. Couché : la mesure entière. Code `outils/rythme1837/` (`window._rythme`), test `outils/rythme1837-test.js` (rouge v1836, vert, 3 sabotages rouges).
 
 - 21/12 — v1754 en stable (demandé par Jérémy : « on garde comme ça, ça déchire ! », puis « passe en stable ») : tout depuis v1729 — fiche 📋 accord · arpège · gamme (v1733-1745), tablature de basse par tour (v1732), So What et Le doigt qui descend (v1730-1731), Magic en paysage et drops gardés (v1746-1750), les 4 nappes de Drum vs Party avec Auto et raccourcis sur les grilles, le paysage, Couleurs modales, Chord Melody et l'Étude (v1751-1754).

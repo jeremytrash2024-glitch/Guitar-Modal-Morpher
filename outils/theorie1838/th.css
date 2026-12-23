@@ -1,0 +1,29 @@
+/* v1838 — ONGLET THÉORIE (maquette A, choix de Jérémy) : comparer deux modes sur un seul écran, ce qui change en grand et en orange. */
+.th-cache.th-cache{display:none !important;}
+body.th-barre #accModal{border:0;background:none;box-shadow:none;margin:0;overflow:visible;}
+body.th-barre #accModal>summary{display:none;} body.th-barre #accModal>.acc-body{padding:0;}
+body.th-barre.in-app #accAnalyse.acc.acc{display:none !important;}
+body.th-barre.in-app:not(.etude-sousvue) #neckHead,body.th-barre.in-app:not(.etude-sousvue) #boardScaleNow{display:none !important;}
+body.th-barre.in-app #accChords:not(.tab-active),body.th-barre #panneBox.info{display:none !important;}
+.th-mode{display:grid;grid-template-columns:min(2.7rem,48px) minmax(0,1fr) 52px;gap:8px;align-items:center;margin:0 0 8px;}
+.th-mode>label{min-width:0;font-size:min(.88rem,16px);font-weight:600;color:#a9b0c0;}
+.th-choix{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:50px;padding:4px 14px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-size:min(1rem,17px,4.7vw);font-weight:600;line-height:1.2;}
+.th-choix span{min-width:0;overflow-wrap:anywhere;} .th-choix em{font-style:normal;color:#ffd24a;} .th-choix::after{content:"▾";flex:none;color:#7aa5ff;}
+.th-choix select{position:absolute;inset:0;width:100% !important;height:100%;min-width:0 !important;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;} .th-choix:focus-within{border-color:#3f78e8;}
+#accModal .th-btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:auto;min-height:50px;margin:0;padding:4px 8px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font-family:inherit;font-size:min(.94rem,16.5px,4.3vw);font-weight:600;line-height:1.2;cursor:pointer;}
+#accModal .th-btn.th-joue{background:#1d2b6b;border-color:#3450b0;} #accModal .th-btn.on,#accModal .th-btn.primary{background:#234a9c;border-color:#3f78e8;} #accModal .th-btn:disabled{opacity:.6;}
+#thChange{margin:14px 0 12px;text-align:center;} #thGros{font-size:min(1.55rem,28px,7.4vw);font-weight:700;line-height:1.25;} #thGros.th-moyen{font-size:min(1.15rem,20px,5.6vw);} #thGros i{font-style:normal;color:#ff8a2b;} #thGros span{white-space:nowrap;} #thGros span+span::before{content:"· ";color:#7a8296;}
+#thPetit{margin-top:3px;font-size:min(.88rem,15.5px);line-height:1.35;color:#a9b0c0;}
+#thLignes{margin:0 0 12px;padding:12px 8px;border:1px solid #20242f;border-radius:14px;}
+#thLignes p{margin:0 0 8px 2px;font-size:min(.84rem,15px);color:#a9b0c0;} #thLignes p.ici{color:#fff;font-weight:600;} .th-ligne+p{margin-top:14px !important;}
+.th-ligne{display:grid;gap:min(5px,1.2vw);} .th-ligne span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;font-size:min(.76rem,13px,3.4vw);color:#a9b0c0;}
+.th-ligne b{display:flex;align-items:center;justify-content:center;width:min(36px,100%);aspect-ratio:1;border-radius:50%;background:#3f78e8;color:#fff;font-size:min(.92rem,15px,3.9vw);font-weight:700;transition:box-shadow .1s;}
+.th-ligne .th-change b{background:#ff8a2b;color:#1a0d00;} .th-ligne .th-change{color:#ffb27a;} .th-ligne .th-r b{box-shadow:0 0 0 3px #f5c518;} .th-ligne .th-son b{box-shadow:0 0 0 4px #fff;}
+.th-gliss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:46px;} .th-gliss label{min-width:0;font-size:min(.88rem,16px);font-weight:600;color:#a9b0c0;} .th-gliss input{width:100%;min-width:0;height:32px;}
+.th-deux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px;} #arpMorphInfo{display:block;margin:0 2px 8px;font-size:min(.8rem,14px) !important;color:#9aa2b5;} #arpMorphInfo:empty{display:none;}
+#accModal #sustainBtn{justify-content:space-between;padding:4px 14px;width:100% !important;min-width:0 !important;margin-top:4px;text-align:left;} #sustainBtn::after{content:attr(data-etat);color:#a9b0c0;} #sustainBtn.primary::after{color:#fff;}
+@media (orientation:portrait){
+  body.th-barre.in-app #appBackBtn{position:absolute !important;top:var(--ry-haut,26px) !important;left:16px !important;bottom:auto !important;right:auto !important;width:44px;height:44px;opacity:1 !important;pointer-events:auto !important;transform:none !important;}
+  body.th-barre.in-app .app-title-compact{visibility:hidden;}
+}
+@media (orientation:landscape) and (max-height:600px){ body.th-barre.in-app:not(.etude-sousvue) #accModal{width:min(600px,calc(100vw - 170px));box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;} }
