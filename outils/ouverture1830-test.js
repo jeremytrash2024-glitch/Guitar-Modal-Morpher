@@ -1,0 +1,12 @@
+// node outils/ouverture1830-test.js <fichier> — app fraîchement chargée, PREMIÈRE ouverture d'une grille par le vrai chemin (accueil → Jouer sur un style → Entrer) : les accords ont toute leur place tout de suite, à chaque taille ; puis après rotation, et quand la place change toute seule
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let ko=0;const ok=(c,t)=>{console.log((c?'OK   ':'FAIL ')+t);if(!c)ko++},err=[];
+const M=p=>p.evaluate(()=>{const A=document.querySelector('.ue-accords'),r=A.getBoundingClientRect(),C=[...A.querySelectorAll('.ue-carte')].map(c=>c.getBoundingClientRect()),d=A.querySelector('svg').getBoundingClientRect();return {place:r.height,rempli:Math.max(...C.map(c=>c.bottom))-r.top,dia:d.height,par:_ue.etat().par}});
+for(const n of [1,2,4,8,0]){const c=await b.newContext({viewport:{width:360,height:764},hasTouch:true,isMobile:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.addInitScript(n=>localStorage.setItem('gmmUeTaille',String(n)),n);
+await p.goto('http://127.0.0.1:8766/'+process.argv[2],{waitUntil:'load',timeout:120000});await p.waitForTimeout(800);await p.tap('#homeStyle');await p.waitForTimeout(200);
+await p.evaluate(()=>{const f=STYLE_FAMILIES.find(f=>!f.nouveautes&&f.grids.some(g=>g.id==='fus-lumiere-baisse'));_currentFamily=f;_selectedGrid=f.grids.find(g=>g.id==='fus-lumiere-baisse')});
+await p.tap('#enterPlayBtn');for(const t of [60,700]){await p.waitForTimeout(t);const m=await M(p);ok(m.par===n&&m.place>150&&m.rempli>m.place-6&&m.rempli<m.place+2&&m.dia>40,(n?'Par '+n:'Tout')+', '+t+' ms après : cartes sur '+m.rempli.toFixed(0)+' px des '+m.place.toFixed(0)+', diagramme '+m.dia.toFixed(0)+' px');}
+if(n===1){await p.setViewportSize({width:764,height:360});await p.waitForTimeout(500);await p.setViewportSize({width:360,height:764});await p.waitForTimeout(500);let m=await M(p);ok(m.rempli>m.place-6&&m.dia>120,'après un aller-retour couché : '+m.dia.toFixed(0)+' px');
+await p.evaluate(()=>{document.querySelector('.ue-couches').style.paddingTop='60px'});await p.waitForTimeout(400);m=await M(p);ok(m.rempli>m.place-6&&m.rempli<m.place+2,'la place change : les cartes suivent');}
+await c.close();}
+ok(!err.length,'aucune erreur JS '+err.slice(0,2).join());console.log(ko?'ROUGE':'VERT');await b.close();process.exit(ko?1:0)})();

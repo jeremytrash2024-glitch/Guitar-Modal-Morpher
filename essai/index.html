@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1829 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1830 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -31109,14 +31109,16 @@ window._ue=(function(){
     if(_gridPlayOn) vis=null;
     if(etait && !_gridPlayOn && _gridReprise===null && vis===null){ etait=false; montrer(0); } etait=_gridPlayOn || (etait && _gridReprise!==null);
     const l=[g.id,window.innerHeight,window.innerWidth,document.body.classList.contains("at-ruban")].join(); if(l!==cleL){ if(cleL && cleL.split(",")[0]!==String(g.id)) vis=null; cleL=l; poser(); titre(g); }
-    const i=indice(), k=[g.id,i,par(),_labelMode].join(); if(k!==cle){ const v=cle; accords(i); cle=k; }
-    const M=mode(i), km=M.join("|"); if(km!==cleM){ cleM=km; const x=E.querySelector(".ue-lib"); x.querySelector("i").textContent=M[0]; x.querySelector("span").textContent=M[1]; x.querySelector("em").textContent=M[2];
-      for(const t of [17,16,15,14]){ x.style.fontSize=t+"px"; if(x.querySelector("b").scrollWidth<=x.querySelector("b").clientWidth) break; } }
     const ex=Array.isArray(g.aToi), et=COUCHES.map(c=>(c[3] && !ex)?"-":(typeof c[0]==="function"?c[0]():c[0])+(c[1]()?1:0)), t=bpm(), kb=[g.id,et,_gridPlayOn,_gridReprise!==null,t,g.tempo].join();
     if(kb!==cleB){ cleB=kb; const cs=E.querySelector(".ue-couches"); cs.style.gridTemplateColumns="repeat("+(ex?4:3)+",minmax(0,1fr))";
       [...cs.children].forEach((b,j)=>{ const c=COUCHES[j]; b.style.display=(c[3] && !ex)?"none":""; const o=!!c[1](); b.textContent=typeof c[0]==="function"?c[0]():c[0]; b.classList.toggle("on",o); b.setAttribute("aria-pressed",o?"true":"false"); });
       E.querySelector("#ueJouer").innerHTML=_gridPlayOn ? IC.pause+"<span>Pause</span>" : IC.play+"<span>"+(_gridReprise!==null?"Reprendre":"Jouer")+"</span>";
-      E.querySelectorAll(".ue-fl").forEach(b=>{ b.style.visibility=(_gridPlayOn || L1())?"hidden":""; }); E.querySelector("#ueTempo").textContent="♩ "+t; E.querySelector(".ue-tempo-pop input").value=t; E.querySelector(".ue-t0").textContent="♩ "+(g.tempo||80); E.querySelector(".ue-t0").setAttribute("aria-label","Tempo d'origine"); } }
+      E.querySelectorAll(".ue-fl").forEach(b=>{ b.style.visibility=(_gridPlayOn || L1())?"hidden":""; }); E.querySelector("#ueTempo").textContent="♩ "+t; E.querySelector(".ue-tempo-pop input").value=t; E.querySelector(".ue-t0").textContent="♩ "+(g.tempo||80); E.querySelector(".ue-t0").setAttribute("aria-label","Tempo d'origine"); }
+    const A=E.querySelector(".ue-accords"), i=indice(), clef=()=>[g.id,i,par(),_labelMode,A.clientWidth,A.clientHeight].join();   // v1830 : la place disponible fait partie de la clé : si elle change, les accords se remesurent
+    if(clef()!==cle){ accords(i); cle=clef(); }
+    const M=mode(i), km=M.join("|"); if(km!==cleM){ cleM=km; const x=E.querySelector(".ue-lib"); x.querySelector("i").textContent=M[0]; x.querySelector("span").textContent=M[1]; x.querySelector("em").textContent=M[2];
+      for(const t of [17,16,15,14]){ x.style.fontSize=t+"px"; if(x.querySelector("b").scrollWidth<=x.querySelector("b").clientWidth) break; } }
+  }
   const L1=()=>G().chords.length<2;
   function titre(g){ E.querySelector(".ue-titre span").textContent=String(g.name||"").split(" — ")[0]; const s=E.querySelector("#ueGrilles"), L=(typeof _currentFamily!=="undefined" && _currentFamily && _currentFamily.grids)||[];
     s.innerHTML=""; L.forEach((x,j)=>{ const o=new Option(x.name,j); if(x===g) o.selected=true; s.appendChild(o); }); s.disabled=L.length<2; E.querySelector(".ue-titre i").style.display=L.length<2?"none":""; }
