@@ -30,6 +30,6 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
    const ev=w._rafBar(ch,gr,i,0,4).filter(e=>e.raf==="rafale"); if(ev.length!==5 || !ev.every(e=>tons.has(e.midi%12))) ko++; });
  ok(!ko,'grille, carte en arpège 7e : les rafales ne prennent que les notes de l\'accord en cours');
  Object.assign(R.etat,{matiere:"gamme"});
- ok(/v(1699|17\d\d) · /.test(d.body.innerHTML),'badge ≥ v1699');
+ ok(/v(1699|1[7-9]\d\d) · /.test(d.body.innerHTML),'badge ≥ v1699');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

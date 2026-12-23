@@ -32,6 +32,6 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  ok(Math.abs(C1.cycle-8*60/80)<1e-9 && C1.notes.every(x=>x.t+x.d<=4*60/80+1e-9),'puis une mesure de silence');
  R.ouvrir(); ok(!d.getElementById('rfPanel').classList.contains('hidden') && d.querySelectorAll('#rfManche .rf-pt').length===9,'la carte s\'ouvre, 9 pastilles sur le manche');
  ok(d.querySelectorAll('#rfManche .rf-pt[data-i]:not([data-i="-1"])').length===R.rafale().length,'pastilles pleines = la rafale');
- ok(/v(169[4-9]|17\d\d) · /.test(d.body.innerHTML),'badge ≥ v1694');
+ ok(/v(169[4-9]|1[7-9]\d\d) · /.test(d.body.innerHTML),'badge ≥ v1694');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

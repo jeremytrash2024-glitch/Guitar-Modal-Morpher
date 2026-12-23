@@ -28,6 +28,6 @@ setTimeout(()=>{ const w=dom.window, d=w.document; try{
  w.eval('enterApp(); const g=STYLE_FAMILIES.flatMap(f=>f.grids).find(g=>g.id==="fus-quartes-basse"); _loadGridOntoBoard(g); renderGridChords(g); _activeGrid=g;');
  const bt=[...d.querySelectorAll('.grid-toggle')].find(b=>/⚡ Rafales/.test(b.textContent)); ok(!!bt,'interrupteur ⚡ Rafales sur la grille');
  if(bt){ bt.click(); ok(w.eval('_gridRafOn')===true,'il s\'allume'); bt.click(); }
- ok(/v(169[7-9]|17\d\d) · /.test(d.body.innerHTML),'badge ≥ v1697');
+ ok(/v(169[7-9]|1[7-9]\d\d) · /.test(d.body.innerHTML),'badge ≥ v1697');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

@@ -35,6 +35,6 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(gr.phrase.every(p=>note(p[0])<=note("G#5")),'sax sous La#5');
  ok(gr.chords.every(c=>Array.isArray(c.soloEcrit)&&!c.soloEcrit.length) && !gr.phrase2.length,'sax au 1er tour, guitare au 2e');
  ok(w.eval('NOUVEAUTES.slice(0,60).some(e=>e[0]==="fus-quartes-glissent")'),'dans les 2 premières Nouveautés');   // v1698 : assoupli
- ok(/v(169[6-9]|17\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1696');
+ ok(/v(169[6-9]|1[7-9]\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1696');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

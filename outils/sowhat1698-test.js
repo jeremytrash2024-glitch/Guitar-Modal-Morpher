@@ -31,6 +31,6 @@ setTimeout(()=>{ const w=dom.window; try{
  ok(gr.phrase.every(p=>note(p[0])<=note("G5")),'sax sous La#5');
  ok(gr.chords.every(c=>Array.isArray(c.soloEcrit)&&!c.soloEcrit.length) && !gr.phrase2.length,'sax au 1er tour, guitare au 2e');
  ok(w.eval('NOUVEAUTES.slice(0,60).map(x=>x[0])').includes("fus-quartes-sowhat"),'dans les 2 premières Nouveautés');   // v1730 : assoupli (Le doigt qui descend passe devant)
- ok(/v(169[8-9]|17\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1698');
+ ok(/v(169[8-9]|1[7-9]\d\d) · /.test(w.document.body.innerHTML),'badge ≥ v1698');
 }catch(e){ ok(false,'exception '+e.message); }
  console.log(fail?`${fail} ÉCHEC(S)`:'TOUT VERT'); process.exit(fail?1:0); },4500);

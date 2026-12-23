@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1803 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1804 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -14191,7 +14191,8 @@ function _rafApproche(cible, pcs, n, sens){
 function _rafPcs(ch, gr){
   const RF=(window._raf && window._raf.etat) || {}, _arp=(RF.matiere==="triade"||RF.matiere==="7e"), _k=_arp && typeof kvParseChord==="function" ? kvParseChord(ch.name) : null;   // v1699 : en arpège, les notes de l'accord en cours
   if(_k){ const iv=[...new Set(_k.iv.map(x=>((x%12)+12)%12))], sus=!iv.includes(3)&&!iv.includes(4);   // v1798 : accord sus : sa 2 ou sa 4 remplace la tierce ; accord de puissance (2 notes) : la gamme
-    const P=iv.filter(x=>x===0||x===3||x===4||x===6||x===7||x===8||(sus&&(x===2||x===5))||(RF.matiere==="7e"&&(x===9||x===10||x===11))).map(x=>(_k.root+x)%12); if(P.length>=3) return P; }
+    const a5=iv.includes(7), a3=iv.includes(4);   // v1804 : une seule tierce, une seule quinte (Sol maj7#11 : R 3 5 7, le #11 n'y est pas)
+    const P=iv.filter(x=>x===0||(x===3&&!a3)||x===4||x===7||(!a5&&(x===6||(x===8&&!iv.includes(6))))||(sus&&(x===2||x===5))||(RF.matiere==="7e"&&((x===10&&!iv.includes(11))||x===11||(x===9&&!iv.includes(10)&&!iv.includes(11))))).map(x=>(_k.root+x)%12); if(P.length>=3) return P; }
   return _soloScalePcs(ch,gr);
 }
 const RAF_BAS=41, RAF_HAUT=76;   // case 1 de la corde grave, case 12 de la corde aiguë
@@ -15391,7 +15392,7 @@ toggles.appendChild(mk("Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _
   const MAT=[["gamme","⚡ Gamme"],["triade","⚡ Arpège triade"],["7e","⚡ Arpège 7e"]];
   const reg=(id, texte, clic)=>{ const b=document.createElement("button"); b.type="button"; b.className="grid-toggle rf-reglage"; b.id=id;
     const paint=()=>{ b.textContent=texte(); b.style.display=_gridRafOn?"":"none"; };
-    b.addEventListener("click",()=>{ clic(); sauveRF(); paint(); }); paint(); _gridToggleSync.push({b, paint}); toggles.appendChild(b); };
+    b.addEventListener("click",()=>{ clic(); sauveRF(); paint(); if(window._rafG) window._rafG.renouveler(); }); paint(); _gridToggleSync.push({b, paint}); toggles.appendChild(b); };
   reg("rfgMat", ()=>(MAT.find(m=>m[0]===(RFo().matiere||"gamme"))||MAT[0])[1], ()=>{ const R=RFo(); const i=MAT.findIndex(m=>m[0]===(R.matiere||"gamme")); R.matiere=MAT[(i+1)%3][0]; });
   reg("rfgPal", ()=>"⚡ Palier "+(RFo().palier||1)+" · "+[3,5,7][(RFo().palier||1)-1]+" notes", ()=>{ const R=RFo(); R.palier=((R.palier||1)%3)+1; });
   reg("rfgSens", ()=>(RFo().sens||1)>0?"⚡ Elle monte ↗":"⚡ Elle descend ↘", ()=>{ const R=RFo(); R.sens=-(R.sens||1); });
@@ -30594,6 +30595,8 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 <style>/* v1702 — la rafale sur la grille */
 .rfg-manche{flex-basis:100%;width:100%;background:#000;border-radius:12px;padding:4px 2px;min-height:40px;}
 .rfg-manche svg{display:block;margin:0 auto;}
+.rfg-titre{color:#c9d3e6;font-size:.85rem;text-align:center;padding:6px 4px 2px;}
+.grid-toggle,.rfg-manche,.rfg-manche *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}   /* v1804 : un appui ne sélectionne plus de texte */
 .rfg-manche .rfg-vide{color:#7d8597;font-size:.8rem;text-align:center;padding:10px 4px;}
 .rfg-pt.rf-joue{stroke:#fff !important;stroke-width:3.5 !important;}
 </style>
@@ -30623,15 +30626,29 @@ function placer(midis){
  if(!best) return null; fenPrec=best.w; return best.out;
 }
 function rootOf(c){ const k=(typeof kvParseChord==="function")?kvParseChord(c && c.name):null; return k?k.root:null; }
+/* v1804 — ce qu'il faut dessiner : la rafale qui mène de l'accord i au suivant */
+function lab(m, c){ const k=(typeof kvParseChord==="function")?kvParseChord(c && c.name):null; if(!k) return ""; const d=((m-k.root)%12+12)%12, iv=k.iv.map(x=>((x%12)+12)%12);
+ return d===6 ? ((iv.includes(6)&&!iv.includes(7))?"b5":"#4") : LAB[d]; }
+function construire(gr, i, raf){
+ const L=gr.chords.length; i=((i%L)+L)%L; const ch=gr.chords[i], nx=gr.chords[(i+1)%L];
+ if(!raf) raf=_rafBar(ch, gr, i, 0, ch.beats||4).filter(e=>e.raf==="rafale").map(e=>e.midi);
+ if(!raf.length) return null;
+ const cible=_rafCibleDe(gr,i+1), midis=raf.concat(cible!==null?[cible]:[]), pos=placer(midis); if(!pos) return null;
+ const fr=x=>{ try{ return _accFr(x.name); }catch(e){ return x.name; } };
+ return {titre:fr(ch)+" → "+fr(nx), notes:midis.map((m,k)=>{ const a=(k===midis.length-1 && cible!==null); return {midi:m, corde:pos[k].c, fret:pos[k].f, arr:a, lab:lab(m, a?nx:ch)}; })};
+}
+function prochaine(){ try{ const gr=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!gr || !Array.isArray(gr.chords) || !gr.chords.length) return null;
+  const f=fenPrec, c=construire(gr, _gridPlayOn ? _gridAudibleIdx : (_gridReprise||0)); fenPrec=f; return c; }catch(e){ return null; } }
+function renouveler(){ cur=(_gridPlayOn || _gridReprise!==null) ? prochaine() : null; dessinerPetit(); dessinerGrand(); }
 function programmer(evs, relBase, beatSec, ch, gr, chordIdx){
- const L=gr.chords.length, i=((chordIdx%L)+L)%L, nx=gr.chords[(i+1)%L];
+ const L=gr.chords.length, i=((chordIdx%L)+L)%L;
  const raf=evs.filter(e=>e.raf==="rafale"), arr=evs.filter(e=>e.raf==="arrivee");
  const at=(beat,fn)=>{ const ms=Math.max(0,(relBase+beat*beatSec)*1000); _gridPlayTimers.push(setTimeout(()=>{ if(_gridPlayOn && _gridRafOn) fn(); }, ms)); };
+ if(!cur) at(0, ()=>{ if(!cur){ cur=construire(gr, i); dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} } });   // v1804 : la première se voit dès le début de l'accord
  if(raf.length){
-   const cible=_rafCibleDe(gr,i+1), midis=raf.map(e=>e.midi).concat(cible!==null?[cible]:[]), pos=placer(midis);
-   if(pos){ const r0=rootOf(ch), r1=rootOf(nx);
-     const notes=midis.map((m,k)=>{ const a=(k===midis.length-1 && cible!==null), r=a?r1:r0; return {midi:m, corde:pos[k].c, fret:pos[k].f, arr:a, lab:r===null?"":LAB[((m-r)%12+12)%12]}; });
-     at(raf[0].beat-0.5, ()=>{ cur={notes}; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} });
+   const C=construire(gr, i, raf.map(e=>e.midi));
+   if(C){
+     at(raf[0].beat-0.5, ()=>{ cur=C; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} });
      raf.forEach(e=>at(e.beat, ()=>allumer(e.midi))); }
  }
  arr.forEach(e=>at(e.beat, ()=>allumer(e.midi, true)));
@@ -30642,8 +30659,9 @@ function allumer(midi, arrivee){
 }
 function dessinerPetit(){
  const box=document.getElementById("rfgManche"); if(!box) return;
- if(!cur){ box.innerHTML='<div class="rfg-vide">⚡ Lance la grille ▶ : à la fin de chaque accord, la rafale s\'affiche ici, avec sa note d\'arrivée en jaune.</div>'; return; }
- const N=cur.notes, fMin=Math.max(1,Math.min(...N.map(x=>x.fret))-1), fMax=Math.max(...N.map(x=>x.fret))+1;
+ const V=cur||prochaine();   // v1804 : jamais de texte d'attente, la prochaine rafale
+ if(!V){ box.innerHTML='<div class="rfg-vide">⚡ Choisis une grille.</div>'; return; }
+ const N=V.notes, fMin=Math.max(1,Math.min(...N.map(x=>x.fret))-1), fMax=Math.max(...N.map(x=>x.fret))+1;
  const W=40, H=22, X0=26, Y0=12, larg=X0+(fMax-fMin+1)*W+10, haut=Y0+5*H+26;
  let g=`<svg xmlns="${NS}" width="100%" viewBox="0 0 ${larg} ${haut}" style="max-width:${Math.round(larg*1.3)}px">`;
  for(let f=fMin; f<=fMax+1; f++){ const x=X0+(f-fMin)*W; g+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y0+5*H}" stroke="#3a4152" stroke-width="1.5"/>`; }
@@ -30653,7 +30671,7 @@ function dessinerPetit(){
  N.forEach(x=>{ const cx=X0+(x.fret-fMin+0.5)*W, cy=Y0+(5-x.corde)*H;
    g+=`<circle class="rfg-pt" data-m="${x.midi}" data-arr="${x.arr?1:0}" cx="${cx}" cy="${cy}" r="10" fill="${x.arr?"#f5c518":"#2f7df6"}" stroke="${x.arr?"#f5c518":"#2f7df6"}" stroke-width="1.5"/>`;
    g+=`<text x="${cx}" y="${cy+4}" fill="${x.arr?"#2a1d00":"#fff"}" font-size="10" font-weight="700" text-anchor="middle" pointer-events="none">${x.lab}</text>`; });
- box.innerHTML=g+"</svg>";
+ box.innerHTML=(V.titre?'<div class="rfg-titre">⚡ '+V.titre+"</div>":"")+g+"</svg>";
 }
 function dessinerGrand(){
  const svg=document.getElementById("board"); if(!svg) return;
@@ -30670,7 +30688,7 @@ function dessinerGrand(){
  svg.appendChild(L);
 }
 function effacer(){ cur=null; const svg=document.getElementById("board"); const o=svg && svg.querySelector("#rfgLayer"); if(o) o.remove(); dessinerPetit(); }
-window._rafG={programmer, placer, dessinerPetit, dessinerGrand, effacer, figer:()=>{ document.querySelectorAll(".rfg-pt.rf-joue").forEach(x=>x.classList.remove("rf-joue")); }, etat:()=>cur, montrer:n=>{ cur={notes:n}; dessinerPetit(); dessinerGrand(); }};
+window._rafG={programmer, placer, dessinerPetit, dessinerGrand, effacer, renouveler, figer:()=>{ document.querySelectorAll(".rfg-pt.rf-joue").forEach(x=>x.classList.remove("rf-joue")); }, etat:()=>cur, montrer:n=>{ cur={notes:n}; dessinerPetit(); dessinerGrand(); }};
 })();
 </script>
 <script>/* v1649 — défilement : 0 à chaque écran de l'accueil, l'app retrouve sa position au retour */
