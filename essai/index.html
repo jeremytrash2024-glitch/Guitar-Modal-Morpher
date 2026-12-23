@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1827 · 23/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1828 · 23/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -15512,7 +15512,7 @@ if(gr && Array.isArray(gr.aToi)){   // v1821 : 🎤 À toi, en tête, avec une l
   const be=mk("🎤 À toi",()=>window._aToi.moi(),v=>window._aToi.moi(v)); be.id="aToiMoi"; be.addEventListener("click",()=>pa());
   pa(); _gridToggleSync.push({b:ad, paint:pa});
   ba.addEventListener("click",pa); toggles.insertBefore(ad, toggles.firstChild); toggles.insertBefore(be, toggles.firstChild); toggles.insertBefore(ba, toggles.firstChild); }
-{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
+{ const br=mk("⚡ Rafales",()=>_gridRafOn,v=>{ if(v && _gridAToi) window._aToi.regler(false); _gridRafOn=v; if(v) _soloReset(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } }); br.title="La guitare joue une rafale à la Chris Brooks en fin de chaque accord, qui tombe sur une note de l'accord suivant"; toggles.appendChild(br);   // v1697
   // v1700 : les réglages de la carte Rafales, ici, visibles quand ⚡ Rafales est sur oui
   const RFo=()=>(window._raf && window._raf.etat) || {}, sauveRF=()=>{ try{ localStorage.setItem("gmmRF", JSON.stringify(RFo())); }catch(e){} };
   const MAT=[["gamme","⚡ Gamme"],["triade","⚡ Arpège triade"],["7e","⚡ Arpège 7e"]];
@@ -22236,7 +22236,7 @@ function _couchesInit(){
       paintD(); _gridToggleSync.push({b:db, paint:paintD}); queueMicrotask(()=>outils.appendChild(db)); }
     { const rb=document.createElement("button"); rb.type="button"; rb.className="cp-ch"; rb.id="cpRafales"; rb.textContent="⚡ Rafales";   // v1697
       const paintR=()=>{ rb.classList.toggle("on", !!_gridRafOn); rb.setAttribute("aria-pressed", _gridRafOn?"true":"false"); };
-      rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } });
+      rb.addEventListener("click",e=>{ e.stopPropagation(); _gridRafOn=!_gridRafOn; if(_gridRafOn && _gridAToi) window._aToi.regler(false); if(_gridRafOn) _soloReset(); paintR(); if(typeof _gridSyncToggles==="function") _gridSyncToggles(); if(window._rafG){ if(_gridRafOn) window._rafG.renouveler(); else window._rafG.effacer(); } });
       paintR(); queueMicrotask(()=>{ outils.insertBefore(rb, outils.firstChild); _gridToggleSync.push({b:rb, paint:paintR}); paintR(); }); }
     { const ab=document.createElement("button"); ab.type="button"; ab.className="cp-ch at-orange"; ab.id="cpAToi"; ab.textContent="🎷 Exercice";   // v1821
       const paintA=()=>{ ab.style.display=(typeof _activeGrid!=="undefined" && _activeGrid && Array.isArray(_activeGrid.aToi))?"":"none"; ab.classList.toggle("on", !!_gridAToi); ab.setAttribute("aria-pressed", _gridAToi?"true":"false"); };
@@ -30899,12 +30899,11 @@ body.in-app.grid-mode.gm-grille.ue #tabBar,body.in-app.grid-mode.gm-grille.ue #a
 #ueVue .ue-place{flex:none;height:var(--ue-bh,280px);}
 #ueVue .ue-rubplace{flex:none;height:22px;display:none;}
 body.at-ruban #ueVue .ue-rubplace{display:block;}
-#ueVue .ue-mode{display:flex;align-items:center;justify-content:center;gap:9px;height:28px;flex:none;position:relative;padding:0 46px;white-space:nowrap;}
+#ueVue .ue-mode{display:flex;align-items:center;justify-content:center;gap:9px;height:28px;flex:none;position:relative;padding:0 72px 0 8px;white-space:nowrap;}
 #ueVue .ue-mode b{font-size:17px;font-weight:700;color:#f5c518;overflow:hidden;text-overflow:ellipsis;}
 #ueVue .ue-mode em{font-style:normal;font-size:14px;color:#c3a6ff;flex:none;}
-#ueVue .ue-bascule{position:absolute;right:0;top:-4px;width:44px;height:36px;padding:0;border:0;border-radius:10px;background:#17191f;color:#7aa5ff;display:flex;align-items:center;justify-content:center;}
+#ueVue .ue-bascule{position:absolute;right:0;top:-4px;width:66px;height:36px;padding:0;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#17191f;color:#7aa5ff;display:flex;align-items:center;justify-content:center;}
 #ueVue .ue-accords{flex:1;min-height:0;position:relative;}
-#ueVue .ue-duo{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 #ueVue .ue-carte{min-width:0;min-height:0;box-sizing:border-box;padding:5px 4px 4px;border:2px solid #14161c;border-radius:14px;background:#14161c;color:#a9b0c0;display:flex;flex-direction:column;align-items:center;overflow:hidden;}
 #ueVue .ue-carte.ici{border-color:#3f78e8;color:#fff;}
 #ueVue .ue-carte .ue-nom{font-weight:700;white-space:nowrap;line-height:1.15;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
@@ -30915,8 +30914,13 @@ body.at-ruban #ueVue .ue-rubplace{display:block;}
 #ueVue .ue-tout{position:absolute;inset:0;display:grid;gap:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
 #ueVue .ue-tout .ue-carte .ue-nom{letter-spacing:-.3px;}
 #ueVue .ue-tout .ue-carte{border-radius:9px;padding:2px 1px;color:#c9cedb;}
-#ueVue .ue-tout .ue-carte.ici{color:#fff;}
-#ueVue .ue-noms{flex:none;display:grid;gap:4px;padding:0;border:0;background:transparent;max-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;width:100%;}
+#ueVue .ue-tout .ue-carte.ici{color:#fff;border-color:#3f78e8;}
+#ueVue .ue-gros .ue-carte{border-radius:14px;padding:4px;}
+#ueVue .ue-cote .ue-carte{flex-direction:row;gap:4px;}
+#ueVue .ue-cote .ue-carte .ue-nom{flex:1;min-width:0;text-align:center;}
+#ueVue .ue-cote .ue-carte .ue-dia{flex:0 0 var(--ue-ld,120px);width:var(--ue-ld,120px);height:100%;}
+#ueVue .ue-nom small{display:block;margin-top:8px;font-size:15px;font-weight:600;color:#a9b0c0;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;}
+#ueVue .ue-noms{flex:none;display:grid;grid-auto-flow:column;gap:4px;padding:0;border:0;background:transparent;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;width:100%;}
 #ueVue .ue-noms span{height:28px;box-sizing:border-box;border-radius:8px;background:#17191f;color:#c9cedb;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;}
 #ueVue .ue-noms span.ici{background:#3f78e8;color:#fff;}
 #ueVue .ue-couches{display:grid;gap:6px;flex:none;}
@@ -30934,7 +30938,7 @@ body.at-ruban #ueVue .ue-rubplace{display:block;}
 @media (orientation:portrait) and (max-height:719px){
 #ueVue{gap:5px !important;}
 #ueVue .ue-tempo-pop{height:86px;bottom:calc(62px + env(safe-area-inset-bottom,0px));} #ueVue .ue-c{height:40px;} #ueVue .ue-bas,#ueVue .ue-bas button{height:48px;}
-#ueVue .ue-noms span{height:25px;} #ueVue .ue-noms{max-height:54px;}
+#ueVue .ue-noms span{height:26px;}
 }
 @media (orientation:portrait){
 #couchesPanel .cp-ch{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid #3a4152;background:#161a26;color:#9aa3b5;font-size:.8rem;font-weight:700;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -30973,15 +30977,16 @@ body.ue #couchesPanel .nappe-rac-b.on{background:#2f66dc;border-color:#2f66dc;co
 </style>
 <script>
 // v1827 — UNE GRILLE EN UN ÉCRAN (Jérémy, 23/12). Téléphone debout, une grille s'ouvre ici : manche, accords, interrupteurs, lecture, sans défiler.
-// Vue A : l'accord en cours et le suivant en grand, les autres par leur nom ; toucher la rangée de noms → vue B : tous les diagrammes.
+// v1828 — la taille des accords au choix, du plus gros au plus petit (un bouton qui tourne) : Par 1, Par 2 (l'accord et le suivant), Par 4, Par 8, Tout.
+// En Par 1 et Par 2 les autres accords restent là par leur nom, sur une ligne qui suit la lecture ; toucher cette ligne → Tout.
 // ⤡ rend la page complète, le bouton bleu en haut y ramène. Rien n'est recréé côté son : on pilote les mêmes drapeaux et les mêmes boutons.
 window._ue=(function(){
-  let on=false, vue="A", E=null, vis=null, tempo=null, cle="", cleN="", cleM="", cleB="", cleL="", etait=false, popT=false, prevu=0, obs=null;
-  try{ vue=localStorage.getItem("gmmUeVue")==="B"?"B":"A"; }catch(e){}
+  let on=false, taille0=2, E=null, vis=null, tempo=null, cle="", cleN="", cleM="", cleB="", cleL="", etait=false, popT=false, prevu=0, obs=null;
+  try{ const t=localStorage.getItem("gmmUeTaille"); taille0=t!==null ? +t : (localStorage.getItem("gmmUeVue")==="B"?0:2); if(![1,2,4,8,0].includes(taille0)) taille0=2; }catch(e){}   // 0 = Tout
+  const tailles=()=>{ const L=G().chords.length; return [[1,2],[2,4],[4,6],[8,13]].filter(x=>L>=x[1]).map(x=>x[0]).concat(0); };   // un cran n'existe que s'il change vraiment la taille
+  const par=()=>{ const T=tailles(); return T.includes(taille0) ? taille0 : 0; };
   const SVG=(d,t)=>'<svg width="'+(t||22)+'" height="'+(t||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const IC={ sortir:SVG('<path d="M10 4v6H4M14 20v-6h6M10 10L3 3M14 14l7 7"/>'), entrer:SVG('<path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/>'),
-    grille:SVG('<rect x="3" y="4" width="5" height="7" rx="1"/><rect x="10" y="4" width="5" height="7" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/><rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="14" width="5" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
-    duo:SVG('<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>'),
     regl:SVG('<path d="M6 4v7M6 17v3M12 4v3M12 13v7M18 4v9M18 19v1"/><circle cx="6" cy="14" r="2.5"/><circle cx="12" cy="10" r="2.5"/><circle cx="18" cy="16" r="2.5"/>',24),
     stop:'<svg width="18" height="18" aria-hidden="true"><rect width="18" height="18" rx="3" fill="currentColor"/></svg>',
     play:'<svg width="17" height="19" viewBox="0 0 17 19" aria-hidden="true"><path d="M1 1l15 8.5L1 18z" fill="currentColor"/></svg>',
@@ -30997,7 +31002,7 @@ window._ue=(function(){
     ["Chœur",()=>_gridChoeurOn,v=>{ _gridChoeurOn=v; if(!v) _choeurCouper(); }],
     ["Solo",()=>_gridSoloOn,v=>{ _gridSoloOn=v; if(v) _soloReset(); else _soloEffacerTraces(); }],
     [()=>_phraseNom(),()=>_gridPhraseOn,v=>{ _gridPhraseOn=v; _phraseAuto=false; if(!v) _phraseCouper(); }],
-    ["Rafales",()=>_gridRafOn,v=>{ _gridRafOn=v; if(v) _soloReset(); if(window._rafG){ if(v) window._rafG.renouveler(); else window._rafG.effacer(); } }],
+    ["Rafales",()=>_gridRafOn,v=>{ if(v && _gridAToi) window._aToi.regler(false); _gridRafOn=v; if(v) _soloReset(); if(window._rafG){ if(v) window._rafG.renouveler(); else window._rafG.effacer(); } }],
     ["Exercice",()=>_gridAToi,v=>window._aToi.regler(v),1],
     ["À toi",()=>_gridAToi && window._aToi.moi(),v=>{ if(v && !_gridAToi) window._aToi.regler(true); window._aToi.moi(v); },1]];
   function construire(){
@@ -31011,8 +31016,8 @@ window._ue=(function(){
     const q=s=>E.querySelector(s);
     q("#ueRetour").addEventListener("click",()=>document.getElementById("appBackBtn").click());
     q("#ueSortir").addEventListener("click",fermer);
-    q("#ueBascule").addEventListener("click",()=>changerVue(vue==="A"?"B":"A"));
-    q("#ueNoms").addEventListener("click",()=>changerVue("B"));
+    q("#ueBascule").addEventListener("click",()=>{ const T=tailles(); choisir(T[(T.indexOf(par())+1)%T.length]); });
+    q("#ueNoms").addEventListener("click",()=>choisir(0));
     q("#ueGrilles").addEventListener("change",e=>{ const j=_gridPlayOn; _switchVamp(+e.target.value); maj(true); if(j) setTimeout(()=>{ const b=document.getElementById("gridPlayBtn"); if(b && !_gridPlayOn) b.click(); maj(); },120); });
     q("#ueJouer").addEventListener("click",()=>{ const b=document.getElementById("gridPlayBtn"); if(b) b.click(); maj(); });
     q("#ueStop").addEventListener("click",()=>{ const b=document.getElementById("gridStopBtn"); if(b && !b.disabled) b.click(); else if(_gridPlayOn) stopGridPlay(); vis=null; montrer(0); maj(); });
@@ -31056,23 +31061,25 @@ window._ue=(function(){
     const n=document.createElement("span"); n.className="ue-nom"; n.textContent=_accFr(c.name); ajuste(n,l,max); b.appendChild(n);
     const d=document.createElement("span"); d.className="ue-dia"; d.appendChild(diagramme(c)); b.appendChild(d);
     gestes(b,i); return b; }
-  function changerVue(v){ vue=v; try{ localStorage.setItem("gmmUeVue",v); }catch(e){} maj(true); }
+  function choisir(n){ taille0=n; try{ localStorage.setItem("gmmUeTaille",String(n)); }catch(e){} maj(true); }
   function suivre(boite,el){ if(!boite || !el || boite.scrollHeight<=boite.clientHeight+2) return; boite.scrollTop=Math.max(0, el.offsetTop-boite.offsetTop*(el.offsetParent===boite?0:1)-(boite.clientHeight-el.offsetHeight)/2); }
   function accords(i){ const g=G(), L=g.chords.length, A=E.querySelector(".ue-accords"), N=E.querySelector("#ueNoms"), W=A.clientWidth;
-    N.style.display=vue==="A"?"":"none"; const bs=E.querySelector("#ueBascule"); bs.innerHTML=vue==="A"?IC.grille:IC.duo; bs.setAttribute("aria-label",vue==="A"?"Voir tous les diagrammes":"Voir l'accord en grand");
-    if(vue==="A"){
-      const cols=L<=4?L:L<=8?4:L<=12?6:7, lc=(W-(cols-1)*4)/cols, k=g.id+"|"+cols+"|"+Math.round(W)+"|"+g.chords.map(c=>c.name).join();
-      if(k!==cleN){ cleN=k; N.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))"; N.innerHTML=""; const bz=base(lc-4,14); g.chords.forEach(c=>{ const s=document.createElement("span"); s.textContent=_accFr(c.name); ajuste(s,lc-4,bz); N.appendChild(s); }); }
-      [...N.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); suivre(N,N.children[i]);
-      const D=document.createElement("div"); D.className="ue-duo"; if(L===1) D.style.gridTemplateColumns="1fr"; D.appendChild(carte(i,true,(W-8)/2-12,20)); if(L>1) D.appendChild(carte((i+1)%L,false,(W-8)/2-12,20));
-      A.innerHTML=""; A.appendChild(D);
-    } else {
-      const H=A.clientHeight; let m=null; for(let c=Math.min(L,2);c<=7;c++){ const r=Math.ceil(L/c), w=(W-(c-1)*5)/c, h=Math.max(82,(H-(r-1)*5)/r), t=Math.min(w/125,(h-20)/130), tient=r*82+(r-1)*5<=H; const s=t+(tient?10:0); if(!m||s>m.s) m={c,r,w,h,s}; }
-      if(!m || m.s<10){ const c=Math.min(L,5), w=(W-(c-1)*5)/c; m={c,w,h:Math.max(82,H/2.35)}; }   // trop d'accords pour un écran : 5 par rangée, la liste défile et suit l'accord en cours
-      const old=A.querySelector(".ue-tout"), k=[g.id,W,H,m.c].join(); let T=old && old.dataset.k===k && cle!=="" ? old : null;
-      if(!T){ T=document.createElement("div"); T.className="ue-tout"; T.dataset.k=k; T.style.gridTemplateColumns="repeat("+m.c+",minmax(0,1fr))"; T.style.gridAutoRows=m.h.toFixed(1)+"px"; g.chords.forEach((c,j)=>T.appendChild(carte(j,false,m.w-6,base(m.w-6,16)))); A.innerHTML=""; A.appendChild(T); }
-      [...T.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); const el=T.children[i]; if(el && T.scrollHeight>T.clientHeight+2) T.scrollTop=Math.max(0,el.offsetTop-(T.clientHeight-el.offsetHeight)/2);
-    } }
+    const n=par(), noms=L>2 && (n===1 || n===2); N.style.display=noms?"":"none"; { const b=E.querySelector("#ueBascule"), t=n?"Par "+n:"Tout"; b.textContent=t; b.setAttribute("aria-label","Taille des accords : "+t); }
+    if(noms){
+      const v=Math.min(L,6), lc=(W-(v-1)*4)/v, k=g.id+"|"+Math.round(W)+"|"+g.chords.map(c=>c.name).join();
+      if(k!==cleN){ cleN=k; N.style.gridAutoColumns=lc.toFixed(1)+"px"; N.innerHTML=""; const bz=base(lc-5,14); g.chords.forEach(c=>{ const s=document.createElement("span"); s.textContent=_accFr(c.name); ajuste(s,lc-5,bz); N.appendChild(s); }); }
+      [...N.children].forEach((s,j)=>s.classList.toggle("ici",j===i)); N.scrollLeft=Math.max(0,(i-1)*(lc+4)); }   // l'accord en cours, celui d'avant, et la suite
+    // les accords montrés : Par 1 et Par 2 partent de l'accord en cours ; Par 4 et Par 8 tournent la page ; Tout montre la grille
+    const H=A.clientHeight, I=n===0 ? g.chords.map((c,j)=>j) : n<=2 ? Array.from({length:n},(x,j)=>(i+j)%L) : Array.from({length:Math.min(n,L-Math.floor(i/n)*n)},(x,j)=>Math.floor(i/n)*n+j), nb=n||L, mini=n?0:82;
+    const cote=nb===1 || nb===4, C0=nb<=3?nb:nb===4?2:0;   // nom à côté du diagramme (toute la hauteur pour les doigts), ou au-dessus
+    let m=null; for(let c=C0||1;c<=(C0||Math.min(nb,7));c++){ const r=Math.ceil(nb/c), w=(W-(c-1)*5)/c, h=(H-(r-1)*5)/r; if(!C0 && h<mini) continue; const s=Math.min(w/125,(h-24)/130); if(!m||s>m.s+0.001) m={c,w,h,s}; }
+    if(!m){ const c=Math.min(L,6), w=(W-(c-1)*5)/c; m={c,w,h:Math.max(82,H/2.35)}; }   // trop d'accords pour un écran : 6 par rangée, la liste défile et suit l'accord en cours
+    const old=A.querySelector(".ue-tout"), k=[g.id,n,Math.round(W),Math.round(H),m.c,I[0],I.length].join(); let T=old && old.dataset.k===k && cle!=="" ? old : null;
+    if(!T){ T=document.createElement("div"); T.className="ue-tout"+(nb<=4?" ue-gros":"")+(cote?" ue-cote":""); T.dataset.k=k; T.style.gridTemplateColumns="repeat("+m.c+",minmax(0,1fr))"; T.style.gridAutoRows=m.h.toFixed(1)+"px";
+      const ld=cote?Math.min(m.w*0.62,(m.h-10)*125/130):0, ln=cote?m.w-ld-16:m.w-(nb<=3?14:6), mx=nb===1?30:nb<=3?21:nb===4?18:16; T.style.setProperty("--ue-ld",ld.toFixed(1)+"px");
+      I.forEach(j=>{ const b=carte(j,false,ln,nb<=2?mx:base(ln,mx)); if(n===1){ const s=document.createElement("small"); s.textContent="puis "+_accFr(g.chords[(j+1)%L].name); b.querySelector(".ue-nom").appendChild(s); } T.appendChild(b); }); A.innerHTML=""; A.appendChild(T); }
+    [...T.children].forEach(s=>s.classList.toggle("ici",+s.dataset.i===i)); const el=T.children[I.indexOf(i)]; if(el && T.scrollHeight>T.clientHeight+2) T.scrollTop=Math.max(0,el.offsetTop-(T.clientHeight-el.offsetHeight)/2);
+  }
   function mode(i){ const g=G(), c=g.chords[i], sc=(c.scale && SCALES[c.scale.family]) ? c.scale : appState.source, m=sc && SCALES[sc.family] && SCALES[sc.family].modes[sc.idx]; if(!m) return ["",""];
     const nom=_racineAffichee(sc.root,c.name); let n=String(m.name).replace(/ \((Majeur|Mineur[^)]*)\)$/,""); if(c.pays) n=n.replace(/ \([^)]*\)$/,""); n=n.charAt(0).toLowerCase()+n.slice(1);
     const rp=NOTES.indexOf(sc.root), s=_caracSemis(m.formula)[0], note=(s!==undefined && rp>=0) ? _noteFr(_spellPc(rp+s,nom,m.formula)) : "";
@@ -31086,7 +31093,7 @@ window._ue=(function(){
     if(_gridPlayOn) vis=null;
     if(etait && !_gridPlayOn && _gridReprise===null && vis===null){ etait=false; montrer(0); } etait=_gridPlayOn || (etait && _gridReprise!==null);
     const l=[g.id,window.innerHeight,window.innerWidth,document.body.classList.contains("at-ruban")].join(); if(l!==cleL){ if(cleL && cleL.split(",")[0]!==String(g.id)) vis=null; cleL=l; poser(); titre(g); }
-    const i=indice(), k=[g.id,i,vue,_labelMode].join(); if(k!==cle){ const v=cle; accords(i); cle=k; }
+    const i=indice(), k=[g.id,i,par(),_labelMode].join(); if(k!==cle){ const v=cle; accords(i); cle=k; }
     const M=mode(i), km=M.join("|"); if(km!==cleM){ cleM=km; E.querySelector(".ue-mode b").textContent=M[0]; E.querySelector(".ue-mode em").textContent=M[1]; }
     const ex=Array.isArray(g.aToi), et=COUCHES.map(c=>(c[3] && !ex)?"-":(typeof c[0]==="function"?c[0]():c[0])+(c[1]()?1:0)), t=bpm(), kb=[et,_gridPlayOn,_gridReprise!==null,t,g.tempo].join();
     if(kb!==cleB){ cleB=kb; const cs=E.querySelector(".ue-couches"); cs.style.gridTemplateColumns="repeat("+(ex?4:3)+",minmax(0,1fr))";
@@ -31104,7 +31111,7 @@ window._ue=(function(){
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bouton); else bouton();
   setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
   let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
-  return {ouvrir, fermer, maj, tempoDe, etat:()=>({on, vue, visible:visible(), i:G()?indice():null})};
+  return {ouvrir, fermer, maj, tempoDe, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
 })();
 </script>
 </body>
