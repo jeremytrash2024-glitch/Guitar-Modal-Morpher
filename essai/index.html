@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1848 · 24/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1849 · 24/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24041,6 +24041,7 @@ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id));
 if(!f) return;
 grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=v;
 });
+grids.length=Math.min(grids.length,30);   // v1849 : les 30 dernières ; les autres restent dans leur style
 return grids.length ? {label:"🆕 Nouveautés", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }
 function _groupesEmotions(){   // v1625 : rangement par émotion (grilles de EMO_GRILLES, dans l'ordre choisi par Jérémy)
@@ -32346,7 +32347,7 @@ window._choix=(function(){
     return r; }
   // chercher : dans toutes les grilles, par nom, artiste, style, accord, puis dans le texte
   const N=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/♭/g,"b").replace(/♯/g,"#").replace(/’/g,"'"), C=s=>N(s).replace(/\s+/g,"");
-  function trouver(t){ if(!table) table=STYLE_FAMILIES.flatMap(f=>f.grids.map(g=>({g,f,n:N(fr(g.name)),l:N(f.label),c:new Set(g.chords.flatMap(c=>[C(c.name),C(_accFr(c.name))])),d:N(fr(g.desc||""))}))); const q=N(t).trim(), qc=C(t), M=q.split(/\s+/), R=[[],[],[],[]]; if(q.length<2) return null;
+  function trouver(t){ if(!table) table=STYLE_FAMILIES.flatMap(f=>f.grids.map(g=>({g,f,n:N(fr(g.name)+" "+g.name),l:N(f.label),c:new Set(g.chords.flatMap(c=>[C(c.name),C(_accFr(c.name))])),d:N(fr(g.desc||""))}))); const q=N(t).trim(), qc=C(t), M=q.split(/\s+/), R=[[],[],[],[]]; if(q.length<2) return null;
     table.forEach(x=>{ const k=M.every(m=>x.n.includes(m))?0:M.every(m=>(x.n+" "+x.l).includes(m))?1:x.c.has(qc)?2:x.d.includes(q)?3:-1; if(k>=0) R[k].push(x); }); return R.flat(); }
   function remplir(){ const y=liste.scrollTop; vieux.append(ouvrir); liste.innerHTML=""; const box=E("div",null,"cg-l"); if(cherche!==null){ const R=trouver(cherche); liste.append(X("p",null,!R?"Écris au moins deux lettres : un nom, un artiste, un accord (Ré m11).":R.length?R.length+(R.length>1?" grilles":" grille"):"Rien trouvé. Essaie un seul mot, ou un accord comme Mi 7#9.")); liste.firstChild.id="cgNombre"; (R||[]).forEach(x=>box.append(ligne(x.g,x.f))); }
     else [...ps.options].forEach(o=>{ const g=_currentFamily.grids[+o.value]; if(g) box.append(ligne(g)); }); liste.append(box); liste.scrollTop=y; }
