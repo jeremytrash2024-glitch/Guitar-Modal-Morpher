@@ -14,13 +14,13 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
    applyHomeChoice("study"); await new Promise(r=>setTimeout(r,300));   // repasse par le parcours (rendre)
    R.chaine=appState.chain.map(x=>modeOf(x).name).join(" → ");
    const jm=document.getElementById("epJoueModes"); R.boutons=jm ? [...jm.querySelectorAll("button")].map(x=>x.textContent) : null;
-   const notes=[]; const p0=window.playPluck; window.playPluck=function(m){ notes.push(m); return p0.apply(this,arguments); };
+   const notes=[]; const p0=window.playPluck; window.playPluck=function(m){ notes.push(m); return p0.apply(this,arguments); }; const n0=window._guitareNette; if(n0) window._guitareNette=function(m){ notes.push(m); return n0.apply(this,arguments); };   // v1844
    const s0=window.playSoloTouche; const solo=[]; window.playSoloTouche=function(m,w,d,v){ solo.push(m); return s0.apply(this,arguments); };
    const b3=jm && [...jm.querySelectorAll("button")].find(x=>/Diminuée/.test(x.textContent)); if(b3) b3.click(); R.dim=notes.splice(0);
    const tous=document.getElementById("epJoueTous"); if(tous) tous.click(); R.tous=notes.splice(0); solo.length=0;
    document.getElementById("epArp").click(); R.morph0=Math.round(appState.morphProgress); await new Promise(r=>setTimeout(r,3200));
    R.arp=solo.splice(0); R.morph1=Math.round(appState.morphProgress); R.txt=(document.getElementById("epArpTxt")||{}).innerHTML||"";
-   R.step=appState.chainStep; window.playPluck=p0; window.playSoloTouche=s0;
+   R.step=appState.chainStep; window.playPluck=p0; window.playSoloTouche=s0; if(n0) window._guitareNette=n0;
    R.badge=/v(?:1[89]\d\d|17(?:5[8-9]|[6-9]\d)) · /.test(document.documentElement.innerHTML); return R; });
   console.log('     chaîne : '+r.chaine);
   ok(r.boutons && r.boutons.length===4 && /Mineur mélodique/.test(r.boutons[0]) && /Lydien b3/.test(r.boutons[1]) && /Diminuée/.test(r.boutons[2]) && /Tous à la suite/.test(r.boutons[3]), 'carte 2 : un ▶ par mode + Tous à la suite ('+(r.boutons||[]).join(' | ')+')');

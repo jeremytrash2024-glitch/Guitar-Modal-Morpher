@@ -1619,8 +1619,8 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
             </div>
             <div class="arp-voice-group">
                 <span class="arp-voice-lbl">Gamme :</span>
-                <button class="arp-voice-btn" data-pmvoice="scale" data-voice="guitar">Guitare</button>
-                <button class="arp-voice-btn active" data-pmvoice="scale" data-voice="piano">Piano</button>
+                <button class="arp-voice-btn active" data-pmvoice="scale" data-voice="guitar">Guitare</button>
+                <button class="arp-voice-btn" data-pmvoice="scale" data-voice="piano">Piano</button>
                 <button class="arp-voice-btn" data-pmvoice="scale" data-voice="rhodes">Rhodes</button>
                 <button class="arp-voice-btn" data-pmvoice="scale" data-voice="wurli">Wurli</button>
                 <button class="arp-voice-btn" data-pmvoice="scale" data-voice="synthpad">Pad synth</button>
@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1843 · 24/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1844 · 24/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2371,7 +2371,7 @@ function jouer(){
   const seq = ligne(liste(()=>true), depOn()?depart():null);   // v1727 : l'arpège affiché, seul
   const bpm=+((document.getElementById("tempoSlider")||{}).value||80), pas=30/Math.max(40,bpm);   // croches
   joue=true; document.getElementById("arpJouer").textContent="■ Arrêter";
-  seq.forEach((n,i)=>{ if(!n) return; try{ playGuitarMidi(n.midi, pas*0.95, 0.1+i*pas, 0.55); }catch(e){}
+  seq.forEach((n,i)=>{ if(!n) return; try{ if(_netLibre()) _guitareNette(n.midi, 0.1+i*pas, pas*0.95); else playGuitarMidi(n.midi, pas*0.95, 0.1+i*pas, 0.55); }catch(e){}
     timers.push(setTimeout(()=>{ document.querySelectorAll("#arpBoard g[data-midi]").forEach(g=>arpPeint(g, +g.dataset.c===n.c && +g.dataset.f===n.f)); }, (0.1+i*pas)*1000)); });
   timers.push(setTimeout(arreter,(0.1+seq.length*pas)*1000+200));
 }
@@ -2981,7 +2981,7 @@ bass4:   { tunings: [43,38,33,28] }
 const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const DEGREE_LABELS=["I","II","III","IV","V","VI","VII"];
 const FUNCTION_HINTS={
-    "maj7":"stable, repos", "7":"dominante, tension→résolution", "m7":"passage, chaleur",
+    "maj7":"stable, repos", "7":"dominante, tension → repos", "m7":"passage, chaleur",
     "m7b5":"instable, tire vers le bas", "mMaj7":"tendu, cinématique", "dim7":"symétrique, suspend le temps",
     "aug7":"flottant, ambigu", "augMaj7":"irrésolu, onirique", "maj":"stable", "min":"chaleur",
     "dim":"tension forte", "aug":"suspendu"
@@ -12390,7 +12390,14 @@ function _shoAitake(chord, voicingMidi, gr){
   return best;
 }
 // v1650 — une note touchée sur le manche, au son du Solo de la grille en cours (même réglage que _leconSon)
+// v1844 — UN SEUL SON HORS DES GRILLES, celui de l'outil Arpèges (Jérémy : « plusieurs sons différents, le meilleur est celui de l'outil Arpèges »).
+// Même échantillon partout, mais il était joué avec quatre forces (−44 à −17 dB) et sonnait près de 3 s : les notes se mélangeaient. Dans une grille, ou avec l'accompagnement : inchangé.
+const NET_NOTE=6, NET_ACCORD=3.6;   // force d'une note seule, d'une note d'accord (mesuré : tout entre −22 et −26 dB)
+function _netLibre(){ return !(typeof _activeGrid!=="undefined" && _activeGrid) && !(typeof backingOn!=="undefined" && backingOn); }
+function _guitareNette(midi, rel, dur, force){ initAudio(); const T=_gridGuitarTone, C=_gridCrunch; try{ _gridGuitarTone="acoustic"; _gridCrunch=false; playGuitarMidi(midi, dur||0.55, rel||0, force||NET_NOTE); }catch(e){} finally{ _gridGuitarTone=T; _gridCrunch=C; } }
+function _accordNet(midis, egrene, duree){ const A=[...new Set(midis.filter(m=>typeof m==="number"))].sort((a,b)=>a-b), pas=egrene ? 0.15 : 0.022, d=duree||2.4; A.forEach((m,i)=>_guitareNette(m, 0.02+i*pas, Math.max(0.3,(d-i*pas)/1.8), NET_ACCORD)); }
 function playSoloTouche(midi, when, durArg, vel){
+  if(durArg===undefined && vel===undefined && _netLibre()){ _guitareNette(midi, Math.max(0,(when||0)-(audioCtx?audioCtx.currentTime:0))); return; }   // une note touchée
   initAudio(); const rel=Math.max(0,(when||audioCtx.currentTime)-audioCtx.currentTime);
   const gr=(typeof _activeGrid!=="undefined")?_activeGrid:null; const _tonR=_gridGuitarTone, _crR=_gridCrunch;
   try{ _gridGuitarTone=_soloTon(); if(gr && gr.soloSon) _gridCrunch=(gr.soloSon==="saturee"); _pedSource="solo"; playGuitarMidi(midi, durArg||1.6, rel, (vel||1)*0.55*_soloGain()); }
@@ -20347,7 +20354,8 @@ card.appendChild(dropPanel);
 card.addEventListener("click",()=>{
 if(voicing){
 const tun=[...INSTRUMENTS[appState.instrument].tunings].reverse();
-playMidiNotes(voicingToMidi(voicing, tun), chordSoundMode==="block"?"block":"sweep", "guitar");
+if(_netLibre() && homeMode!=="magic") _accordNet(voicingToMidi(voicing, tun), chordSoundMode!=="block");
+else playMidiNotes(voicingToMidi(voicing, tun), chordSoundMode==="block"?"block":"sweep", "guitar");
 }
 if(homeMode==="magic") _magicShowPenta(ch, card);
 });
@@ -20375,7 +20383,7 @@ card.innerHTML=`
         `;
 const bandBtn=document.createElement("button");
 bandBtn.className="prog-play";
-bandBtn.style.cssText="margin-left:8px;";
+bandBtn.style.cssText="margin-left:0;";
 bandBtn.innerHTML="&#9654; Avec le groupe";
 bandBtn.title="Charge cette suite dans Mes accords avec sa batterie, sa basse et sa rythmique";
 bandBtn.addEventListener("click",()=>_progPlayWithBand(prog, chords));
@@ -20392,7 +20400,8 @@ const ch=chords[d];
 const bassSemi = ch.symbol==="Em7" ? ch.semis[2] : ch.semis[0];
 const vc=chordVoicing(ch, bassSemi);
 setTimeout(()=>{
-if(vc) playMidiNotes(voicingToMidi(vc, tun), chordSoundMode==="block"?"block":"sweep", "guitar");
+if(vc && _netLibre()) _accordNet(voicingToMidi(vc, tun), chordSoundMode!=="block", 1.5);   // coupé avant l'accord suivant
+else if(vc) playMidiNotes(voicingToMidi(vc, tun), chordSoundMode==="block"?"block":"sweep", "guitar");
 }, t);
 const dur = chordSoundMode==="block" ? 1400 : (ch.semis.length*90+900);
 t += dur+gap;
@@ -21559,7 +21568,7 @@ initAudio();
 const rootMidi=getNoteMidi(rootName || appState.root, appState.instrument==="bass4"?3:4);   // v1599 : une octave plus haut (audible sur le haut-parleur du téléphone)
 const steps=[...mode.formula, 12]; // 7 degrés + octave
 steps.forEach((semi,i)=>{
-setTimeout(()=>playPluck(rootMidi+semi, 0, 0.9, 3.4), i*SCALE_STEP_MS);   // v1599 : plus fort
+setTimeout(()=>_netLibre() ? _guitareNette(rootMidi+semi, 0, SCALE_STEP_MS/1000*0.95) : playPluck(rootMidi+semi, 0, 0.9, 3.4), i*SCALE_STEP_MS);   // v1599 : plus fort
 });
 return steps.length*SCALE_STEP_MS;
 }
@@ -27186,6 +27195,7 @@ document.body.classList.remove("grid-mode");
 if(typeof _moveBoardToChords==="function") _moveBoardToChords(false);
 if(typeof stopGridPlay==="function") stopGridPlay();
 enterApp();
+if(typeof renderChain==="function") renderChain();   // v1844 : la chaîne gardait les modes d'avant
 if(typeof renderChords==="function") renderChords();
 if(typeof renderNps==="function") renderNps();
 _openAcc("accBoard",true); _openAcc("accNps",true);
@@ -27236,7 +27246,7 @@ _pentaMapBindEvents(rootIdx);
 }
 let pentaMapChordVoice="pad";   // pad | guitar | nylon | kit
 let pentaMapChordKit="warm_pad";
-let pentaMapScaleVoice="piano"; // guitar | piano | rhodes | wurli | synthpad | poly
+let pentaMapScaleVoice="guitar";   // v1844 // guitar | piano | rhodes | wurli | synthpad | poly
 function _pentaMapBindVoiceSelectors(){
 document.querySelectorAll('.arp-voice-btn[data-pmvoice="chord"]').forEach(btn=>{
 btn.addEventListener("click",()=>{
@@ -29522,7 +29532,7 @@ function msg(s){ const m=$("epMsg"); if(m) m.textContent=s||""; }
 function gammeEtude(ref, depart){
  initAudio();
  const base=getNoteMidi(rootOf(ref), appState.instrument==="bass4"?3:4), f=[...modeOf(ref).formula,12], pas=0.3;
- f.forEach((s,i)=>playPluck(base+s, (depart||0)+i*pas, 0.9, 3.4));
+ f.forEach((s,i)=>_netLibre() ? _guitareNette(base+s, 0.1+(depart||0)+i*pas, pas*0.95) : playPluck(base+s, (depart||0)+i*pas, 0.9, 3.4));
  return f.length*pas;
 }
 let _droneRegle=false, _chaineRendue=false;
@@ -31463,7 +31473,7 @@ window._epManche=(function(){
   let to=null; const fin=()=>{ if(to) to.forEach(clearTimeout); to=null; document.querySelectorAll("#board .em-joue").forEach(e=>e.classList.remove("em-joue")); maj(); };
   function jouer(){ if(to){ fin(); return; } initAudio(); to=[]; const M=appState.chain[montre()], base=getNoteMidi(rac(M),appState.instrument==="bass4"?3:4);
     const L=_epGrand ? [...new Set([...document.querySelectorAll("#board g.note-hit")].map(g=>+g.dataset.midi))].sort((a,b)=>a-b) : [...effFormula(modeOf(M)),12].map(x=>base+x), pas=260;
-    L.forEach((m,i)=>to.push(setTimeout(()=>{ try{ playSoloTouche(m); }catch(e){} document.querySelectorAll("#board .em-joue").forEach(e=>e.classList.remove("em-joue")); document.querySelectorAll('#board g.note-hit[data-midi="'+m+'"]').forEach(e=>e.classList.add("em-joue")); },60+i*pas))); to.push(setTimeout(fin,60+L.length*pas+500)); maj(); }
+    L.forEach((m,i)=>to.push(setTimeout(()=>{ try{ if(_netLibre()) _guitareNette(m,0,pas/1000*0.95); else playSoloTouche(m); }catch(e){} document.querySelectorAll("#board .em-joue").forEach(e=>e.classList.remove("em-joue")); document.querySelectorAll('#board g.note-hit[data-midi="'+m+'"]').forEach(e=>e.classList.add("em-joue")); },60+i*pas))); to.push(setTimeout(fin,60+L.length*pas+500)); maj(); }
   $("emPlus").addEventListener("click",()=>{ const v=B.classList.toggle("ouvert"); $("emPlus").setAttribute("aria-expanded",v?"true":"false"); });
   const montre=()=>appState.morphProgress<50 ? appState.chainStep : Math.min(appState.chain.length-1, appState.chainStep+1);
   // l'orange compare toujours avec le mode d'où l'on vient
@@ -32090,7 +32100,7 @@ window._pentagam=(function(){
   const DB={pad:-12.5,guitarA:12,nylon:7,kit:-8,guitar:10,piano:1.5,rhodes:.5,wurli:-4.5,synthpad:1.5,poly:8}; let prete=0; const sorties=new WeakMap();
   const passe=d=>{ if(!prete) return d; let m=sorties.get(d); if(!m){ m={}; sorties.set(d,m); } if(!m[prete]){ const g=audioCtx.createGain(); g.gain.value=Math.pow(10,prete/20); g.connect(d); m[prete]=g; } return m[prete]; };
   { const a=_keysOut; _keysOut=function(){ return passe(a.apply(this,arguments)); }; const b=_outBus; _outBus=function(){ return passe(b.apply(this,arguments)); }; }
-  const avec=(k,f)=>{ prete=DB[k]||0; try{ f(); } finally{ prete=0; } }, note=(m,d)=>avec(pentaMapScaleVoice,()=>voiceFn(pentaMapScaleVoice)(m,audioCtx.currentTime+.01,d));
+  const avec=(k,f)=>{ prete=DB[k]||0; try{ f(); } finally{ prete=0; } }, note=(m,d)=>pentaMapScaleVoice==="guitar" ? _guitareNette(m,0,d/1.8) : avec(pentaMapScaleVoice,()=>voiceFn(pentaMapScaleVoice)(m,audioCtx.currentTime+.01,d));
   function doigte(){ if(venu && venu.q===q && venu.r===rac()) return venu.v; const F=_mcFormes(entree().semis,rac(),tun(),null).map(x=>x.voicing).filter(v=>v.every(x=>!x||x.muted||x.fret===null||x.fret>0)); return F[0]||_pentaMapChordVoicing(entree().semis,rac()); }   // le doigté d'où l'on vient, sinon une forme fermée connue
   function accord(d,forme){ initAudio(); const M0=entree().semis.map(s=>48+rac()+s), S=forme||spreadChordVoicing(M0), t=audioCtx.currentTime+.02;
     const v=pentaMapChordVoice, f=v==="guitar"?Math.pow(10,DB.guitarA/20):Math.pow(10,(DB[v]||0)/20);
@@ -32122,5 +32132,8 @@ window._pentagam=(function(){
   return {etat:()=>({q,fam,idx,vue,pi,root:_pentaMapRoot,joue:!!jeu}), suite:()=>suite().map(x=>x[0]), accord, note, notes, stop};
 })();
 </script>
+<style>/* v1844 — onglet Manche, texte agrandi : rien ne déborde des boutons */
+#backingBtn,#perfBtn{padding-left:8px;padding-right:8px;font-size:min(.95rem,15px);white-space:nowrap;} #instrumentSelect{min-width:0;padding-right:30px;text-overflow:ellipsis;font-size:min(.95rem,15px);} .prog-card .prog-play+.prog-play{margin-left:0;} .prog-card .prog-play{margin-right:8px;padding-left:12px;padding-right:12px;font-size:min(.82rem,14.5px);}
+</style>
 </body>
 </html>
