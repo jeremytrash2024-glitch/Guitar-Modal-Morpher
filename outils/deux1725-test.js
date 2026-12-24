@@ -5,7 +5,7 @@ let F='file://'+path.resolve(process.argv[2]);
 if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('const g=ARP_GAMME_TYPE[type]; if(g) return ARP_GAMMES[g];','const g=null;'); fs.writeFileSync('/tmp/sab1725.html',h); F='file:///tmp/sab1725.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const ctx=await b.newContext({viewport:{width:393,height:851}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto(F); await p.waitForTimeout(1300);
-  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); document.getElementById('accArpeges').open=true; });
+  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); if(window._mt) _mt.choisir('arpeges'); document.getElementById('accArpeges').open=true; });
   const regle=(n,t,d)=>p.evaluate(([n,t,d])=>{ const set=(id,v)=>{ const e=document.getElementById(id); e.value=String(v); e.dispatchEvent(new Event('change')); }; set('arpNote',n); set('arpType',t); set('arpDepuis',d); return document.getElementById('arpInfo').textContent; },[n,t,d]);
   const info=[]; for(const [n,t,d,att] of [[2,'m7','3','🔵 Ré m7 + 🟠 Fa maj7 : Fa (b3) · La (5) · Do (b7) · Mi (9)'],[2,'m7','5','🔵 Ré m7 + 🟠 La m7 : La (5) · Do (b7) · Mi (9) · Sol (11)'],
      [2,'m7','6','🔵 Ré m7 + 🟠 Si m7♭5 : Si (13) · Ré (R) · Fa (b3) · La (5)'],[2,'m7','7','🔵 Ré m7 + 🟠 Do maj7 : Do (b7) · Mi (9) · Sol (11) · Si (13)'],

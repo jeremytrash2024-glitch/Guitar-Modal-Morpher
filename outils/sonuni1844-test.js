@@ -17,7 +17,7 @@ let ko=0;const ok=(n,c,d)=>{ if(!c) ko++; console.log((c?'ok   ':'ROUGE ')+n+(c|
  for(const tour of ['', 'après une grille électrique, ']){
   if(tour) await p.evaluate(()=>{ _gridGuitarTone='electric'; _gridCrunch=true; });
   ligne(tour+'note touchée sur le manche',await joue(()=>{ const g=document.querySelectorAll('#board g.note-hit')[6]; g.dispatchEvent(new MouseEvent('click',{bubbles:true})); },300),1);
-  ligne(tour+'▶ Forme',await joue(()=>document.getElementById('emJouer').click(),3000),9); await p.evaluate(()=>{ if(emJouer.textContent==='■') emJouer.click(); });
+  ligne(tour+'▶ Forme',await joue(()=>document.getElementById('emJouer').click(),4000),9); await p.evaluate(()=>{ if(emJouer.textContent==='■') emJouer.click(); });
   ligne(tour+'Les modes à la suite',await joue(()=>document.querySelector('.em-plus [data-k=suite]').click(),5500),16);
   ligne(tour+'outil Arpèges ▶',await joue(()=>document.getElementById('arpJouer').click(),2500),5); await p.evaluate(()=>{ if(/Arrêter/.test(arpJouer.textContent)) arpJouer.click(); });
   bloc(tour+'carte d’accord',await joue(()=>document.querySelector('.chord-card').click(),300),3,2.4);

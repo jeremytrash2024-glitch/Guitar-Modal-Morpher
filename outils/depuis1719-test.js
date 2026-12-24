@@ -5,7 +5,7 @@ let F='file://'+path.resolve(process.argv[2]);
 if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('const ivAff=()=>{ if(!pose()) return iv();','const ivAff=()=>{ return iv();'); fs.writeFileSync('/tmp/sab1719.html',h); F='file:///tmp/sab1719.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const ctx=await b.newContext({viewport:{width:393,height:851}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto(F); await p.waitForTimeout(1300);
-  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); document.getElementById('accArpeges').open=true; });
+  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); if(window._mt) _mt.choisir('arpeges'); document.getElementById('accArpeges').open=true; });
   const regle=async(n,t,d)=>p.evaluate(([n,t,d])=>{ const set=(id,v)=>{ const e=document.getElementById(id); e.value=String(v); e.dispatchEvent(new Event('change')); }; set('arpNote',n); set('arpType',t); set('arpDepuis',d); return document.getElementById('arpInfo').textContent; },[n,t,d]);
   ok(await p.evaluate(()=>[...document.getElementById('arpDepuis').options].map(o=>o.value).join(' ')==="R 3 5 6 7"),'menu Depuis : R 3 5 6 7');
   let s=await regle(7,'m7','R'); ok(/^Sol m7 : Sol \(R\)/.test(s),'R : comme avant — '+s);

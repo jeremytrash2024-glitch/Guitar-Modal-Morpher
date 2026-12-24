@@ -5,7 +5,7 @@ let F='file://'+path.resolve(process.argv[2]);
 if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('seq.push(monte[i],monte[i+2],monte[i+1],monte[i+3])','seq.push(monte[i],monte[i+1],monte[i+2],monte[i+3])'); fs.writeFileSync('/tmp/sab1722.html',h); F='file:///tmp/sab1722.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const ctx=await b.newContext({viewport:{width:393,height:851}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto(F); await p.waitForTimeout(1300);
-  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); document.getElementById('accArpeges').open=true; });
+  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); localStorage.removeItem('gmmArpOutil'); enterApp(); if(window._mt) _mt.choisir('arpeges'); document.getElementById('accArpeges').open=true; });
   ok(await p.evaluate(()=>!!document.getElementById('arpSens')),'bouton du sens présent');
   if(!(await p.evaluate(()=>!!document.getElementById('arpSens')))) throw new Error('pas de bouton');
   const regle=async(n,t,d)=>p.evaluate(([n,t,d])=>{ const set=(id,v)=>{ const e=document.getElementById(id); e.value=String(v); e.dispatchEvent(new Event('change')); }; set('arpNote',n); set('arpType',t); set('arpDepuis',d); },[n,t,d]);

@@ -5,7 +5,7 @@ let F='file://'+path.resolve(process.argv[2]);
 if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('if(editIv.has(s)) editIv.delete(s); else editIv.add(s);','editIv.add(s);'); fs.writeFileSync('/tmp/sab1715.html',h); F='file:///tmp/sab1715.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const ctx=await b.newContext({viewport:{width:393,height:851}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto(F); await p.waitForTimeout(1300);
-  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); enterApp(); const a=document.getElementById('accArpeges'); a.open=true; document.getElementById('arpNote').value="4"; document.getElementById('arpNote').dispatchEvent(new Event('change')); document.getElementById('arpType').value="m"; document.getElementById('arpType').dispatchEvent(new Event('change')); });
+  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); enterApp(); if(window._mt) _mt.choisir('arpeges'); const a=document.getElementById('accArpeges'); a.open=true; document.getElementById('arpNote').value="4"; document.getElementById('arpNote').dispatchEvent(new Event('change')); document.getElementById('arpType').value="m"; document.getElementById('arpType').dispatchEvent(new Event('change')); });
   await p.click('#arpEditer'); await p.waitForTimeout(100);
   let e=await p.evaluate(()=>window._arpOutilEtat()); ok(e.edit && [...e.editIv].sort((a,b)=>a-b).join()==="0,3,7",'✎ Éditer part de Mi m : R b3 5');
   ok(await p.evaluate(()=>document.querySelectorAll('#arpDegres .arp-deg').length===12 && document.getElementById('arpEdit').style.display===""),'12 boutons de degrés');
@@ -22,7 +22,7 @@ if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('if(editIv.has(
   ok(await p.evaluate(()=>[...document.getElementById('arpType').options].some(o=>/^★ m7\(11\)$/.test(o.textContent))),'nommé « ★ m7(11) » dans le menu');
   await p.reload(); await p.waitForTimeout(1300);
   e=await p.evaluate(()=>Object.assign(window._arpOutilEtat(),{opt:[...document.getElementById('arpType').options].some(o=>o.textContent==="★ m7(11)")})); ok(e.perso.length===1 && /^p\d/.test(e.type) && e.opt,'gardé après rechargement');
-  await p.evaluate(()=>{ enterApp(); document.getElementById('accArpeges').open=true; }); await p.click('#arpSuppr'); e=await p.evaluate(()=>window._arpOutilEtat());
+  await p.evaluate(()=>{ enterApp(); if(window._mt) _mt.choisir('arpeges'); document.getElementById('accArpeges').open=true; }); await p.click('#arpSuppr'); e=await p.evaluate(()=>window._arpOutilEtat());
   const reste=await p.evaluate(()=>[...document.getElementById('arpType').options].some(o=>/^★/.test(o.textContent))); ok(e.perso.length===0 && e.type==="maj7" && !reste,'🗑 : supprimé');
   const badge=await p.evaluate(()=>+(document.getElementById('versionBadge').textContent.match(/v(\d+)/)||[])[1]); ok(badge>=1715,'badge ≥ v1715');
   ok(!errs.length,'pas d\'erreur JS '+errs.slice(0,1));

@@ -5,7 +5,7 @@ let F='file://'+path.resolve(process.argv[2]);
 if(SAB){ const h=fs.readFileSync(process.argv[2],'utf8').replace('iv().map(s=>epeler(s)+" ("','iv().map(s=>ARP_FR[(note+s)%12]+" ("'); fs.writeFileSync('/tmp/sab1716.html',h); F='file:///tmp/sab1716.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
  try{ const ctx=await b.newContext({viewport:{width:393,height:851}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto(F); await p.waitForTimeout(1300);
-  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); enterApp(); document.getElementById('accArpeges').open=true; });
+  await p.evaluate(()=>{ localStorage.removeItem('gmmArpPerso'); enterApp(); if(window._mt) _mt.choisir('arpeges'); document.getElementById('accArpeges').open=true; });
   const info=async(n,t)=>p.evaluate(([n,t])=>{ const a=document.getElementById('arpNote'), y=document.getElementById('arpType'); a.value=String(n); a.dispatchEvent(new Event('change')); y.value=t; y.dispatchEvent(new Event('change')); return document.getElementById('arpInfo').textContent; },[n,t]);
   const notes=s=>s.split(':')[1].split('·').map(x=>x.trim().split(' (')[0]).join(' ');
   let s=await info(7,'m7'); ok(notes(s)==="Sol Si♭ Ré Fa",'Sol m7 : '+s);
