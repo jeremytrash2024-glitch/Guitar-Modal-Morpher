@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1862 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1863 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1863 (essai), Triades & quartes, Jérémy : « la guitare est trop forte comparée à la nappe » → nappe +3 à +4 dB, guitare −3 dB de réglage : écart d'environ 9 dB ramené à 3 ou 4 (300-3000 Hz). Script outils/patch1863.py, test tqson1862-test.js resserré.
 - 24/12 — v1862 (essai), Triades & quartes refait, dernier écran de l'ordre convenu (maquette outils/maquettes/triades1861.js ; ses choix : A sur le manche ; note par note ou plaquée, et ce qui tient dessous, au choix dans ⚙). Calcul inchangé (_tq). Code outils/tq1862/ (window._qt, body.triades, réglages gmmQT), outils/patch1862.py ; tests tq1862-test.js (4633 formes, dessin relu corde par corde, 8 formats) et tqson1862-test.js (bourdon stable à 1,2 dB près, environ 9 dB sous la guitare). Le pad warm_pad seul bat de 6 dB sur une note isolée : bourdon à part, qt_bourdon.
 - 24/12 — v1861 (essai), Palette d'émotions, demande de Jérémy (« tenir l'accord du pad pour pouvoir jouer la gamme par-dessus ») : ∞ Tenir l'accord / ■ Relâcher ; la nappe reste sous le manche touché, la gamme et Avec, et change avec l'émotion (‹ ›) ou le doigté ; elle se tait en sortant ou en ouvrant une grille. v1860 : « très bien ». Script outils/patch1861.py ; tests emo1859 et emoson1860 complétés. Suite : maquette de Triades & quartes.
 - 24/12 — v1860 (essai), retours de Jérémy sur Palette d'émotions : « c'est bien mais j'avais un meilleur son avant, avec un pad » → la nappe d'avant par défaut (warm_pad, note de couleur en velvet_saw), tenue d'un accord à l'autre, −20 dB ; Nylon, Folk, Piano dans ⚙, remontés au même niveau. « Quand on teste dans des grilles, la transition est trop brutale (volumes) » → mesuré : les grilles jouaient 10 à 18 dB au-dessus de la fiche ; la grille essayée entre maintenant en fondu sur 4 s puis joue à son niveau normal (_entreeDouce, sur _sortieFinale). « L'ordre inverse, commencer soft » → d'Onirique à Tension maximale, aussi dans Choisir une grille rangé par émotion. Script outils/patch1860.py (remplace le module emo1859), test emoson1860-test.js (mesure le son) ; emo1625 adapté au nouvel ordre.
