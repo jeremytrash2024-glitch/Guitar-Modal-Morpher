@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1847 · 24/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1848 · 24/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5787,17 +5787,17 @@ const SEQ_TRACKS=[
 const LECONS=[
 {id:"couleurs",     label:"🎨 Couleurs d'accord",   desc:"Reconnaitre une sonorite a l'oreille et savoir la nommer : ce que 7alt, maj7#11 ou min(maj7) font vraiment entendre."},
 {id:"dominantes",   label:"⚡ Dominantes & tensions", desc:"Du 7 nu au 7alt : comment une dominante se colore, se retarde, se substitue, et ce qu'elle promet."},
-{id:"melodique",    label:"🌗 Mineur melodique",     desc:"Lydien dominant, superlocrien, min(maj7) : une seule gamme, plusieurs visages selon l'accord qu'on pose dessous."},
+{id:"melodique",    label:"🌗 Mineur mélodique",     desc:"Lydien dominant, superlocrien, min(maj7) : une seule gamme, plusieurs visages selon l'accord qu'on pose dessous."},
 {id:"lydien",       label:"✨ Lydien & la #11",      desc:"La quarte augmentee : l'accord qui eclaire sans jamais vouloir resoudre, et ce qu'on en fait."},
 {id:"harmonique",   label:"🕯 Mineur & majeur harmonique", desc:"La seconde augmentee : le son espagnol, oriental et de film noir, en mineur comme en majeur."},
-{id:"cordes-vides", label:"🎻 Cordes a vide & bourdons", desc:"Laisser sonner des notes fixes pendant que l'harmonie bouge dessous : le role d'une meme corde change a chaque accord."},
-{id:"basses",       label:"🪜 Basses & pedales",     desc:"Pedales tenues, basses etrangeres, lignes qui descendent : quand c'est la basse qui raconte, pas les accords."},
-{id:"metrique",     label:"⏱ Metrique",             desc:"7/8, half-time, modulation metrique : ce qui se passe quand la pulsation elle-meme devient le sujet."},
-{id:"diminue",      label:"🔗 Diminue & chromatisme", desc:"L'accord qui n'appartient a personne et relie tout : ponts diminues et glissements par demi-tons. C'est ici que vivent les gammes symetriques du corpus — mesure faite, elles y servent presque toujours a un dim7 de passage."},
+{id:"cordes-vides", label:"🎻 Cordes à vide & bourdons", desc:"Laisser sonner des notes fixes pendant que l'harmonie bouge dessous : le role d'une meme corde change a chaque accord."},
+{id:"basses",       label:"🪜 Basses & pédales",     desc:"Pedales tenues, basses etrangeres, lignes qui descendent : quand c'est la basse qui raconte, pas les accords."},
+{id:"metrique",     label:"⏱ Métrique",             desc:"7/8, half-time, modulation metrique : ce qui se passe quand la pulsation elle-meme devient le sujet."},
+{id:"diminue",      label:"🔗 Diminué & chromatisme", desc:"L'accord qui n'appartient a personne et relie tout : ponts diminues et glissements par demi-tons. C'est ici que vivent les gammes symetriques du corpus — mesure faite, elles y servent presque toujours a un dim7 de passage."},
 {id:"cadences",     label:"🎯 Cadences & ii-V-I",     desc:"Comment une suite d'accords promet un point d'arrivee, le retarde, le detourne ou le rate : de l'anatole aux cycles de tierces."},
 {id:"voicings",     label:"🖐 Voicings & conduite de voix", desc:"Drop 2, quartal, shell : la meme harmonie change de sens selon l'ordre des notes et selon ce que fait chaque voix d'un accord au suivant."},
 {id:"exotiques",    label:"🏜 Gammes exotiques",       desc:"Hongroise, phrygien dominant : ce qui sort du systeme majeur/mineur et s'entend immediatement comme ailleurs."},
-{id:"modal",        label:"🌑 Modal — tenir sans resoudre", desc:"Installer une couleur et y rester : pas de cadence a attendre, c'est la duree et le choix des accords qui font tout le mouvement."},
+{id:"modal",        label:"🌑 Modal — tenir sans résoudre", desc:"Installer une couleur et y rester : pas de cadence a attendre, c'est la duree et le choix des accords qui font tout le mouvement."},
 {id:"immobile",     label:"🪨 Ce qui ne bouge pas",  desc:"Une note, deux cordes ou une main qui restent en place pendant que l'harmonie se deplace dessous : le sens change sans que le son change. Du bourdon evident jusqu'a la grille ou un seul doigt bouge."},
 {id:"frottements",  label:"🧨 La note qui frotte",    desc:"Sur un accord tenu, deux ou trois notes de la gamme derangent — celles posees un demi-ton au-dessus d'une note de l'accord. Ce ne sont pas des interdits mais des notes a traverser : parfaites en passage, ecrasantes en note longue."},
   // v845 — La lecon pentatonique promise en v739 (« on ouvrira quand il y aura de quoi
@@ -32167,9 +32167,10 @@ window._retour=(function(){
     if(window._mt && _mt.rentrer()) return;   // v1847
     let x; while((x=pile.pop()) && x.grille!==cle());
     if(x){ document.querySelector('#tabBar .tab-btn[data-target="'+x.tab+'"]').click(); if(x.outil && window._entrain) _entrain.choisir(x.outil); if(x.vue && window._mt) _mt.choisir(x.vue); scrollTo(0,0); return; }
-    const o=origine; showHome(); if(o==="penta" && window._pentagam) _pentagam.rouvrir(); }
+    const o=origine; showHome(); if(o==="penta" && window._pentagam) _pentagam.rouvrir(); else if(o==="choix" && window._choix) _choix.rouvrir(); }   // v1848
   { const a=_pentaMapOpenTraining; _pentaMapOpenTraining=function(){ const r=a.apply(this,arguments); pile=[]; origine="penta"; return r; }; }   // venu d'Arpège et gammes : ← y ramène
   new MutationObserver(()=>{ if(B.classList.contains("home-open")){ pile=[]; origine=null; } }).observe(B,{attributes:true,attributeFilter:["class"]});
+  retour.depuis=x=>{ pile=[]; origine=x; };   // v1848
   retour.pile=()=>pile.map(x=>x.tab+(x.outil?"/"+x.outil:"")); return retour;
 })();
 </script>
@@ -32289,6 +32290,88 @@ window._mt=(function(){
   $("emPlus").addEventListener("click",()=>{ if(on) gamme(); }); let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(on){ taire(); renderFretboard(); rendre(); } },110); });
   sync();
   return {vue:()=>on?vue:"", choisir, ordre, arp, allumer, actif:()=>on, rentrer, montrer:d=>{ if(on){ sel=d; accord(); } }, dessine:()=>on, pas:()=>on?30000/Math.max(40,+$("tempoSlider").value||80):260};
+})();
+</script>
+<style>/* v1848 — CHOISIR UNE GRILLE (maquette de Jérémy : A, la liste) : styles, leçons, émotions en tuiles, une ligne par grille, on touche pour voir ses accords. En px : tient avec le texte agrandi. */
+#homeScreen #playPanel:not(.hidden){position:fixed;inset:0;z-index:5;box-sizing:border-box;max-width:none;margin:0;padding:10px max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:stretch;gap:9px;background:#000;color:#fff;text-align:left;}
+#cgVieux{display:none !important;}
+#playPanel :is(.cg-b,#cgListe button,#cgTuiles button){box-sizing:border-box;min-width:0;margin:0;font-family:inherit;cursor:pointer;} #playPanel .cg-b{min-height:42px;padding:0 8px;border:1px solid #2a3040;border-radius:11px;background:#12151d;color:#c9cedb;font-size:14.5px;font-weight:600;} #playPanel .cg-b[aria-pressed=true]{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#cgTete{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;align-items:center;flex:none;} #cgTete h2{margin:0;font-size:min(20px,5.6vw);font-weight:700;line-height:1.2;color:#fff;text-align:center;} #cgTete #cgLoupe{padding:0;font-size:17px;} #playPanel #playBackBtn{position:static;width:42px;height:44px;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font-size:22px;opacity:1 !important;transform:none !important;pointer-events:auto !important;}
+#cgCherche{display:none;box-sizing:border-box;width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #3f78e8;border-radius:11px;background:#12151d;color:#fff;font-family:inherit;font-size:16px;} #cgCherche::-webkit-search-cancel-button{display:none;} #playPanel.cherche h2{display:none;} #playPanel.cherche #cgCherche{display:block;} #playPanel.cherche :is(#cgAxes,#cgFam,#cgTuiles){display:none;}
+#cgAxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:none;} #playPanel #cgFam{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;min-height:46px;padding:0 14px;color:#fff;font-size:16px;text-align:left;} #cgFam small{color:#9fb0d0;font-size:13px;font-weight:500;}
+#cgCorps{flex:1 1 0;min-height:0;position:relative;} #cgCorps>div{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));}
+#playPanel:not(.menu) #cgTuiles,#playPanel.menu:not(.cherche) :is(#cgListe,#cgFam){display:none;}
+#cgTuiles .cg-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} #cgTuiles .cg-t button{display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 10px;border:1px solid #2a3040;border-radius:11px;background:#12151d;color:#fff;font-size:14.5px;font-weight:600;line-height:1.2;text-align:left;} #cgTuiles u{flex:none;text-decoration:none;font-size:20px;} #cgTuiles span{min-width:0;overflow-wrap:break-word;} #cgTuiles small{display:block;margin-top:1px;color:#9fb0d0;font-size:12.5px;font-weight:500;} #cgTuiles button[aria-pressed=true]{border-color:#3f78e8;background:#16264a;} #cgTuiles #axeNonClassees{margin:12px 0 0 !important;font-size:12.5px !important;}
+.cg-r{margin:0 0 7px;border:1px solid #232938;border-radius:12px;background:#0d0f15;} .cg-r>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;padding:8px 11px;border:0;border-radius:12px;background:none;color:#fff;text-align:left;} .cg-r strong{font-size:15.5px;line-height:1.25;font-weight:700;} .cg-r em{font-style:normal;font-size:12.5px;color:#a9b0c0;white-space:nowrap;} .cg-r em b{color:#e8b84d;font-weight:600;} .cg-r>button p{grid-column:1/-1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.35;color:#8fb4ff;}
+.cg-r.ouvert{border:2px solid #3f78e8;background:#0f1422;} .cg-r.ouvert>button{padding-bottom:4px;} .cg-r.ouvert>button p.cg-s{color:#b9a4ea;white-space:normal;} .cg-r.ouvert>button p.cg-c{white-space:normal;} .cg-c span{border-radius:5px;padding:0 1px;} .cg-c span.joue{background:#ffd24a;color:#14161c;}
+.cg-d{padding:2px 11px 11px;} .cg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;} .cg-g div{min-width:0;padding:3px 1px;border:1px solid transparent;border-radius:9px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.25;color:#fff;} .cg-g div.joue{border-color:#ffd24a;background:#1d2030;} .cg-g svg{max-height:128px;margin:2px auto 0;}
+.cg-q{margin:6px 0 0;font-size:13.5px;line-height:1.42;color:#c9cedb;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;} .cg-q.tout{display:block;} .cg-o{margin:6px 0 0;font-size:12.5px;color:#9fb0d0;}
+.cg-a{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:9px;} #cgListe .cg-a button{width:100% !important;max-width:none !important;min-height:44px;margin:0 !important;padding:0 8px !important;border:1px solid #2a3040;border-radius:11px;background:#12151d;color:#fff;font-size:15px !important;font-weight:600;} #cgListe #enterPlayBtn{border-color:#3f78e8;background:#234a9c;} #cgListe .cg-e.joue{border-color:#27ae60;background:#2ecc71;color:#06210f;}
+#cgNombre{margin:0 0 8px;font-size:13.5px;color:#a9b0c0;}
+@media (orientation:landscape) and (max-height:600px){
+  #homeScreen #playPanel:not(.hidden){padding:5px max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:36px minmax(0,1fr);gap:6px 7px;}
+  #cgTete{display:contents;} #cgTete h2{display:none;} #playPanel #playBackBtn{grid-column:1;grid-row:1;width:36px;height:36px;} #cgAxes{grid-column:1;grid-row:1;margin-left:44px;grid-template-columns:repeat(3,minmax(0,110px));} #playPanel .cg-b{min-height:36px;font-size:14px;} #cgTete #cgLoupe{grid-column:2;grid-row:1;width:46px;} #playPanel.cherche #cgCherche{grid-column:1;grid-row:1;width:auto;margin-left:44px;height:36px;}
+  #playPanel #cgFam{display:none;} #cgCorps{grid-column:1/3;grid-row:2;} #playPanel:not(.cherche) #cgCorps>#cgTuiles{display:block;right:auto;width:200px;} #playPanel:not(.cherche) #cgCorps>#cgListe{display:block;left:212px;}
+  #cgTuiles .cg-t{grid-template-columns:minmax(0,1fr);gap:5px;} #cgTuiles .cg-t button{min-height:36px;padding:2px 9px;gap:8px;font-size:13px;} #cgTuiles u{font-size:15px;} #cgTuiles span{display:flex;flex:1;align-items:center;justify-content:space-between;gap:6px;} #cgTuiles small{flex:none;margin:0;font-size:12px;} #cgTuiles small i{display:none;} #cgTuiles button[aria-pressed=true]{background:#234a9c;} #cgTuiles #axeNonClassees{display:none;}
+  #cgListe .cg-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start;} .cg-r{margin:0;} .cg-r>button{padding:6px 10px;} .cg-r.ouvert{grid-column:1/-1;}
+  .cg-d{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px;padding:2px 10px 9px;} .cg-r.ouvert>button p.cg-c{white-space:nowrap;} .cg-g{grid-row:1/4;align-self:start;} .cg-g svg{max-height:92px;} .cg-g div{padding:1px;} .cg-a{margin-top:7px;} #cgListe .cg-a button{min-height:38px;font-size:14px !important;} .cg-q{margin-top:0;font-size:13px;line-height:1.35;} .cg-o{margin-top:3px;font-size:12px;} .cg-a{align-self:end;}
+}
+</style>
+<script>
+// v1848 — Choisir une grille (maquette A de Jérémy). Les anciens menus Style / Progression restent, cachés : ils tiennent l'ordre des grilles et servent aux flèches ⏮ ⏭ du paysage. Ici, on les montre en tuiles et en liste.
+window._choix=(function(){
+  const $=id=>document.getElementById(id), P=$("playPanel"), pays=()=>matchMedia("(orientation:landscape) and (max-height:600px)").matches;
+  const E=(t,id,c,h)=>{ const e=document.createElement(t); if(id) e.id=id; if(c) e.className=c; if(h) e.innerHTML=h; if(t==="button") e.type="button"; return e; }, X=(t,c,s)=>{ const e=E(t,null,c); e.textContent=s; return e; };
+  P.setAttribute("data-nofr","");
+  const dos=$("playBackBtn"), infos=$("axeNonClassees"), ouvrir=$("enterPlayBtn"), fs=$("famSelect"), ps=$("progSelect");
+  const vieux=E("div","cgVieux"); vieux.append(...P.children); const tete=E("div","cgTete"), h=E("h2",null,null,"Choisir une grille"), ch=E("input","cgCherche"), lo=E("button","cgLoupe","cg-b","🔍"), axes=E("div","cgAxes"), fam=E("button","cgFam","cg-b"), corps=E("div","cgCorps"), tuiles=E("div","cgTuiles",null,'<div class="cg-t"></div>'), liste=E("div","cgListe");
+  ch.type="search"; ch.placeholder="Un nom, un artiste, un accord"; ch.setAttribute("aria-label","Chercher une grille"); ch.autocomplete="off"; ch.spellcheck=false; lo.setAttribute("aria-label","Chercher"); axes.setAttribute("role","group"); axes.setAttribute("aria-label","Ranger par");
+  [["style","Styles"],["lecon","Leçons"],["emotion","Émotions"]].forEach(([k,n])=>{ const b=X("button","cg-b",n); b.type="button"; b.dataset.a=k; b.addEventListener("click",()=>changerAxe(k)); axes.append(b); });
+  tete.append(dos,h,ch,lo); corps.append(tuiles,liste); tuiles.append(infos); P.append(vieux,tete,axes,fam,corps);
+  ouvrir.textContent="Ouvrir";
+  // ce qu'on a choisi la dernière fois, par rangement
+  let memo={}, menu=false, parBouton=false, cherche=null, ouvert=null, jeu=null, table=null; try{ memo=JSON.parse(localStorage.getItem("gmmChoix")||"{}")||{}; }catch(e){}
+  const garder=()=>{ try{ localStorage.setItem("gmmChoix",JSON.stringify(memo)); }catch(e){} };
+  const fr=t=>typeof _frTraduire==="function"?_frTraduire(t):t, coupe=l=>{ const i=l.indexOf(" "); return [l.slice(0,i),l.slice(i+1)]; }, nomme=n=>{ const i=n.indexOf(" — "); return i<0?[n,""]:[n.slice(0,i),n.slice(i+3)]; };
+  function aller(i){ fs.value=String(i); fillProgSelect(); }
+  { const a=_remplirAxe; _remplirAxe=function(){ const r=a.apply(this,arguments), G=_groupesAxe(), i=G.findIndex(g=>g.label===memo[_axe]); menu=i<0; parBouton=false; if(i>0) aller(i); if(ouvert&&!_currentFamily.grids.includes(ouvert)) ouvert=null; if(ouvert) choisir(ouvert); rendre(true); return r; }; }
+  function changerAxe(k){ taire(); if(k===_axe){ if(!pays()&&!menu){ menu=true; parBouton=true; rendre(true); } return; } _axe=k; try{ localStorage.setItem("guitarModalMorpher.axe",k); }catch(e){} ouvert=null; _remplirAxe(); }
+  // la grille touchée devient celle des anciens menus (les flèches du paysage continuent à partir d'elle)
+  function choisir(g){ let k=_currentFamily?_currentFamily.grids.indexOf(g):-1; if(k<0||cherche!==null){ let G=_groupesAxe(), i=G.findIndex(x=>!x.nouveautes&&x.grids.includes(g)); if(i<0&&_axe!=="style"){ _axe="style"; G=_groupesAxe(); fs.innerHTML=""; G.forEach((x,j)=>fs.append(new Option(x.label,j))); _syncAxeUI(); i=G.findIndex(x=>!x.nouveautes&&x.grids.includes(g)); } if(i>=0){ aller(i); k=_currentFamily.grids.indexOf(g); } } if(k>=0){ ps.value=String(k); showSelectedGrid(); } _selectedGrid=g; }
+  // écouter : les premiers accords, à leur tempo, avec la guitare de l'outil Arpèges
+  function taire(){ if(!jeu) return; jeu.forEach(clearTimeout); jeu=null; liste.querySelectorAll(".joue").forEach(e=>e.classList.remove("joue")); const b=liste.querySelector(".cg-e"); if(b) b.textContent="▶ Écouter"; }
+  function ecouter(g,b,noms){ if(jeu){ taire(); return; } initAudio(); try{ if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){} jeu=[]; b.textContent="■ Arrêter"; b.classList.add("joue"); let t=60;
+    g.chords.slice(0,8).forEach((c,i)=>{ if(!c.voicing) return; const d=Math.max(.7,Math.min(2.6,_chordBeats(c,_chordSig(g,c))*60/(g.tempo||90))), m=voicingToMidi(_parseVoicing(c.voicing),[40,45,50,55,59,64]); jeu.push(setTimeout(()=>{ _accordNet(m,false,d+.1); liste.querySelectorAll(".cg-c .joue,.cg-g .joue").forEach(e=>e.classList.remove("joue")); const s=liste.querySelectorAll(".cg-r.ouvert .cg-c span")[noms[i]]; if(s) s.classList.add("joue"); const v=[...liste.querySelectorAll(".cg-g div")].find(x=>x.dataset.v===c.voicing); if(v) v.classList.add("joue"); },t)); t+=d*1000; });
+    jeu.push(setTimeout(taire,t+250)); }
+  function ligne(g,f){ const r=E("div",null,"cg-r"), b=E("button"), [n,s]=nomme(g.name), o=g===ouvert, et=_noteDe(g.id).n||0, em=X("em",null,""); r.dataset.id=g.id; b.setAttribute("aria-expanded",String(o)); if(et){ em.append(X("b",null,"★"+et)," · "); } em.append((f?coupe(f.label)[0]+" ":"")+"♩ "+g.tempo);
+    b.append(X("strong",null,fr(n)),em); if(o&&s) b.append(X("p","cg-s",fr(s)));
+    const noms=[]; let k=-1, av=null; const p=E("p",null,"cg-c"); g.chords.forEach(c=>{ if(c.name!==av){ k++; av=c.name; if(k) p.append(" · "); p.append(X("span",null,_accFr(c.name))); } noms.push(k); }); b.append(p);
+    b.addEventListener("click",()=>{ taire(); if(ouvert===g) ouvert=null; else { ouvert=g; choisir(g); } remplir(); const x=liste.querySelector(".cg-r.ouvert"); if(x) x.scrollIntoView({block:"nearest"}); }); r.append(b);
+    if(o){ r.classList.add("ouvert"); const d=E("div",null,"cg-d"), V=[], z=E("div",null,"cg-g"); g.chords.forEach(c=>{ if(c.voicing&&V.length<4&&!V.includes(c.voicing)){ V.push(c.voicing); const v=_parseVoicing(c.voicing), i=X("div",null,_accFr(c.name)); i.dataset.v=c.voicing; i.append(buildChordDiagramSVG(v,{rootString:v.findIndex(x=>x&&x.fret!==null)})); const t=i.querySelector("svg text[text-anchor=end]"), w=i.querySelector("svg").getAttribute("viewBox").split(" "); if(t){ t.setAttribute("x",16); i.querySelector("svg").setAttribute("viewBox",`-8 ${w[1]} 128 ${w[3]}`); } z.append(i); } });
+      const q=X("p","cg-q",fr(g.desc||"")); q.addEventListener("click",()=>q.classList.toggle("tout")); const vit=f||(_currentFamily&&_currentFamily.famDe&&_currentFamily.famDe[g.id]), mot=[vit?"Rangée dans "+vit.label:"",_gmmAMelodie(g)?"♪ mélodie écrite, à lire dans le Solfège":""].filter(Boolean).join(" · "), a=E("div",null,"cg-a"), e=X("button","cg-e","▶ Écouter"); e.type="button"; e.addEventListener("click",()=>ecouter(g,e,noms)); a.append(e,ouvrir); d.append(z,q); if(mot) d.append(X("p","cg-o",mot)); d.append(a); r.append(d); }
+    return r; }
+  // chercher : dans toutes les grilles, par nom, artiste, style, accord, puis dans le texte
+  const N=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/♭/g,"b").replace(/♯/g,"#").replace(/’/g,"'"), C=s=>N(s).replace(/\s+/g,"");
+  function trouver(t){ if(!table) table=STYLE_FAMILIES.flatMap(f=>f.grids.map(g=>({g,f,n:N(fr(g.name)),l:N(f.label),c:new Set(g.chords.flatMap(c=>[C(c.name),C(_accFr(c.name))])),d:N(fr(g.desc||""))}))); const q=N(t).trim(), qc=C(t), M=q.split(/\s+/), R=[[],[],[],[]]; if(q.length<2) return null;
+    table.forEach(x=>{ const k=M.every(m=>x.n.includes(m))?0:M.every(m=>(x.n+" "+x.l).includes(m))?1:x.c.has(qc)?2:x.d.includes(q)?3:-1; if(k>=0) R[k].push(x); }); return R.flat(); }
+  function remplir(){ const y=liste.scrollTop; vieux.append(ouvrir); liste.innerHTML=""; const box=E("div",null,"cg-l"); if(cherche!==null){ const R=trouver(cherche); liste.append(X("p",null,!R?"Écris au moins deux lettres : un nom, un artiste, un accord (Ré m11).":R.length?R.length+(R.length>1?" grilles":" grille"):"Rien trouvé. Essaie un seul mot, ou un accord comme Mi 7#9.")); liste.firstChild.id="cgNombre"; (R||[]).forEach(x=>box.append(ligne(x.g,x.f))); }
+    else [...ps.options].forEach(o=>{ const g=_currentFamily.grids[+o.value]; if(g) box.append(ligne(g)); }); liste.append(box); liste.scrollTop=y; }
+  function rendre(haut){ if(P.classList.contains("hidden")||!_currentFamily) return; const G=_groupesAxe(), i=+fs.value, [e,n]=coupe(G[i].label), c=cherche!==null; P.classList.toggle("menu",menu); P.classList.toggle("cherche",c); lo.textContent=c?"✕":"🔍"; lo.setAttribute("aria-label",c?"Fermer la recherche":"Chercher"); axes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===_axe)));
+    fam.innerHTML=""; const s=X("span",null,e+" "+n+" "); s.append(X("small",null,"· "+G[i].grids.length)); fam.append(s,X("span",null,"▾")); fam.setAttribute("aria-label","Changer : "+n);
+    const T=tuiles.firstChild; T.innerHTML=""; G.forEach((g,k)=>{ const [u,m]=coupe(g.label), b=E("button"), q=X("span",null,m), z=X("small",null,String(g.grids.length)); z.append(X("i",null,g.grids.length>1?" grilles":" grille")); z.lastChild.style.fontStyle="normal"; q.append(z); b.append(X("u",null,u),q); b.setAttribute("aria-pressed",String(k===i&&(!menu||parBouton||pays()))); b.addEventListener("click",()=>{ taire(); memo[_axe]=g.label; garder(); ouvert=null; aller(k); menu=false; parBouton=false; rendre(true); }); T.append(b); });
+    remplir(); if(haut){ liste.scrollTop=0; const o=liste.querySelector(".cg-r.ouvert"); if(o) o.scrollIntoView({block:"center"}); const t=T.querySelector("[aria-pressed=true]"); if(t&&pays()) t.scrollIntoView({block:"nearest"}); } }
+  fam.addEventListener("click",()=>{ taire(); menu=true; parBouton=true; rendre(true); });
+  const fermer=()=>{ taire(); cherche=null; ch.value=""; ouvert=null; ch.blur(); rendre(true); };
+  lo.addEventListener("click",()=>{ if(cherche!==null){ fermer(); return; } taire(); cherche=""; ouvert=null; rendre(true); ch.focus(); });
+  let att=0; ch.addEventListener("input",()=>{ clearTimeout(att); att=setTimeout(()=>{ if(cherche===null) return; taire(); cherche=ch.value; ouvert=null; remplir(); liste.scrollTop=0; },140); });
+  // ← : la recherche, puis le menu ouvert à la main, puis l'accueil
+  tete.addEventListener("click",e=>{ if(!e.target.closest("#playBackBtn")) return; if(cherche!==null){ e.stopPropagation(); fermer(); } else if(menu&&parBouton&&!pays()){ e.stopPropagation(); menu=false; parBouton=false; rendre(true); } },true);
+  // Ouvrir : ← dans la grille ramènera ici, sur la même ligne
+  ouvrir.addEventListener("click",()=>{ taire(); if(cherche!==null){ cherche=null; ch.value=""; memo[_axe]=_currentFamily.label; garder(); } else if(memo[_axe]!==_currentFamily.label){ memo[_axe]=_groupesAxe()[+fs.value].label; garder(); } if(window._retour&&_retour.depuis) _retour.depuis("choix"); },true);
+  function rouvrir(){ applyHomeChoice("style"); }
+  new MutationObserver(()=>{ if(P.classList.contains("hidden")) taire(); else if(!liste.childElementCount) rendre(true); }).observe(P,{attributes:true,attributeFilter:["class"]});
+  let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!P.classList.contains("hidden")&&cherche===null) rendre(true); },120); });
+  return {rouvrir, trouver:q=>(trouver(q)||[]).map(x=>x.g.id), etat:()=>({axe:_axe,menu,cherche,ouvert:ouvert&&ouvert.id,joue:!!jeu})};
 })();
 </script>
 </body>
