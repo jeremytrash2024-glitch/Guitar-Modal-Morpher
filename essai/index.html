@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1854 · 24/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1855 · 24/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -25889,7 +25889,7 @@ function _rcrArrange(mels, chords, etape){ const res=[]; let prev=null;
 let _rcrEtape="C", _rcrExt=false, _rcrRythme="charleston", _rcrSel={}, _rcrTm=[], _rcrSeq=[];
 function _rcrPret(){ return _cmDir==="m2c" && _cmMelody.length>=2 && _cmMelody.every((n,i)=>_cmChoices[i]); }
 function _rcrMaj(){ const b=document.getElementById("cmRcrBtn"); if(b) b.hidden=!_rcrPret(); const P=document.getElementById("cmRcr"); if(P && !P.hidden){ if(_rcrPret()) _rcrRendre(); else _rcrFermer(); } }
-function _rcrSvg(frets, labels, melS){ const fx=frets.filter(x=>x!==null&&x>0), b=fx.length?Math.min(...fx):1, W=110,H=118,x0=26,dx=(W-36)/5,y0=20,dy=21;
+function _rcrSvg(frets, labels, melS){ const fx=frets.filter(x=>x!==null&&x>0), b=fx.length?Math.min(...fx):1, W=126,H=118,x0=26,dx=17.4,y0=20,dy=21;
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:118px" role="img">`;
   for(let i=0;i<6;i++) s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+4*dy}" stroke="#8e939b" stroke-width="1"/>`;
   for(let j=0;j<=4;j++) s+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+5*dx}" y2="${y0+j*dy}" stroke="#4a4e57" stroke-width="${j===0&&b===1?3:1}"/>`;
@@ -25897,28 +25897,28 @@ function _rcrSvg(frets, labels, melS){ const fx=frets.filter(x=>x!==null&&x>0), 
   frets.forEach((f,i)=>{ const x=x0+i*dx; if(f===null){ s+=`<text x="${x}" y="${y0-6}" text-anchor="middle" font-size="10" fill="#7d828b">×</text>`; return; }
     if(f===0){ s+=`<circle cx="${x}" cy="${y0-8}" r="4" fill="none" stroke="#cfd3da" stroke-width="1.4"/>`; }
     const y=f===0?y0-8:y0+(f-b+.5)*dy, lab=labels[i]||"", rac=lab==="R", mel=i===melS;
-    if(mel) s+=`<circle class="rcr-mel" cx="${x}" cy="${y}" r="10.5" fill="none" stroke="#e8b931" stroke-width="2.2"/>`;
+    if(mel) s+=`<circle class="rcr-mel" cx="${x}" cy="${y}" r="10" fill="none" stroke="#e8b931" stroke-width="2.2"/>`;
     if(f>0) s+=`<circle cx="${x}" cy="${y}" r="8" fill="${rac?"#e8b931":"#3d8bff"}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${lab.length>2?7:8.5}" font-weight="700" fill="${rac?"#111":"#fff"}">${lab}</text>`; });
   return s+`</svg>`; }
 const RCR_RYT={blocs:{nom:"Blocs",ev:[[0,"tout",4]]}, charleston:{nom:"Charleston",ev:[[0,"basse",1.5],[0,"mel",4],[1.5,"acc",.5]]}, basse24:{nom:"Basse + 2 et 4",ev:[[0,"basse",1],[0,"mel",4],[1,"acc",.4],[2,"basse",1],[3,"acc",.4]]}};
 function _rcrRendre(){ const P=document.getElementById("cmRcr"); if(!P) return; const et=_rcrEtape==="Y"?(_rcrExt?"C+":"C"):(_rcrEtape==="C"&&_rcrExt?"C+":_rcrEtape);
   _rcrSeq=_rcrArrange(_cmMelody, _cmMelody.map((n,i)=>_cmChoices[i]), et);
-  _rcrSeq.forEach((c,i)=>{ const k=_rcrSel[i+":"+et]; if(k!==undefined && c.alts[k]) Object.assign(c,c.alts[k]); });
+  _rcrSeq.forEach((c,i)=>{ const k=_rcrSel[i+":"+et], a=k&&c.alts.find(x=>x.frets&&x.frets.join()===k); if(a) Object.assign(c,{partiel:false,seule:false,basse:0},a); });
   P.querySelectorAll("#cmRcrEtapes button").forEach(b=>b.classList.toggle("on",b.dataset.v===_rcrEtape));
   P.querySelectorAll("#cmRcrRythmes button").forEach(b=>b.classList.toggle("on",b.dataset.v===_rcrRythme));
   document.getElementById("cmRcrRythmes").hidden=_rcrEtape!=="Y"; const ex=document.getElementById("cmRcrExt"); ex.hidden=_rcrEtape==="R"; ex.classList.toggle("on",_rcrExt); ex.textContent=(_rcrExt?"✓ ":"")+"+ Extensions";
-  const T={R:"<b>Racine</b> : la mélodie en haut, la fondamentale en bas, rien d'autre. Deux notes, et la grille s'entend déjà.",
-    C:"<b>Accord</b> : la 3ce et la 7e se glissent entre la basse et la mélodie. Ce sont elles qui disent majeur, mineur ou dominante."+(_rcrExt?" Les extensions (9, 11, 13) s'ajoutent quand elles tiennent sous les doigts.":""),
-    Y:"<b>Rythme</b> : les mêmes doigtés, cassés en "+RCR_RYT[_rcrRythme].nom.toLowerCase()+". La mélodie tient par-dessus pendant que l'accord bouge."};
-  const basses=_cmMelody.filter(n=>n.string<4).length;   /* la place sous la mélodie : sur Si et Mi aigu, on a toute la main */
-  document.getElementById("cmRcrTxt").innerHTML=T[_rcrEtape]+(basses&&_rcrEtape!=="R"?` <span style="color:#e0b0ff">${basses} note${basses>1?"s":""} de ta mélodie ${basses>1?"sont":"est"} sur les cordes graves : il reste peu de place dessous. Pose-la sur Si ou Mi aigu pour avoir tout l'accord.</span>`:"");
+  const T={R:"<b>Racine</b> : ta note en haut, la fondamentale en bas, rien d'autre.",
+    C:"<b>Accord</b> : la 3ce et la 7e entre la basse et ta note, juste ce qu'il faut pour dire la couleur."+(_rcrExt?" Les extensions (9, 11, 13) s'ajoutent quand elles tiennent sous les doigts.":""),
+    Y:"<b>Rythme</b> : les mêmes doigtés, cassés en "+RCR_RYT[_rcrRythme].nom.toLowerCase()+". Ta note tient par-dessus."};
+  const haut=window._arr&&_arr.oct();
+  document.getElementById("cmRcrTxt").innerHTML=(haut?`<span style="color:#e0b0ff">Toute ta mélodie sonne une octave plus haut : il faut de la place dessous pour les accords.</span>`:T[_rcrEtape]);
   const box=document.getElementById("cmRcrCartes"); box.innerHTML="";
   _rcrSeq.forEach((c,i)=>{ const card=document.createElement("div"); card.className="rcr-carte"; const sym=_cmChoices[i]&&_cmChoices[i].symbol||"?";
     const cordesN=["Mi grave","La","Ré","Sol","Si","Mi aigu"];
-    card.innerHTML=`<b>${sym}</b>`+(c.frets?_rcrSvg(c.frets,c.labels,(c.mel||_cmMelody[i]).string)+(c.harris?`<div class="rcr-note rcr-depl">forme Harris (drop 2), ta note en haut</div>`:"")+(c.deplace?`<div class="rcr-note rcr-depl">${c.deplace==="octave"?"mélodie à l'octave, pour avoir l'accord dessous":"mélodie rejouée sur la corde de "+cordesN[c.mel.string]+", case "+c.mel.fret+" : même note, plus de place dessous"}</div>`:"")+(_rcrEtape!=="R"&&c.partiel?`<div class="rcr-note">une seule couleur : pas la place pour les deux</div>`:""):`<div style="font-size:.72rem;color:var(--text-dim);padding:20px 4px">rien de jouable ici</div>`);
+    card.innerHTML=`<b>${sym}</b>`+(c.frets?_rcrSvg(c.frets,c.labels,(c.mel||_cmMelody[i]).string)+(c.harris?`<div class="rcr-note rcr-depl">forme Harris (drop 2), ta note en haut</div>`:"")+(c.seule?`<div class="rcr-note">ta note seule : rien de jouable dessous</div>`:_rcrEtape!=="R"&&(c.basse||c.partiel)?`<div class="rcr-note">${[c.basse?"basse : "+c.labels.find(x=>x):"",c.partiel?"sans la "+(c.labels.some(x=>x==="3"||x==="♭3")?"7e":"3ce"):""].filter(Boolean).join(" · ")}</div>`:""):`<div style="font-size:.72rem;color:var(--text-dim);padding:20px 4px">rien de jouable ici</div>`);
     if(c.alts&&c.alts.length>1){ const k=c.alts.findIndex(a=>a.frets.join()===String(c.frets&&c.frets.join())); const v=document.createElement("div"); v.className="rcr-var";
       v.innerHTML=`<button type="button">‹</button><span>${k+1}/${c.alts.length}</span><button type="button">›</button>`;
-      const [p,,n]=v.children; const go=d=>{ const nk=(k+d+c.alts.length)%c.alts.length; _rcrSel[i+":"+et]=c.alts.indexOf(c.alts[nk]); _rcrRendre(); _rcrJouerUn(i); };
+      const [p,,n]=v.children; const go=d=>{ const nk=(k+d+c.alts.length)%c.alts.length; _rcrSel[i+":"+et]=c.alts[nk].frets.join(); _rcrRendre(); _rcrJouerUn(i); };
       p.addEventListener("click",()=>go(-1)); n.addEventListener("click",()=>go(1)); card.appendChild(v); }
     if(_rcrEtape==="Y"){ const g=document.createElement("div"); g.className="rcr-grille"; const cel=Array.from({length:8},(_,j)=>({b:0,a:0,m:j===0}));
       RCR_RYT[_rcrRythme].ev.forEach(([t,q])=>{ const j=Math.round(t*2); if(q==="basse"||q==="tout") cel[j].b=1; if(q==="acc"||q==="tout") cel[j].a=1; });
@@ -26056,8 +26056,9 @@ asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, _cmPadVoices));
 } else {
 playMidiNotes(choice.midis,"block",_voixEcran("cm","pad")); // accord choisi (contient la note de mélodie)
 }
+_guitareNette(_cmMelody[i].midi, 0.02, 1.6, NET_NOTE*2.6);   // v1855 : +8 dB, à la hauteur de la nappe (300-3000 Hz)
 } else {
-_padEcran("cm")(_cmMelody[i].midi, null, 1.6); // pas d'accord → note seule (v1217 : la nappe, comme les accords)
+_guitareNette(_cmMelody[i].midi, 0.02, 1.1); // pas d'accord → note seule, au son du manche (v1855)
 }
 _cmHighlight(i);
 i++;
@@ -32756,6 +32757,43 @@ window._mel=(function(){
   function sync(){ const o=tel()&&!src.classList.contains("hidden")&&$("homeCards").classList.contains("hidden"); if(o===on) return; on=o; B.classList.toggle("melodie",o); if(o){ tab=0; regl=false; courant=-1; preter(true); setTimeout(peindre,0); } else { P._ok=null; preter(false); } }
   const mo=new MutationObserver(sync); [src,$("homeCards")].forEach(e=>mo.observe(e,{attributes:true,attributeFilter:["class"]})); let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ sync(); peindre(); },90); }); sync();
   return {sonne, etat:()=>({on,tab,vue:vue(),regl,courant,n:N(),joue:joue()}), voir};
+})();
+</script>
+<script>
+// v1855 — Arranger (Jérémy : « c'est monté d'un coup à l'octave », « ces positions c'est pour les gymnastes »). La mélodie garde sa ligne : jamais une note seule déplacée d'octave, au besoin toute la mélodie monte.
+// Les doigtés viennent d'abord des vraies formes écrites dans les grilles (_ebReserveDoigtes), sinon de petites formes calculées avec les mêmes règles de main.
+window._arr=(function(){
+  const T=[40,45,50,55,59,64], mod=x=>((x%12)+12)%12;
+  // ce que la forme demande à la main : 0 = facile, Infinity = refusée
+  function geste(fr,deux){ const N=[]; fr.forEach((f,s)=>{ if(f!==null) N.push({s,f}); }); const F=N.filter(n=>n.f>0), vide=N.length-F.length; if(!F.length) return deux||vide<2?vide*2:Infinity;
+    const mn=Math.min(...F.map(n=>n.f)), mx=Math.max(...F.map(n=>n.f)), span=mx-mn; if(span>3||!_iiviDoigts(fr,F)||vide>1||(vide&&mx>5)) return Infinity;
+    let trous=0, c=0; for(let s=N[0].s+1;s<N[N.length-1].s;s++) if(fr[s]===null){ trous++; if(!deux&&s!==N[0].s+1) c+=3; } if(!deux){ if(trous>1) return Infinity; c+=trous; }
+    const bas=F.filter(n=>n.f===mn), barre=F.length>4||bas.length>2||(bas.length===2&&bas[1].s-bas[0].s>1&&F.length>3); if(barre) c+=mn===1?9:2; else if(mn===1) c+=1;
+    c+=span===3?(mn<5?5:3):span===2?.5:0; if(F.length>3&&!barre) c+=1; return c+vide*3; }
+  const cache={};
+  // toutes les façons de porter la note m (hauteur exacte, en haut) avec l'accord
+  function formes(midi,r,iv,etape,gamme){ const k=[midi,r,iv,etape,gamme].join("|"); if(cache[k]) return cache[k]; const I=[...new Set(iv.map(mod))], a7=I.includes(10)||I.includes(11), G=_rcrGuides(I), ter=I.find(x=>x===3||x===4), sep=G.find(x=>x!==ter), mel=mod(midi-r), vu=new Set(), out=[];
+    // extensions : 9, 11, 13 de la gamme, sauf celles qui frottent un demi-ton au-dessus d'une note de l'accord
+    const ext=etape==="C+"?gamme.map(p=>mod(p-r)).filter(x=>!I.includes(x)&&!I.includes(mod(x-1))):[], bon=x=>I.includes(x)||x===mel||ext.includes(x);
+    const poser=(fr,plus)=>{ const cle=fr.join(); if(vu.has(cle)) return; vu.add(cle); const N=[]; fr.forEach((f,s)=>{ if(f!==null) N.push({s,m:T[s]+f,x:mod(T[s]+f-r)}); }); const h=N[N.length-1]; if(!h||h.m!==midi||N.some(n=>n!==h&&n.m>=midi)||N.some(n=>!bon(n.x))) return; if(fr.some(f=>f!==null&&(f<0||f>15))) return;
+      const g=geste(fr,etape==="R"); if(g===Infinity) return; const X=new Set(N.map(n=>n.x)), b=N[0].x, t=X.has(ter), s7=sep===undefined||X.has(sep), nb=N.length; let c=g+plus;
+      if(etape==="R"){ if(nb!==2||b!==0) return; if(N[0].s>1) c+=6; if(midi-N[0].m<5) c+=3; } else { if(nb<3||!t&&!s7) return; if(!t) c+=5; if(!s7) c+=3; if(b!==0) c+=X.has(0)?3:4; if(nb===3) c+=1; if(X.size<nb) c+=1; if(etape==="C+") c+=N.some(n=>n!==h&&ext.includes(n.x))?0:6; }
+      out.push({frets:fr.slice(), labels:fr.map((f,s)=>{ if(f===null) return null; const x=mod(T[s]+f-r); return x===6&&I.includes(7)?"♯11":_rcrRole(x,a7); }), score:c, partiel:etape!=="R"&&!(t&&s7), basse:b, mel:{string:h.s,fret:fr[h.s],midi,pc:midi%12}}); };
+    if(etape!=="R") _ebReserveDoigtes().forEach(d=>{ let s=5; while(d.f[s]===null) s--; const dec=midi-T[s]-d.f[s]; if(d.mn+dec<1) return; poser(d.f.map(x=>x===null?null:x+dec),0); });
+    // petites formes calculées : deux à quatre notes, une corde sautée au plus
+    for(let s=5;s>=1;s--){ const f=midi-T[s]; if(f<0||f>15) continue; const rec=(k,fr,nb,saut)=>{ if(nb>=2) poser(fr,3); if(k<0||nb>=(etape==="R"?2:4)) return; for(let g=Math.max(0,f-3);g<=f+3;g++) if(bon(mod(T[k]+g-r))){ fr[k]=g; rec(k-1,fr,nb+1,saut); fr[k]=null; } if(etape==="R"||!saut) rec(k-1,fr,nb,true); }; const fr=[null,null,null,null,null,null]; fr[s]=f; rec(s-1,fr,1,false); }
+    out.sort((a,b)=>a.score-b.score); return cache[k]=out.slice(0,12); }
+  const moy=c=>{ const f=c.frets.filter(x=>x!==null&&x>0); return f.length?f.reduce((a,b)=>a+b,0)/f.length:5; };
+  function ligne(mels,chords,etape,oct){ const m0=CHORD_MELODY_MODES[_cmModeIdx], R=NOTES.indexOf(_cmRoot), gamme=m0.formula.map(s=>(R+s)%12);
+    const L=mels.map((m,i)=>{ const ch=chords[i], {r,iv}=_rcrChoix(ch), midi=m.midi+oct; let A=[];
+      if(ch&&ch.harris&&etape!=="R"&&Array.isArray(ch.midis)&&ch.midis.length===4) A=_cmHarrisDoigtes(ch.midis.map(x=>x+oct),{...m,midi,string:-1,fret:0}).map(fr=>{ const s=fr.reduce((a,f,k)=>f!==null?k:a,-1), dim=/dim/.test(ch.symbol||""); return {frets:fr,labels:fr.map((f,k)=>{ if(f===null) return null; const x=mod(T[k]+f-r); return dim&&x===9?"°7":_rcrRole(x,false); }),harris:true,score:geste(fr),basse:0,mel:{string:s,fret:fr[s],midi:T[s]+fr[s],pc:midi%12}}; }).filter(c=>c.score<Infinity&&c.mel.midi===midi);
+      if(!A.length) A=formes(midi,r,iv,etape,gamme); if(!A.length&&etape==="C+") A=formes(midi,r,iv,"C",gamme); const seule=!A.length; if(seule){ let s=m.string,f=m.fret+oct; if(f>15){ s=5; f=midi-T[5]; } const fr=[null,null,null,null,null,null], la=fr.slice(); fr[s]=f; la[s]=_rcrRole(midi-r,false); A=[{frets:fr,labels:la,score:12,seule:true,mel:{string:s,fret:f,midi,pc:midi%12}}]; } return A; });
+    // le chemin le plus calme : la forme la plus facile, sans faire courir la main
+    let P=[]; L.forEach((A,i)=>{ P.push(A.map(c=>{ let b=0,v=0; if(i){ v=Infinity; P[i-1].forEach((q,k)=>{ const x=q.v+Math.abs(moy(c)-moy(q.c))*.9; if(x<v){ v=x; b=k; } }); } return {c,v:v+c.score,b}; })); });
+    const out=[]; if(P.length){ let k=P[P.length-1].reduce((a,q,j,X)=>q.v<X[a].v?j:a,0); for(let i=P.length-1;i>=0;i--){ out[i]=k; k=P[i][k].b; } }
+    return {seq:L.map((A,i)=>{ const c=A[out[i]], alts=[c,...A.filter(x=>x!==c)].slice(0,8); return {...c,alts}; }), pauvres:L.filter(A=>A[0].seule).length, cout:P.length?Math.min(...P[P.length-1].map(q=>q.v)):0}; }
+  let oct=0; _rcrArrange=function(mels,chords,etape){ if(!mels.length) return []; const ref=etape==="R"?"C":etape, A=ligne(mels,chords,ref,0), haut=Math.max(...mels.map(m=>m.midi))+12<=79; let o=0; if(haut){ const B=ligne(mels,chords,ref,12); if(B.pauvres<A.pauvres||(B.pauvres===A.pauvres&&B.cout<A.cout-3*mels.length)) o=12; } oct=o; return ligne(mels,chords,etape,o).seq; };
+  return {geste,formes,oct:()=>oct};
 })();
 </script>
 </body>
