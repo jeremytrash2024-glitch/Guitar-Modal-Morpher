@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1826 · 23/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1841 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1842 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1826 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -31,7 +31,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1841) : une grille en un écran, debout. Ensuite : l'accueil.
+- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1842) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1842 (essai), demande de Jérémy (« améliorer l'affichage de couleurs modales en paysage », trois captures) ; choix sur maquette : B, accords à droite, et tout dans ⚙ → Couleurs modales couché : un seul écran sans défiler, même avec la barre de Chrome (264 px) ; progression, tonalité, ▶ et ⚙ en haut, grand manche à gauche (tous les numéros de case), accords à droite, Gamme / Doigté. ⚙ : nappe, note de couleur, pédale, chiffres, tempo, durée, groupe (vrais boutons déplacés, remis debout). Corrigé aussi debout : le manche écrivait b5 pour la #4 du lydien ; numéro de case du doigté mordu par la pastille. Code outils/coul1842/ (window._coul) + patch1842.py, test coul1842-test.js (276 écrans × 3 tailles). Rouges avant comme après : couleurs1612, 1615 à 1619.
 - 24/12 — v1841 (essai), demande de Jérémy (capture de Rafales couché : « dommage que autant de place soit prise par les menus ») ; choix sur maquette : A, réglages à droite, et les boutons de la grille retirés partout ailleurs → couché, hors de la grille : barre de l'onglet en haut à côté de ←, contenu élargi, encoche respectée ; la grille qui joue garde son ⏸. Rafales (onglet, accueil, parcours) : grand manche à gauche, tempo, longueur, départ et sens à droite, le reste derrière « Réglages », les outils derrière « ⚡ Rafales ▾ » ; « ▶ Rafales » s'appelle « ▶ Jouer ». Debout : inchangé. Code outils/couche1841/ (body.rafales, body.grille-joue) + patch1841.py, test couche1841-test.js (encoche simulée) ; entrain1834, rythme1837 et chercher1839 tiennent compte de la barre fixe.
 - 24/12 — v1840 (essai), demande de Jérémy (capture de ⚡ Rafales, couché : « afficher Do ionien en gros et centré, pour quand on apprend les arpèges ») → le mode en gros au milieu, tonique en jaune, l'arpège à côté (couché) ou dessous (debout), puis les notes ; carte de l'accueil et onglet Entraîn. Couché, le manche tient entier avec ses numéros de case. Script `outils/patch1840.py`, test `outils/rafnom1840-test.js` (rouge v1839, vert, 3 sabotages rouges).
 - 24/12 — v1839 (essai), choix de Jérémy sur maquette (A, sur le manche ; la première note touchée = la tonique) → l'onglet Chercher : **Une gamme** (manche noir de 5 cases, ‹ ›, réponse en grand avec ▶ qui allume les notes et 👁 qui met la gamme sur le manche, puis mêmes notes / même tonique / notes en plus) et **Un accord** (diagramme noir, noms en français, « les mêmes notes s'appellent aussi »). 78 gammes, une par suite d'intervalles : celles de l'app et les 17 qui n'existaient que dans Chercher (sans 👁) ; les doublons sont devenus « aussi : hijaz… ». Toniques écrites en ♭ quand c'est plus simple. Sans grille, 👁 ouvre le manche de l'Étude avec « ← Chercher ». Code `outils/chercher1839/` (`window._chercher`), test `outils/chercher1839-test.js` (rouge v1838, vert, 3 sabotages rouges). Les cinq onglets sont faits.
