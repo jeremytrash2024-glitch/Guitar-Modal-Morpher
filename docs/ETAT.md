@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1826 · 23/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1851 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1852 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1826 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -31,7 +31,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1851) : une grille en un écran, debout. Ensuite : l'accueil.
+- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1852) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1852 (essai), Couleurs modales debout (maquette couleurs1851.js ; son choix : A, tout ensemble) : accords, accord choisi en grand avec ‹ Doigté n / N ›, diagramme et grand manche sur un écran, ▶ Lecture et 🎓 en bas, réglages derrière ⚙ ; le premier accord est choisi dès l'ouverture. Même moteur que la vue couchée v1842 (window._coul), étendu au téléphone debout ; au-delà de 700 px de large, l'ancienne page. Code outils/coul1852/cd.css + patch1852.py, test couldebout1852-test.js (468 écrans par taille).
 - 24/12 — v1851 (essai), Magic demande avant de remplacer Ma progression (oui de Jérémy) : cadence, rondo, code rejoué, 🥁 ; pas de question si la suite est un tirage laissé tel quel. 🚫 Injouable ne change plus que le doigté refusé (il retirait tout au sort). Un arrangement envoyé depuis Chord Melody trouve la progression gardée et est gardé à son tour. Script outils/patch1851.py, test remplacer1851-test.js. Maquette de Couleurs modales debout envoyée (outils/maquettes/couleurs1851.js), choix attendu : A tout ensemble, ou B un à la fois.
 - 24/12 — v1850 (essai), Magic refait (maquette magic1848.js ; ses choix : « oui, comme ça » ; un accord de la progression touché « revient en grand ») : quatre vues Accords / Gamme / Idées / Réglages, Ma progression toujours en bas, debout et couché. Ma progression est gardée (gmmMaProgression) quand on sort de Magic ou qu'on ferme l'app, et ne se vide plus quand on change de tonalité ou de mode : chaque accord garde sa gamme (it.scale). Drop 2 / Drop 3 / renversements réunis dans « Doigté n / N ». 🔁 = premier puis dernier accord. L'écran couché plein écran (magicLand) s'ouvre avec 🖼️. L'outil Arpèges est prêté à Magic (Réglages) puis rendu. Corrigé : la penta de maj9, maj13, maj6 sortait mineure, et celle du VI ou du III sortait de la gamme (pentaDe choisit la couleur qui reste dans la gamme de l'accord) ; « Rondo A B A C A » traduit en « La Si La Do La » ; fausse tonalité dans la vue d'ensemble pendant la lecture. Code outils/magic1850/ (window._mgp, body.magie) + patch1850.py, test magic1850-test.js. L'ancienne page de Magic existe toujours dessous : les tests 1746 à 1750 la pilotent, ils ne disent rien du nouvel écran. À savoir : générer une cadence, un rondo ou 🥁 remplace Ma progression, comme avant.
 - 24/12 — v1849 (essai), Jérémy sur v1848 : « j'ai essayé et vraiment ça déchire ». Nouveautés limitées aux 30 dernières (268 avant ; son accord), les autres restent dans leur style ; la recherche trouve aussi le nom d'origine (Cmaj7 comme Do maj7). Script outils/patch1849.py, test nouveautes1849-test.js ; nouveautes1773 rougit exprès (ses six grilles ne sont plus dans les 30). Maquette de Magic envoyée (outils/maquettes/magic1848.js : Accords / Gamme / Idées / Réglages, Ma progression toujours en bas).
