@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1866 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1867 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1867 (essai), Triades & quartes, Jérémy : « le toggle une à une / ensemble ne fonctionne pas » → il n'agissait que sur le toucher, ▶ suivait un autre réglage dans ⚙. Un seul réglage maintenant : le bouton commande le toucher et ▶, même en cours de lecture ; la ligne de ⚙ est retirée. À retenir : jamais deux réglages pour la même chose. Script outils/patch1867.py, test tq1862-test.js complété.
 - 24/12 — v1866 (essai), Triades & quartes debout, Jérémy : « il faut un manche qui ressemble à un manche, imagine les mains du guitariste, comme celui en paysage » → proportions du paysage (écart entre cordes au plus 1,18 case), manche sur toute la largeur, note à vide posée sur le nom de la corde. À retenir : jamais de manche étiré en hauteur. Script outils/patch1866.py, test tq1862-test.js complété.
 - 24/12 — v1865 (essai), Triades & quartes, Jérémy : « le mini-manche s'adapte à chaque accord, ça serait bien mieux le manche fixe » → toutes les formes du jeu de cordes sur un même manche (jusqu'à 15 cases), seules les pastilles bougent ; repères de cases ; les pointillés montrent la vraie forme suivante, aussi en descendant. À retenir pour tout écran qui défile : manche fixe. Script outils/patch1865.py, test tq1862-test.js complété.
 - 24/12 — v1864 (essai), Triades & quartes (« très bien fait, je me suis surpris à jouer du blues ») : bouton Ensemble / Une à une à côté des cordes, pour le toucher d'une forme (demande de Jérémy) ; choix gardé. Le ▶ garde ses triolets, une triade par temps. Script outils/patch1864.py, test tq1862-test.js complété.
