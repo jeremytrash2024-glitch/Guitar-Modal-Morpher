@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1868 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1869 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1869 (essai), Mélodie harmonisée : l'électrique claire par défaut aussi (Jérémy, sur v1868 : « il est beaucoup mieux »). Seule, elle s'entendait une octave trop haut (fondamentale jusqu'à 34 dB sous ses harmoniques) : fondamentale remontée note par note (corps, dans _sonFab, seulement pour _melSon) ; 18 notes au même volume à 2 dB près, brillance gardée. Réglage remis à zéro (gmmMelSon2) ; Nylon, Folk, Piano dans ⚙. Émotions : l'électrique s'ajoute au choix, la nappe reste par défaut. Script outils/patch1869.py, tests melson1856 et emoson1860 mis à jour (Folk : limite −8, elle hésitait à −6/−7).
 - 24/12 — v1868 (essai), Triades & quartes, Jérémy : « j'aime pas ce son, on dirait qu'il est à moitié étouffé » → la nylon perd 12 à 15 dB en 0,4 s dans l'aigu, et les notes étaient coupées au toucher. Électrique claire par défaut (−4 à −7 dB en 0,4 s, plus brillante), notes qui sonnent ; Nylon, Folk, Piano dans ⚙. Son propre à cet écran (window._qtSon, gmmQtSon ; fabrique _sonFab tirée de _melSon). Ligne sous le manche un peu plus grande, sur deux lignes, téléphone debout. Ma mélodie et Émotions ont encore la nylon : à lui proposer. Script outils/patch1868.py, tests tq1862 et tqson1862.
 - 24/12 — v1867 (essai), Triades & quartes, Jérémy : « le toggle une à une / ensemble ne fonctionne pas » → il n'agissait que sur le toucher, ▶ suivait un autre réglage dans ⚙. Un seul réglage maintenant : le bouton commande le toucher et ▶, même en cours de lecture ; la ligne de ⚙ est retirée. À retenir : jamais deux réglages pour la même chose. Script outils/patch1867.py, test tq1862-test.js complété.
 - 24/12 — v1866 (essai), Triades & quartes debout, Jérémy : « il faut un manche qui ressemble à un manche, imagine les mains du guitariste, comme celui en paysage » → proportions du paysage (écart entre cordes au plus 1,18 case), manche sur toute la largeur, note à vide posée sur le nom de la corde. À retenir : jamais de manche étiré en hauteur. Script outils/patch1866.py, test tq1862-test.js complété.
