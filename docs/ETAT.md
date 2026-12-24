@@ -31,7 +31,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1840) : une grille en un écran, debout. Ensuite : l'accueil.
+- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1841) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 

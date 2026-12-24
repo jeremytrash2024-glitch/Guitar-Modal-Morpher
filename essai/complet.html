@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1840 · 24/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1841 · 24/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -30654,7 +30654,7 @@ function clic(t, accent){
    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.06); }catch(e){}
 }
 let jeu=null;
-function arreter(){ if(jeu){ jeu.to.forEach(clearTimeout); } jeu=null; const b=$("rfGo"); if(b){ b.classList.remove("on"); b.innerHTML="&#9654; Rafales"; } document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")); }
+function arreter(){ if(jeu){ jeu.to.forEach(clearTimeout); } jeu=null; const b=$("rfGo"); if(b){ b.classList.remove("on"); b.innerHTML="&#9654; Jouer"; } document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")); }
 function cycle(){
  if(!jeu) return; initAudio();
  const C=calendrier(), t0=audioCtx.currentTime+0.08;
@@ -30669,10 +30669,10 @@ function lancer(){ if(jeu){ arreter(); return; } jeu={to:[]}; const b=$("rfGo");
 function manche(){
  const B=bloc(), R=rafale(), dans=new Set(R.map(x=>x.midi)), ordre=new Map(R.map((x,i)=>[x.midi,i]));
  const fMin=Math.max(1,Math.min(...B.map(x=>x.fret))-1), fMax=Math.max(...B.map(x=>x.fret))+1;
- const W=40, H=24, X0=26, Y0=14, larg=X0+(fMax-fMin+1)*W+10, haut=Y0+5*H+30;
+ const H=24, X0=26, Y0=14, haut=Y0+5*H+30, W=window._couche ? _couche.largeurCase(fMax-fMin+1,X0,haut) : 40, larg=X0+(fMax-fMin+1)*W+10;   // v1841 : couché, le manche remplit la place
  let g=`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${larg} ${haut}" preserveAspectRatio="xMidYMid meet" style="max-width:${Math.round(larg*1.25)}px">`;   // v1695 : tout le manche dans l'écran, sans défilement
  for(let f=fMin; f<=fMax+1; f++){ const x=X0+(f-fMin)*W; g+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y0+5*H}" stroke="#3a4152" stroke-width="1.5"/>`; }
- for(let f=fMin; f<=fMax; f++){ const x=X0+(f-fMin+0.5)*W; g+=`<text x="${x}" y="${Y0+5*H+20}" fill="#7d8597" font-size="11" text-anchor="middle">${f}</text>`;
+ for(let f=fMin; f<=fMax; f++){ const x=X0+(f-fMin+0.5)*W; g+=`<text x="${x}" y="${Y0+5*H+20}" fill="${[3,5,7,9,12,15,17].includes(f)?"#fff":"#7d8597"}" font-size="${[3,5,7,9,12,15,17].includes(f)?12.5:11}" font-weight="600" text-anchor="middle">${f}</text>`;
    if([3,5,7,9,15,17].includes(f)) g+=`<circle cx="${x}" cy="${Y0+2.5*H}" r="3" fill="#2a2f3d"/>`; if(f===12){ g+=`<circle cx="${x}" cy="${Y0+1.5*H}" r="3" fill="#2a2f3d"/><circle cx="${x}" cy="${Y0+3.5*H}" r="3" fill="#2a2f3d"/>`; } }
  for(let c=0;c<6;c++){ const y=Y0+(5-c)*H; g+=`<line x1="${X0}" y1="${y}" x2="${X0+(fMax-fMin+1)*W}" y2="${y}" stroke="#8a93a6" stroke-width="${1+(5-c)*0.0+(c<3?0.6:0)}"/><text x="${X0-8}" y="${y+4}" fill="#7d8597" font-size="10" text-anchor="end">${CORDE[c].split(" ")[0]}</text>`; }
  B.forEach(x=>{ const cx=X0+(x.fret-fMin+0.5)*W, cy=Y0+(5-x.corde)*H, on=dans.has(x.midi);
@@ -30693,7 +30693,7 @@ function rendre(){
  $("rfTempo").textContent="♩ "+RF.tempo; $("rfClic").textContent="Clic : "+(RF.clic?"oui":"non");
  $("rfManche").innerHTML=manche();
  const parC=[...new Set(B.map(x=>x.corde))].map(c=>CORDE[c]+" : "+B.filter(x=>x.corde===c).map(x=>x.fret).join("-")).join(" · ");
- $("rfRafale").innerHTML=`<span class="rf-nom" style="--n:${(NOMS[tonPc]+MODES[RF.mode]).length+1}"><em>${NOMS[tonPc]}</em> ${MODES[RF.mode]}</span>${arp?`<span class="rf-arp">arpège de ${nomAccord(RF)}</span>`:""}<span class="rf-notes"><b>${R.slice(0,n).map(x=>x.nom).join(" ")}</b> → <span class="rf-arr">${R[n].nom}</span></span> <span class="rf-dim">${parC}</span>`;
+ $("rfRafale").style.setProperty("--n",(NOMS[tonPc]+MODES[RF.mode]).length+1); $("rfRafale").innerHTML=`<span class="rf-nom"><em>${NOMS[tonPc]}</em> ${MODES[RF.mode]}</span>${arp?`<span class="rf-arp">arpège de ${nomAccord(RF)}</span>`:""}<span class="rf-notes"><b>${R.slice(0,n).map(x=>x.nom).join(" ")}</b> → <span class="rf-arr">${R[n].nom}</span></span> <span class="rf-dim">${parC}</span>`;
 }
 function construire(){
  if($("rfPanel")) return;
@@ -30702,16 +30702,18 @@ function construire(){
  <p class="rf-p">La méthode de Chris Brooks : on ne monte pas le métronome. On joue un petit morceau du mode <b>à pleine vitesse</b>, on s'arrête sur une note longue, on se tait une mesure. Quand c'est propre, palier suivant : la rafale s'allonge, la vitesse reste.</p>
  <p class="rf-p rf-dim">Les notes rapides sont des double-croches ; la note d'arrivée (en jaune) tient jusqu'à la barre, puis une mesure de silence. Choisis le tempo où 7 notes seraient juste un peu trop rapides, et ne le change plus : c'est la rafale qui grandit. Pastilles pleines : la rafale ; pâles : le reste des 3 notes par corde ; cerclée d'or : la tonique.</p>
  <div id="rfManche"></div>
- <div class="rf-g rf-jeu"><button class="mc-transport" id="rfGo">&#9654; Rafales</button><button class="mc-transport" id="rfSens"></button></div>
+ <div id="rfCote"><button type="button" id="rfMenu">⚡ Rafales</button>
+ <div class="rf-g rf-jeu"><button class="mc-transport" id="rfGo">&#9654; Jouer</button><button class="mc-transport" id="rfSens"></button></div>
  <div class="rf-g rf-tps"><button class="rf-fl" id="rfTm" aria-label="Moins vite">−</button><span class="rf-dim" id="rfTempo"></span><button class="rf-fl" id="rfTp" aria-label="Plus vite">+</button><button class="mc-transport" id="rfClic"></button></div>
  <div class="rf-g" id="rfPaliers"></div>
  <div class="rf-g rf-dep"><span class="rf-dim" id="rfPos"></span><button class="rf-fl" id="rfPosM" aria-label="Position précédente">‹</button><button class="rf-fl" id="rfPosP" aria-label="Position suivante">›</button></div>
+ <button type="button" id="rfRegl">Réglages</button><div id="rfPlus">
  <div class="rf-titre">La gamme</div>
  <div class="rf-g"><select id="rfTon" aria-label="Tonique"></select></div>
  <div class="rf-g" id="rfModes"></div>
  <div class="rf-titre">Ce qu'on joue</div>
  <div class="rf-g" id="rfMat"></div>
- <div class="rf-g" id="rfCordes"></div>
+ <div class="rf-g" id="rfCordes"></div></div></div>
  <button class="back-fab" id="rfBackBtn" aria-label="Retour">&#8592;</button>`;
  const ref=$("emotionsPanel");
  (ref && ref.parentNode ? ref.parentNode : document.body).insertBefore(p, ref ? ref.nextSibling : null);
@@ -31895,5 +31897,69 @@ window._chercher=(function(){
   #rfPanel #rfManche svg{max-height:calc(100vh - 148px);} body.in-app #rfPanel.rf-onglet #rfManche svg{max-height:calc(100vh - 190px);}
 }
 </style>
+<style>/* v1841 — COUCHÉ, hors de la grille (Jérémy : « dommage que autant de place soit prise par les menus ») : les boutons de la grille s'en vont, la barre de l'onglet monte à côté de ← */
+#rfMenu,#rfRegl{display:none;} #rfCote,#rfPlus{display:contents;}
+@media (orientation:landscape) and (max-height:600px){
+  :is(body.ent-barre,body.ry-barre,body.th-barre,body.ch-barre,body.rafales) :is(.lt-btn,.gamme-nav,.acc-nav,#gammeInfo,#npsVueL,#paysageBascule,#couchesBtn,#leconLand,#paysLabel){display:none !important;}
+  /* la grille joue encore : son bouton pause reste, en haut */
+  :is(body.ent-barre,body.ry-barre,body.th-barre,body.ch-barre,body.rafales).grille-joue #ltPlay{display:flex !important;align-items:center;justify-content:center;position:fixed;top:3px !important;right:calc(36px + env(safe-area-inset-right,0px));width:40px;height:32px;z-index:963;}
+  body.in-app:is(.ent-barre,.ry-barre,.ch-barre) .wrap,body.in-app.th-barre:not(.etude-sousvue) .wrap{padding-top:40px !important;padding-left:max(12px,env(safe-area-inset-left,0px)) !important;padding-right:max(12px,env(safe-area-inset-right,0px)) !important;box-sizing:border-box;}
+  body.in-app.ent-barre #entBarre,body.in-app.ry-barre #ryBarre,body.in-app.ch-barre #chOnglets{position:fixed;top:0;left:calc(40px + env(safe-area-inset-left,0px));right:calc(40px + env(safe-area-inset-right,0px));width:auto;height:38px;margin:0 !important;padding:2px 0;box-sizing:border-box;z-index:950;background:#000;gap:6px;}
+  body.in-app.grille-joue.ent-barre #entBarre,body.in-app.grille-joue.ry-barre #ryBarre,body.in-app.grille-joue.ch-barre #chOnglets{right:calc(82px + env(safe-area-inset-right,0px));}
+  body.in-app #entBarre button,body.in-app #ryBarre button,body.in-app #chOnglets button{flex-direction:row;gap:7px;min-height:34px !important;height:34px;padding:0 4px !important;border-radius:10px;}
+  body.ent-barre .acc[data-tab=entrainement],body.ry-barre #ryJeu,body.ry-barre .acc[data-tab=rythme],body.th-barre.in-app:not(.etude-sousvue) #accModal,body.ch-barre.in-app #accFinders{width:min(760px,100%) !important;}
+  body.in-app #npsSingle svg{max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px);}
+  #sfFretboard svg{max-width:calc((100vh - 60px) * 1.26);} #cfFretboard svg{max-width:calc((100vh - 60px) * 1.21);}
+  body.th-barre.in-app:not(.etude-sousvue) #thVue{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;} body.th-barre.in-app:not(.etude-sousvue) #thVue>*{grid-column:1/-1;} body.th-barre.in-app:not(.etude-sousvue) #thVue>.th-mode{grid-column:auto;grid-template-columns:auto minmax(0,1fr) 48px;}
+  /* Rafales (maquette A) : le manche à gauche, ce qui sert en jouant à droite, rien à faire défiler */
+  body.rafales{overflow:hidden;}
+  body.rafales #rfPanel{position:fixed;inset:0;z-index:961;max-width:none !important;margin:0;padding:6px calc(8px + env(safe-area-inset-right,0px)) 6px calc(6px + env(safe-area-inset-left,0px)) !important;display:grid;grid-template-columns:minmax(0,1fr) 214px;grid-template-rows:auto minmax(0,1fr);gap:4px 14px;background:#000;}
+  body.rafales #rfPanel .rf-tete{position:static;grid-column:1;grid-row:1;padding:0 42px;} body.rafales #rfPanel h1{display:none;}
+  body.rafales #rfPanel .rf-tete .en-aide{position:fixed;top:6px;right:calc(8px + env(safe-area-inset-right,0px));width:42px;min-width:0;height:calc((100vh - 47px) / 6);height:calc((100dvh - 47px) / 6);min-height:0;} body.rafales #rfPanel.regl .rf-tete .en-aide{height:40px;}
+  body.rafales #rfRafale .rf-nom{font-size:min(1.8rem,30px,calc((100vw - 330px) / ((var(--n) + 12) * .54)));line-height:1.25;} body.rafales #rfRafale .rf-arp{font-size:min(1.1rem,18px,calc((100vw - 330px) / ((var(--n) + 12) * .9)));}
+  body.rafales #rfPanel #rfRafale .rf-dim{display:none;}
+  body.rafales #rfPanel #rfManche{grid-column:1;grid-row:2;min-height:0;padding:0;border-radius:0;} body.rafales #rfPanel #rfManche svg{width:100%;height:100%;max-width:none !important;max-height:none !important;}
+  body.rafales #rfPanel.aide #rfManche{display:none;} body.rafales #rfPanel.aide{grid-template-rows:auto auto minmax(0,1fr);} body.rafales #rfPanel .rf-p{grid-column:1;margin:0;font-size:min(.85rem,15.5px) !important;line-height:1.4;overflow-y:auto;}
+  body.rafales #rfCote{display:grid;grid-column:2;grid-row:1/9;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(34px,1fr);gap:7px;min-height:0;}
+  body.rafales #rfPanel :is(.rf-jeu,.rf-tps,.rf-dep){display:contents;} body.rafales #rfCote :is(button,select){min-height:0 !important;height:100%;}
+  body.rafales #rfPanel #rfMenu{display:flex;align-items:center;justify-content:center;grid-column:1/-1;order:1;margin-right:49px;padding:0 4px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#c9cedb;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;} body:not(.ent-barre) #rfMenu{pointer-events:none;border-color:transparent !important;background:none !important;} body.ent-barre #rfMenu::after{content:"▾";margin-left:6px;color:#7aa5ff;}
+  body.rafales #rfPanel #rfGo{grid-column:1/-1;order:2;} body.rafales #rfPanel #rfTm{grid-column:span 3;order:3;} body.rafales #rfPanel #rfTempo{grid-column:span 6;order:4;align-self:center;text-align:center;font-size:16px;font-weight:600;color:#fff;} body.rafales #rfPanel #rfTp{grid-column:span 3;order:5;}
+  body.rafales #rfPanel #rfPaliers{grid-column:1/-1;order:6;gap:7px;} body.rafales #rfPanel #rfPosM{grid-column:span 3;order:7;} body.rafales #rfPanel #rfPos{grid-column:span 6;order:8;align-self:center;padding:0;text-align:center;font-size:12.5px;font-weight:600;line-height:1.25;color:#c9cedb;text-wrap:balance;} body.rafales #rfPanel #rfPosP{grid-column:span 3;order:9;}
+  body.rafales #rfPanel #rfSens{grid-column:span 6;order:10;font-size:12.5px;} body.rafales #rfPanel #rfRegl{display:block;grid-column:span 6;order:11;padding:0 2px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#c9cedb;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;}
+  body.rafales #rfPanel #rfPlus,body.rafales #rfPanel #rfClic{display:none;}
+  body.rafales #rfPanel.regl #rfCote>*,body.rafales #rfPanel.regl :is(#rfTm,#rfTempo,#rfTp,#rfPosM,#rfPos,#rfPosP,#rfSens){display:none;} body.rafales #rfPanel.regl :is(.rf-jeu,.rf-tps){display:contents !important;}
+  body.rafales #rfPanel.regl #rfCote{grid-auto-rows:auto;grid-template-rows:40px minmax(0,1fr) 40px;} body.rafales #rfPanel.regl #rfRegl{display:block;grid-column:1/-1;order:0;margin-right:49px;background:#234a9c;border-color:#3f78e8;color:#fff;}
+  body.rafales #rfPanel.regl #rfPlus{display:grid;grid-column:1/-1;order:1;gap:7px;align-content:start;overflow-y:auto;min-height:0;} body.rafales #rfPlus .rf-titre{display:none;} body.rafales #rfPlus :is(button,select){min-height:38px !important;height:auto !important;} body.rafales #rfPlus :is(#rfModes,#rfCordes){grid-template-columns:repeat(2,minmax(0,1fr));} body.rafales #rfPlus #rfMat button{font-size:12px;line-height:1.1;}
+  body.rafales #rfPanel.regl #rfGo{display:block;grid-column:span 7;order:12;} body.rafales #rfPanel.regl #rfClic{display:block;grid-column:span 5;order:13;font-size:12.5px;}
+  body.in-app:is(.ent-barre,.ry-barre,.th-barre,.ch-barre):not(.etude-sousvue) #appBackBtn{left:env(safe-area-inset-left,0px);} body.in-app:is(.ent-barre,.ry-barre,.th-barre,.ch-barre):not(.etude-sousvue) #landBarBtn{right:env(safe-area-inset-right,0px);} body.rafales.in-app.grid-mode #appBackBtn,body.rafales.in-app #appBackBtn{z-index:962;} body.rafales #rfPanel #rfBackBtn{position:fixed;top:6px;left:calc(6px + env(safe-area-inset-left,0px));bottom:auto;width:38px;height:38px;opacity:1;}
+  body.rafales.rafales.grille-joue #ltPlay{top:39px !important;left:calc(2px + env(safe-area-inset-left,0px));right:auto;}
+  /* venu du parcours : son retour devient la flèche */
+  body.rafales.etude-sousvue.sv-parcours #etudeRetour{position:fixed !important;top:6px !important;left:calc(6px + env(safe-area-inset-left,0px)) !important;bottom:auto !important;right:auto !important;width:38px;height:38px;min-width:0;min-height:0;padding:0 !important;overflow:hidden;font-size:0 !important;z-index:962 !important;border-radius:50%;} body.rafales.etude-sousvue.sv-parcours #etudeRetour::before{content:"←";font-size:22px;line-height:38px;}
+  body.rafales:not(.ent-menu) #landBarBtn{visibility:hidden;}
+  body.rafales.ent-menu #entBarre{z-index:970;left:0;right:0;padding:2px calc(40px + env(safe-area-inset-right,0px)) 2px calc(40px + env(safe-area-inset-left,0px));box-shadow:0 6px 18px #000;} body.rafales.ent-menu.in-app:not(.x) :is(#landBarBtn,#appBackBtn){z-index:971;} body.rafales.land-bar #tabBar{z-index:972;}
+}
+</style>
+<script>
+// v1841 — couché : l'état « Rafales à l'écran » (body.rafales), le menu des outils, les réglages, et la grille qui joue encore (body.grille-joue)
+window._couche=(function(){
+  const $=id=>document.getElementById(id), B=document.body, cls=(e,c,v)=>{ if(e.classList.contains(c)!==!!v) e.classList.toggle(c,!!v); };
+  let vus=null; const obs=new MutationObserver(()=>sync());
+  function sync(){ const p=$("rfPanel"), a=$("accRafales"); if(p && vus!==p){ vus=p; obs.observe(p,{attributes:true,attributeFilter:["class"]}); }
+    const app=B.classList.contains("in-app"), o=!!p && (p.classList.contains("rf-onglet") ? app && a.open && a.classList.contains("tab-active") && !a.classList.contains("tab-hidden") && !a.classList.contains("ent-off") : !app && !p.classList.contains("hidden"));
+    const avant=B.classList.contains("rafales"); cls(B,"rafales",o); if(!o){ cls(B,"ent-menu",false); if(p) regl(false); } if(o!==avant && o) setTimeout(()=>window._raf && _raf.rendre(),0); }
+  function regl(v){ const p=$("rfPanel"), b=$("rfRegl"); cls(p,"regl",v); if(b){ const t=v?"✓ Fini":"Réglages"; if(b.textContent!==t) b.textContent=t; } }
+  const pays=()=>matchMedia("(orientation:landscape) and (max-height:600px)").matches;
+  document.addEventListener("click",e=>{ const t=e.target; if(!t.closest) return;
+    if(t.closest("#rfMenu")){ cls(B,"ent-menu",!B.classList.contains("ent-menu")); return; }
+    if(t.closest("#rfRegl")){ regl(!$("rfPanel").classList.contains("regl")); return; }
+    if(!t.closest("#landBarBtn,#tabBar")) cls(B,"ent-menu",false); });   // un outil choisi, ou un appui ailleurs : le menu se referme
+  { let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(B.classList.contains("rafales") && window._raf) _raf.rendre(); },120); }); }
+  { const a=toggleGridPlay, b=stopGridPlay, m=()=>cls(B,"grille-joue",typeof _gridPlayOn!=="undefined" && _gridPlayOn); toggleGridPlay=function(){ const r=a.apply(this,arguments); m(); return r; }; stopGridPlay=function(){ const r=b.apply(this,arguments); m(); return r; }; }
+  // la largeur d'une case, couché : le manche remplit la place à gauche
+  function largeurCase(n,x0,haut){ sync(); const z=$("rfManche"); if(!B.classList.contains("rafales") || !pays() || !z) return 40; const r=z.getBoundingClientRect(); if(r.width<50 || r.height<50) return 40; return Math.max(34,Math.min(66,(r.width/r.height*haut-x0-10)/n)); }
+  [B,$("accRafales")].forEach(e=>e && obs.observe(e,{attributes:true,attributeFilter:["class","open"]})); sync();
+  return {sync, largeurCase, regl};
+})();
+</script>
 </body>
 </html>
