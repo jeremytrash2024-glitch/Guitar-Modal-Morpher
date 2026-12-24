@@ -18,11 +18,11 @@ setTimeout(async ()=>{ const w=dom.window,d=w.document; const tick=(ms)=>new Pro
  ok(ew && ew.nextSibling===d.getElementById('vampSwitchWrap'),'juste au-dessus du choix de grille');
  const vs=d.getElementById('vampSwitch');
  ok(vs && vs.options.length===4 && /Corelli/.test(vs.selectedOptions[0].textContent),'choix de grille = les 4 grilles de Triste');
- // 2) changer d'émotion par ▷ : Héroïque → 1re grille lancée
+ // 2) changer d'émotion par ▷ : Rêve tendu → 1re grille lancée
  w.__joue=null; ew.querySelectorAll('button')[1].click(); await tick(300);
- ok(gid()==='rock-echelle-mixolydien' && w.__joue==='rock-echelle-mixolydien','▷ : Héroïque, sa 1re grille chargée et lancée ('+gid()+'/'+w.__joue+')');
- ok(/Héroïque/.test(d.getElementById('emoSwitch').selectedOptions[0].textContent),'le menu suit');
- ok(d.getElementById('vampSwitch').options.length===3,'choix de grille = les 3 de Héroïque');
+ ok(gid()==='jz-so-what' && w.__joue==='jz-so-what','▷ : Rêve tendu, sa 1re grille chargée et lancée ('+gid()+'/'+w.__joue+')');
+ ok(/Rêve tendu/.test(d.getElementById('emoSwitch').selectedOptions[0].textContent),'le menu suit');
+ ok(d.getElementById('vampSwitch').options.length===3,'choix de grille = les 3 de Rêve tendu');
  // par le menu : Oriental
  const s2=d.getElementById('emoSwitch'); const io=[...s2.options].findIndex(o=>/Oriental/.test(o.textContent));
  s2.selectedIndex=io; s2.dispatchEvent(new w.Event('change')); await tick(300);
