@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1844 · 24/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1845 · 24/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -1882,7 +1882,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
         </div>
     </header>
 
-    <button class="back-fab" id="appBackBtn" aria-label="Retour à l'accueil">&#8592;</button>
+    <button class="back-fab" id="appBackBtn" aria-label="Retour">&#8592;</button>
 
     <div id="neckHead">
     <div class="header-actions play-row" style="margin-bottom:16px;">
@@ -12398,7 +12398,7 @@ function _shoAitake(chord, voicingMidi, gr){
 // v1650 — une note touchée sur le manche, au son du Solo de la grille en cours (même réglage que _leconSon)
 // v1844 — UN SEUL SON HORS DES GRILLES, celui de l'outil Arpèges (Jérémy : « plusieurs sons différents, le meilleur est celui de l'outil Arpèges »).
 // Même échantillon partout, mais il était joué avec quatre forces (−44 à −17 dB) et sonnait près de 3 s : les notes se mélangeaient. Dans une grille, ou avec l'accompagnement : inchangé.
-const NET_NOTE=6, NET_ACCORD=3.6;   // force d'une note seule, d'une note d'accord (mesuré : tout entre −22 et −26 dB)
+const NET_NOTE=1.7, NET_ACCORD=1.02;   // force d'une note seule, d'une note d'accord ; v1845 : −11 dB (Jérémy, aux écouteurs : « sons trop forts »)
 function _netLibre(){ return !(typeof _activeGrid!=="undefined" && _activeGrid) && !(typeof backingOn!=="undefined" && backingOn); }
 function _guitareNette(midi, rel, dur, force){ initAudio(); const T=_gridGuitarTone, C=_gridCrunch; try{ _gridGuitarTone="acoustic"; _gridCrunch=false; playGuitarMidi(midi, dur||0.55, rel||0, force||NET_NOTE); }catch(e){} finally{ _gridGuitarTone=T; _gridCrunch=C; } }
 function _accordNet(midis, egrene, duree){ const A=[...new Set(midis.filter(m=>typeof m==="number"))].sort((a,b)=>a-b), pas=egrene ? 0.15 : 0.022, d=duree||2.4; A.forEach((m,i)=>_guitareNette(m, 0.02+i*pas, Math.max(0.3,(d-i*pas)/1.8), NET_ACCORD)); }
@@ -27632,7 +27632,7 @@ if(gpb) gpb.click();   // v1060 : reprend si en pause, sinon lance la grille (bo
 document.getElementById("homeBtn").addEventListener("click",showHome);
 document.getElementById("enterPlayBtn").addEventListener("click",enterPlay);
 document.getElementById("playBackBtn").addEventListener("click",backToHomeCards);
-document.getElementById("appBackBtn").addEventListener("click",showHome);
+document.getElementById("appBackBtn").addEventListener("click",()=>window._retour ? _retour() : showHome());   // v1845
 (function(){   // v1081 : dans Paires, le bouton ← cachait le début du manche
 let dernier=scrollY;
 addEventListener("scroll",()=>{
@@ -30618,6 +30618,9 @@ function arpIntervalles(o){
  const iv=modeIv(o.mode), at=k=>((iv[(o.pos+k)%7]-iv[o.pos])%12+12)%12;
  return {tierce:at(2), quinte:at(4), septieme:at(6)};
 }
+/* v1845 — le sens : m monte · d descend · md aller-retour (n notes, puis retour à la première) · s1324 (1 3 2 4 3 5…). RF.sens (±1) reste pour les grilles */
+const SENS=["m","d","md","s1324"], SENS_NOM={m:"↗ Monte",d:"↘ Descend",md:"↗↘ Aller-retour",s1324:"1·3·2·4"};
+const jeuDe=o=>o.sens<0 ? "d" : (o.jeu==="md"||o.jeu==="s1324") ? o.jeu : "m", estArp=o=>o.matiere==="triade"||o.matiere==="7e";
 function nomAccord(o){
  const {tierce:t, quinte:q, septieme:s7}=arpIntervalles(o), base=NOMS[(NOTES.indexOf(o.ton)+modeIv(o.mode)[o.pos])%12];
  if(o.matiere==="7e") return base+({"4,7,11":" maj7","4,7,10":" 7","3,7,10":" m7","3,6,10":" m7♭5","3,7,11":" m(maj7)","4,8,11":" maj7♯5","3,6,9":" dim7"}[[t,q,s7].join()]||"");
@@ -30648,7 +30651,9 @@ function bloc(o){
 /* la rafale du palier : n notes rapides + l'arrivée */
 function rafale(o){
  o=Object.assign({}, RF, o||{});
- const B=bloc(o), n=PALIERS[o.palier-1]||3;
+ const B=bloc(o), n=PALIERS[o.palier-1]||3, j=jeuDe(o);
+ if(j==="md"){ const h=B.slice(0,Math.min(n,B.length)); return h.concat(h.slice(0,-1).reverse()); }
+ if(j==="s1324") return Array.from({length:n+1},(_,k)=>B[k%2 ? (k-1)/2+2 : k/2]);
  if(B.length===6){   // v1699 : arpège — 6 notes à l'aller ; au palier 3, on redescend de deux (pull-off, puis la corde de Si)
    const al=o.sens>0 ? B : B.slice().reverse(); return n+1<=6 ? al.slice(0,n+1) : al.concat([al[4],al[3]]); }
  return o.sens>0 ? B.slice(0,n+1) : B.slice(9-(n+1)).reverse();
@@ -30656,14 +30661,14 @@ function rafale(o){
 /* le calendrier d'un cycle : mesure 1 = rafale (double-croches) + arrivée tenue jusqu'à la barre, mesure 2 = silence */
 function calendrier(o){
  o=Object.assign({}, RF, o||{});
- const R=rafale(o), b=60/o.tempo, dx=b/4, n=R.length-1;
- const notes=R.map((x,i)=>i<n ? {midi:x.midi, t:i*dx, d:dx*1.05, i} : {midi:x.midi, t:n*dx, d:Math.max(dx, 4*b-n*dx)*0.92, i, arrivee:true});
- const clics=[]; if(o.clic) for(let k=0;k<8;k++) clics.push({t:k*b, accent:k===0});
- return {notes, clics, cycle:8*b};
+ const R=rafale(o), b=60/o.tempo, pt=estArp(o)?0.5:0.25, dx=b*pt, n=R.length-1, bar=4*Math.ceil((n*pt+1)/4);   // v1845 : l'arpège en croches (« trop rapides ») ; la mesure s'allonge si la montée-descente ne tient pas
+ const notes=R.map((x,i)=>i<n ? {midi:x.midi, t:i*dx, d:dx*1.05, i} : {midi:x.midi, t:n*dx, d:Math.max(dx, bar*b-n*dx)*0.92, i, arrivee:true});
+ const clics=[]; if(o.clic) for(let k=0;k<bar+4;k++) clics.push({t:k*b, accent:k%4===0&&k<bar});
+ return {notes, clics, cycle:(bar+4)*b, bar};
 }
 function clic(t, accent){
  try{ const ctx=audioCtx, o=ctx.createOscillator(), g=ctx.createGain(); o.type="square"; o.frequency.value=accent?1700:1150;
-   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(accent?0.10:0.05,t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(accent?0.05:0.025,t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.06); }catch(e){}
 }
 let jeu=null;
@@ -30671,11 +30676,11 @@ function arreter(){ if(jeu){ jeu.to.forEach(clearTimeout); } jeu=null; const b=$
 function cycle(){
  if(!jeu) return; initAudio();
  const C=calendrier(), t0=audioCtx.currentTime+0.08;
- C.notes.forEach(x=>{ try{ playSoloTouche(x.midi, t0+x.t, x.d, x.arrivee?1:0.9); }catch(e){}
+ C.notes.forEach(x=>{ try{ _guitareNette(x.midi, 0.08+x.t, x.arrivee?Math.min(x.d,1.6):x.d*0.95); }catch(e){}   /* v1845 : la guitare de l'outil Arpèges */
    jeu.to.push(setTimeout(()=>{ document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")); const p=document.querySelector('#rfManche .rf-pt[data-m="'+x.midi+'"]'); if(p) p.classList.add("rf-joue"); }, (0.08+x.t)*1000));
  });
  C.clics.forEach(c=>clic(t0+c.t, c.accent));
- jeu.to.push(setTimeout(()=>document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")), (0.08+4*60/RF.tempo)*1000));
+ jeu.to.push(setTimeout(()=>document.querySelectorAll("#rfManche .rf-joue").forEach(e=>e.classList.remove("rf-joue")), (0.08+C.bar*60/RF.tempo)*1000));
  jeu.to.push(setTimeout(cycle, C.cycle*1000));
 }
 function lancer(){ if(jeu){ arreter(); return; } jeu={to:[]}; const b=$("rfGo"); b.classList.add("on"); b.innerHTML="&#9632; Stop"; cycle(); }
@@ -30702,7 +30707,7 @@ function rendre(){
  document.querySelectorAll("#rfMat .rf-choix").forEach(b=>b.classList.toggle("on", b.dataset.x===RF.matiere)); $("rfCordes").style.display=arp?"none":"";
  document.querySelectorAll("#rfPaliers .rf-choix").forEach(b=>b.classList.toggle("on", +b.dataset.p===RF.palier));
  $("rfPos").textContent=arp ? "Arpège du "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+nomAccord(RF) : "Départ sur le "+degNom(modeIv(RF.mode)[RF.pos], RF.mode)+" · "+epeler((tonPc+modeIv(RF.mode)[RF.pos])%12, RF.pos, RF);
- $("rfSens").textContent=RF.sens>0?"↗ Elle monte":"↘ Elle descend";
+ $("rfSens").textContent=SENS_NOM[jeuDe(RF)]; $("rfSens").setAttribute("aria-label","Sens : "+SENS_NOM[jeuDe(RF)]);
  $("rfTempo").textContent="♩ "+RF.tempo; $("rfClic").textContent="Clic : "+(RF.clic?"oui":"non");
  $("rfManche").innerHTML=manche();
  const parC=[...new Set(B.map(x=>x.corde))].map(c=>CORDE[c]+" : "+B.filter(x=>x.corde===c).map(x=>x.fret).join("-")).join(" · ");
@@ -30713,7 +30718,7 @@ function construire(){
  const p=document.createElement("div"); p.id="rfPanel"; p.className="hidden";
  p.innerHTML=`<div class="rf-tete"><div><h1>⚡ Rafales</h1><div id="rfRafale"></div></div><button type="button" class="en-aide" id="rfAide" aria-pressed="false" aria-label="Expliquer">?</button></div>
  <p class="rf-p">La méthode de Chris Brooks : on ne monte pas le métronome. On joue un petit morceau du mode <b>à pleine vitesse</b>, on s'arrête sur une note longue, on se tait une mesure. Quand c'est propre, palier suivant : la rafale s'allonge, la vitesse reste.</p>
- <p class="rf-p rf-dim">Les notes rapides sont des double-croches ; la note d'arrivée (en jaune) tient jusqu'à la barre, puis une mesure de silence. Choisis le tempo où 7 notes seraient juste un peu trop rapides, et ne le change plus : c'est la rafale qui grandit. Pastilles pleines : la rafale ; pâles : le reste des 3 notes par corde ; cerclée d'or : la tonique.</p>
+ <p class="rf-p rf-dim">Les notes rapides sont des double-croches, des croches en arpège ; la note d'arrivée (en jaune) tient jusqu'à la barre, puis une mesure de silence. Choisis le tempo où 7 notes seraient juste un peu trop rapides, et ne le change plus : c'est la rafale qui grandit. Pastilles pleines : la rafale ; pâles : le reste des 3 notes par corde ; cerclée d'or : la tonique.</p>
  <div id="rfManche"></div>
  <div id="rfCote"><button type="button" id="rfMenu">⚡ Rafales</button>
  <div class="rf-g rf-jeu"><button class="mc-transport" id="rfGo">&#9654; Jouer</button><button class="mc-transport" id="rfSens"></button></div>
@@ -30738,7 +30743,7 @@ function construire(){
  [["gamme","Gamme"],["triade","Arpège triade"],["7e","Arpège 7e"]].forEach(([x,t])=>{ const b=document.createElement("button"); b.className="rf-choix"; b.dataset.x=x; b.textContent=t; b.addEventListener("click",()=>{ RF.matiere=x; sauver(); rendre(); }); $("rfMat").appendChild(b); });   // v1699
  $("rfPosM").addEventListener("click",()=>{ RF.pos=(RF.pos+6)%7; sauver(); rendre(); });
  $("rfPosP").addEventListener("click",()=>{ RF.pos=(RF.pos+1)%7; sauver(); rendre(); });
- $("rfSens").addEventListener("click",()=>{ RF.sens=-RF.sens; sauver(); rendre(); });
+ $("rfSens").addEventListener("click",()=>{ const j=SENS[(SENS.indexOf(jeuDe(RF))+1)%4]; RF.jeu=j; RF.sens=j==="d"?-1:1; if(jeu) arreter(); sauver(); rendre(); });
  $("rfTm").addEventListener("click",()=>{ RF.tempo=Math.max(40,RF.tempo-4); sauver(); rendre(); });
  $("rfTp").addEventListener("click",()=>{ RF.tempo=Math.min(200,RF.tempo+4); sauver(); rendre(); });
  $("rfClic").addEventListener("click",()=>{ RF.clic=!RF.clic; sauver(); rendre(); });
@@ -32054,13 +32059,13 @@ body.pentagam{overflow:hidden;}
 #pgManche{flex:1 1 0;min-height:190px;max-height:330px;min-width:0;} #pgManche svg{display:block;width:100%;height:100%;} #pgManche .cl-pt.joue{fill:#fff;} #pgManche .cl-pt.joue+text{fill:#111;}
 #pgPos{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:7px;align-items:center;text-align:center;font-size:15px;font-weight:600;color:#c9cedb;} #pentaMapPanel #pgPos button{font-size:19px;} #pgPos button:disabled{opacity:.3;}
 #pentaMapPanel #pgEcoute{height:48px;border-color:#3450b0;background:#1d2b6b;color:#fff;font-size:16px;} #pentaMapPanel #pgEcoute.joue{background:#2ecc71;border-color:#27ae60;color:#06210f;}
-#pgRegl{display:none;} #pentaMapPanel.regl #pgRegl{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-height:0;overflow-y:auto;} #pentaMapPanel.regl>:is(#pgManche,#pgPos,#pgEcoute,#pgEtude){display:none;}
+#pgRegl{display:none;} #pentaMapPanel.regl #pgRegl{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-height:0;overflow-y:auto;} #pentaMapPanel.regl>:is(#pgManche,#pgPos,#pgJeu,#pgEtude){display:none;} #pgJeu{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:7px;} #pentaMapPanel #pgSens{height:48px;font-size:17px;}
 #pgRegl .arp-voice-row{margin:0 !important;gap:12px;justify-content:flex-start;} #pgRegl .arp-voice-group{gap:7px;} #pgRegl .arp-voice-lbl{flex:0 0 100%;font-size:14px;color:#c9cedb;} #pgRegl .arp-voice-btn{min-height:40px;padding:0 13px;border-radius:11px;font-size:14px;} #pgRegl #pmChordKitSel{min-height:40px;margin:0 !important;font-size:14px !important;} #pgDiag{display:flex;align-items:center;gap:14px;font-size:14px;color:#c9cedb;} #pgDiag button{flex:none;width:132px;padding:4px;border:1px solid #2a3040;border-radius:12px;background:#12151d;cursor:pointer;} #pgMot{margin:0;font-size:13.5px;line-height:1.4;color:#9aa2b5;}
 #pgRegl .pg-etude2{display:none;}
 @media (orientation:landscape) and (max-height:600px){
   #pentaMapPanel:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 236px;grid-template-rows:36px minmax(0,1fr) 36px;gap:8px 7px;padding:6px max(10px,env(safe-area-inset-right,0px)) 6px calc(6px + env(safe-area-inset-left,0px)) !important;}
-  #pgTete{grid-column:1/3;grid-row:1;} #pentaMapPanel .pg-b,#pgTete select{height:36px;} #pgTete #pentaMapBackBtn{width:34px;height:36px;} #pentaMapPanel #pgGear{flex-basis:42px;order:5;} #pgTete #pgPos{flex:0 0 214px;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;font-size:14px;} #pentaMapPanel #pgTete #pgEcoute{flex:0 0 121px;height:36px;font-size:15px;}
-  #pentaMapPanel.regl #pgTete #pgPos{display:grid;} #pentaMapPanel.regl #pgTete #pgEcoute{display:block;}
+  #pgTete{grid-column:1/3;grid-row:1;} #pentaMapPanel .pg-b,#pgTete select{height:36px;} #pgTete #pentaMapBackBtn{width:34px;height:36px;} #pentaMapPanel #pgGear{flex-basis:42px;order:5;} #pgTete #pgPos{flex:0 0 186px;grid-template-columns:36px minmax(0,1fr) 36px;gap:3px;white-space:nowrap;font-size:14px;} #pentaMapPanel #pgTete #pgJeu{flex:0 0 164px;grid-template-columns:minmax(0,1fr) 46px;gap:6px;} #pentaMapPanel #pgTete #pgEcoute{height:36px;font-size:15px;} #pentaMapPanel #pgTete #pgSens{height:36px;font-size:14px;}
+  #pentaMapPanel.regl #pgTete #pgPos{display:grid;} #pentaMapPanel.regl #pgTete #pgJeu{display:grid;}
   #pgManche{grid-column:1;grid-row:2/4;min-height:0;max-height:none;} #pgModes{grid-column:2;grid-row:2;min-height:0;grid-auto-rows:minmax(0,1fr);} #pgModes button{min-height:0;} #pgVues{grid-column:2;grid-row:3;} #pentaMapPanel #pgVues button{font-size:14px;} #pentaMapPanel>#pgEtude{display:none;}
   #pentaMapPanel.regl #pgRegl{grid-column:1;grid-row:2/4;padding-right:4px;} #pgRegl .pg-etude2{display:block;flex:none;}
   #pentaMapPanel.regl #pgRegl{display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 12px;align-content:start;} #pgDiag{grid-row:1/4;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.25;} #pgDiag button{width:112px;} #pgRegl .arp-voice-row{display:grid;gap:8px;} #pgRegl .arp-voice-group{gap:6px;} #pgRegl .arp-voice-lbl{flex:0 0 58px;font-size:13.5px;} #pgRegl .arp-voice-btn{min-height:36px;padding:0 9px;font-size:13.5px;} #pgMot{font-size:12.5px;}
@@ -32074,6 +32079,7 @@ window._pentagam=(function(){
   // la note (ou les deux) qui fait la gamme, comme dans Couleurs modales ; demi-tons depuis la fondamentale
   const COUL={"major:1":[9],"major:2":[1],"major:3":[6],"major:4":[10],"major:5":[8],"major:6":[1,6],"melodicMinor:0":[11],"melodicMinor:2":[6,8],"melodicMinor:3":[6],"melodicMinor:5":[2],"melodicMinor:6":[1],"harmonicMinor:4":[1,8]};
   const mot=s=>s.replace(" — "," : ").replace("#11 & #5","la #4 et la #5").replace("b9 & b13","la b2 et la b6").replace(/le #11/g,"la #4").replace("la b9","la b2").replace("la 9","la 2").replace("la 6M","la 6").replace("7M sur mineur","la 7 sur un mineur").replace("la 7M","la 7");
+  const SENS=["m","d","md","s1324"], SENS_T={m:"↗",d:"↘",md:"↗↘",s1324:"1324"}, SENS_N={m:"monte",d:"descend",md:"aller-retour",s1324:"1 3 2 4"}; let sens="m"; try{ const v=localStorage.getItem("gmmPgSens"); if(SENS.includes(v)) sens=v; }catch(e){}
   let q="maj7", fam="major", idx=0, vue="arpege", pi=0, nomRac=null, venu=null, jeu=null;
   const entree=()=>PENTA_CHORD_MAP.find(e=>e.chord===q), rac=()=>NOTES.indexOf(_pentaMapRoot), M=()=>entree().modes.find(m=>m.family===fam&&m.idx===idx)||entree().modes[0], F=()=>SCALES[M().family].modes[M().idx].formula;
   // les noms qu'on lit d'habitude (La♭ maj7, Do# m7) ; venu de Couleurs modales, le nom de là-bas
@@ -32087,7 +32093,7 @@ window._pentagam=(function(){
   function placer(cible){ const L=positions(); if(!L.length){ pi=0; return; } if(cible===null||cible===undefined){ pi=Math.max(0,L.findIndex(p=>p.frets[0]&&p.frets[0].length&&(tun()[0]+p.frets[0][0]-rac())%12===0)); return; } pi=L.reduce((m,p,i)=>Math.abs(bas(p)-cible)<Math.abs(bas(L[m])-cible)?i:m,0); }
   const tun=()=>[...INSTRUMENTS[appState.instrument].tunings].reverse();
   // l'écran
-  const tete=E("div","pgTete"), acc=E("select","pgAccord"), gear=E("button","pgGear","pg-b","⚙"), modes=E("div","pgModes"), vues=E("div","pgVues",null,'<button type="button" class="pg-b" data-v="arpege">Arpège</button><button type="button" class="pg-b" data-v="penta">Penta</button><button type="button" class="pg-b" data-v="gamme">Gamme</button>'), zone=E("div","pgManche"), pos=E("div","pgPos",null,'<button type="button" class="pg-b" aria-label="Position précédente">‹</button><span></span><button type="button" class="pg-b" aria-label="Position suivante">›</button>'), eco=E("button","pgEcoute","pg-b","▶ Écouter"), etu=E("button","pgEtude","pg-b","Travailler dans l'Étude"), regl=E("div","pgRegl"), diag=E("div","pgDiag"), etu2=E("button",null,"pg-b pg-etude2","Travailler dans l'Étude");
+  const tete=E("div","pgTete"), acc=E("select","pgAccord"), gear=E("button","pgGear","pg-b","⚙"), modes=E("div","pgModes"), vues=E("div","pgVues",null,'<button type="button" class="pg-b" data-v="arpege">Arpège</button><button type="button" class="pg-b" data-v="penta">Penta</button><button type="button" class="pg-b" data-v="gamme">Gamme</button>'), zone=E("div","pgManche"), pos=E("div","pgPos",null,'<button type="button" class="pg-b" aria-label="Position précédente">‹</button><span></span><button type="button" class="pg-b" aria-label="Position suivante">›</button>'), eco=E("button","pgEcoute","pg-b","▶ Écouter"), sensB=E("button","pgSens","pg-b"), etu=E("button","pgEtude","pg-b","Travailler dans l'Étude"), regl=E("div","pgRegl"), diag=E("div","pgDiag"), jeuL=E("div","pgJeu"), etu2=E("button",null,"pg-b pg-etude2","Travailler dans l'Étude");
   acc.setAttribute("aria-label","Accord"); acc.setAttribute("data-nofr",""); $("pentaMapRoot").setAttribute("data-nofr",""); $("pentaMapRoot").setAttribute("aria-label","Fondamentale"); gear.setAttribute("aria-label","Réglages");
   tete.append($("pentaMapBackBtn"),acc,$("pentaMapRoot"),gear); regl.append(diag,etu2,P.querySelector(".arp-voice-row"),E("p","pgMot",null,"★ : la gamme qu'on joue d'abord sur cet accord. Les autres vont aussi, chacune avec sa couleur, en violet sur le manche. Tu peux toucher les notes.")); P.append(tete,modes,vues,zone,pos,eco,etu,regl);
   function rendre(){ if(P.classList.contains("hidden")) return; const R=rac(), e=entree(), f0=nomRac||nomDe(R);
@@ -32103,7 +32109,7 @@ window._pentagam=(function(){
   // ▶ : l'accord tient, les notes montent sur le manche
   let nappe=[];
   // chaque son à son niveau : l'accord dessous, les notes devant (mesuré 300-3000 Hz) ; la sortie est prêtée le temps de lancer la note
-  const DB={pad:-12.5,guitarA:12,nylon:7,kit:-8,guitar:10,piano:1.5,rhodes:.5,wurli:-4.5,synthpad:1.5,poly:8}; let prete=0; const sorties=new WeakMap();
+  const DB={pad:-23.5,guitarA:1,nylon:-4,kit:-19,guitar:0,piano:-9.5,rhodes:-10.5,wurli:-15.5,synthpad:-9.5,poly:-3}; let prete=0; const sorties=new WeakMap();
   const passe=d=>{ if(!prete) return d; let m=sorties.get(d); if(!m){ m={}; sorties.set(d,m); } if(!m[prete]){ const g=audioCtx.createGain(); g.gain.value=Math.pow(10,prete/20); g.connect(d); m[prete]=g; } return m[prete]; };
   { const a=_keysOut; _keysOut=function(){ return passe(a.apply(this,arguments)); }; const b=_outBus; _outBus=function(){ return passe(b.apply(this,arguments)); }; }
   const avec=(k,f)=>{ prete=DB[k]||0; try{ f(); } finally{ prete=0; } }, note=(m,d)=>pentaMapScaleVoice==="guitar" ? _guitareNette(m,0,d/1.8) : avec(pentaMapScaleVoice,()=>voiceFn(pentaMapScaleVoice)(m,audioCtx.currentTime+.01,d));
@@ -32111,16 +32117,18 @@ window._pentagam=(function(){
   function accord(d,forme){ initAudio(); const M0=entree().semis.map(s=>48+rac()+s), S=forme||spreadChordVoicing(M0), t=audioCtx.currentTime+.02;
     const v=pentaMapChordVoice, f=v==="guitar"?Math.pow(10,DB.guitarA/20):Math.pow(10,(DB[v]||0)/20);
     if(v==="guitar") S.forEach((m,i)=>playGuitarMidi(m,d,.02+i*.022,.6*f)); else if(v==="nylon") S.forEach((m,i)=>playNylonMidi(m,d,.02+i*.03,.6*f)); else if(v==="kit") S.forEach((m,i)=>playChordKitNote(m,d,.012*i,.9*f,pentaMapChordKit)); else avec("pad",()=>S.forEach(m=>playPadNote(m,t,d,nappe))); }
-  function suite(){ const L=[...zone.querySelectorAll(".cl-pt")].map(e=>[+e.dataset.m,e]).sort((a,b)=>a[0]-b[0]), T=L.map((x,i)=>x[0]%12===rac()?i:-1).filter(i=>i>=0); if(!L.length) return []; const de=T.length?T[0]:0, a=T.length>1?T[T.length-1]:L.length-1, S=L.slice(de,a+1); return S.filter((x,i)=>!i||x[0]!==S[i-1][0]); }   // de la tonique grave à la plus aiguë de la position
+  function suite(){ const L=[...zone.querySelectorAll(".cl-pt")].map(e=>[+e.dataset.m,e]).sort((a,b)=>a[0]-b[0]), T=L.map((x,i)=>x[0]%12===rac()?i:-1).filter(i=>i>=0); if(!L.length) return []; const de=T.length?T[0]:0, a=T.length>1?T[T.length-1]:L.length-1, S=L.slice(de,a+1), U=S.filter((x,i)=>!i||x[0]!==S[i-1][0]);
+    if(sens==="d") return U.reverse(); if(sens==="md") return U.concat(U.slice(0,-1).reverse()); if(sens==="s1324"&&U.length>3) return Array.from({length:2*(U.length-2)},(_,k)=>U[k%2?(k-1)/2+2:k/2]); return U; }   // v1845   // de la tonique grave à la plus aiguë de la position
   function stop(){ if(!jeu) return; jeu.forEach(clearTimeout); jeu=null; eco.textContent="▶ Écouter"; eco.classList.remove("joue"); zone.querySelectorAll(".joue").forEach(e=>e.classList.remove("joue")); const n=audioCtx?audioCtx.currentTime:0; nappe.forEach(v=>{ try{ v.g.gain.cancelScheduledValues(n); v.g.gain.setValueAtTime(v.g.gain.value,n); v.g.gain.linearRampToValueAtTime(.0001,n+.08); ["o1","o2","o3"].forEach(k=>v[k]&&v[k].stop(n+.1)); }catch(e){} }); nappe=[]; }
-  function ecouter(){ if(jeu){ stop(); return; } if(P.classList.contains("regl")) reglages(false); const S=suite(); if(!S.length) return; initAudio(); const pas=vue==="arpege"?.34:vue==="penta"?.27:.23, d=.7+S.length*pas+1, oct=S[0][0]<50?12:0; jeu=[]; nappe=[]; accord(d); eco.textContent="■ Arrêter"; eco.classList.add("joue");
+  function ecouter(){ if(jeu){ stop(); return; } if(P.classList.contains("regl")) reglages(false); const S=suite(); if(!S.length) return; initAudio(); const pas=vue==="arpege"?.5:vue==="penta"?.4:.33, d=.7+S.length*pas+1, oct=Math.min(...S.map(x=>x[0]))<50?12:0; jeu=[]; nappe=[]; accord(d); eco.textContent="■ Arrêter"; eco.classList.add("joue");
     S.forEach(([m,e],i)=>jeu.push(setTimeout(()=>{ note(m+oct,i===S.length-1?1.4:pas*1.8); zone.querySelectorAll(".joue").forEach(x=>x.classList.remove("joue")); e.classList.add("joue"); },700+i*pas*1000))); jeu.push(setTimeout(stop,d*1000)); }   // une position grave s'entend mal au téléphone : on la joue une octave plus haut
   function reglages(v){ P.classList.toggle("regl",v); gear.textContent=v?"✕":"⚙"; gear.setAttribute("aria-label",v?"Fermer les réglages":"Réglages"); if(!v) rendre(); }
-  function ranger(){ if(pays()){ if(pos.parentNode!==tete) tete.append(pos,eco); } else if(pos.parentNode===tete) zone.after(pos,eco); }
+  function ranger(){ if(pays()){ if(pos.parentNode!==tete) tete.append(pos,jeuL); } else if(pos.parentNode===tete) zone.after(pos,jeuL); }
   gear.addEventListener("click",()=>{ stop(); reglages(!P.classList.contains("regl")); });
   acc.addEventListener("change",()=>{ stop(); const c=ici(); q=acc.value; const m=entree().modes.find(m=>m.def)||entree().modes[0]; fam=m.family; idx=m.idx; placer(c); rendre(); });
   vues.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; stop(); const c=ici(); vue=b.dataset.v; placer(c); if(P.classList.contains("regl")) reglages(false); else rendre(); });
   pos.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; stop(); pi+=b===pos.children[0]?-1:1; if(P.classList.contains("regl")) reglages(false); else rendre(); });
+  const sensP=()=>{ sensB.textContent=SENS_T[sens]; sensB.setAttribute("aria-label","Sens : "+SENS_N[sens]); }; sensP(); sensB.addEventListener("click",()=>{ stop(); sens=SENS[(SENS.indexOf(sens)+1)%4]; try{ localStorage.setItem("gmmPgSens",sens); }catch(e){} sensP(); }); eco.before(jeuL); jeuL.append(eco,sensB);
   eco.addEventListener("click",ecouter); [etu,etu2].forEach(b=>b.addEventListener("click",()=>{ stop(); _pentaMapOpenTraining(M().family,M().idx); }));
   $("pentaMapRoot").addEventListener("change",()=>{ stop(); nomRac=null; placer(null); });   // avant l'écouteur d'origine, qui redessine
   // la liste des 11 accords n'est plus construite : la même matière, un accord à la fois
@@ -32135,11 +32143,33 @@ window._pentagam=(function(){
   function sync(){ const o=!P.classList.contains("hidden"); if(document.body.classList.contains("pentagam")===o) return; document.body.classList.toggle("pentagam",o); if(!o){ stop(); if(P.classList.contains("regl")) reglages(false); } }
   new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["class"]}); sync();
   let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!P.classList.contains("hidden")){ stop(); ranger(); rendre(); } },90); });
-  return {etat:()=>({q,fam,idx,vue,pi,root:_pentaMapRoot,joue:!!jeu}), suite:()=>suite().map(x=>x[0]), accord, note, notes, stop};
+  return {rouvrir:()=>{ $("homeCards").classList.add("hidden"); P.classList.remove("hidden"); renderPentaMap(); }, etat:()=>({q,fam,idx,vue,pi,sens,root:_pentaMapRoot,joue:!!jeu}), suite:()=>suite().map(x=>x[0]), accord, note, notes, stop};
 })();
 </script>
 <style>/* v1844 — onglet Manche, texte agrandi : rien ne déborde des boutons */
 #backingBtn,#perfBtn{padding-left:8px;padding-right:8px;font-size:min(.95rem,15px);white-space:nowrap;} #instrumentSelect{min-width:0;padding-right:30px;text-overflow:ellipsis;font-size:min(.95rem,15px);} .prog-card .prog-play+.prog-play{margin-left:0;} .prog-card .prog-play{margin-right:8px;padding-left:12px;padding-right:12px;font-size:min(.82rem,14.5px);}
 </style>
+<script>
+// v1845 — ← revient à l'écran d'avant (Jérémy : « quand on atterrit sur cet écran et qu'on veut revenir à celui d'avant »). Menu ouvert : il se referme.
+// On ne retient que les touchers de la personne ; un écran déjà visité coupe la pile : jamais de tour en rond. Au bout : l'écran d'où l'on est entré, sinon l'accueil. 🏠 : toujours l'accueil.
+window._retour=(function(){
+  const B=document.body; let pile=[], origine=null;
+  const cle=()=>(typeof _activeGrid!=="undefined" && _activeGrid && _activeGrid.id) || "";
+  const outil=()=>{ const a=[...document.querySelectorAll(".acc[data-tab=entrainement]")].find(e=>!e.classList.contains("ent-off")); return a?a.id:""; };
+  const ici=()=>{ const t=document.querySelector("#tabBar .tab-btn.active"), tab=t?t.dataset.target:"manche"; return {tab, outil:tab==="entrainement"&&B.classList.contains("ent-barre")?outil():"", grille:cle()}; };
+  const meme=(a,b)=>a.tab===b.tab&&a.outil===b.outil&&a.grille===b.grille;
+  document.addEventListener("click",e=>{ if(!e.isTrusted||!e.target.closest||!e.target.closest("#tabBar .tab-btn,#entBarre button")) return; const av=ici();
+    setTimeout(()=>{ const ap=ici(); if(meme(av,ap)) return; pile=pile.filter(x=>x.grille===ap.grille); if(!pile.some(x=>meme(x,av))) pile.push(av); const k=pile.findIndex(x=>meme(x,ap)); if(k>=0) pile.length=k; },0); },true);
+  function retour(){
+    if(B.classList.contains("land-bar")){ B.classList.remove("land-bar"); return; }
+    if(B.classList.contains("ent-menu")){ B.classList.remove("ent-menu"); return; }
+    let x; while((x=pile.pop()) && x.grille!==cle());
+    if(x){ document.querySelector('#tabBar .tab-btn[data-target="'+x.tab+'"]').click(); if(x.outil && window._entrain) _entrain.choisir(x.outil); scrollTo(0,0); return; }
+    const o=origine; showHome(); if(o==="penta" && window._pentagam) _pentagam.rouvrir(); }
+  { const a=_pentaMapOpenTraining; _pentaMapOpenTraining=function(){ const r=a.apply(this,arguments); pile=[]; origine="penta"; return r; }; }   // venu d'Arpège et gammes : ← y ramène
+  new MutationObserver(()=>{ if(B.classList.contains("home-open")){ pile=[]; origine=null; } }).observe(B,{attributes:true,attributeFilter:["class"]});
+  retour.pile=()=>pile.map(x=>x.tab+(x.outil?"/"+x.outil:"")); return retour;
+})();
+</script>
 </body>
 </html>

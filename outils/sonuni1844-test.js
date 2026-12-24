@@ -1,13 +1,14 @@
 // node outils/sonuni1844-test.js <fichier servi> — v1844 : hors des grilles, tous les boutons jouent la guitare de l'outil Arpèges (même échantillon, même force, notes coupées) ; dans une grille, rien ne change ; onglet Manche sans débordement
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');const F=process.argv[2]||'essai/complet.html';
+const FN=1.7,FA=1.02;   // v1845 : −11 dB
 let ko=0;const ok=(n,c,d)=>{ if(!c) ko++; console.log((c?'ok   ':'ROUGE ')+n+(c||d===undefined?'':' → '+JSON.stringify(d).slice(0,420))); };
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); const p=await b.newPage({viewport:{width:360,height:690},hasTouch:true,isMobile:true}), err=[]; p.on('pageerror',e=>err.push(e.message)); p.setDefaultTimeout(4000);
  await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.addStyleTag({content:'html{font-size:20px}'}); await p.waitForTimeout(1800);
  const DEP=await p.evaluate(()=>{ initAudio(); _guitEchPrepare('acier'); window._S=[]; const a=_guitEchJouer; _guitEchJouer=function(id,m,t,ten,v){ _S.push({id,m,t:+(t-audioCtx.currentTime+performance.now()/1000).toFixed(3),ten,v:+(+v).toFixed(2)}); return a.apply(this,arguments); }; return [pentaMapScaleVoice,document.querySelector('[data-pmvoice=scale].active').dataset.voice]; });
  const joue=async(f,ms)=>{ await p.evaluate(()=>{ _S.length=0; }); await p.evaluate(f); await p.waitForTimeout(ms); return p.evaluate(()=>_S.slice()); };
  // une ligne de notes : acier, force commune, et chaque note s'éteint avant la 3e suivante
- const ligne=(n,L,min)=>{ const bad=[]; if(L.length<min) bad.push(['notes',L.length]); L.forEach((x,i)=>{ if(x.id!=='acier'||x.v!==6) bad.push(x); if(L[i+2]&&x.t+x.ten>L[i+2].t+0.03) bad.push(['déborde',x.ten,L[i+2].t-x.t]); }); ok(n+' : guitare acier, même force, notes nettes ('+L.length+')',!bad.length,bad.slice(0,3)); };
- const bloc=(n,L,min,max)=>ok(n+' : guitare acier, même force, coupé ('+L.length+' notes)',L.length>=min&&L.every(x=>x.id==='acier'&&x.v===3.6&&x.ten<=max+.01),L.slice(0,3));
+ const ligne=(n,L,min)=>{ const bad=[]; if(L.length<min) bad.push(['notes',L.length]); L.forEach((x,i)=>{ if(x.id!=='acier'||x.v!==FN) bad.push(x); if(L[i+2]&&x.t+x.ten>L[i+2].t+0.03) bad.push(['déborde',x.ten,L[i+2].t-x.t]); }); ok(n+' : guitare acier, même force, notes nettes ('+L.length+')',!bad.length,bad.slice(0,3)); };
+ const bloc=(n,L,min,max)=>ok(n+' : guitare acier, même force, coupé ('+L.length+' notes)',L.length>=min&&L.every(x=>x.id==='acier'&&x.v===FA&&x.ten<=max+.01),L.slice(0,3));
  try{
  ok('Arpège et gammes : la guitare par défaut',DEP.join()==='guitar,guitar',DEP);
  await p.evaluate(()=>{ appState.chain=[{family:'major',idx:4,root:'A'},{family:'melodicMinor',idx:3,root:'A'}]; openPentaMapAtChord('F','maj7'); }); await p.waitForTimeout(300); { const L=await joue(()=>document.getElementById('pgEcoute').click(),3000); ligne('Arpège et gammes ▶',L,5); await p.evaluate(()=>_pentagam.stop()); }
@@ -30,6 +31,6 @@ let ko=0;const ok=(n,c,d)=>{ if(!c) ko++; console.log((c?'ok   ':'ROUGE ')+n+(c|
  { const R=await p.evaluate(()=>{ const m=[]; for(const e of document.querySelectorAll('#backingBtn,#perfBtn,.prog-play,.chord-card *')){ if(!e.offsetParent||e.closest('svg')) continue; const g=document.createRange(); g.selectNodeContents(e); const a=g.getBoundingClientRect(), k=(e.closest('button,.chord-card')||e).getBoundingClientRect(); if(a.left<k.left-1||a.right>k.right+1||a.bottom>k.bottom+1) m.push(e.textContent.trim().slice(0,30)); } const h=backingBtn.getBoundingClientRect().height; const pp=[...document.querySelectorAll('.prog-card')].map(c=>[...c.querySelectorAll('.prog-play')].map(b=>b.getBoundingClientRect())); return [m,h,pp.every(([a,b])=>Math.abs(a.left-b.left)<1||Math.abs(a.top-b.top)<1)]; }); ok('onglet Manche, texte agrandi : boutons entiers et alignés',!R[0].length&&R[1]<70&&R[2],R); }
  // dans une grille : inchangé
  await p.evaluate(()=>{ showHome(); const f=STYLE_FAMILIES.find(f=>!f.nouveautes&&f.grids.some(g=>g.id==='fus-lumiere-baisse')); document.getElementById('homeStyle').click(); _currentFamily=f; _selectedGrid=f.grids.find(g=>g.id==='fus-lumiere-baisse'); enterPlay(); }); await p.waitForTimeout(500);
- { const L=await joue(()=>playSoloTouche(65),200); ok('dans une grille : le son du Solo, inchangé',L.length===1&&L[0].v!==6&&L[0].ten>1.2,L); }
+ { const L=await joue(()=>playSoloTouche(65),200); ok('dans une grille : le son du Solo, inchangé',L.length===1&&L[0].v!==FN&&L[0].ten>1.2,L); }
  }catch(e){ ok('parcours',false,e.message.split('\n')[0]); }
  ok('aucune erreur',!err.length,err); await b.close(); console.log(ko?ko+' ROUGE':'TOUT VERT'); process.exit(ko?1:0); })();
