@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1864 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1865 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1865 (essai), Triades & quartes, Jérémy : « le mini-manche s'adapte à chaque accord, ça serait bien mieux le manche fixe » → toutes les formes du jeu de cordes sur un même manche (jusqu'à 15 cases), seules les pastilles bougent ; repères de cases ; les pointillés montrent la vraie forme suivante, aussi en descendant. À retenir pour tout écran qui défile : manche fixe. Script outils/patch1865.py, test tq1862-test.js complété.
 - 24/12 — v1864 (essai), Triades & quartes (« très bien fait, je me suis surpris à jouer du blues ») : bouton Ensemble / Une à une à côté des cordes, pour le toucher d'une forme (demande de Jérémy) ; choix gardé. Le ▶ garde ses triolets, une triade par temps. Script outils/patch1864.py, test tq1862-test.js complété.
 - 24/12 — v1863 (essai), Triades & quartes, Jérémy : « la guitare est trop forte comparée à la nappe » → nappe +3 à +4 dB, guitare −3 dB de réglage : écart d'environ 9 dB ramené à 3 ou 4 (300-3000 Hz). Script outils/patch1863.py, test tqson1862-test.js resserré.
 - 24/12 — v1862 (essai), Triades & quartes refait, dernier écran de l'ordre convenu (maquette outils/maquettes/triades1861.js ; ses choix : A sur le manche ; note par note ou plaquée, et ce qui tient dessous, au choix dans ⚙). Calcul inchangé (_tq). Code outils/tq1862/ (window._qt, body.triades, réglages gmmQT), outils/patch1862.py ; tests tq1862-test.js (4633 formes, dessin relu corde par corde, 8 formats) et tqson1862-test.js (bourdon stable à 1,2 dB près, environ 9 dB sous la guitare). Le pad warm_pad seul bat de 6 dB sur une note isolée : bourdon à part, qt_bourdon.
