@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1826 · 23/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1839 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1840 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1826 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -31,7 +31,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Ce qui est en cours
 
-- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1839) : une grille en un écran, debout. Ensuite : l'accueil.
+- **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1840) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
 - Idée en attente : bouton « Signaler un souci » (copie version + appareil).
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1840 (essai), demande de Jérémy (capture de ⚡ Rafales, couché : « afficher Do ionien en gros et centré, pour quand on apprend les arpèges ») → le mode en gros au milieu, tonique en jaune, l'arpège à côté (couché) ou dessous (debout), puis les notes ; carte de l'accueil et onglet Entraîn. Couché, le manche tient entier avec ses numéros de case. Script `outils/patch1840.py`, test `outils/rafnom1840-test.js` (rouge v1839, vert, 3 sabotages rouges).
 - 24/12 — v1839 (essai), choix de Jérémy sur maquette (A, sur le manche ; la première note touchée = la tonique) → l'onglet Chercher : **Une gamme** (manche noir de 5 cases, ‹ ›, réponse en grand avec ▶ qui allume les notes et 👁 qui met la gamme sur le manche, puis mêmes notes / même tonique / notes en plus) et **Un accord** (diagramme noir, noms en français, « les mêmes notes s'appellent aussi »). 78 gammes, une par suite d'intervalles : celles de l'app et les 17 qui n'existaient que dans Chercher (sans 👁) ; les doublons sont devenus « aussi : hijaz… ». Toniques écrites en ♭ quand c'est plus simple. Sans grille, 👁 ouvre le manche de l'Étude avec « ← Chercher ». Code `outils/chercher1839/` (`window._chercher`), test `outils/chercher1839-test.js` (rouge v1838, vert, 3 sabotages rouges). Les cinq onglets sont faits.
 - 24/12 — v1838 (essai), choix de Jérémy sur maquette (A, les deux gammes en lignes ; au départ, les modes de la grille) → l'onglet Théorie compare deux modes sur un écran : De / Vers avec chacun son ▶ (les notes s'allument), la note qui change en grand (« Ré# → Ré, la #4 descend en 4 »), les deux gammes l'une sous l'autre, en orange ce qui change ; curseur, ▶ Le passage (ancien « Arpège morphé »), 🔁, 👁 Voir sur le manche, volume du drone, notes tenues au toucher (ancien « Sustain »). Avec une grille : mode de l'accord en cours et le suivant qui est différent, suit la lecture ; la paire est prêtée à l'app le temps de jouer puis rendue (`prend` / `rend` dans `outils/theorie1838/th.js`) ; Le passage met la grille en pause. ← en haut à gauche. Test `outils/theorie1838-test.js` (rouge v1837, vert, 3 sabotages rouges).
 - 23/12 — v1837 (essai), choix de Jérémy sur maquette (« les deux » : choisir et dessiner ; A, deux temps en grand ; toucher un rythme = il joue tout de suite) → l'onglet Rythme en trois écrans : **Rythmes** (dix familles, on touche, ça joue ; encore = il se tait ; « ↩ Remettre le rythme de la grille » ; « Retoucher » l'ouvre dans la batterie), **Ma batterie** (temps 1·2 / 3·4 avec aperçu et trait de lecture, cases de 44 px, basse sur sa ligne, « Partir d'un rythme », Vider, ⋯, « ↩ Reprendre le motif d'avant »), **Guitare** (une ligne par réglage). ▶ et tempo − / + en haut partout, au tempo de la grille. La basse dessinée s'allume et s'éteint avec ▶, jamais enregistrée allumée (elle prenait la place des basses écrites). ← en haut à gauche dans cet onglet. Couché : la mesure entière. Code `outils/rythme1837/` (`window._rythme`), test `outils/rythme1837-test.js` (rouge v1836, vert, 3 sabotages rouges).
