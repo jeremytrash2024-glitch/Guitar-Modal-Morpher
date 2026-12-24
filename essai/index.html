@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1845 · 24/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1846 · 24/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -27196,6 +27196,7 @@ if(typeof _moveBoardToChords==="function") _moveBoardToChords(false);
 if(typeof stopGridPlay==="function") stopGridPlay();
 enterApp();
 if(typeof renderChain==="function") renderChain();   // v1844 : la chaîne gardait les modes d'avant
+appState.morphProgress=0; if(typeof renderFretboard==="function") renderFretboard();   // v1846 : couché, le manche restait sur l'ancienne gamme
 if(typeof renderChords==="function") renderChords();
 if(typeof renderNps==="function") renderNps();
 _openAcc("accBoard",true); _openAcc("accNps",true);
