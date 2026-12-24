@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1856 · 24/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1857 · 24/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -25906,7 +25906,7 @@ function _rcrSvg(frets, labels, melS){ const fx=frets.filter(x=>x!==null&&x>0), 
     if(mel) s+=`<circle class="rcr-mel" cx="${x}" cy="${y}" r="10" fill="none" stroke="#e8b931" stroke-width="2.2"/>`;
     if(f>0) s+=`<circle cx="${x}" cy="${y}" r="8" fill="${rac?"#e8b931":"#3d8bff"}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${lab.length>2?7:8.5}" font-weight="700" fill="${rac?"#111":"#fff"}">${lab}</text>`; });
   return s+`</svg>`; }
-const RCR_RYT={blocs:{nom:"Blocs",ev:[[0,"tout",4]]}, charleston:{nom:"Charleston",ev:[[0,"basse",1.5],[0,"mel",4],[1.5,"acc",.5]]}, basse24:{nom:"Basse + 2 et 4",ev:[[0,"basse",1],[0,"mel",4],[1,"acc",.4],[2,"basse",1],[3,"acc",.4]]}};
+const RCR_RYT={blocs:{nom:"Blocs",ev:[[0,"tout",4]]}, charleston:{nom:"Charleston",ev:[[0,"basse",4],[0,"mel",4],[1.5,"acc",2.5]]}, basse24:{nom:"Basse + 2 et 4",ev:[[0,"basse",2],[0,"mel",4],[1,"acc",.9],[2,"basse",2],[3,"acc",.9]]}};
 function _rcrRendre(){ const P=document.getElementById("cmRcr"); if(!P) return; const et=_rcrEtape==="Y"?(_rcrExt?"C+":"C"):(_rcrEtape==="C"&&_rcrExt?"C+":_rcrEtape);
   _rcrSeq=_rcrArrange(_cmMelody, _cmMelody.map((n,i)=>_cmChoices[i]), et);
   _rcrSeq.forEach((c,i)=>{ const k=_rcrSel[i+":"+et], a=k&&c.alts.find(x=>x.frets&&x.frets.join()===k); if(a) Object.assign(c,{partiel:false,seule:false,basse:0},a); });
@@ -25938,11 +25938,14 @@ function _rcrSon(m, rel, dur, vel, mel){ try{ if(mel){ _melSon.note(m, rel, Math
 function _rcrJouerUn(i){ _cmKillPads(); _melSon.taire(); const c=_rcrSeq[i], N=_rcrNotes(c,i); [...N.basse,...N.acc,...N.mel].forEach((m,k)=>_rcrSon(m,.02+k*.025,1.6,.7,N.mel.includes(m))); }
 function _rcrStop(){ if(_rcrTm.length){ _cmKillPads(); _melSon.taire(); } _rcrTm.forEach(clearTimeout); _rcrTm=[]; const b=document.getElementById("cmRcrJouer"); if(b){ b.classList.remove("on"); b.textContent="▶ Jouer l'étape en boucle"; } document.querySelectorAll("#cmRcrCartes .rcr-carte").forEach(x=>x.classList.remove("now")); }
 function _rcrJouer(){ if(_rcrTm.length){ _rcrStop(); return; } const beat=60/80, bar=4*beat, n=_rcrSeq.length; const b=document.getElementById("cmRcrJouer"); b.classList.add("on"); b.textContent="■ Stop";
-  const tour=()=>{ _rcrSeq.forEach((c,i)=>{ const t0=i*bar, N=_rcrNotes(c,i);
+  initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); let T=audioCtx.currentTime+.06; const lier=_rcrEtape!=="Y"||_rcrRythme==="blocs", ici=t=>Math.max(0,(t-audioCtx.currentTime)*1000);   /* v1857 */
+  const tour=()=>{ const L=[], T0=T; _rcrSeq.forEach((c,i)=>{ const t0=T0+i*bar, N=_rcrNotes(c,i);
       const ev=_rcrEtape==="R"?[[0,"basse",4],[0,"mel",4]]:_rcrEtape==="C"?[[0,"tout",4]]:RCR_RYT[_rcrRythme].ev;
-      ev.forEach(([t,q,d])=>{ const L=q==="tout"?[...N.basse,...N.acc,...N.mel]:N[q]; L.forEach((m,k)=>_rcrSon(m,t0+t*beat+.03+k*.018,Math.min(d*beat,bar),q==="mel"?.8:.62,N.mel.includes(m))); });
-      _rcrTm.push(setTimeout(()=>{ document.querySelectorAll("#cmRcrCartes .rcr-carte").forEach((x,j)=>x.classList.toggle("now",j===i)); if(window._mel) _mel.sonne(i); },t0*1000)); });
-    _rcrTm.push(setTimeout(()=>{ if(_rcrTm.length) { _rcrTm=_rcrTm.slice(-1); tour(); } },n*bar*1000)); };
+      ev.forEach(([t,q,d])=>{ (q==="tout"?[...N.basse,...N.acc]:q==="mel"?[]:N[q]).forEach(m=>L.push([m,t0+t*beat,t0+Math.min(t+d,4)*beat])); });
+      N.mel.forEach(m=>_melSon.note(m,t0-audioCtx.currentTime,bar+.05,true));
+      _rcrTm.push(setTimeout(()=>{ document.querySelectorAll("#cmRcrCartes .rcr-carte").forEach((x,j)=>x.classList.toggle("now",j===i)); if(window._mel) _mel.sonne(i); },ici(t0))); });
+    _lie.suite(L,lier); T=T0+n*bar;
+    _rcrTm.push(setTimeout(()=>{ if(_rcrTm.length) { _rcrTm=_rcrTm.slice(-1); tour(); } },ici(T-.2))); };
   tour(); }
 function _rcrOuvrir(){ const P=document.getElementById("cmRcr"); if(!P) return; P.hidden=false; _rcrRendre(); try{ P.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
 function _rcrFermer(){ _rcrStop(); const P=document.getElementById("cmRcr"); if(P) P.hidden=true; }
@@ -26060,11 +26063,11 @@ const asc=[...choice.midis].filter(m=>typeof m==="number").sort((a,b)=>a-b);
 const now=audioCtx?audioCtx.currentTime:0;
 asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, _cmPadVoices));
 } else {
-playMidiNotes(choice.midis,"block",_voixEcran("cm","pad")); // accord choisi (contient la note de mélodie)
+_lie.accord(choice.midis, spd/1000, !_cmLoop && i===_cmMelody.length-1); // v1857 : il tient jusqu'au suivant
 }
-_melSon.note(_cmMelody[i].midi, 0.02, 1.6, true);   // v1856
+_melSon.note(_cmMelody[i].midi, 0.02, spd/1000+0.05, true);   // v1856
 } else {
-_melSon.note(_cmMelody[i].midi, 0.02, 1.6); // pas d'accord → note seule, au son du manche (v1856)
+if(!_cmHold) _lie.accord([],0); _melSon.note(_cmMelody[i].midi, 0.02, spd/1000+0.05); // pas d'accord → note seule, au son du manche (v1856)
 }
 _cmHighlight(i);
 i++;
@@ -26735,7 +26738,7 @@ const spd=parseInt((document.getElementById("chordMelodySpeed")||{}).value,10)||
 const holdSec = _cmHold ? (spd/1000)*2.5 : undefined;
 const play=()=>{ const {midis}=_cmChordMidis(seqIdx);
 if(_cmHold){ const asc=[...midis].sort((a,b)=>a-b); const now=audioCtx?audioCtx.currentTime:0; asc.forEach((m,k)=>_padEcran("cm")(m,now+k*0.012,holdSec,_cmPadVoices)); }
-else playMidiNotes(midis,"block",_voixEcran("cm","pad"),1,holdSec);
+else _lie.accord(midis, spd/1000);
 };
 play();
 _cmLoopTimer=setInterval(play, spd);
@@ -26809,21 +26812,13 @@ if(_cmLoop){ i=0; if(_cmHold) _cmKillPads(); }   // Loop ON : repart au début ;
 else { clearInterval(_cmPlayTimer); _cmPlayTimer=null; if(window._mel) _mel.sonne(-1); return; }
 }
 const ch=_cmChordSeq[i]; { const k=i; if(window._mel) setTimeout(()=>_mel.sonne(_cmPlayTimer?k:-1),0); }   // v1854
-const inst=INSTRUMENTS[appState.instrument];
-const tuningLowToHigh=[...inst.tunings].reverse();
-const voicing=findKnownShape(ch.quality, ch.rootPc, tuningLowToHigh);
-let midis = voicing ? voicingToMidi(voicing, tuningLowToHigh) : ch.iv.map(s=>60+ch.rootPc+s);
-const mel=_cmMelChoices[i];
-if(mel){
-const t=_cmTopOctaveMidi(midis, mel.pc);   // recalcule l'octave au-dessus du voicing courant
-if(t!==null) midis=midis.concat([t]);
-}
+const midis=_cmChordMidis(i).midis;
 if(_cmHold){
 const asc=[...midis].sort((a,b)=>a-b);
 const now=audioCtx?audioCtx.currentTime:0;
 asc.forEach((m,k)=> _padEcran("cm")(m, now+k*0.012, holdSec, _cmPadVoices));
 } else {
-playMidiNotes(midis,"block",_voixEcran("cm","pad"),1,holdSec);
+_lie.accord(midis, spd/1000, !_cmLoop && i===_cmChordSeq.length-1);
 }
 i++;
 };
@@ -32683,13 +32678,33 @@ window._melSon=(function(){
   function source(st,m){ const z=(ZONES[son]||[]).find(z=>m>=z[0]&&m<=z[1]); if(z&&st.bufs[z[2]]) return z[2]; return Object.keys(st.bufs).map(Number).reduce((a,k)=>Math.abs(k-m)<Math.abs(a-m)?k:a,999); }
   // volume entendu : sans le grave que ni l'oreille ni le haut-parleur ne suivent (passe-haut 250 Hz), 0,5 s après l'attaque
   function niveau(st,k,r){ st.niv=st.niv||{}; const cle=k+":"+r.toFixed(3); if(st.niv[cle]!==undefined) return st.niv[cle]; const b=st.bufs[k], x=b.getChannelData(0), i0=Math.round(((st.debut[k]||0)+.02)*b.sampleRate), n=Math.min(x.length-i0,Math.round(.5*b.sampleRate*r)), a=Math.exp(-2*Math.PI*250/(b.sampleRate*r)); let y=0,p=0,e=0; for(let i=0;i<n;i++){ const v=x[i0+i]; y=a*(y+v-p); p=v; e+=y*y; } return st.niv[cle]=10*Math.log10(e/Math.max(1,n)+1e-12); }
-  function sonner(m,rel,dur,db){ const st=banque(); if(!st) return false; const k=source(st,m); if(!st.bufs[k]) return false; const b=st.bufs[k], r=Math.pow(2,(m-k)/12), t=audioCtx.currentTime+Math.max(.01,rel||0), deb=st.debut[k]||0, d=Math.min(dur||1.4,(b.duration-deb)/r-.15), src=audioCtx.createBufferSource(), g=audioCtx.createGain(), v=Math.min(6,Math.pow(10,((db===undefined?-31:db)-niveau(st,k,r))/20));
-    src.buffer=b; src.playbackRate.value=r; g.gain.setValueAtTime(v,t); g.gain.setValueAtTime(v,t+d); g.gain.linearRampToValueAtTime(0,t+d+.12); src.connect(g); g.connect(_amBus().guitar); src.start(t,deb); src.stop(t+d+.15); const o={src,g}; voix.push(o); src.onended=()=>{ voix=voix.filter(x=>x!==o); try{ g.disconnect(); }catch(e){} }; return true; }
+  function sonner(m,rel,dur,db){ const st=banque(); if(!st) return false; const k=source(st,m); if(!st.bufs[k]) return false; const b=st.bufs[k], r=Math.pow(2,(m-k)/12), t=audioCtx.currentTime+Math.max(.01,rel||0), deb=st.debut[k]||0, src=audioCtx.createBufferSource(), g=audioCtx.createGain(), v=Math.min(6,Math.pow(10,((db===undefined?-31:db)-niveau(st,k,r))/20));
+    let d=Math.min(dur||1.4,(b.duration-deb)/r-.3); src.buffer=b; src.playbackRate.value=r; g.gain.setValueAtTime(v,t); { const e=d>1.2?.3:.12; d-=d>1.2?.1:0; g.gain.setValueAtTime(v,t+d); g.gain.linearRampToValueAtTime(0,t+d+e); } src.connect(g); g.connect(_amBus().guitar); src.start(t,deb); src.stop(t+d+.35); const o={src,g}; voix.push(o); src.onended=()=>{ voix=voix.filter(x=>x!==o); try{ g.disconnect(); }catch(e){} }; return true; }
   // une note ; fort = par-dessus un accord
-  function note(m,rel,dur,fort){ initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); const db=fort?-25:-31; if(sonner(m,rel,dur,db)) return; const j=jeton, t0=performance.now(); prete().then(ok=>{ if(ok&&j===jeton&&performance.now()-t0<4000) sonner(m,rel,dur,db); }); }
+  function note(m,rel,dur,fort){ initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); const db=fort?-23:-31; if(sonner(m,rel,dur,db)) return; const j=jeton, t0=performance.now(); prete().then(ok=>{ if(ok&&j===jeton&&performance.now()-t0<4000) sonner(m,rel,dur,db); }); }
   function taire(){ jeton++; if(!audioCtx) return; const n=audioCtx.currentTime; voix.forEach(o=>{ try{ o.g.gain.cancelScheduledValues(n); o.g.gain.setValueAtTime(o.g.gain.value,n); o.g.gain.linearRampToValueAtTime(0,n+.05); o.src.stop(n+.07); }catch(e){} }); }
   function choisir(id){ taire(); son=id; try{ localStorage.setItem(CLE,id); }catch(e){} const M=_cmDir==="m2c"&&_cmMelody.length?_cmMelody.map(n=>n.midi):[67,65,64,62,60]; prete().then(ok=>{ if(ok&&son===id) M.forEach((m,i)=>sonner(m,.03+i*.34,i===M.length-1?1.4:.45)); }); }
   return {note,taire,prete,choisir,sons:SONS,son:()=>son};
+})();
+</script>
+<script>
+// v1857 — accords liés dans Mélodie harmonisée (Jérémy : « ça sonne, stop, ça sonne, stop… »). L'accord tient jusqu'au suivant et se fond dedans ; une note commune aux deux continue sans être rejouée.
+window._lie=(function(){
+  const RECOUV=.2; let act=[];
+  const val=(g,t)=>{ const v=g.gain.value; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(v,t); };
+  // une voix de t0 à t1 ; elle déborde un peu sur la suivante, puis s'éteint en douceur
+  function voix(m,t0,t1,tau,att){ const id=_voixEcran("cm",null), fin=t1+RECOUV; if(id){ const x=_nappEchVoix(id,m,t0,fin-t0,1); if(x){ const o={m,id,g:x.g,fin,boucle:x.boucle,arret:t=>x.src.stop(t)}; o.finir=(f,ta)=>{ o.fin=f; x.g.gain.setTargetAtTime(0,f,ta); x.src.stop(f+ta*8); }; act.push(o); x.src.addEventListener("ended",()=>{ act=act.filter(y=>y!==o); }); return o; } }
+    const f=midiToFreq(m), g=audioCtx.createGain(), lp=audioCtx.createBiquadFilter(), sub=audioCtx.createGain(), ch=audioCtx.createGain(), O=[["triangle",-4],["triangle",4],["sine",0]].map(([ty,d])=>{ const x=audioCtx.createOscillator(); x.type=ty; x.frequency.value=f; x.detune.value=d; return x; }); lp.type="lowpass"; lp.frequency.value=Math.min(1400,f*2.2+300); lp.Q.value=.3; sub.gain.value=.25; ch.gain.value=.3; O[0].connect(lp); O[1].connect(ch); ch.connect(lp);   /* le second, plus discret : à force égale, les deux s'annulaient une fois par seconde */ O[2].connect(sub); sub.connect(lp); lp.connect(g); g.connect(_outBus());
+    g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.2,t0+(att||.14)); g.gain.setTargetAtTime(.14,t0+(att||.14),.6); O.forEach(x=>x.start(t0)); const o={m,id:null,g,fin,boucle:true,arret:t=>O.forEach(x=>x.stop(t))}; o.finir=(f1,ta)=>{ o.fin=f1; g.gain.setTargetAtTime(0,f1,ta); o.arret(f1+ta*8); }; o.finir(fin,tau||.16); act.push(o); O[0].onended=()=>{ act=act.filter(y=>y!==o); try{ g.disconnect(); }catch(e){} }; return o; }
+  // en direct : l'accord suivant prend la place de celui qui sonne
+  function accord(midis,dur,dernier){ initAudio(); if(audioCtx.state!=="running") audioCtx.resume(); const t=audioCtx.currentTime+.02, id=_voixEcran("cm",null), M=[...new Set(midis.filter(m=>typeof m==="number"))].sort((a,b)=>a-b), tau=dernier?.5:.16, d=dernier?dur*1.15:dur;
+    const garde=act.filter(o=>o.fin>t&&o.boucle&&o.id===id&&M.includes(o.m)&&!o.part); act.filter(o=>!garde.includes(o)&&!o.part).forEach(o=>{ o.part=true; try{ val(o.g,t); o.finir(t+.06,.16); }catch(e){} });
+    garde.forEach(o=>{ val(o.g,t); if(!o.id) o.g.gain.setTargetAtTime(.14,t,.3); o.finir(t+d+RECOUV,tau); }); M.filter(m=>!garde.some(o=>o.m===m)).forEach((m,k)=>voix(m,t+k*.008,t+d,tau)); }
+  // d'avance : une suite de notes [m, début, fin] en temps audio ; lier = les notes qui se suivent à la même hauteur n'en font qu'une
+  function suite(L,lier){ const P=[]; [...L].sort((a,b)=>a[1]-b[1]).forEach(([m,a,b])=>{ const p=lier&&P.find(x=>x[0]===m&&Math.abs(x[2]-a)<.05); if(p) p[2]=b; else P.push([m,a,b]); }); P.forEach(([m,a,b])=>voix(m,a,b,.16,.07)); }
+  function taire(){ if(!audioCtx) return; const t=audioCtx.currentTime; act.forEach(o=>{ try{ o.g.gain.cancelScheduledValues(t); if(o.g.gain.value>0&&o.fin>t) o.g.gain.setValueAtTime(o.g.gain.value,t); o.g.gain.linearRampToValueAtTime(0,t+.06); o.arret(t+.08); }catch(e){} }); act=[]; }
+  { const a=_cmKillPads; _cmKillPads=function(){ taire(); return a.apply(this,arguments); }; }
+  return {accord,suite,taire,voix:()=>act.map(o=>o.m)};
 })();
 </script>
 <style>/* v1854 — MÉLODIE HARMONISÉE (maquette de Jérémy) : trois onglets, Ma mélodie toujours en bas. En px. */
