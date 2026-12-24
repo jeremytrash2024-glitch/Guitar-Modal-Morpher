@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1852 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1853 · 24/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 24/12 — v1853 (essai), Chaque note en tête et Conduite de voix sur un écran commun, debout et couché (maquette voix1852.js ; son choix : l'accord et le suivant) : la note qui bouge en rose ou en vert, toutes les étapes en bas, « Seule la note du dessus bouge » / « Un seul doigt bouge » quand c'est vrai, réglages et explications derrière ⚙. Les deux anciennes pages font toujours le travail dessous (cartes lues, boutons touchés). Corrigé : dans Conduite de voix, toutes les notes du même nom étaient en vert ; étiquettes en degrés par défaut. Code outils/voix1853/ (window._vx, body.voix) + patch1853.py, test voix1853-test.js. Reste : Mélodie harmonisée (v1854), maquette acceptée (trois onglets, Ma mélodie toujours en bas).
 - 24/12 — v1852 en stable (demandé par Jérémy : « Génial. Oui et passe en stable ») : toute l'interface refaite, v1827 à v1852.
 - 24/12 — v1852 (essai), Couleurs modales debout (maquette couleurs1851.js ; son choix : A, tout ensemble) : accords, accord choisi en grand avec ‹ Doigté n / N ›, diagramme et grand manche sur un écran, ▶ Lecture et 🎓 en bas, réglages derrière ⚙ ; le premier accord est choisi dès l'ouverture. Même moteur que la vue couchée v1842 (window._coul), étendu au téléphone debout ; au-delà de 700 px de large, l'ancienne page. Code outils/coul1852/cd.css + patch1852.py, test couldebout1852-test.js (468 écrans par taille).
 - 24/12 — v1851 (essai), Magic demande avant de remplacer Ma progression (oui de Jérémy) : cadence, rondo, code rejoué, 🥁 ; pas de question si la suite est un tirage laissé tel quel. 🚫 Injouable ne change plus que le doigté refusé (il retirait tout au sort). Un arrangement envoyé depuis Chord Melody trouve la progression gardée et est gardé à son tour. Script outils/patch1851.py, test remplacer1851-test.js. Maquette de Couleurs modales debout envoyée (outils/maquettes/couleurs1851.js), choix attendu : A tout ensemble, ou B un à la fois.
