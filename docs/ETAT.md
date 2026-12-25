@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1885 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1893 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1894 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1885 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,9 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1894 (essai), deux nouvelles grilles Rock, jumelles : « Le Ré dans l'ombre » (rock-re-ombre, Ré mixolydien b6) et « Le Ré au soleil » (rock-re-soleil, Ré mixolydien, Sib → Si). Choix de Jérémy sur trois idées en diagrammes : A, Rock ♩ 100 sur le modèle de « Lumière en La », jumelle en mixolydien. Ré 7 x-5-4-5-3-x · Sol m6 3-x-2-3-3-x · La m11 5-x-5-5-3-x · Do 9 x-3-2-3-3-x (soleil : Sol 6 3-x-2-4-3-x, Do maj9 x-3-2-4-3-x), 8 temps chacun. Le Ré, corde de Si case 3, ne bouge pas ; corde de Sol, Do Sib Do Sib. Un tour de rythmique seule ; synthé lead et guitare saturée un accord chacun ; croches au 1er tour, doubles au 2e, sommet Ré6 au 3e accord ; deux glissés par tour. Niveaux calés sur « Un seul doigt bouge » (validée) : rythmique −15,2, basse −15,5 (plus forte que la référence, −21,5), Solo −29,3, synthé −30,7. Script outils/patch1894.py, test reombre1894-test.js. À écouter par lui.
+- **Idée gardée, elle lui plaît aussi (25/12) : « Le Sib chante en haut »**, Ré mixolydien b6, la b6 case 6 du Mi aigu en haut des quatre accords : Ré 7b13 x-x-4-5-3-6 · Sol m6 x-x-5-7-5-6 · Sib maj7#5 x-x-7-7-7-6 · Do 7 x-x-5-5-5-6 ; basse Ré Sol Sib Do. Style à lui demander.
+
 - 25/12 — v1893 (essai), « La ukrainien » et « La dorien » : une mélodie à elles (oui de Jérémy), dans le son des quatre jumelles en La ; une seule note change, Ré# / Ré. 1er tour : la note tenue suit le doigt de la corde de Sol, Do Ré# Mi Do (dorien : Do Ré Mi Do) ; 2e tour : le La qui ne bouge pas. Le saut Do → Ré# s'entend à la mélodie et à la basse, qui monte et finit par Mi → La. L'ancien Solo de La ukrainien (noires à la guitare, v1039) est remplacé. Niveaux : rythmique −23,5, basse −15 (basseSortieDb 3,5 : elle joue plus haut), sax −30,5, Solo −31. Script outils/patch1893.py, test ukrainien1893-test.js. Jérémy : « Mixolydien b6 : j'adore cette gamme » (La majeur mélodique, v1892).
 
 - 25/12 — v1891 et v1892 (essai), « La mineur mélodique » et « La majeur mélodique » dans le son des deux harmoniques (Jérémy sur Twin : « ça fonctionne très bien […] tu écris la mélodique ? »). Le carré en La est complet : même mélodie, mêmes niveaux, une seule note change d'une grille à l'autre (Do/Do#, Fa/Fa#, Sol#/Sol). Basse écrite à la main là où il fallait : La et Mi sur Fa# m7b5 (jamais le Do tenu) ; au 2e tour elle remonte la gamme vers La (Mi Fa# Sol# La ; Mi Fa Sol La, sans sensible). Descriptions raccourcies. Niveaux : rythmique −25,4, basse −15, sax −30,4, Solo −31. Script outils/patch1891.py (les deux), test carre1892-test.js. Bouton Twin v1890 validé. Reste dans le vieux son (folk égrenée, sans mélodie) : La ukrainien, La dorien, La oriental.

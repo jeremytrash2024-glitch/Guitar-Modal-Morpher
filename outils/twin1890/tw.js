@@ -5,6 +5,7 @@ window._twin=(function(){
     ["cin-la-mineur-harmonique","cin-la-mineur-melodique","Fa → Fa#","Fa# → Fa"],
     ["cin-la-majeur-harmonique","cin-la-majeur-melodique","Sol# → Sol","Sol → Sol#"],
     ["cin-la-ukrainien","cin-la-dorien","Ré# → Ré","Ré → Ré#"],
+    ["rock-re-ombre","rock-re-soleil","Sib → Si","Si → Sib"],   // v1894
     ["fus-carlton-seule-dominante","fus-carlton-dominante-sombre","la dominante s'assombrit","la dominante s'éclaire"],
     ["fus-side-slip-la","fus-side-slip-la-bas","on sort vers le bas","on sort vers le haut"],
     ["fus-hmaj-vers-lydom","fus-lydom-vers-hmaj","le chemin inverse","le chemin inverse"],
