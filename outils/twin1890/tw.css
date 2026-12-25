@@ -1,0 +1,27 @@
+/* v1890 — TWIN (Jérémy) : en haut des grilles qui ont une jumelle, un bouton pour passer de l'une à l'autre */
+.tw-btn{display:none;}
+body.a-twin.in-app.grid-mode .tw-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;margin:0;padding:0 11px;border:1.5px solid #7aa5ff;border-radius:999px;background:#17191f;color:#a9c4ff;font-family:inherit;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+body.a-twin.in-app.grid-mode .tw-btn.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+body.a-twin.in-app.grid-mode .tw-btn.attend{border-color:#ff8a2b;color:#ffb27a;background:#17191f;animation:twBat 1s ease-in-out infinite alternate;}
+@keyframes twBat{from{opacity:1}to{opacity:.45}}
+#ueVue #twUe{height:40px;} body.a-twin.in-app.grid-mode.ue #twPage{display:none;}
+body.a-twin #ueVue .ue-titre span{white-space:normal;line-height:1.12;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+body.a-twin.in-app.grid-mode #twPage{height:45px;}
+body.a-twin.in-app.grid-mode #twLand{display:none;}
+@media (orientation:portrait){
+ body.a-twin.in-app.grid-mode.gm-grille .app-titlewrap{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header #versionBadge{margin-left:0;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header .header-actions{gap:6px;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header .header-actions :is(#ueBtn,#homeBtn,#resetBtn){width:43px;min-width:0;padding-left:0;padding-right:0;}
+}
+@media (orientation:landscape) and (max-height:600px){
+ body.a-twin.in-app.grid-mode #twPage{display:none;}
+ body.a-twin.in-app.grid-mode #twLand{display:inline-flex;position:fixed;top:2px;right:calc(74px + env(safe-area-inset-right,0px));z-index:961;height:28px;font-size:13px;padding:0 12px;}
+ :is(body.ent-barre,body.ry-barre,body.th-barre,body.ch-barre,body.rafales) #twLand{display:none !important;}
+}
+#twMenu{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);}
+#twMenu .tw-boite{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));right:8px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 70px);overflow:auto;box-sizing:border-box;padding:8px;border:1px solid #33405e;border-radius:14px;background:#14161c;}
+@media (orientation:landscape) and (max-height:600px){ #twMenu .tw-boite{top:36px;right:44px;} }
+#twMenu button{display:block;width:100%;box-sizing:border-box;margin:0;min-height:54px;padding:8px 12px;border:0;border-radius:10px;background:#1d212b;color:#f2f4f8;font-family:inherit;text-align:left;cursor:pointer;}
+#twMenu button+button{margin-top:8px;}
+#twMenu b{display:block;font-size:16px;font-weight:700;line-height:1.2;} #twMenu small{display:block;margin-top:3px;font-size:14px;line-height:1.2;color:#ffb27a;}

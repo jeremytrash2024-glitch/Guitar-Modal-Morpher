@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1889 · 25/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1890 · 25/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -18318,6 +18318,7 @@ _gridHighlightTimer(gr, chord, chordIdx, startTime);
 return chordDur;
 }
 function _gridScheduler(gr){
+    if(_twinAttend && _twinAttend.de===gr && window._twin){ if(_gridNextTime-audioCtx.currentTime>0.45) return; try{ gr=window._twin.basculer(); }catch(e){ console.warn(e); _twinAttend=null; gr=_gridJoue; } }   // v1890
     _horlogeFigee=null; _horlogeFigee=audioCtx.currentTime;   // v857 : une seule lecture d'horloge par passage
     try{
         while(_gridNextTime < audioCtx.currentTime + _GRID_AHEAD){
@@ -18383,15 +18384,9 @@ const sl=document.getElementById("gridScaleNow");
 if(sl && sl.dataset.rest) sl.textContent=sl.dataset.rest;
 if(typeof _syncLayerBtns==="function") _syncLayerBtns();
 }
-function toggleGridPlay(gr,btn){
-if(_lecon && !_gridPlayOn) _leconQuitter();   // v1635 : lancer la grille ferme la leçon
-if(_gridPlayOn){ stopGridPlay(true); return; }
-initAudio(); _drumBusInit();
-if(_amBusReady && _amGains.master && audioCtx){
-const m=_amGains.master.gain;
-m.cancelScheduledValues(audioCtx.currentTime);
-m.setValueAtTime(0.8, audioCtx.currentTime);
-}
+let _gridJoue=null, _twinAttend=null;   // v1890 : la grille que le moteur joue ; la jumelle qui attend la fin de l'accord
+function _gridCartesRelire(){ _gridCardByName={}; document.querySelectorAll("#chordGrid .chord-card").forEach(c=>{ if(c.dataset && c.dataset.cle) _gridCardByName[c.dataset.cle]=c; }); }
+function _gridPreparer(gr){   // v1890 : sorti de toggleGridPlay, inchangé
 // v1145 : une grille reprend son propre rythme au démarrage — après un ii-V, le Jazz Swing restait en place
 // et la grille suivante jouait aux balais, 8 dB plus bas. Un rythme verrouillé (menu Groove, panneau 🎚) est respecté.
 { const _famDeGr=(typeof STYLE_FAMILIES!=="undefined") ? STYLE_FAMILIES.find(f=>!f.nouveautes && f.grids && f.grids.indexOf(gr)>=0) : null;
@@ -18451,10 +18446,18 @@ const ts=document.getElementById("tempoSlider"); if(ts) ts.value=Math.min(200,gr
 const tv=document.getElementById("tempoVal"); if(tv) tv.textContent=backingBpm+" bpm";
 }
 warmKit(DRUM_GROOVES[currentGroove]?DRUM_GROOVES[currentGroove].kit:"jazz");
-_gridCardByName={};
-document.querySelectorAll("#chordGrid .chord-card").forEach(c=>{
-if(c.dataset && c.dataset.cle) _gridCardByName[c.dataset.cle]=c;
-});
+}
+function toggleGridPlay(gr,btn){
+if(_lecon && !_gridPlayOn) _leconQuitter();   // v1635 : lancer la grille ferme la leçon
+if(_gridPlayOn){ stopGridPlay(true); return; }
+initAudio(); _drumBusInit();
+if(_amBusReady && _amGains.master && audioCtx){
+const m=_amGains.master.gain;
+m.cancelScheduledValues(audioCtx.currentTime);
+m.setValueAtTime(0.8, audioCtx.currentTime);
+}
+_gridPreparer(gr);
+_gridCartesRelire();
 _gridPlayOn=true; _gammeDiff=null;   /* v1004 : la lecture efface les notes en or du feuilletage */
 const _depuisDebut=(_gridReprise===null);   // v1459 : l'oroshi ne joue qu'au lancement depuis le début
 _gridCursor = (_gridReprise!==null) ? _gridReprise : 0;
@@ -18472,8 +18475,8 @@ const _lancer=()=>{ _sonsMessage(false); if(!_gridPlayOn || _jeton!==_gridLanceJ
   try{ _sonsPrecharger(); }catch(e){}   // v1646
   _gridNextTime=audioCtx.currentTime+0.10;
   if(_gridTaikoOn && _depuisDebut && _gridCursor===0){ try{ _gridNextTime+=_taikoOroshi(gr, _gridNextTime); }catch(e){} }   // v1459 : l'oroshi, puis la grille
-  _gridScheduler(gr);
-  _gridSchedTimer=setInterval(()=>{ _diagTick(); if(_gridPlayOn) _gridScheduler(gr); }, _GRID_LOOK_MS);   // v990 : _diagTick mesure le retard
+  _gridJoue=gr; _twinAttend=null; _gridScheduler(gr);
+  _gridSchedTimer=setInterval(()=>{ _diagTick(); if(_gridPlayOn) _gridScheduler(_gridJoue); }, _GRID_LOOK_MS);   // v990 : _diagTick mesure le retard
 };
 const _attente=[];
 try{ if(BASS_ECH[_bassTimbre]){ const p=_bassEchPrepare(_bassTimbre), s=_bassEch[_bassTimbre]; if(p && !(s && s.fini)) _attente.push(p); } }catch(e){}
@@ -31287,7 +31290,7 @@ window._ue=(function(){
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>{ bouton(); surveiller(); }); else { bouton(); surveiller(); }
   setInterval(()=>{ try{ maj(); }catch(e){} },250);   // filet : tout ce qui change ailleurs (réglages, paysage, autre grille) se voit ici
   let sens=debout(); window.addEventListener("resize",()=>setTimeout(()=>{ try{ if(debout()!==sens){ sens=debout(); if(G() && document.body.classList.contains("grid-mode")) renderFretboard(); } maj(true); }catch(e){} },80));   // le manche se redessine quand on tourne le téléphone (avant : coupé aux bords jusqu'au prochain accord)
-  return {ouvrir, entree, fermer, maj, tempoDe, regler:regleTempo, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
+  return {ouvrir, entree, fermer, maj, tempoDe, placer:i=>{ if(visible()) aller(i); else { _gridReprise=i||null; _gridAudibleIdx=i; const b=document.getElementById("gridPlayBtn"), t=document.getElementById("gridStopBtn"); if(b) b.innerHTML=i?"&#9654; Reprendre":"&#9654; Jouer la grille"; if(t) t.disabled=!i; } }, regler:regleTempo, etat:()=>({on, par:G()?par():null, visible:visible(), i:G()?indice():null})};
 })();
 </script>
 <style>/* v1832 — PAGE COMPLÈTE RANGÉE (Jérémy : « l'ancienne est bien mais il faut du rangement, par exemple basse »). Un instrument par ligne ; ▾ ouvre ses réglages. */
@@ -33374,6 +33377,110 @@ window._chroma=(function(){
   function cote(d){ if(!vu) return false; if(M.etape===2){ M.geste=(M.geste+d+7)%7; change(); if(!joue) geste(); } else if(M.etape===4&&M.pas) avancer(d); return true; }
   rendre(); sync();
   return {etat:()=>({...M,joue,nappe:!!nappe,vise,apres,cote4}), exemple:(i,c)=>exemple(i,c), place:m=>place4(m), avancer, ecouter, viserNote:i=>{ vise=i; apres=piocher(i); rendre(); }, ligne:()=>L, arreter, cote, poser:(ton,mode)=>{ M.ton=ton; M.mode=mode; change(); }};
+})();
+</script>
+<style>/* v1890 — TWIN (Jérémy) : en haut des grilles qui ont une jumelle, un bouton pour passer de l'une à l'autre */
+.tw-btn{display:none;}
+body.a-twin.in-app.grid-mode .tw-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;margin:0;padding:0 11px;border:1.5px solid #7aa5ff;border-radius:999px;background:#17191f;color:#a9c4ff;font-family:inherit;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+body.a-twin.in-app.grid-mode .tw-btn.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
+body.a-twin.in-app.grid-mode .tw-btn.attend{border-color:#ff8a2b;color:#ffb27a;background:#17191f;animation:twBat 1s ease-in-out infinite alternate;}
+@keyframes twBat{from{opacity:1}to{opacity:.45}}
+#ueVue #twUe{height:40px;} body.a-twin.in-app.grid-mode.ue #twPage{display:none;}
+body.a-twin #ueVue .ue-titre span{white-space:normal;line-height:1.12;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+body.a-twin.in-app.grid-mode #twPage{height:45px;}
+body.a-twin.in-app.grid-mode #twLand{display:none;}
+@media (orientation:portrait){
+ body.a-twin.in-app.grid-mode.gm-grille .app-titlewrap{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header #versionBadge{margin-left:0;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header .header-actions{gap:6px;}
+ body.a-twin.in-app.grid-mode.gm-grille .app-header .header-actions :is(#ueBtn,#homeBtn,#resetBtn){width:43px;min-width:0;padding-left:0;padding-right:0;}
+}
+@media (orientation:landscape) and (max-height:600px){
+ body.a-twin.in-app.grid-mode #twPage{display:none;}
+ body.a-twin.in-app.grid-mode #twLand{display:inline-flex;position:fixed;top:2px;right:calc(74px + env(safe-area-inset-right,0px));z-index:961;height:28px;font-size:13px;padding:0 12px;}
+ :is(body.ent-barre,body.ry-barre,body.th-barre,body.ch-barre,body.rafales) #twLand{display:none !important;}
+}
+#twMenu{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);}
+#twMenu .tw-boite{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));right:8px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 70px);overflow:auto;box-sizing:border-box;padding:8px;border:1px solid #33405e;border-radius:14px;background:#14161c;}
+@media (orientation:landscape) and (max-height:600px){ #twMenu .tw-boite{top:36px;right:44px;} }
+#twMenu button{display:block;width:100%;box-sizing:border-box;margin:0;min-height:54px;padding:8px 12px;border:0;border-radius:10px;background:#1d212b;color:#f2f4f8;font-family:inherit;text-align:left;cursor:pointer;}
+#twMenu button+button{margin-top:8px;}
+#twMenu b{display:block;font-size:16px;font-weight:700;line-height:1.2;} #twMenu small{display:block;margin-top:3px;font-size:14px;line-height:1.2;color:#ffb27a;}
+</style>
+<script>/* v1890 — TWIN : les paires de grilles. [a, b, ce qui change de a vers b, et de b vers a]. En lecture, la jumelle prend le relais à la fin de l'accord, sur ce même accord. */
+window._twin=(function(){
+  const PAIRES=[
+    ["cin-la-mineur-harmonique","cin-la-majeur-harmonique","Do → Do#","Do# → Do"],
+    ["cin-la-mineur-harmonique","cin-la-mineur-melodique","Fa → Fa#","Fa# → Fa"],
+    ["cin-la-majeur-harmonique","cin-la-majeur-melodique","Sol# → Sol","Sol → Sol#"],
+    ["cin-la-ukrainien","cin-la-dorien","Ré# → Ré","Ré → Ré#"],
+    ["fus-carlton-seule-dominante","fus-carlton-dominante-sombre","la dominante s'assombrit","la dominante s'éclaire"],
+    ["fus-side-slip-la","fus-side-slip-la-bas","on sort vers le bas","on sort vers le haut"],
+    ["fus-hmaj-vers-lydom","fus-lydom-vers-hmaj","le chemin inverse","le chemin inverse"],
+    ["jz-harris-sixte-dim","jz-harris-sixte-min","en mineur","en majeur"],
+    ["jz-trois-paliers","jz-paliers-quarte","les paliers montent d'une quarte","les paliers glissent d'un demi-ton"],
+    ["cla-grieg-matin","cine-grieg-matin","version Cinéma","version Classique"],
+    ["cla-grieg-roi","metal-grieg-roi","version Metal","version Classique"],
+    ["cla-haendel-quintes","metal-haendel-ballade","version Metal, en ballade","version Classique"],
+    ["fk-echelle-phrygien","metal-echelle-phrygien","version Metal","version nylon"],
+    ["fk-echelle-locrien","metal-echelle-locrien","version Metal","version nylon"]];
+  const reelles=()=>STYLE_FAMILIES.filter(f=>!f.nouveautes);
+  const famille=g=>reelles().find(f=>(f.grids||[]).includes(g));
+  const grille=id=>{ for(const f of reelles()){ const g=(f.grids||[]).find(x=>x.id===id); if(g) return g; } return null; };
+  function jumelles(g){ if(!g) return []; const R=[]; PAIRES.forEach(([a,b,ab,ba])=>{ const id=g.id===a?b:g.id===b?a:null, t=id && grille(id); if(t) R.push({g:t, txt:g.id===a?ab:ba}); }); return R; }
+  const court=g=>{ const n=String(g.name||"").split(" — ")[0]; return /^Échelle/.test(n) ? n.replace(/^[^·]*· /,"") : n; };
+  const actuelle=()=>(typeof _activeGrid!=="undefined" && document.body.classList.contains("grid-mode")) ? _activeGrid : null;
+  let venu=null, cle="";   // {de, sur} : la grille d'où Twin nous a amenés
+  const memeForme=(a,b)=>a.chords.length===b.chords.length;
+
+  /* la jumelle devient la grille de l'app ; ce que le joueur a allumé, coupé ou ralenti reste comme il l'a mis */
+  function prendre(de, t){
+    const solo=_gridSoloOn, phr=_gridPhraseOn, sa=_soloAutoAllume, pa=_phraseAuto, lent=(_gridPlayOn ? backingBpm : (window._ue ? _ue.tempoDe(de) : de.tempo))/(de.tempo||backingBpm);
+    const f=famille(t); if(f && !(_currentFamily && (_currentFamily.grids||[]).includes(t))) _currentFamily=f;
+    _loadGridOntoBoard(t);
+    if(!!de.soloAuto===!!t.soloAuto){ _gridSoloOn=solo; _soloAutoAllume=sa; } if(!!de.phraseAuto===!!t.phraseAuto){ _gridPhraseOn=phr; _phraseAuto=pa; }
+    if(typeof _gridSyncToggles==="function") _gridSyncToggles();
+    venu={de, sur:t}; return Math.abs(lent-1)>0.01 ? Math.round((t.tempo||80)*lent) : null;
+  }
+  function redessiner(){ if(typeof renderChords==="function") renderChords(); _gridCartesRelire(); if(typeof renderFretboard==="function") renderFretboard(); if(window._ue) _ue.maj(true); maj(); }
+  /* les sons de la jumelle se préparent pendant que l'accord en cours finit */
+  function preparer(t){ try{ const f=famille(t), B=!_bassTimbreManuel && (t.basseSon || (f && FAMILLE_BASSE_DEFAUT[f.id])); if(B && BASS_ECH[B]) _bassEchPrepare(B);
+    const G=new Set(); if(t.voix==="nylon" || (!t.voix && f && _rhythmVoiceForFamily(f.id)==="nylon")) G.add("nylon"); else G.add("acier"); if(t.soloGuitare==="electric" || t.guitare==="electric") G.add("claire"); if(t.son==="crunch" || (t.chords||[]).some(c=>c.son==="crunch") || Array.isArray(t.riff)) G.add("saturee"); if(t.phraseSon==="sax" || (f && PHRASE_SON_FAMILLE[f.id]==="sax")) G.add("saxAlto"); G.forEach(id=>_guitEchPrepare(id)); }catch(e){} }
+
+  function aller(t){ fermer(); const de=actuelle(); if(!de || !t) return;
+    if(_gridPlayOn){ preparer(t); _twinAttend={de:_gridJoue||de, gr:t, n:0}; maj(); return; }
+    const rep=_gridReprise!==null, i=rep ? _gridReprise : (window._ue && _ue.etat().visible ? _ue.etat().i||0 : 0), garde=memeForme(de,t);
+    stopGridPlay(); const v=prendre(de,t); redessiner(); if(v && window._ue) _ue.regler(v);
+    if(garde && i>0 && window._ue) _ue.placer(i); maj(true); }
+
+  /* appelé par le moteur, juste avant de planifier l'accord suivant : le relais, sans couper le son */
+  function basculer(){ const A=_twinAttend; if(typeof _sonsVol!=="undefined" && _sonsVol.size && A.n<3){ A.n++; return A.de; }   // sons encore en route : on laisse passer un accord
+    _twinAttend=null; const de=A.de, t=A.gr, L=de.chords.length, dernier=Math.max(0,_gridCursor-1), quand=_gridNextTime;
+    const v=prendre(de,t);
+    _gridSlapBass=false; _gridMetalTight=false; if(_amBusReady && _amGains.guitarDry) _amGains.guitarDry.gain.value=0.7; _setDrumBus("defaut");
+    _gridPreparer(t); if(v) backingBpm=v;
+    if(memeForme(de,t)){ const tour=Math.max(Math.floor(dernier/L)-(de.intro|0), -(t.intro|0)); _gridCursor=(tour+(t.intro|0))*L+dernier%L; if(_gridBoucle && _gridBoucle.gr===de){ _gridBoucle.gr=t; _gridBoucle.k=Math.max(0,_gridBoucle.k-1); } }
+    else { _gridCursor=0; _gridBoucle=null; _gridResetBarIndex(); }
+    _gridJoue=t;
+    setTimeout(()=>{ if(_activeGrid!==t) return; redessiner(); if(v && window._ue) _ue.regler(v); }, Math.max(0,(quand-audioCtx.currentTime)*1000-70));
+    return t; }
+
+  function fermer(){ const m=document.getElementById("twMenu"); if(m) m.remove(); }
+  function toucher(){ if(_twinAttend){ _twinAttend=null; maj(true); return; }   // encore une fois : on reste
+    const J=jumelles(actuelle()); if(!J.length) return; if(J.length===1){ aller(J[0].g); return; }
+    fermer(); const m=document.createElement("div"); m.id="twMenu"; const b=document.createElement("div"); b.className="tw-boite"; m.append(b);
+    J.forEach(j=>{ const x=document.createElement("button"); x.type="button"; x.dataset.id=j.g.id; const n=document.createElement("b"), s=document.createElement("small"); n.textContent=(venu && venu.sur===actuelle() && venu.de===j.g ? "↩ " : "")+court(j.g); s.textContent=j.txt; x.append(n,s); x.addEventListener("click",e=>{ e.stopPropagation(); aller(j.g); }); b.append(x); });
+    m.addEventListener("click",fermer); document.body.append(m); }
+
+  function poser(){ const faire=(id,ou)=>{ if(document.getElementById(id)) return; const p=ou(); if(!p) return; const b=document.createElement("button"); b.type="button"; b.id=id; b.className="tw-btn"; b.textContent="Twin"; b.addEventListener("click",e=>{ e.stopPropagation(); toucher(); }); p[0].insertBefore(b,p[1]); cle=""; };
+    faire("twPage",()=>{ const h=document.getElementById("ueBtn")||document.getElementById("homeBtn"); return h && [h.parentNode,h]; });
+    faire("twUe",()=>{ const s=document.getElementById("ueSortir"); return s && [s.parentNode,s]; }); faire("twLand",()=>[document.body,null]); }
+  function maj(force){ poser(); const g=actuelle(), J=jumelles(g); if(_twinAttend && !_gridPlayOn) _twinAttend=null; if(!J.length) fermer();
+    const on=!!(venu && g && venu.sur===g), att=!!_twinAttend, k=[g&&g.id,J.length,on,att].join(); if(k===cle && !force) return; cle=k;
+    document.body.classList.toggle("a-twin",J.length>0); const dit=att ? "Twin : la jumelle arrive au prochain accord. Toucher pour annuler" : J.length===1 ? "Twin : passer à "+court(J[0].g)+", "+J[0].txt : "Twin : choisir une jumelle";
+    document.querySelectorAll(".tw-btn").forEach(b=>{ b.classList.toggle("on",on&&!att); b.classList.toggle("attend",att); b.setAttribute("aria-label",dit); b.setAttribute("aria-pressed",on?"true":"false"); b.title=dit; }); }
+  setInterval(()=>{ try{ maj(); }catch(e){} },300);
+  return {PAIRES, jumelles, aller, basculer, toucher, maj, court};
 })();
 </script>
 </body>

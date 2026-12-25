@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1885 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1889 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1890 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1885 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1890 (essai), bouton « Twin » en haut des grilles qui ont une jumelle (idée de Jérémy). Ses choix : en lecture ça continue au même endroit ; les trois sortes de paires (une note change ; même idée, autre chemin ; même morceau, autre style) ; un petit choix quand il y a deux jumelles. 14 paires, 26 grilles (window._twin.PAIRES). Écran unique, page complète, couché. En lecture : le bouton bat, l'accord en cours finit, la jumelle reprend CE MÊME accord sans trou (le moteur planifie accord par accord) ; tempo réglé et couches coupées gardés ; toucher encore = annuler ; autre nombre d'accords (Antre du roi, phrygien et locrien nylon / Metal) : elle part du début. Dans le code : _gridPreparer (sorti de toggleGridPlay), _gridJoue, _twinAttend. Les deux « hongroises » jumelles des commentaires n'existent plus. À voir : les deux mélodiques en La ont encore l'ancien son (folk égrenée, sans mélodie écrite). Script outils/patch1890.py + outils/twin1890/, test twin1890-test.js. coupnet1774 : déjà rouge en v1889.
+
 - 25/12 — v1889 (essai), « La mineur harmonique » dans le son de sa jumelle (Jérémy sur v1887 : « ok pour la jumelle ») : même mélodie, même basse, mêmes niveaux que « La majeure harmonique », le Do# devient Do ; un Si raccourci sur Fa maj7. Description raccourcie. Script outils/patch1889.py, test minharm1889-test.js. Fiche ⚡ Rafales v1888 validée (« ok pour rafale »). Idée de Jérémy, à cadrer : un bouton « Twin » tout en haut des grilles qui ont une jumelle, pour y aller directement.
 
 - 25/12 — v1888 (essai), fiche 📋 : deux vues, « Arpège et gamme » et « ⚡ Rafales » (Jérémy sur la 3e maquette : « oui, cette fois c'est bien »). Une rangée par accord : son diagramme, la rafale de ses réglages (arpège, palier, sens, Part de, Bâti sur) sur un manche aux vraies proportions, la suite et l'arrivée à droite ; PDF A4 « fiche-rafales-… ». Un accord n'a deux rangées que s'il mène à deux accords différents. Vérifié sur toutes les grilles, trois réglages (7998 rangées). Fonctions _sfRaf*, _sfVue, _rafG.toutes(gr). Script outils/patch1888.py, test ficheraf1888-test.js (PDF : jspdf@2.5.1 par npm dans /tmp/jspdf quand cdnjs est fermé).
