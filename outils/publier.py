@@ -29,10 +29,12 @@ if quoi == 'essai':
         json.dump(m, f, ensure_ascii=False, indent=1)
     for ic in ('icon-192.png', 'icon-512.png'):
         shutil.copyfile(ic, os.path.join('essai', ic))
+    shutil.copyfile('outils/hors1872/sw.js', 'essai/sw.js')   # v1872 : ouvrir sans réseau
     print('essai prêt : https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/')
 elif quoi == 'stable':
     shutil.copyfile('essai/complet.html', 'complet.html')
     subprocess.run(build + ['complet.html', 'index.html', 'sons'], check=True)
+    shutil.copyfile('essai/sw.js', 'sw.js')
     print('stable = essai : https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/')
 else:
     sys.exit(__doc__)

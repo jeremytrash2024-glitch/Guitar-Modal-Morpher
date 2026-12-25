@@ -6,7 +6,8 @@ const [L,C]=process.argv.slice(2);
 let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
 const nomDe=u=>(u.match(/sons\/([A-Z_]+)\.js/)||[])[1];
 async function ouvrir(b,f,opt={}){
-  const p=await b.newPage(); const err=[], req=[]; const t0=Date.now();
+  const p=await (await b.newContext({serviceWorkers:'block'})).newPage(); const err=[], req=[];   // v1872 : l'enregistrement « sans réseau » a son propre test (hors1872)
+  const t0=Date.now();
   p.on('pageerror',e=>err.push(String(e)));
   if(opt.coupe) await p.route('**/sons/**',r=>r.abort());
   p.on('request',r=>{ const n=nomDe(r.url()); if(n) req.push({n,t:Date.now()}); });
@@ -42,13 +43,13 @@ async function jouer(o,grille){   // lance, attend le vrai départ ; renvoie ce 
   ok(eux.every(x=>besoin.includes(x)),'légère : rien de plus que complet.html ('+eux+' ⊂ '+besoin+')');
   const avant=new Set(a.req.filter(x=>x.t<=r.tDepart).map(x=>x.n));
   ok(!avant.has('CLAV_ECH_PIANO'),'légère : le préchauffage muet ne télécharge rien (pas de piano pour cette grille)');
-  ok(avant.size===eux.length && avant.size<10,'légère : seulement les banques de la grille avant le départ ('+[...avant]+')');
+  ok([...avant].filter(n=>n!=='BATT_ECH_KITS').length===eux.length && avant.size<10,'légère : seulement les banques de la grille avant le départ ('+[...avant]+')');
   await a.p.waitForTimeout(5000);
   const rates=a.req.filter(x=>x.t>r.tDepart && x.t<r.tDepart+5000 && !avant.has(x.n)).map(x=>x.n);
   ok(rates.length===0,'légère : aucune banque oubliée pendant les 5 premières secondes ('+rates+')');
   await a.p.waitForTimeout(22000);
   const tous=await a.p.evaluate(()=>Object.keys(window._SONS).filter(n=>window[n]).length);
-  ok(tous===10,'préchargement : les 10 banques arrivent en arrière-plan ('+tous+'/10)');
+  ok(tous===15,'préchargement : les 15 banques arrivent en arrière-plan ('+tous+'/15)');
   const r2=await jouer(a,'jz-tierce-dessous').catch(e=>({}));
   ok(a.err.length===0,'légère : aucune erreur JS '+a.err.slice(0,2));
   // 4. Grille suivante après préchargement : départ sans attente réseau

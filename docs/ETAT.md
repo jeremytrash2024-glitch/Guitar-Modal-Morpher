@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1871 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1871 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1872 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1871 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -33,7 +33,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 - **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1852) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
-- Idée en attente : bouton « Signaler un souci » (copie version + appareil).
+- Premortem du 25/12 (v1871), choix de Jérémy, dans cet ordre : 1. ouvrir sans réseau, app et tous les sons (v1872, en essai) ; 2. sauvegarder mes données dans un fichier et les remettre (tout est dans le localStorage de Chrome, commun à l'essai et à la stable) ; 3. nouveaux écrans sur ordinateur et tablette (Triades, Mélodie harmonisée, Émotions y montrent encore l'ancienne page). Pas choisis : bouton « Signaler un souci », essai sur iPhone (toujours pas fait ; l'app a été essayée par d'autres sur Android), regarder un guitariste s'en servir, trier la douzaine de vieux tests rouges.
 
 ## La fiche 📋 accord · arpège · gamme (v1733 → v1745), en bref
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1872 (essai), premortem point 1 : l'app s'ouvre sans réseau, avec les 15 banques de sons (environ 14 Mo, gardés en fond après la visite, après les sons de la grille ; rien si « économiseur de données »). Avec du réseau, toujours la version en ligne ; la copie sert sans réseau, en cas de panne ou au bout de 8 s. « ✓ sans réseau » à côté de la version, à l'accueil. outils/hors1872/ (sw.js copié par publier.py, hors.js = window._hors), patch1872.py, test hors1872-test.js (serveur coupé, lent, tronqué, en panne, mis à jour ; 2 sabotages rouges). Tests existants sur index.html : bloquer serviceWorkers si on compte les téléchargements.
 - 25/12 — v1871 en stable (demandé par Jérémy : « super, bon travail ») : v1853 à v1871, Chaque note en tête, Conduite de voix, Mélodie harmonisée, Palette d'émotions, Triades & quartes, électrique claire, manches aux bonnes proportions.
 - 25/12 — v1871 (essai), accord de Jérémy : tour de tous les manches, téléphone debout. Étirés : Couleurs modales, Arpège et gammes, Magic, onglet Manche (Gamme et Arpèges) → écart entre cordes au plus 0,75 case, dans _coul.dessin, manche centré ; couché : identique. Déjà bons : Rafales, Émotions, Étude, Positions, Chercher, grilles. Positions : l'épaisseur des cordes était à l'envers (Mi aigu la plus grosse), corrigé. Script outils/patch1871.py, test proportions1871-test.js (9 écrans, 3 tailles).
 - 25/12 — v1870 (essai), retours de Jérémy. Triades & quartes : pad +2,3 dB (la guitare n'est plus qu'à 2,5 dB devant) ; les cordes graves avaient la couleur des frettes → six cordes claires, de la plus fine à la plus grosse (1 à 3,25 px), frettes plus sombres, sillet plus épais, cordes qui dépassent la dernière frette. Mélodie harmonisée debout : manche aux proportions d'un manche, pleine largeur ; il se remesure quand la place change (ResizeObserver). Script outils/patch1870.py, test manches1870-test.js.

@@ -71,6 +71,11 @@ for src, dst, sons, opt in (('essai/complet.html', 'essai/index.html', 'essai/so
         if not ok:
             pb.append(dst + ' ou ' + sons + '/ ne correspond pas à ' + src)
 
+if not os.path.exists('essai/sw.js') or not filecmp.cmp('outils/hors1872/sw.js', 'essai/sw.js', shallow=False):
+    pb.append('essai/sw.js (sans réseau) ne correspond pas à outils/hors1872/sw.js : lancer python3 outils/publier.py essai')
+if 'gmm-sons:' in open('index.html', encoding='utf-8').read() and not os.path.exists('sw.js'):
+    pb.append('sw.js manque à la racine : la stable ne s\'ouvrira pas sans réseau')
+
 if ne and ns and ne > ns:
     print('Essai en avance sur la stable : v%d contre v%d (normal tant que Jérémy n\'a pas dit « passe en stable »)' % (ne, ns))
 
