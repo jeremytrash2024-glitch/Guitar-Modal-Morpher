@@ -1892,7 +1892,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1885 · 25/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1886 · 25/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -6063,13 +6063,15 @@ chords:[{name:"F",beats:4,voicing:"1-3-3-2-1-1",scale:"D#:melodicMinor:2"},
                 {name:"Fmaj7",beats:8,voicing:"x-x-3-5-5-5",scale:"A:harmonicMinor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,7],[3,11],[4,0,1.5],[5.5,12],[6,7],[7,11]]},
                 {name:"E7",beats:8,voicing:"x-7-6-7-5-x",scale:"A:harmonicMinor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,7],[3,10],[4,0,1.5],[5.5,12],[6,7],[7,4]]}]},
       // v1017 — La majeure harmonique : basse La-Sol#-Fa-Mi (la seconde augmentée en bas), Mi immobile en haut ; jumelles Do / Do#
-      {id:"cin-la-majeur-harmonique", lecons:{harmonique:3, immobile:2, basses:2, cadences:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:0", voix:"guitar",
-        name:"La majeure harmonique — la jumelle, un seul Do devient Do#", tempo:72, groove:"atmos",
-        desc:"Jumelle de « La mineur harmonique » : même basse, mêmes formes de main, un seul doigt change. Le geste : Amaj7 (5-x-6-6-5-x) : par rapport à Am(maj7), le doigt de la corde de Sol monte d'une case, Do devient Do#. E7b9/G# (4-x-3-4-5-x), inchangé. Fmaj7#5 (x-x-3-6-5-5) : par rapport au Fmaj7, le même doigt, la même case de plus. E7 (x-7-6-7-5-x), inchangé. Le Mi case 5 sur la corde de Si ne bouge jamais. À écouter : la tonique devient majeure et lumineuse, mais le Fa (sixte mineure) reste, et c'est lui qui fait toute la couleur de la majeure harmonique : un La majeur qui garde une ombre. Le Fmaj7#5 est l'accord le plus étrange de la grille, et pourtant il ne diffère du Fmaj7 de la jumelle que d'une case. La basse saute toujours la seconde augmentée Sol#-Fa. Écoute les deux jumelles l'une après l'autre : tout est pareil sauf une note, et c'est le jour et la nuit. Pour improviser : le Mi est juste partout ; joue Do# contre Fa, la tierce majeure contre la sixte mineure, c'est la signature de la gamme.",
-        chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,7],[3,11],[4,0,1.5],[5.5,12],[6,7],[7,11]]},
-                {name:"E7b9/G#",beats:8,voicing:"4-x-3-4-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,3],[3,9],[4,0,1.5],[5.5,12],[6,8],[7,9]]},
-                {name:"Fmaj7#5",beats:8,voicing:"x-x-3-6-5-5",scale:"A:harmonicMajor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,8],[3,11],[4,0,1.5],[5.5,12],[6,8],[7,11]]},
-                {name:"E7",beats:8,voicing:"x-7-6-7-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,1.5],[1.5,12],[2,7],[3,10],[4,0,1.5],[5.5,12],[6,7],[7,4]]}]},
+      {id:"cin-la-majeur-harmonique", lecons:{harmonique:3, immobile:2, basses:2, cadences:1}, basseSon:"fingerReel", basseHauteurReelle:true, feel:"droit", fondamentale:"nom", root:"A", scale:"A:harmonicMajor:0", voix:"guitar", nappeAccord:true, phraseAuto:true, soloAuto:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", rythmeDb:5.5, basseSortieDb:7.8, soloDb:3.5, phraseDb:0.8,   /* v1886 : Phrase, Solo et basse écrits (Jérémy) */
+name:"La majeure harmonique — la jumelle, un seul Do devient Do#", tempo:72, groove:"atmos",
+desc:"Le geste : la main reste entre les cases 3 et 7, et le Mi, case 5 sur la corde de Si, ne bouge jamais. La basse descend La, Sol#, saute à Fa, puis Mi. Au premier tour, la mélodie suit le doigt de la corde de Sol : Do#, Si, Do#, Ré ; au deuxième, elle revient toujours au Mi. Pour improviser : La majeure harmonique partout. Fais frotter le Fa, puis laisse-le tomber sur le Mi.",
+phrase:[["E5",1.0,1.5],["F5",2.5,0.5],["E5",3.0,1.0],["C#5",4.0,3.0,"vib"],["A4",16.5,0.5],["B4",17.0,1.0],["E5",18.0,1.0],["D5",19.0,0.5],["C#5",19.5,3.5,"vib"]],
+phrase2:[["B4",8.5,1.0],["D5",9.5,0.5],["F5",10.0,0.5],["G#5",10.5,1.0],["E5",11.5,3.5,"vib"],["G#4",25.0,0.5],["B4",25.5,0.5],["D5",26.0,1.0],["F5",27.0,0.5],["E5",27.5,3.0,"vib"]],
+chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,2.5],[2.5,7,1.25],[4,0,1.5],[5.5,12,0.5],[6,7,1],[7,0,0.9]],basseLigne2:[[0,0,1.25],[1.5,7,0.5],[2,12,1],[3.5,11,0.5],[4,0,1],[5,4,0.5],[5.5,7,0.5],[6,12,1],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"C#5",1.5],[1.5,"E5",0.5],[2.0,"G#5",1.5],[3.5,"F5",0.5],[4.0,"E5",3.0,"vib"]]},
+{name:"E7b9/G#",beats:8,voicing:"4-x-3-4-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,2.5],[2.5,3,1.25],[4,0,2],[6,3,1],[7,0,0.9]],basseLigne2:[[0,0,1.25],[1.5,3,0.5],[2,8,1],[3,6,0.5],[3.5,3,0.5],[4,0,1.25],[5.5,3,0.5],[6,0,1],[7.5,-4,0.5]],soloEcrit:[[1.0,"G#5",1.0],[2.0,"F5",0.5],[2.5,"E5",1.0],[3.5,"D5",0.5],[4.0,"B4",3.0,"vib"]],soloEcrit2:[]},
+{name:"Fmaj7#5",beats:8,voicing:"x-x-3-6-5-5",scale:"A:harmonicMajor:0",basseLigne:[[0,0,2.5],[2.5,8,1.25],[4,0,2],[6,4,1],[7,0,0.9]],basseLigne2:[[0,0,1],[1,8,0.5],[2,12,1],[3.5,11,0.5],[4,8,1],[5.5,4,0.5],[6,0,1],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[1.0,"A5",0.5],[1.5,"C#6",2.0,"vib"],[3.5,"A5",0.5],[4.0,"F5",0.5],[4.5,"E5",2.5,"vib"]]},
+{name:"E7",beats:8,voicing:"x-7-6-7-5-x",scale:"A:harmonicMajor:0",basseLigne:[[0,0,2.5],[2.5,7,1.25],[4,0,1.5],[5.5,10,0.5],[6,7,1],[7,4,0.9]],basseLigne2:[[0,0,1.5],[2,7,1],[3,10,0.5],[3.5,12,0.5],[4,0,1],[5.5,10,0.5],[6,7,1],[7.5,4,0.5]],soloEcrit:[[1.0,"E5",1.0],[2.0,"F5",0.5],[2.5,"E5",0.5],[3.0,"G#5",1.5],[4.5,"E5",0.5],[5.0,"D5",2.5,"vib"]],soloEcrit2:[]}]},
       // v1018 — La mineur mélodique : la jumelle de « La mineur harmonique » où Fa devient Fa#. Basse La-Sol#-Fa#-Mi, Mi immobile en haut
       {id:"cin-la-mineur-melodique", lecons:{melodique:3, immobile:2, basses:2, cadences:1}, fondamentale:"nom", root:"A", scale:"A:melodicMinor:0", voix:"guitar",
         name:"La mineur mélodique — le Fa devient Fa#, la seconde augmentée disparaît", tempo:72, groove:"atmos",
@@ -23659,6 +23661,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["cin-la-majeur-harmonique","v1886 : la majeure harmonique — sax et guitare claire se répondent ; la mélodie suit le doigt, puis le Mi qui ne bouge pas (Cinéma)"],   // v1886
 ["fus-lumiere-baisse","v1819 : nouvelle : la lumière qui baisse — les sept modes sur un La à vide, du lydien au locrien, puis la lumière revient (Fusion)"],   // v1819
 ["bossa-vamp-iv","v1818 : le IV qui s'assombrit — la première Bossa écrite ; la mélodie suit le doigt, Do, Dob, Sib (Bossa)"],   // v1818
 ["fus-gospel-g","v1817 : ballade gospel en Sol — nylon, accords posés ; le Si tient trois accords, puis cède en Sib (Fusion)"],   // v1817
