@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1885 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1885 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1886 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1885 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1886 (essai), « La majeure harmonique » (Cinéma), Phrase, Solo et basse écrits ; choix de Jérémy : sax et électrique claire, la jumelle « La mineur harmonique » décidée après son écoute. Accords, doigtés, tempo, groove et rythmique inchangés. 1er tour : la note tenue suit le doigt de la corde de Sol (Do#, Si, Do#, Ré) ; 2e tour : toujours le Mi qui ne bouge pas ; partout le Fa bref qui tombe sur Mi. Basse aux doigts enregistrée, tenue puis animée, approche d'un demi-ton ; nappeAccord ; description raccourcie. Niveaux (300-3000 Hz) : rythmique −29,7 → −24,4, basse −29,4 → −21,4, sax −30,4, Solo −31, nappe + chœurs −27,5. À valider par lui. Script outils/patch1886.py, test majharm1886-test.js. Maquette de la fiche ⚡ Rafales envoyée (ses choix : dans 📋 avec un choix en haut « Arpège et gamme / ⚡ Rafales » ; la rafale de ses réglages) ; code prêt dans outils/brouillon-fiche-rafales1887.py (entrée, sortie), pas encore dans l'essai.
+
 - 25/12 — v1885 en stable (demandé par Jérémy : « c'est beaucoup mieux comme ça ») : v1876 à v1885 — Chromatismes, quatre sons réparés, Rafales (nom de la note d'arrivée, « Part de », « Bâti sur »). À savoir : entrain1834, couche1841, sauve1873, tablette1874 et ordi1875 veulent le nom du fichier en argument.
 
 - 25/12 — v1885 (essai), Chromatismes étape 3, Jérémy : « je ne comprends pas l'utilité des boutons en bas et surtout le dernier, éteint […] un seul bouton avec 2 états » → Tout / Aucun / Inverser et « Éteint : » (sauté, à toi) retirés ; un bouton Gamme / Gamme avec chromatismes ; toucher une orange l'enlève ou la remet. Script outils/patch1885.py, test chdeux1885-test.js (remplace chpassages1884-test.js).
