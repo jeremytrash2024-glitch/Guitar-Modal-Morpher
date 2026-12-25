@@ -1873,7 +1873,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1872 · 25/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1873 · 25/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -33040,6 +33040,41 @@ window._hors=(function(){
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(()=>dors(5000)).then(garder).catch(()=>{});
   addEventListener("online",()=>setTimeout(garder,2000));
   return {etat:()=>etat, garder, compte:()=>[fait,tout]};
+})();
+</script>
+<style>/* v1873 — Mes données */
+#homeCards.hidden ~ #homeSauve{display:none;} #homeSauve{box-sizing:border-box;width:100%;max-width:420px;margin:22px auto 0;padding:0;} #homeSauve h4{margin:0 0 7px 2px;font-size:13px;font-weight:700;color:#8a93a6;text-align:left;} .sv-rang{display:grid;grid-template-columns:1fr 1fr;gap:8px;} #homeSauve button{min-height:48px;margin:0;padding:0 6px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#e6e8ee;font-family:inherit;font-size:14.5px;font-weight:600;} #homeSauve p{margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#8a93a6;text-align:left;}
+.sv-voile{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:#000b;box-sizing:border-box;} .sv-boite{box-sizing:border-box;width:100%;max-width:400px;max-height:100%;overflow-y:auto;padding:18px;border:1px solid #2a3040;border-radius:16px;background:#12151d;color:#e6e8ee;text-align:left;} .sv-boite h3{margin:0 0 10px;font-size:18px;color:#fff;} .sv-boite p{margin:0 0 10px;font-size:15px;line-height:1.45;overflow-wrap:anywhere;} .sv-boite button{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:4px 10px;border:1px solid #2a3040;border-radius:12px;background:#0b0d13;color:#c9cedb;font-family:inherit;font-size:15px;font-weight:600;} .sv-boite button.ok{background:#234a9c;border-color:#3f78e8;color:#fff;}
+</style>
+<script>
+// v1873 — 💾 Enregistrer mes données dans un fichier, ↩ Remettre (premortem du 25/12, point 2). Tout ce que l'app garde vit dans localStorage ; d'autres apps du même site aussi : on ne touche qu'à nos clés.
+window._sauve=(function(){
+  const NOUS=/^(gmm|guitarModalMorpher\.|solfege\.|qc-(arm|enh|key|ton)$|(lecture-portee|intervalles|accords|lecture-vue|gammes|modes|clefa|rythme|parcours)-v\d+$)/, AVANT="gmmAvantRemise", DATE="gmmSauveLe", sauf=k=>k===AVANT||k===DATE;
+  const S=localStorage, E=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }, bouton=(x,f,c)=>{ const b=E("button",c,x); b.type="button"; b.addEventListener("click",f); return b; };
+  const version=()=>{ const v=document.getElementById("versionBadge"); return v?v.textContent.trim():""; }, jour=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" à "+new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  function lire(){ const D={}; for(let i=0;i<S.length;i++){ const k=S.key(i); if(NOUS.test(k)&&!sauf(k)) D[k]=S.getItem(k); } return D; }
+  const paquet=()=>({app:"Guitar Modal Morpher",format:1,le:new Date().toISOString(),version:version(),donnees:lire()});
+  // ce qu'il y a dedans, en clair
+  function contenu(D){ const j=k=>{ try{ return JSON.parse(D[k]||"null"); }catch(e){ return null; } }, L=[], n=(q,un,pl)=>{ if(q) L.push(q+" "+(q>1?pl:un)); };
+    const m=j("gmmMaProgression"), a=Array.isArray(m)?m:m&&Object.values(m).find(Array.isArray); if(a&&a.length) L.push("Ma progression ("+a.length+" accord"+(a.length>1?"s":"")+")"); const p=j("gmmArpPerso"); n(Array.isArray(p)?p.length:0,"arpège ★","arpèges ★"); const t=j("guitarModalMorpher.notes.v1"); n(t?Object.values(t).filter(x=>x&&(x.n||x.c)).length:0,"grille notée","grilles notées"); const b=j("gmmIiviBannis"); n(Array.isArray(b)?b.length:0,"doigté retiré","doigtés retirés"); L.push("tes réglages"); return L; }
+  function valide(P){ if(!P||typeof P!=="object"||P.app!=="Guitar Modal Morpher"||!P.donnees||typeof P.donnees!=="object"||Array.isArray(P.donnees)) return "Ce fichier n'est pas une sauvegarde du Morpher."; if(!(P.format<=1)) return "Cette sauvegarde vient d'une version plus récente du Morpher. Ouvre la dernière version, puis recommence."; const K=Object.keys(P.donnees); if(!K.length||K.some(k=>typeof P.donnees[k]!=="string")) return "Cette sauvegarde est vide ou abîmée."; return ""; }
+  function ecrire(D){ Object.keys(lire()).forEach(k=>S.removeItem(k)); Object.keys(D).forEach(k=>{ if(NOUS.test(k)&&!sauf(k)) S.setItem(k,D[k]); }); }
+  function remettre(P,garder){ const la=paquet(); try{ if(garder) S.setItem(AVANT,JSON.stringify(la)); else S.removeItem(AVANT); ecrire(P.donnees); }catch(x){ try{ S.removeItem(AVANT); ecrire(la.donnees); }catch(y){} return false; }
+    Storage.prototype.setItem=function(){}; Storage.prototype.removeItem=function(){};   // plus rien ne s'écrit avant que l'app reparte sur les données remises
+    location.reload(); return true; }
+  function enregistrer(){ const P=paquet(), d=new Date(), nn=x=>String(x).padStart(2,"0"), nom="Morpher-sauvegarde-"+d.getFullYear()+"-"+nn(d.getMonth()+1)+"-"+nn(d.getDate())+".json", u=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"})), a=E("a"); a.href=u; a.download=nom; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); try{ S.setItem(DATE,P.le); }catch(e){} peindre();
+    ouvrir("💾 Enregistré",["Le fichier "+nom+" est dans tes Téléchargements.","Dedans : "+contenu(P.donnees).join(", ")+".","Garde-le ailleurs aussi, par exemple dans ton Drive : si tu perds le téléphone, tu gardes le reste."],[["D'accord",fermer,"ok"]]); }
+  // la fenêtre
+  let V=null; function fermer(){ if(V) V.remove(); V=null; }
+  function ouvrir(t,L,B){ fermer(); V=E("div","sv-voile"); V.setAttribute("data-nofr",""); const z=E("div","sv-boite"); z.setAttribute("role","dialog"); z.setAttribute("aria-label",t); z.append(E("h3",null,t)); L.forEach(x=>z.append(E("p",null,x))); B.forEach(([x,f,c])=>z.append(bouton(x,f,c))); V.append(z); V.addEventListener("click",e=>{ if(e.target===V) fermer(); }); document.body.append(V); }
+  const F=E("input"); F.type="file"; F.id="svFichier"; F.hidden=true; F.addEventListener("change",async()=>{ const f=F.files[0]; if(!f) return; let P=null, non=""; try{ if(f.size>5e6) throw 0; P=JSON.parse(await f.text()); non=valide(P); }catch(e){ non="Ce fichier n'est pas une sauvegarde du Morpher."; } F.value="";
+    if(non){ ouvrir("↩ Remettre",[non,"Rien n'a changé dans l'app."],[["Choisir un autre fichier",()=>F.click(),"ok"],["Fermer",fermer]]); return; }
+    ouvrir("↩ Remettre cette sauvegarde ?",["Enregistrée le "+jour(P.le)+(P.version?" ("+P.version.split(" ")[0]+")":"")+".","Dedans : "+contenu(P.donnees).join(", ")+".","Elle remplace ce qu'il y a dans l'app maintenant : "+contenu(lire()).join(", ")+"."],[["Remettre",()=>{ if(!remettre(P,true)) ouvrir("↩ Remettre",["Le téléphone n'a plus assez de place. Rien n'a changé dans l'app."],[["Fermer",fermer]]); },"ok"],["Annuler",fermer]]); });
+  function demander(){ let av=null; try{ av=JSON.parse(S.getItem(AVANT)||"null"); }catch(e){} const B=[["Choisir le fichier",()=>F.click(),"ok"]]; if(av&&!valide(av)) B.push(["Annuler la dernière remise",()=>remettre(av,false)]); B.push(["Fermer",fermer]); ouvrir("↩ Remettre mes données",["Choisis le fichier Morpher-sauvegarde dans tes Téléchargements. Tu verras ce qu'il contient avant de confirmer.",...(av&&!valide(av)?["Tu as déjà remis une sauvegarde. Tu peux aussi retrouver ce que tu avais juste avant, le "+jour(av.le)+"."]:[])],B); }
+  // en bas de l'accueil
+  const Z=E("div"), l=E("p"); Z.id="homeSauve"; Z.setAttribute("data-nofr",""); const R=E("div","sv-rang"); R.append(bouton("💾 Enregistrer",enregistrer),bouton("↩ Remettre",demander)); Z.append(E("h4",null,"Mes données"),R,l,F); const C=document.getElementById("homeCredits"); if(C) C.before(Z); { const h=document.getElementById("homeScreen"); if(h) h.classList.add("sv-la"); }   // v1649 note tout de suite les blocs de l'accueil : sinon le premier glissement ramenait en haut
+  function peindre(){ let d=null; try{ d=S.getItem(DATE); }catch(e){} l.textContent=d&&!isNaN(Date.parse(d))?"Dernière sauvegarde : "+jour(d)+".":"Ma progression, tes arpèges ★, tes notes et tes réglages ne sont que dans ce téléphone."; } peindre();
+  return {lire,paquet,valide,contenu,remettre,enregistrer,demander,nous:k=>NOUS.test(k)};
 })();
 </script>
 </body>
