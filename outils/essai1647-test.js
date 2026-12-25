@@ -4,7 +4,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;};
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
   async function lire(u){ const p=await b.newPage(); const err=[], ko=[]; p.on('pageerror',e=>err.push(String(e))); p.on('response',r=>{ if(r.status()>=400) ko.push(r.status()+' '+r.url()); });
-    await p.goto('http://127.0.0.1:8766/'+u,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(1500);
+    await p.goto('http://127.0.0.1:8766/'+u+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(1500);
     const r=await p.evaluate(async()=>{ const vb=document.getElementById('versionBadge'); const lk=document.querySelector('link[rel=manifest]');
       const man=await (await fetch(lk.href)).json(); vb.click(); const diag=document.getElementById('panneBox').textContent;
       return {txt:vb.textContent, col:getComputedStyle(vb).color, man:man.short_name, icone:await fetch(new URL(man.icons[0].src,lk.href)).then(r=>r.status), diag:diag.split('\n')[0],

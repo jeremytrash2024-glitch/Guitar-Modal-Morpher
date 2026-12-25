@@ -5,7 +5,7 @@ const fs=require('fs'); const SAB=process.argv[3]||''; let F=process.argv[2];
 const SABS={ sabotage1:['const d=_coupNet ? Math.max(0.04, dur) : ','const d='], sabotage2:['tient=(beat===_cn.tient)','tient=false'] };
 if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.includes(a)){ console.log('sabotage introuvable'); process.exit(2); } F='essai/_sab1771.html'; fs.writeFileSync(F, h.split(a).join(b)); }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   // une mesure programmée à la main : chaque corde de la rythmique, son départ et sa fin (extinction de 0,06 s comprise)
   const r=await p.evaluate(async()=>{ initAudio(); await audioCtx.resume(); const out={}; const tous=STYLE_FAMILIES.flatMap(f=>f.grids||[]);
     for(const id of ["fus-quartes-sowhat","fus-sixte-doigt","fus-quartes-basse"]){ const gr=tous.find(x=>x.id===id); _loadGridOntoBoard(gr);

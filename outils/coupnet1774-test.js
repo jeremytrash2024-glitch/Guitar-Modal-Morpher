@@ -8,7 +8,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
 const NET={"jz-blues-fa":[.145,.8,4],"jz-wes-solmineur":[.145,.8,4]};   // v1775 : les quatre Fusion retirées (Jérémy)
 const AVANT=["fus-carlton-seule-dominante","fus-carlton-sans-fondamentale","jz-autumn"];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(async ids=>{ initAudio(); await audioCtx.resume(); const out={}; const tous=STYLE_FAMILIES.flatMap(f=>f.grids||[]);
     for(const id of ids){ const gr=tous.find(x=>x.id===id); _loadGridOntoBoard(gr); const seule=()=>{ _gridGuitarOn=true; _gridBassOn=_gridDrumsOn=_gridSoloOn=_gridPhraseOn=false; };
       seule(); toggleGridPlay(gr, document.createElement('button')); seule(); await new Promise(r=>setTimeout(r,2500));

@@ -10,7 +10,7 @@ const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}; const pc=n=>(PC[n[0]]+(n[1]==='#'?1:n[1
 const midi=n=>{ const m=n.match(/^([A-G][#b]?)(-?\d)$/); return pc(m[1])+12*(+m[2]+1); };
 const OPEN=[40,45,50,55,59,64];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(()=>{ let gr=null,fam=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id==="fus-sixte-doigt" && !gr){ gr=x; fam=f.id; } }));
     return {gr:gr&&JSON.parse(JSON.stringify(gr)), fam, nv:NOUVEAUTES[0][0], sw:(()=>{let g=null;STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{if(x.id==="fus-quartes-sowhat")g=x;}));return g&&{groove:g.groove,voix:g.voix,nappe:g.nappe,tempo:g.tempo};})()}; });
   const gr=r.gr; ok(!!gr,'la grille fus-sixte-doigt existe'); if(!gr) throw new Error('grille absente');

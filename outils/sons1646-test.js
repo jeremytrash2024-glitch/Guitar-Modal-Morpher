@@ -11,7 +11,7 @@ async function ouvrir(b,f,opt={}){
   p.on('pageerror',e=>err.push(String(e)));
   if(opt.coupe) await p.route('**/sons/**',r=>r.abort());
   p.on('request',r=>{ const n=nomDe(r.url()); if(n) req.push({n,t:Date.now()}); });
-  await p.goto('http://127.0.0.1:8766/'+f,{waitUntil:'load',timeout:120000});
+  await p.goto('http://127.0.0.1:8766/'+f+'?brut',{waitUntil:'load',timeout:120000});
   await p.waitForTimeout(2500);
   return {p,err,req};
 }

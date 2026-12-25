@@ -8,7 +8,7 @@ if(SAB){ const [a,b]=SABS[SAB]; fs.writeFileSync('essai/_sab1731.html', fs.readF
 const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}; const pc=n=>(PC[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0)+12)%12;
 const OPEN=[40,45,50,55,59,64];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(()=>{ let gr=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id==="fus-quartes-sowhat" && !gr) gr=x; }));
     const arps=gr.chords.map(c=>{ const a=_fbArpDepuisAccord(c); return a&&{nom:a.nom,pcs:[...a.pcs].sort((x,y)=>x-y)}; });
     return {gr:JSON.parse(JSON.stringify(gr)), arps}; });

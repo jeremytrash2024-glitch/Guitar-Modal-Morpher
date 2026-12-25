@@ -4,7 +4,7 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const fs=require('fs'); const SAB=process.argv[3]==='sabotage'; let F=process.argv[2];
 if(SAB){ fs.writeFileSync('essai/_sab1728.html', fs.readFileSync(F,'utf8').replace('voix:"nylon", phraseAuto:true','phraseAuto:true')); F='essai/_sab1728.html'; }
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(()=>{ let gr=null; STYLE_FAMILIES.forEach(f=>(f.grids||[]).forEach(x=>{ if(x.id==="fus-quartes-sowhat" && !gr) gr=x; }));
     const G=DRUM_GROOVES.funkFusion||null, J=DRUM_GROOVES.funkJB; return {gr:JSON.parse(JSON.stringify(gr)), G:G&&JSON.parse(JSON.stringify(G)), Jd:JSON.stringify(J.drum), kit:(typeof BATT_KIT_GROOVE!=="undefined")?BATT_KIT_GROOVE.funkFusion:null}; });
   const gr=r.gr, G=r.G;

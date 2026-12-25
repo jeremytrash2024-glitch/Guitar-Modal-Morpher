@@ -6,7 +6,7 @@ let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++
 async function mesure(b,f,grille,fn){
   const p=await b.newPage({viewport:{width:1206,height:540},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   const err=[]; p.on('pageerror',e=>{ if(!/createGain/.test(String(e))) err.push(String(e)); });   // createGain : audio coupé par le test (initAudio neutralisé)
-  await p.goto('http://127.0.0.1:8766/'+f,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(1200);
+  await p.goto('http://127.0.0.1:8766/'+f+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(1200);
   await p.evaluate(g=>{ initAudio=()=>{}; _emoJouerGrille(g); },grille); await p.waitForTimeout(1500);
   const r=await p.evaluate(()=>{ const b=document.getElementById('board').getBoundingClientRect(); const l=document.getElementById('paysLabel');
     return {h:Math.round(b.height), bas:Math.round(b.bottom), cls:document.body.classList.contains('sans-etapes'), lab:l?l.textContent:'', labVisible:l?getComputedStyle(l).display!=='none':false}; });

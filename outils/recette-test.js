@@ -3,7 +3,7 @@
 const { chromium } = require('/opt/npm-tools/node_modules/playwright'); const [F,ID]=process.argv.slice(2);
 const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Bb:10,Eb:3,Ab:8,Db:1,Gb:6}, midi=n=>N[n.slice(0,-1)]+12*(+n.slice(-1)+1), OPEN=[40,45,50,55,59,64];
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(async ID=>{ const g=STYLE_FAMILIES.flatMap(f=>f.grids||[]).find(x=>x.id===ID); const R={gr:JSON.parse(JSON.stringify(g)), nv:_groupeNouveautes().grids.map(x=>x.id).indexOf(ID)};
     initAudio(); await audioCtx.resume(); _loadGridOntoBoard(g);
     const E={},B=[],L=[],oE=_guitEchJouer,oB=_playGridBass; _guitEchJouer=function(i,m,t,d){ E[i]=(E[i]||0)+1; if(i==="nylon") L.push([t,t+Math.max(.04,d)+.06]); return oE.apply(this,arguments); }; _playGridBass=function(m){ B.push(Math.round(m)); return oB.apply(this,arguments); };

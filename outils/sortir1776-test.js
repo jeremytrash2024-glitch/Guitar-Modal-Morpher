@@ -6,7 +6,7 @@ if(SAB){ const [a,b]=SABS[SAB]; const h=fs.readFileSync(F,'utf8'); if(!h.include
 const N={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11}, midi=n=>N[n.slice(0,-1)]+12*(+n.slice(-1)+1), OPEN=[40,45,50,55,59,64];
 const GAM={"A:4":[9,11,1,2,4,6,7],"A#:4":[10,0,2,3,5,7,8],"D:1":[2,4,5,7,9,11,0],"D#:1":[3,5,6,8,10,0,1]};
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']}); let fail=0; const ok=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) fail++;}; const errs=[];
- try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
+ try{ const p=await b.newPage(); p.on('pageerror',e=>errs.push(e.message)); await p.goto('http://127.0.0.1:8766/'+F+'?brut',{waitUntil:'load',timeout:120000}); await p.waitForTimeout(2500);
   const r=await p.evaluate(async()=>{ const g=STYLE_FAMILIES.flatMap(f=>f.grids||[]).find(x=>x.id==="fus-side-slip-la"); const R={gr:JSON.parse(JSON.stringify(g)), nv0:_groupeNouveautes().grids[0].id};
     initAudio(); await audioCtx.resume(); const E={}, B=[], oE=_guitEchJouer, oB=_playGridBass; _guitEchJouer=function(i){ E[i]=(E[i]||0)+1; return oE.apply(this,arguments); }; _playGridBass=function(m){ B.push(Math.round(m)); return oB.apply(this,arguments); };
     _loadGridOntoBoard(g); _gridSoloOn=_gridPhraseOn=_gridBassOn=true; toggleGridPlay(g, document.createElement('button')); await new Promise(r=>setTimeout(r,55000)); stopGridPlay(true); R.E=E; R.B=B; return R; });
