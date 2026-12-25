@@ -9,7 +9,7 @@ rep("window._rafG={repere,","""/* fiche ⚡ : toutes les rafales de la grille, d
 function toutes(gr){ const f=fenPrec, R=[]; fenPrec=5; try{ gr.chords.forEach((c,i)=>{ let x=null; try{ x=construire(gr,i); }catch(e){} R.push(x); }); }finally{ fenPrec=f; } return R; }
 window._rafG={toutes, repere,""")
 # 2. les pages
-rep("function _sfNomFichier(gr){","""/* Fiche ⚡ Rafales : une rangée par passage — l'accord, sa rafale sur le manche, l'accord où elle tombe. */
+rep("function _sfNomFichier(gr){","""/* Fiche ⚡ Rafales : une rangée par accord — son diagramme (une seule fois), sa rafale sur le manche, et le nom de l'accord où elle tombe. */
 const SF_VERT="#1f9d55", SF_JAUNE="#ffd23f";
 function _sfRafReglages(){ const R=(window._raf && _raf.etat)||{}, d=x=>(!x || x==="auto") ? null : x, m=R.matiere;
 const A=[m==="gamme"?"gamme":m==="triade"?"arpège triade":"arpège 7e", ([3,5,7][(+R.palier||1)-1]||3)+" notes", R.sens===-1?"elle descend":"elle monte"];
@@ -28,7 +28,7 @@ _ficheEl("polyline",{points:N.map(o=>cx(o)+","+cy(o.corde)).join(" "),fill:"none
 N.forEach((o,i)=>{ const p=_ficheEl("circle",{cx:cx(o),cy:cy(o.corde),r:2.85,fill:o.arr?SF_JAUNE:FICHE_BLEU,stroke:o.arr?"#8a6a00":o.dep?SF_VERT:"#ffffff","stroke-width":o.arr?0.4:o.dep?1.1:0.4},g); p.classList.add("sf-note"); p.dataset.midi=String(o.midi); p.dataset.lab=o.lab; p.dataset.arr=o.arr?"1":"0"; p.dataset.s=String(o.corde); p.dataset.f=String(o.fret);
 _ficheTexte(g,cx(o),cy(o.corde)+0.95,o.lab,o.lab.length>3?2:o.lab.length>1?2.4:2.9,{ancre:"middle",gras:true,fill:o.arr?"#2a1d00":"#ffffff"}); }); }
 function _sfRafPages(gr){
-const W=210, H=297, M=12, wD=34, hD=33, wM=W-2*M-2*wD-14, hR=54, pages=[], E=_sfEntete(gr); let svg=null, y=0;
+const W=210, H=297, M=12, wD=34, hD=33, wM=W-2*M-wD-13, hR=54, pages=[], E=_sfEntete(gr); let svg=null, y=0;
 const nouvelle=()=>{ svg=_ficheEl("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:`0 0 ${W} ${H}`,width:W+"mm",height:H+"mm",class:"fiche-page sfiche-page raf-page","data-orient":"portrait"}); _ficheEl("rect",{x:0,y:0,width:W,height:H,fill:"#ffffff"},svg);
 const suite=pages.length>0; y=M+6; _ficheLignes(E.titre+(suite?" (suite)":""),W-2*M,suite?5:6.5,true).forEach(l=>{ _ficheTexte(svg,M,y,l,suite?5:6.5,{gras:true}).classList.add("sf-titre-page"); y+=suite?6:7.5; });
 if(!suite){ if(E.sous) _ficheLignes(E.sous,W-2*M,4,false).forEach(l=>{ _ficheTexte(svg,M,y-1.5,l,4,{fill:"#3a404c"}).classList.add("sf-sous-page"); y+=5.2; });
@@ -36,14 +36,14 @@ if(E.info){ _ficheTexte(svg,M,y-1,E.info,3.2,{fill:"#5b6270"}).classList.add("sf
 _ficheLignes(E.grille,W-2*M,3.3,false).forEach(l=>{ _ficheTexte(svg,M,y,l,3.3,{}).classList.add("sf-grille-page"); y+=4.6; }); y+=1.6;
 _ficheTexte(svg,M,y,"Rafales : "+_sfRafReglages(),3.6,{gras:true}).classList.add("sf-raf-reglages"); y+=5;
 _ficheTexte(svg,M,y,"En doubles croches, à la fin de l'accord : la note jaune tombe sur le 1 de l'accord suivant.",3.1,{fill:"#3a404c"}); y+=5.4;
-let xl=M; [[FICHE_BLEU,SF_VERT,"départ"],[FICHE_BLEU,null,"degré sur l'accord de gauche"],[SF_JAUNE,"#8a6a00","arrivée, le nom de la note"]].forEach(([c,b,t])=>{ _ficheEl("circle",{cx:xl+1.8,cy:y-1,r:1.6,fill:c,stroke:b||c,"stroke-width":0.7},svg); _ficheTexte(svg,xl+4.6,y,t,3,{fill:"#5b6270"}); xl+=9+t.length*1.55; }); y+=3; }
+let xl=M; [[FICHE_BLEU,SF_VERT,"départ"],[FICHE_BLEU,null,"degré sur l'accord"],[SF_JAUNE,"#8a6a00","arrivée, le nom de la note"]].forEach(([c,b,t])=>{ _ficheEl("circle",{cx:xl+1.8,cy:y-1,r:1.6,fill:c,stroke:b||c,"stroke-width":0.7},svg); _ficheTexte(svg,xl+4.6,y,t,3,{fill:"#5b6270"}); xl+=9+t.length*1.55; }); y+=3; }
 _ficheEl("line",{x1:M,y1:y,x2:W-M,y2:y,stroke:"#d5d9df","stroke-width":0.3},svg); y+=5; pages.push(svg); };
 nouvelle(); const R=_sfRafRangees(gr);
 if(!R.length) _ficheTexte(svg,M,y+6,"Aucune rafale sur cette grille avec ces réglages.",4,{});
 R.forEach(({r,a,b})=>{ if(y+hR>H-M+4) nouvelle(); const g=_ficheEl("g",{class:"sf-bloc sf-raf-bloc"},svg); g.dataset.titre=r.titre;
 const hB=hR-4; _ficheEl("rect",{x:M,y,width:W-2*M,height:hB,rx:1.8,fill:"none",stroke:"#d5d9df","stroke-width":0.35},g);
-_sfRafDiag(g,a,M+1.5,y+7,wD,hD); _sfRafDiag(g,b,W-M-wD-1.5,y+7,wD,hD); _sfRafManche(g,r,M+wD+5,y+5.4,wM);
-const nom=o=>o.nom||""; _ficheTexte(g,W/2,y+hB-2.4,r.notes.filter(o=>!o.arr).map(o=>o.lab).join(" · ")+(r.notes.some(o=>o.arr)?"   →   "+r.notes.find(o=>o.arr).lab:""),3.6,{ancre:"middle",gras:true}).classList.add("sf-raf-suite");
+_sfRafDiag(g,a,M+1.5,y+7,wD,hD); _sfRafManche(g,r,M+wD+5,y+5.4,wM);
+const nom=o=>o.nom||""; _ficheTexte(g,M+wD+5+wM/2+3,y+hB-2.4,r.notes.filter(o=>!o.arr).map(o=>o.lab).join(" · ")+(r.notes.some(o=>o.arr)?"   →   "+r.notes.find(o=>o.arr).lab+", sur "+_accFr(b.name):""),3.6,{ancre:"middle",gras:true}).classList.add("sf-raf-suite");
 y+=hR; });
 return pages; }
 let _sfVue="arp";   // la fiche 📋 a deux vues : Arpège et gamme, ⚡ Rafales
