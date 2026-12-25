@@ -6,9 +6,9 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1852 · 24/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1871 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1871 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1852 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1871 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1871 en stable (demandé par Jérémy : « super, bon travail ») : v1853 à v1871, Chaque note en tête, Conduite de voix, Mélodie harmonisée, Palette d'émotions, Triades & quartes, électrique claire, manches aux bonnes proportions.
 - 25/12 — v1871 (essai), accord de Jérémy : tour de tous les manches, téléphone debout. Étirés : Couleurs modales, Arpège et gammes, Magic, onglet Manche (Gamme et Arpèges) → écart entre cordes au plus 0,75 case, dans _coul.dessin, manche centré ; couché : identique. Déjà bons : Rafales, Émotions, Étude, Positions, Chercher, grilles. Positions : l'épaisseur des cordes était à l'envers (Mi aigu la plus grosse), corrigé. Script outils/patch1871.py, test proportions1871-test.js (9 écrans, 3 tailles).
 - 25/12 — v1870 (essai), retours de Jérémy. Triades & quartes : pad +2,3 dB (la guitare n'est plus qu'à 2,5 dB devant) ; les cordes graves avaient la couleur des frettes → six cordes claires, de la plus fine à la plus grosse (1 à 3,25 px), frettes plus sombres, sillet plus épais, cordes qui dépassent la dernière frette. Mélodie harmonisée debout : manche aux proportions d'un manche, pleine largeur ; il se remesure quand la place change (ResizeObserver). Script outils/patch1870.py, test manches1870-test.js.
 - 24/12 — v1869 (essai), Mélodie harmonisée : l'électrique claire par défaut aussi (Jérémy, sur v1868 : « il est beaucoup mieux »). Seule, elle s'entendait une octave trop haut (fondamentale jusqu'à 34 dB sous ses harmoniques) : fondamentale remontée note par note (corps, dans _sonFab, seulement pour _melSon) ; 18 notes au même volume à 2 dB près, brillance gardée. Réglage remis à zéro (gmmMelSon2) ; Nylon, Folk, Piano dans ⚙. Émotions : l'électrique s'ajoute au choix, la nappe reste par défaut. Script outils/patch1869.py, tests melson1856 et emoson1860 mis à jour (Folk : limite −8, elle hésitait à −6/−7).
