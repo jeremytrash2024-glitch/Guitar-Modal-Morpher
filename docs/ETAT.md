@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1875 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1876 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1877 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1875 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1877 (essai), Chromatismes, Jérémy : « le son de guitare est trop fort et mauvais » → la guitare sortait 9 dB au-dessus de Ma mélodie, avec le grave gonflé de cet écran (_sonFab, 5e réglage CORPS). Maintenant la guitare de Triades & quartes, −8 dB, notes liées, nappe baissée à égalité (−31 dB, 300-3000 Hz) ; son au choix (Électrique, Nylon, Folk, Piano), entendu dès qu'on le choisit. À retenir : pour passer devant la nappe, baisser la nappe, ne pas monter la guitare ; comparer le niveau aux écrans déjà validés avant de livrer. À valider par lui. Script outils/patch1877.py, test chrson1877-test.js.
+
 - 25/12 — v1876 (essai), Chromatismes (Jérémy, après une vidéo : « je ne sais pas faire les chromatismes ») ; maquette acceptée (« bien »), trois étapes et place dans Entraîn. choisies par lui. Onglet Entraîn. → 🪜 Chroma : descendre un mode, un ton = la case du milieu, un demi-ton = la case d'en dessous puis on remonte ; 1 Gamme, 2 Une seule, 3 Tout ; la gamme reste sur les temps. 12 toniques × 7 modes, une seule position ; électrique claire −25 dB, accord en nappe −29 (300-3000 Hz). Aussi : quatre sons abîmés réparés (« RDB3 » transformé un jour en « -7 » dans les données) : Mi♭3 et Sol4 de la claire, Sol3 de la nylon, Mi5 du sax ; la stable v1875 les a encore. Banques mp3 comparées à l'original : le reste est identique. Un ResizeObserver qui redessine doit passer par requestAnimationFrame, sinon l'en-tête affiche une fausse alerte ⚠. Suite possible : les chromatismes sur les grilles, comme les Rafales. Code outils/chroma1876/ (window._chroma, body.chroma), patch1876.py, test chroma1876-test.js ; couche1841-test.js suit la barre à six outils.
 
 - 25/12 — v1875 en stable (demandé par Jérémy : « les deux fonctionnent » — mode avion et 💾 essayés sur son Honor) : v1872 à v1875, sans réseau, Mes données, tablette, ordinateur et clavier. Sa vraie sauvegarde remise dans une app vide : identique. Pas encore essayé : tablette et ordinateur réels, iPhone. hors1872-test.js prend un sw.js en argument, pas une page.

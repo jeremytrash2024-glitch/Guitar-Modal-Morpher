@@ -1,6 +1,6 @@
 // v1876 — CHROMATISMES (vidéo YouTube résumée par Jérémy, « je ne sais pas faire les chromatismes ») : descendre un mode en glissant une chromatique entre deux notes. Trois étapes, son choix.
 // Un ton d'écart : la case du milieu. Un demi-ton : une case sous la cible, puis on remonte. La gamme reste sur les temps, les chromatiques tombent entre.
-window._crSon=_sonFab("gmmCrSon",[["claire","Électrique"]],"claire",true);
+window._crSon=_sonFab("gmmCrSon",[["claire","Électrique"],["nylon","Nylon"],["acier","Folk"],["piano","Piano"]],"claire");
 window._chroma=(function(){
   const $=id=>document.getElementById(id), S=$("accChroma"), corps=$("crCorps"); if(!S||!corps) return {};
   const MODES=[["ionien",[0,2,4,5,7,9,11],"R 2 3 4 5 6 7"],["dorien",[0,2,3,5,7,9,10],"R 2 b3 4 5 6 b7"],["phrygien",[0,1,3,5,7,8,10],"R b2 b3 4 5 b6 b7"],["lydien",[0,2,4,6,7,9,11],"R 2 3 #4 5 6 7"],["mixolydien",[0,2,4,5,7,9,10],"R 2 3 4 5 6 b7"],["éolien",[0,2,3,5,7,8,10],"R 2 b3 4 5 b6 b7"],["locrien",[0,1,3,5,6,8,10],"R b2 b3 4 b5 b6 b7"]];
@@ -16,7 +16,7 @@ window._chroma=(function(){
     L.forEach(n=>{ n.midi=n.b+d; n.f=n.midi-OUV[n.s]; }); return L; }
   let L=ligne(), joue=false, boucle=0, minut=[], file=[], suite=0, nappe=null, essaiNo=0;
   const vue=i=>M.etape===3||(M.etape===1?i%2===0:i>=M.geste*2&&i<=M.geste*2+2);
-  corps.innerHTML='<div id="crPanel" data-nofr=""><div id="crTete"><select id="crTon" aria-label="Tonique"></select><select id="crMode" aria-label="Mode"></select><button type="button" id="crAccord">Accord</button></div><div id="crOng" role="group" aria-label="Étapes"></div><div id="crDit"><b></b><p></p></div><div id="crManche"></div><div id="crLigne"><div id="crRuban"></div><p id="crAide">Touche la note que tu veux viser.</p></div><div id="crBas"><button type="button" id="crJouer"></button><button type="button" id="crMoins" aria-label="Plus lent">−</button><span id="crBpm"></span><button type="button" id="crPlus" aria-label="Plus vite">+</button></div></div>';
+  corps.innerHTML='<div id="crPanel" data-nofr=""><div id="crTete"><select id="crTon" aria-label="Tonique"></select><select id="crMode" aria-label="Mode"></select><button type="button" id="crAccord">Accord</button></div><div id="crOng" role="group" aria-label="Étapes"></div><div id="crDit"><b></b><p></p></div><div id="crManche"></div><div id="crLigne"><div id="crRuban"></div><p id="crAide">Touche la note que tu veux viser.</p></div><div id="crBas"><button type="button" id="crJouer"></button><select id="crSon" aria-label="Son"></select><button type="button" id="crMoins" aria-label="Plus lent">−</button><span id="crBpm"></span><button type="button" id="crPlus" aria-label="Plus vite">+</button></div></div>';
   const P=$("crPanel"), pays=()=>matchMedia("(orientation:landscape) and (max-height:600px)").matches;
   [["1 · Gamme",1],["2 · Une seule",2],["3 · Tout",3]].forEach(([t,k])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t; b.dataset.e=k; b.addEventListener("click",()=>{ M.etape=k; change(); }); $("crOng").append(b); });
   MODES.forEach((m,k)=>$("crMode").append(new Option(m[0],k))); ["Do","Do# / Ré♭","Ré","Ré# / Mi♭","Mi","Fa","Fa# / Sol♭","Sol","Sol# / La♭","La","La# / Si♭","Si"].forEach((n,k)=>$("crTon").append(new Option(n,k)));
@@ -40,14 +40,14 @@ window._chroma=(function(){
     else{ t.append("La gamme ",m("+ les chromatiques","cr-chr")); p.textContent="Le bleu reste sous le pied, l'orange passe entre."; }
     $("crAide").hidden=M.etape!==2; const z=$("crRuban"); z.classList.toggle("cr-sans",M.etape===2); z.innerHTML=""; L.forEach((n,i)=>{ const e=document.createElement("button"), v=vue(i), k=document.createElement("i"), s=document.createElement("small"); e.type="button"; e.dataset.i=i; e.className=(n.chroma?"cr-c":"cr-g")+(v?"":" cr-off")+(n.deg==="R"?" cr-r":""); e.setAttribute("aria-label",n.nom+(n.chroma?", chromatique":"")); if(n.chroma&&!v) e.tabIndex=-1; k.textContent=n.nom; s.textContent=n.chroma||M.etape===2?"":i/2%4+1; e.append(k,s); e.addEventListener("click",()=>touche(i)); z.append(e); });
     boutons(); manche(); }
-  function boutons(){ const j=$("crJouer"); j.textContent=joue?"■ Arrêter":"▶ Jouer"; j.classList.toggle("cr-stop",joue); $("crBpm").textContent="♩ "+M.bpm; $("crAccord").setAttribute("aria-pressed",String(!!M.accord)); }
+  function boutons(){ const j=$("crJouer"); j.textContent=joue?"■ Stop":"▶ Jouer"; j.classList.toggle("cr-stop",joue); $("crBpm").textContent="♩ "+M.bpm; $("crAccord").setAttribute("aria-pressed",String(!!M.accord)); }
   function allume(i){ P.querySelectorAll(".cr-on").forEach(e=>e.classList.remove("cr-on")); if(i===undefined) return; const r=P.querySelector('#crRuban [data-i="'+i+'"]'), g=P.querySelector('#crManche g[data-i*=" '+i+' "]'); if(r) r.classList.add("cr-on"); if(g) g.classList.add("cr-on"); }
 
   // ———— le son : l'électrique claire, l'accord du mode en nappe dessous
-  const note=(i,rel,d)=>_crSon.note(L[i].midi,rel,d,L[i].chroma?-24.5:-22);
+  const note=(i,rel,d)=>_crSon.note(L[i].midi,rel,d,L[i].chroma?-32:-30);
   function lache(){ if(!nappe) return; const p=nappe, t=audioCtx.currentTime; nappe=null; p.gain.cancelScheduledValues(t); p.gain.setValueAtTime(p.gain.value,t); p.gain.linearRampToValueAtTime(0,t+.4); setTimeout(()=>{ try{ p.disconnect(); }catch(e){} },600); }
-  function tient(){ lache(); if(!M.accord||!joue) return; const F=MODES[M.mode][1], r=45+dec(), A=_amBus(), g=A.guitar, p=audioCtx.createGain(); p.connect(g); nappe=p; A.guitar=p; try{ [r,r+F[4],r+12+F[2],r+F[6]].forEach(m=>playChordKitNote(m,3600,.02,.25,"warm_pad")); }finally{ A.guitar=g; } }
-  function motif(){ const g=M.geste*2; return M.etape===1?{long:12,ev:[0,2,4,6,8,10,12,14].map(i=>[i,i/2,i===14?2.4:.95])}:M.etape===2?{long:4,ev:[[g,0,.5],[g+1,.5,.5],[g+2,1,2.2]]}:{long:12,ev:L.map((n,i)=>[i,i/2,i===14?2.4:.5])}; }
+  function tient(){ lache(); if(!M.accord||!joue) return; const F=MODES[M.mode][1], r=45+dec(), A=_amBus(), g=A.guitar, p=audioCtx.createGain(); p.connect(g); nappe=p; A.guitar=p; try{ [r,r+F[4],r+12+F[2],r+F[6]].forEach(m=>playChordKitNote(m,3600,.02,.2,"warm_pad")); }finally{ A.guitar=g; } }
+  function motif(){ const g=M.geste*2; return M.etape===1?{long:12,ev:[0,2,4,6,8,10,12,14].map(i=>[i,i/2,i===14?2.4:1.1])}:M.etape===2?{long:4,ev:[[g,0,.58],[g+1,.5,.58],[g+2,1,2.2]]}:{long:12,ev:L.map((n,i)=>[i,i/2,i===14?2.4:.58])}; }
   const montre=()=>document.body.classList.contains("in-app")&&P.getClientRects().length>0;
   function prevoir(){ if(!montre()){ arreter(); return; } const T=60/M.bpm, now=audioCtx.currentTime; if(suite<now-.3){ file=[]; suite=now+.05; }
     while(suite<now+.16){ const m=motif(); m.ev.forEach(([i,b,d])=>file.push([i,suite+b*T,d*T])); suite+=m.long*T; }
@@ -57,11 +57,12 @@ window._chroma=(function(){
   function arreter(){ essaiNo++; if(!joue) return; joue=false; coupe(); lache(); boutons(); }
   async function jouer(){ if(joue){ arreter(); return; } initAudio(); if(typeof _gridPlayOn!=="undefined"&&_gridPlayOn) stopGridPlay(); if(audioCtx.state!=="running") audioCtx.resume(); const k=++essaiNo; coupe(); $("crJouer").textContent="⏳"; await _crSon.prete(); if(k!==essaiNo||!montre()){ if(k===essaiNo) boutons(); return; } joue=true; boutons(); tient(); relance(); }
   function change(){ garder(); minut.forEach(clearTimeout); rendre(); if(joue) relance(); else{ essaiNo++; coupe(); boutons(); } }
-  function geste(){ _crSon.taire(); minut.forEach(clearTimeout); const T=60/M.bpm, g=M.geste*2; [0,1,2].forEach(k=>{ note(g+k,.04+k*T/2,k===2?1.3:T/2); minut.push(setTimeout(()=>allume(g+k),40+k*T*500)); }); }
+  function geste(){ _crSon.taire(); minut.forEach(clearTimeout); const T=60/M.bpm, g=M.geste*2; [0,1,2].forEach(k=>{ note(g+k,.04+k*T/2,k===2?1.3:T*.58); minut.push(setTimeout(()=>allume(g+k),40+k*T*500)); }); }
   function touche(i){ if(M.etape===2){ M.geste=Math.max(0,Math.min(6,Math.ceil(i/2)-1)); change(); if(!joue) geste(); } else if(!joue&&vue(i)){ coupe(); allume(i); note(i,.02,1.1); } }
   function tempo(d){ M.bpm=Math.min(160,Math.max(40,M.bpm+d)); garder(); boutons(); relance(); }
   $("crJouer").addEventListener("click",jouer); $("crMoins").addEventListener("click",()=>tempo(-5)); $("crPlus").addEventListener("click",()=>tempo(5)); $("crAccord").addEventListener("click",()=>{ M.accord=!M.accord; garder(); boutons(); if(joue) tient(); });
   $("crMode").addEventListener("change",e=>{ M.mode=+e.target.value; change(); if(joue) tient(); }); $("crTon").addEventListener("change",e=>{ M.ton=+e.target.value; change(); if(joue) tient(); });
+  _crSon.sons.forEach(x=>$("crSon").append(new Option(x[1],x[0]))); $("crSon").value=_crSon.son(); $("crSon").addEventListener("change",e=>{ _crSon.regler(e.target.value).then(ok=>{ if(ok&&!joue&&vu) geste(); }); });   // un son choisi s'entend tout de suite
   $("crManche").addEventListener("click",e=>{ const g=e.target.closest("g[data-i]"); if(!g||joue||M.etape===2) return; touche(+g.dataset.i.trim().split(" ")[0]); });
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) arreter(); });
   // on ouvre : dessiner à la bonne taille ; on quitte : silence
