@@ -6,9 +6,9 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1871 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1875 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1875 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1871 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1875 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -33,7 +33,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 - **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1852) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
-- Premortem du 25/12 (v1871), choix de Jérémy, dans cet ordre : 1. ouvrir sans réseau, app et tous les sons (v1872, en essai) ; 2. sauvegarder mes données dans un fichier et les remettre (v1873, en essai ; tout est dans le localStorage de Chrome, commun à l'essai et à la stable) ; 3. nouveaux écrans sur tablette (v1874, en essai) et sur ordinateur (v1875, en essai). Les trois points sont codés. Pas choisis : bouton « Signaler un souci », essai sur iPhone (toujours pas fait ; l'app a été essayée par d'autres sur Android), regarder un guitariste s'en servir, trier la douzaine de vieux tests rouges.
+- Premortem du 25/12 (v1871), choix de Jérémy, dans cet ordre : 1. ouvrir sans réseau, app et tous les sons (v1872, en stable) ; 2. sauvegarder mes données dans un fichier et les remettre (v1873, en stable ; tout est dans le localStorage de Chrome, commun à l'essai et à la stable) ; 3. nouveaux écrans sur tablette (v1874, en stable) et sur ordinateur (v1875, en stable). Les trois points sont codés. Pas choisis : bouton « Signaler un souci », essai sur iPhone (toujours pas fait ; l'app a été essayée par d'autres sur Android), regarder un guitariste s'en servir, trier la douzaine de vieux tests rouges.
 
 ## La fiche 📋 accord · arpège · gamme (v1733 → v1745), en bref
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1875 en stable (demandé par Jérémy : « les deux fonctionnent » — mode avion et 💾 essayés sur son Honor) : v1872 à v1875, sans réseau, Mes données, tablette, ordinateur et clavier. Sa vraie sauvegarde remise dans une app vide : identique. Pas encore essayé : tablette et ordinateur réels, iPhone. hors1872-test.js prend un sw.js en argument, pas une page.
 - 25/12 — v1875 (essai), premortem point 3, ordinateur (ses choix : B, ~1000 px ; clavier Espace, ← →, Échap) : la page extérieure n'est qu'un cadre (outils/ordi1875/cadre.js, dans le head : document.write d'un iframe ?cadre puis plaintext, le reste de la page n'est pas lancé), agrandi à la fenêtre. ?brut = sans cadre, à mettre dans tout test ouvert en taille d'ordinateur (26 mis à jour). Fenêtre ≥ 900 × 450 à la souris, ou tablette en « version pour ordinateur ». outils/ordi1875/clavier.js (window._clavier) appuie sur les vrais boutons, aussi sur téléphone et tablette (pédale de page Bluetooth : ← → et Page haut/bas) ; molette sur les rangées. patch1875.py, test ordi1875-test.js.
 - 25/12 — v1874 (essai), premortem point 3, tablette (Jérémy en a commandé une, 10-11 pouces) : la balise viewport se dit plus étroite que l'écran, la tablette agrandit ; tous les écrans du téléphone arrivent en grand. Son choix sur maquette : gros couché (804 px), un peu plus petit debout (520 px). Seulement si pointeur tactile et fenêtre ≥ 560 px debout ou ≥ 520 px de haut couché. outils/tab1874/tb.js (window._tab, dans le head), patch1874.py, test tablette1874-test.js (10 formats, rotation, écran partagé). Limite : si Chrome est en « version pour ordinateur », la balise est ignorée.
 - 25/12 — v1873 (essai), premortem point 2 : « Mes données » en bas de l'accueil, 💾 Enregistrer (fichier Morpher-sauvegarde-AAAA-MM-JJ.json) et ↩ Remettre (montre date et contenu, demande avant, « Annuler la dernière remise »). Toutes les clés du Morpher et du Solfège (NOUS dans outils/sauve1873/sv.js) ; pas celles des autres apps du site. **Toute nouvelle clé localStorage doit commencer par gmm** ; le test sauve1873-test.js relit le code et rougit si une clé manque. Script patch1873.py.
