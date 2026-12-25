@@ -1,6 +1,7 @@
-# fabrique la fiche Rafales : python3 fiche_raf.py entree sortie
+# python3 outils/patch1888.py [base v1887] — v1888 : la fiche 📋 a deux vues, « Arpège et gamme » et « ⚡ Rafales » (maquette acceptée par Jérémy : « cette fois c'est bien »)
+# Une rangée par accord : son diagramme, la rafale de ses réglages sur un manche aux vraies proportions, la suite et l'arrivée à droite.
 import sys
-s=open(sys.argv[1],encoding='utf-8').read()
+s=open(sys.argv[1] if len(sys.argv)>1 else 'essai/complet.html',encoding='utf-8').read()
 def rep(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
@@ -9,7 +10,7 @@ rep("window._rafG={repere,","""/* fiche ⚡ : toutes les rafales de la grille, d
 function toutes(gr){ const f=fenPrec, R=[]; fenPrec=5; try{ gr.chords.forEach((c,i)=>{ let x=null; try{ x=construire(gr,i); }catch(e){} R.push(x); }); }finally{ fenPrec=f; } return R; }
 window._rafG={toutes, repere,""")
 # 2. les pages
-rep("function _sfNomFichier(gr){","""/* Fiche ⚡ Rafales : une rangée par accord — son diagramme (une seule fois), sa rafale sur le manche, et le nom de l'accord où elle tombe. */
+rep("function _sfNomFichier(gr){","""/* v1888 — Fiche ⚡ Rafales : une rangée par accord — son diagramme (une seule fois), sa rafale sur le manche, et le nom de l'accord où elle tombe. */
 const SF_VERT="#1f9d55", SF_JAUNE="#ffd23f";
 function _sfRafReglages(){ const R=(window._raf && _raf.etat)||{}, d=x=>(!x || x==="auto") ? null : x, m=R.matiere;
 const A=[m==="gamme"?"gamme":m==="triade"?"arpège triade":"arpège 7e", ([3,5,7][(+R.palier||1)-1]||3)+" notes", R.sens===-1?"elle descend":"elle monte"];
@@ -63,4 +64,5 @@ const aide=document.createElement("div"); aide.className="sf-aide"; aide.textCon
 rep('_sfPages(gr).forEach(svg=>{ const ap','faire().forEach(svg=>{ const ap')
 rep('#grilleFiche .sf-aide{','''#grilleFiche .sf-vues{display:flex;gap:8px;margin:2px 0 8px;} #grilleFiche .sf-vue{flex:1 1 0;min-width:0;min-height:44px;border:1px solid #33405e;border-radius:10px;background:#17191f;color:#c9d3e6;font:inherit;font-weight:600;padding:6px 4px;} #grilleFiche .sf-vue.on{background:#2f66dc;border-color:#2f66dc;color:#fff;}
 #grilleFiche .sf-aide{''')
-open(sys.argv[2],'w',encoding='utf-8').write(s)
+rep('>v1887 · 25/12</div>','>v1888 · 25/12</div>')
+open('essai/complet.html','w',encoding='utf-8').write(s); print('ok')
