@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1885 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1888 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1889 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1885 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1889 (essai), « La mineur harmonique » dans le son de sa jumelle (Jérémy sur v1887 : « ok pour la jumelle ») : même mélodie, même basse, mêmes niveaux que « La majeure harmonique », le Do# devient Do ; un Si raccourci sur Fa maj7. Description raccourcie. Script outils/patch1889.py, test minharm1889-test.js. Fiche ⚡ Rafales v1888 validée (« ok pour rafale »). Idée de Jérémy, à cadrer : un bouton « Twin » tout en haut des grilles qui ont une jumelle, pour y aller directement.
+
 - 25/12 — v1888 (essai), fiche 📋 : deux vues, « Arpège et gamme » et « ⚡ Rafales » (Jérémy sur la 3e maquette : « oui, cette fois c'est bien »). Une rangée par accord : son diagramme, la rafale de ses réglages (arpège, palier, sens, Part de, Bâti sur) sur un manche aux vraies proportions, la suite et l'arrivée à droite ; PDF A4 « fiche-rafales-… ». Un accord n'a deux rangées que s'il mène à deux accords différents. Vérifié sur toutes les grilles, trois réglages (7998 rangées). Fonctions _sfRaf*, _sfVue, _rafG.toutes(gr). Script outils/patch1888.py, test ficheraf1888-test.js (PDF : jspdf@2.5.1 par npm dans /tmp/jspdf quand cdnjs est fermé).
 
 - 25/12 — v1887 (essai), « La majeure harmonique », Jérémy sur v1886 : « pas mal », nylon à la place, basse « presque pas » entendue, « plus forte et plus guide ». Nylon en accords posés et relances (nouveau groove atmosPose : batterie d'atmos, guitare de lentPose). Basse : harmoniques mêlées (basseHarmoniques −12, oubliées en v1886), 7 à 9 notes par accord dès le 1er tour, qui descendent ou montent vers l'accord suivant. À retenir : la bande 300-3000 Hz en moyenne ne voit que l'attaque de la basse ; mesurer aussi 450-4000 Hz et la médiane (tenue). Basse à 450-4000 : −25,8 → −20,0, médiane −29,3 → −22,5 (rythmique −26,3) ; bande habituelle −21,4 → −15,2, rythmique −24,1, sax −30,4, Solo −31. Script outils/patch1887.py, test majharm1887-test.js. Fiche ⚡ Rafales : Jérémy, « comment ça se fait que les accords y sont plusieurs fois ? » → chaque accord une seule fois, l'arrivée écrite « Sol#, sur Mi 7 » ; maquette corrigée ; puis « pourquoi le manche est étiré […] il faut que ce soit réaliste » → une case = 2,2 écarts de cordes, cases qui rétrécissent, la suite et l'arrivée à droite (à retenir : jamais étirer un manche pour remplir une page) ; 3e maquette envoyée, son avis attendu ; code dans outils/brouillon-fiche-rafales.py (entrée, sortie).
