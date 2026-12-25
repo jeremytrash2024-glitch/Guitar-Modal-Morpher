@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1871 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1873 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1874 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1871 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -33,7 +33,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 - **Refaire l'interface de toute l'app** (Jérémy, 23/12), dans une conversation dédiée : tout est dans `passation-interface.md` du projet Claude. Étape 1 en essai (v1827-1852) : une grille en un écran, debout. Ensuite : l'accueil.
 - Premortem du 08/12 : fait 1 (sons à la demande, v1646), 3 (essai / stable), 5 (crédits CC BY, v1648), 4 (cette fiche, CLAUDE.md, `outils/verifier.py`). Reste 2 : tester sur iPhone — une collègue de Jérémy doit l'essayer (lien stable envoyé le 09/12) ; README corrigé en « pas encore testé ».
-- Premortem du 25/12 (v1871), choix de Jérémy, dans cet ordre : 1. ouvrir sans réseau, app et tous les sons (v1872, en essai) ; 2. sauvegarder mes données dans un fichier et les remettre (v1873, en essai ; tout est dans le localStorage de Chrome, commun à l'essai et à la stable) ; 3. nouveaux écrans sur ordinateur et tablette (Triades, Mélodie harmonisée, Émotions y montrent encore l'ancienne page). Pas choisis : bouton « Signaler un souci », essai sur iPhone (toujours pas fait ; l'app a été essayée par d'autres sur Android), regarder un guitariste s'en servir, trier la douzaine de vieux tests rouges.
+- Premortem du 25/12 (v1871), choix de Jérémy, dans cet ordre : 1. ouvrir sans réseau, app et tous les sons (v1872, en essai) ; 2. sauvegarder mes données dans un fichier et les remettre (v1873, en essai ; tout est dans le localStorage de Chrome, commun à l'essai et à la stable) ; 3. nouveaux écrans sur tablette (v1874, en essai) puis sur ordinateur (à faire ; idée : la page dans un cadre de la taille d'un téléphone, agrandi, ce qui vaudrait aussi pour une tablette en « version pour ordinateur » ; Triades, Mélodie harmonisée, Émotions y montrent encore l'ancienne page). Pas choisis : bouton « Signaler un souci », essai sur iPhone (toujours pas fait ; l'app a été essayée par d'autres sur Android), regarder un guitariste s'en servir, trier la douzaine de vieux tests rouges.
 
 ## La fiche 📋 accord · arpège · gamme (v1733 → v1745), en bref
 
@@ -53,6 +53,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1874 (essai), premortem point 3, tablette (Jérémy en a commandé une, 10-11 pouces) : la balise viewport se dit plus étroite que l'écran, la tablette agrandit ; tous les écrans du téléphone arrivent en grand. Son choix sur maquette : gros couché (804 px), un peu plus petit debout (520 px). Seulement si pointeur tactile et fenêtre ≥ 560 px debout ou ≥ 520 px de haut couché. outils/tab1874/tb.js (window._tab, dans le head), patch1874.py, test tablette1874-test.js (10 formats, rotation, écran partagé). Limite : si Chrome est en « version pour ordinateur », la balise est ignorée.
 - 25/12 — v1873 (essai), premortem point 2 : « Mes données » en bas de l'accueil, 💾 Enregistrer (fichier Morpher-sauvegarde-AAAA-MM-JJ.json) et ↩ Remettre (montre date et contenu, demande avant, « Annuler la dernière remise »). Toutes les clés du Morpher et du Solfège (NOUS dans outils/sauve1873/sv.js) ; pas celles des autres apps du site. **Toute nouvelle clé localStorage doit commencer par gmm** ; le test sauve1873-test.js relit le code et rougit si une clé manque. Script patch1873.py.
 - 25/12 — v1872 (essai), premortem point 1 : l'app s'ouvre sans réseau, avec les 15 banques de sons (environ 14 Mo, gardés en fond après la visite, après les sons de la grille ; rien si « économiseur de données »). Avec du réseau, toujours la version en ligne ; la copie sert sans réseau, en cas de panne ou au bout de 8 s. « ✓ sans réseau » à côté de la version, à l'accueil. outils/hors1872/ (sw.js copié par publier.py, hors.js = window._hors), patch1872.py, test hors1872-test.js (serveur coupé, lent, tronqué, en panne, mis à jour ; 2 sabotages rouges). Tests existants sur index.html : bloquer serviceWorkers si on compte les téléchargements.
 - 25/12 — v1871 en stable (demandé par Jérémy : « super, bon travail ») : v1853 à v1871, Chaque note en tête, Conduite de voix, Mélodie harmonisée, Palette d'émotions, Triades & quartes, électrique claire, manches aux bonnes proportions.
