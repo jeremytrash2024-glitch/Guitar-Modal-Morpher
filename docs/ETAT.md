@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1875 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1879 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1880 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1875 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -53,6 +53,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1880 (essai), ⚡ Rafales, Jérémy : « j'ai deux 3 dans l'arpège » (Fa maj7#5 → Mi 7 : le 3 de Fa et le 3 de Mi 7 côte à côte) ; trois corrections acceptées : l'arrivée jaune porte le nom de sa note (Sol#) ; #5 s'écrit #5, plus b6 (degrés de la fiche, _sfDegSur) ; Rafales allumées, le manche compte depuis l'accord en cours, un seul R cerclé d'or, « R = Fa » à côté du mode (debout et couché). Une fois l'arrivée jouée, la rafale suivante s'affiche un temps après. Rafales éteintes : manche inchangé. Script outils/patch1880.py (_rafG.repere), test rafnoms1880-test.js. pales1713, epeler1707, gardiner1705, aligne1685 : déjà rouges en v1879.
+
 - 25/12 — v1879 (essai), Chromatismes, étape « 4 · Viser » (idée acceptée ; « comme pour le solo, un toggle pour choisir ») : une note de l'accord (R, 3, 5, 7) s'allume avec ses deux voisines, ↘ la case du dessus, ↗ celle du dessous (orange hors du mode, bleue cerclée d'orange dedans) ; on tombe dessus sur le temps 1, une nouvelle toutes les deux mesures, la suivante annoncée, un clic marque les temps. 🎤 À toi comme sur les grilles : allumé, la guitare se tait ; éteint, elle joue l'exemple (par en haut, par en bas, par les deux). « 2 · Une seule » s'appelle « 2 · Une ». Nappe v1878 validée (« bien mieux »). La flèche ← ne cache plus le numéro de version (Chroma, Rythme, Chercher). À valider par lui. Script outils/patch1879.py (remplace le bloc cr.js / cr.css entier), test chviser1879-test.js.
 
 - 25/12 — v1878 (essai), Chromatismes, Jérémy : « le pad n'est toujours pas assez fort », et nylon par défaut dans cet outil (son choix) → nappe +6 dB, guitare inchangée. Repère mesuré sur Triades & quartes, qu'il a validé : nappe environ 5 dB AU-DESSUS de la guitare (300-3000 Hz), à reprendre d'office pour tout écran avec nappe. Ici : nappe −25, guitare −31. À valider par lui. Script outils/patch1878.py, test chrson1877-test.js mis à jour.

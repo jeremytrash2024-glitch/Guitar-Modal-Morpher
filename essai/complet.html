@@ -1892,7 +1892,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1879 · 25/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1880 · 25/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13663,6 +13663,7 @@ const _arpGarde = (_arpSeul && _arpSeul.pcs && (window._FW||50)!==80) ? (()=>{  
     const d=Math.abs(f-c); if(!best[m] || d<best[m].d || (d===best[m].d && f<best[m].f)) best[m]={s,f,d}; }
   return new Set(Object.values(best).map(b=>b.s+":"+b.f)); })() : null;
 const _magicSeul = homeMode==="magic" && appState.morphProgress===0;   // v1102 : dans Magic, tant qu'on ne morphe pas, seule la gamme choisie — plus de pastilles orange de la cible   // v1063 ; v1065 : en morphing, la forme suit la gamme affichée et garde les notes qui bougent : null = gamme complète ; sinon les cases de la forme 3nps (ou 2nps) choisie
+const _rafR=(window._rafG && window._rafG.repere) ? window._rafG.repere() : null;   // v1880
 for(let s=0;s<nStr;s++){
 const y=padTop+s*rowH;
 for(let f=0;f<=frets;f++){
@@ -13745,6 +13746,7 @@ if(_peutIsoler && inS===inT && !_perfSeul) g.setAttribute("opacity","0.16");
 if(_arpFade) g.setAttribute("opacity","0.45");   // v1573 : 0,22 → 0,45 (Jérémy)
 if(!g.hasAttribute("opacity") && !_arpSeul){ const _ro=_repereOpacite(p<50?semiS:semiT, ((midi%12)+12)%12, p<50?src.formula:tgt.formula, _fbArp); if(_ro<1) g.setAttribute("opacity",String(_ro)); }   // v1236
 if(!_arpSeul && _repereCerclee(p<50?semiS:semiT, p<50?src.formula:tgt.formula)){ fill="#1b1f2a"; if(!isRoot && !_estCarac){ stroke="#4d82e8"; strokeW=2.5; } dash=""; textOpacity=1; g.classList.add("rep-cercle"); }   // v1303 : la penta seule, en cercle
+if(_rafR){ const _sr=((midi-_rafR.root)%12+12)%12; if(_labelMode==="deg") label=_sfDegSur(_sr,_rafR.iv,_rafR.nom); if(_sr===0){ stroke="#f5c518"; strokeW=3.5; dash=""; g.removeAttribute("opacity"); } else if(stroke==="#f5c518"){ stroke="#6f9cf0"; strokeW=2; } }   // v1880 : un seul R, celui de l'accord
 g.setAttribute("data-midi",midi);
 const circAttrs={cx:cx,cy:y,r:R,fill:fill,stroke:stroke,"stroke-width":strokeW};
 if(dash) circAttrs["stroke-dasharray"]=dash;
@@ -13788,6 +13790,7 @@ const _rs=_racineGrille(appState.source, effSrcRoot()), _rt=_racineGrille(appSta
 _bsn.textContent = sameScale
 ? `🎯 ${_noteFr(_rs)} ${src.name}`
 : `🎯 ${_noteFr(_rs)} ${src.name}  →  ${_noteFr(_rt)} ${tgt.name}`;   // v1592 : Mi, pas E
+if(_rafR && _rafR.root!==srcRootIdx) _bsn.dataset.rafr="R = "+_rafR.note; else delete _bsn.dataset.rafr;   // v1880
 const _lg=document.querySelector('.legend');
 if(_lg) _lg.style.display = sameScale ? 'none' : 'flex';
 _updateMorphProg(sameScale);
@@ -30808,6 +30811,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 .at-orange.on{background:#ff8a2b !important;color:#2b1200 !important;}
 .at-aide{flex:1 1 100%;font-size:.85rem;line-height:1.4;color:#c9d3e6;padding:2px 4px 6px;}
 #boardScaleNow[data-atoi]::after{content:"  " attr(data-atoi);color:#ffb27a;font-weight:700;white-space:nowrap;margin-left:.5em;}
+#boardScaleNow[data-rafr]::after{content:"  " attr(data-rafr);color:#19e0ff;font-weight:700;white-space:nowrap;margin-left:.5em;}   /* v1880 : le manche compte depuis l'accord */
 #boardScaleNow.at-moi::after{color:#2b1200;background:#ff8a2b;border-radius:999px;padding:.12em .6em;}
 svg#board.at-pale g.note-hit{opacity:.92;}
 #atRuban{position:relative;order:3;flex:none;height:22px;margin:2px 0 6px;background:#10131d;border:1px solid #33405e;border-radius:6px;overflow:hidden;}   /* v1823 : le rythme de la phrase */
@@ -30849,19 +30853,23 @@ function placer(midis){
 }
 function rootOf(c){ const k=(typeof kvParseChord==="function")?kvParseChord(c && c.name):null; return k?k.root:null; }
 /* v1804 — ce qu'il faut dessiner : la rafale qui mène de l'accord i au suivant */
-function lab(m, c){ const k=_sfAcc(c); if(!k) return ""; const d=((m-k.root)%12+12)%12, iv=k.iv.map(x=>((x%12)+12)%12);
- return d===6 ? ((iv.includes(6)&&!iv.includes(7))?"b5":"#4") : LAB[d]; }
+function lab(m, c){ const k=_sfAcc(c); return k ? _sfDegSur(m-k.root, k.iv, c.name) : ""; }   // v1880 : #5, b13, 9… comme sur la fiche
+function nomNote(m, c){ const k=_sfAcc(c), pc=((m%12)+12)%12; if(k){ const o=((k.root%12)+12)%12, n=_arpEpeler({nom:c.name, rootPc:o, pcs:new Set(k.iv.map(x=>(o+x)%12))}, o, ((pc-o)%12+12)%12); if(n) return n; } return _noteFr(NOTES[pc]); }
+function courant(gr){ const L=gr.chords.length, i=_gridPlayOn ? _gridAudibleIdx : (_gridReprise||0); return ((i%L)+L)%L; }
+/* v1880 — l'accord depuis lequel le manche compte, quand les Rafales sont allumées */
+function repere(){ try{ if(!_gridRafOn || typeof _activeGrid==="undefined" || !_activeGrid || !Array.isArray(_activeGrid.chords) || !_activeGrid.chords.length || !document.body.classList.contains("grid-mode")) return null; const c=_activeGrid.chords[courant(_activeGrid)], k=_sfAcc(c); return k ? {root:((k.root%12)+12)%12, iv:k.iv, nom:c.name, note:nomNote(k.root, c)} : null; }catch(e){ return null; } }
+let compte=false; function recompter(){ const v=!!repere(); if(v!==compte){ compte=v; try{ renderFretboard(); }catch(e){} } }
 function construire(gr, i, raf){
  const L=gr.chords.length; i=((i%L)+L)%L; const ch=gr.chords[i], nx=gr.chords[(i+1)%L];
  if(!raf) raf=_rafBar(ch, gr, i, 0, ch.beats||4).filter(e=>e.raf==="rafale").map(e=>e.midi);
  if(!raf.length) return null;
  const cible=_rafCibleDe(gr,i+1), midis=raf.concat(cible!==null?[cible]:[]), pos=placer(midis); if(!pos) return null;
  const fr=x=>{ try{ return _accFr(x.name); }catch(e){ return x.name; } };
- return {titre:fr(ch)+" → "+fr(nx), notes:midis.map((m,k)=>{ const a=(k===midis.length-1 && cible!==null); return {midi:m, corde:pos[k].c, fret:pos[k].f, arr:a, lab:lab(m, a?nx:ch)}; })};
+ return {i, midis:midis.join(), titre:fr(ch)+" → "+fr(nx), notes:midis.map((m,k)=>{ const a=(k===midis.length-1 && cible!==null); return {midi:m, corde:pos[k].c, fret:pos[k].f, arr:a, lab:a?nomNote(m,nx):lab(m,ch)}; })};
 }
 function prochaine(){ try{ const gr=(typeof _activeGrid!=="undefined")?_activeGrid:null; if(!gr || !Array.isArray(gr.chords) || !gr.chords.length) return null;
   const f=fenPrec, c=construire(gr, _gridPlayOn ? _gridAudibleIdx : (_gridReprise||0)); fenPrec=f; return c; }catch(e){ return null; } }
-function renouveler(){ cur=(_gridPlayOn || _gridReprise!==null) ? prochaine() : null; dessinerPetit(); dessinerGrand(); }
+function renouveler(){ cur=(_gridPlayOn || _gridReprise!==null) ? prochaine() : null; dessinerPetit(); dessinerGrand(); recompter(); }
 function programmer(evs, relBase, beatSec, ch, gr, chordIdx){
  const L=gr.chords.length, i=((chordIdx%L)+L)%L;
  const raf=evs.filter(e=>e.raf==="rafale"), arr=evs.filter(e=>e.raf==="arrivee");
@@ -30870,10 +30878,11 @@ function programmer(evs, relBase, beatSec, ch, gr, chordIdx){
  if(raf.length){
    const C=construire(gr, i, raf.map(e=>e.midi));
    if(C){
-     at(raf[0].beat-0.5, ()=>{ cur=C; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} });
+     at(raf[0].beat-0.5, ()=>{ if(!cur || cur.i!==C.i || cur.midis!==C.midis) cur=C; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} });
      raf.forEach(e=>at(e.beat, ()=>allumer(e.midi))); }
  }
  arr.forEach(e=>at(e.beat, ()=>allumer(e.midi, true)));
+ arr.forEach(e=>at(e.beat+1, ()=>{ if(cur && cur.i===i) return; const C=construire(gr, i); if(!C) return; cur=C; dessinerPetit(); dessinerGrand(); try{ if(window._boardZoom) window._boardZoom(); }catch(e){} }));   // v1880
 }
 function allumer(midi, arrivee){
  document.querySelectorAll(".rfg-pt.rf-joue").forEach(x=>x.classList.remove("rf-joue"));
@@ -30892,7 +30901,7 @@ function dessinerPetit(){
  for(let c=0;c<6;c++){ const y=Y0+(5-c)*H; g+=`<line x1="${X0}" y1="${y}" x2="${X0+(fMax-fMin+1)*W}" y2="${y}" stroke="#8a93a6" stroke-width="${c<3?1.6:1}"/><text x="${X0-8}" y="${y+4}" fill="#7d8597" font-size="10" text-anchor="end">${NC[c]}</text>`; }
  N.forEach(x=>{ const cx=X0+(x.fret-fMin+0.5)*W, cy=Y0+(5-x.corde)*H;
    g+=`<circle class="rfg-pt" data-m="${x.midi}" data-arr="${x.arr?1:0}" cx="${cx}" cy="${cy}" r="10" fill="${x.arr?"#f5c518":"#2f7df6"}" stroke="${x.arr?"#f5c518":"#2f7df6"}" stroke-width="1.5"/>`;
-   g+=`<text x="${cx}" y="${cy+4}" fill="${x.arr?"#2a1d00":"#fff"}" font-size="10" font-weight="700" text-anchor="middle" pointer-events="none">${x.lab}</text>`; });
+   g+=`<text x="${cx}" y="${cy+4}" fill="${x.arr?"#2a1d00":"#fff"}" font-size="${String(x.lab).length>3?8.5:10}" font-weight="700" text-anchor="middle" pointer-events="none">${x.lab}</text>`; });
  box.innerHTML=(V.titre?'<div class="rfg-titre">⚡ '+V.titre+"</div>":"")+g+"</svg>";
 }
 function dessinerGrand(){
@@ -30902,15 +30911,16 @@ function dessinerGrand(){
  const inst=(typeof INSTRUMENTS!=="undefined" && typeof appState!=="undefined") ? INSTRUMENTS[appState.instrument] : null; if(!inst || inst.tunings.length!==6) return;
  const openW=38, fretW=(window._FW||50), rowH=54, padTop=26, boardX=openW+8;
  const L=document.createElementNS(NS,"g"); L.id="rfgLayer"; L.setAttribute("pointer-events","none");
- cur.notes.forEach(x=>{ const cx=boardX+(x.fret-0.5)*fretW, cy=padTop+(5-x.corde)*rowH;
+ const passee=_gridPlayOn && cur.i!==undefined && _activeGrid && cur.i!==courant(_activeGrid);   // v1880 : l'accord a changé, il ne reste que l'arrivée
+ cur.notes.forEach(x=>{ if(passee && !x.arr) return; const cx=boardX+(x.fret-0.5)*fretW, cy=padTop+(5-x.corde)*rowH;
    const c=document.createElementNS(NS,"circle"); c.setAttribute("cx",cx); c.setAttribute("cy",cy); c.setAttribute("r","19"); c.setAttribute("class","rfg-pt");
    c.setAttribute("data-m",x.midi); c.setAttribute("data-arr",x.arr?"1":"0"); c.setAttribute("fill",x.arr?"#f5c518":"#19e0ff"); /* v1703 : cyan, pas le bleu de la gamme */ c.setAttribute("stroke","#ffffff"); c.setAttribute("stroke-width","3");   /* plus grosses que les pastilles de la gamme, cerclées de blanc */ L.appendChild(c);
-   const t=document.createElementNS(NS,"text"); t.setAttribute("x",cx); t.setAttribute("y",cy+4.5); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","13"); t.setAttribute("font-weight","800");
+   const t=document.createElementNS(NS,"text"); t.setAttribute("x",cx); t.setAttribute("y",cy+4.5); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size",String(x.lab).length>3?"11.5":"13"); t.setAttribute("font-weight","800");
    t.setAttribute("fill",x.arr?"#2a1d00":"#002a33"); t.textContent=x.lab; L.appendChild(t); });
  svg.appendChild(L);
 }
-function effacer(){ cur=null; const svg=document.getElementById("board"); const o=svg && svg.querySelector("#rfgLayer"); if(o) o.remove(); dessinerPetit(); }
-window._rafG={programmer, placer, dessinerPetit, dessinerGrand, effacer, renouveler, figer:()=>{ document.querySelectorAll(".rfg-pt.rf-joue").forEach(x=>x.classList.remove("rf-joue")); }, etat:()=>cur, montrer:n=>{ cur={notes:n}; dessinerPetit(); dessinerGrand(); }};
+function effacer(){ cur=null; const svg=document.getElementById("board"); const o=svg && svg.querySelector("#rfgLayer"); if(o) o.remove(); dessinerPetit(); recompter(); }
+window._rafG={repere, programmer, placer, dessinerPetit, dessinerGrand, effacer, renouveler, figer:()=>{ document.querySelectorAll(".rfg-pt.rf-joue").forEach(x=>x.classList.remove("rf-joue")); }, etat:()=>cur, montrer:n=>{ cur={notes:n}; dessinerPetit(); dessinerGrand(); }};
 })();
 </script>
 <script>/* v1649 — défilement : 0 à chaque écran de l'accueil, l'app retrouve sa position au retour */
