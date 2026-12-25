@@ -1,6 +1,6 @@
 // v1876 — CHROMATISMES (vidéo YouTube résumée par Jérémy, « je ne sais pas faire les chromatismes ») : descendre un mode en glissant une chromatique entre deux notes. Trois étapes, son choix.
 // Un ton d'écart : la case du milieu. Un demi-ton : une case sous la cible, puis on remonte. La gamme reste sur les temps, les chromatiques tombent entre.
-window._crSon=_sonFab("gmmCrSon",[["claire","Électrique"],["nylon","Nylon"],["acier","Folk"],["piano","Piano"]],"claire");
+window._crSon=_sonFab("gmmCrSon2",[["nylon","Nylon"],["claire","Électrique"],["acier","Folk"],["piano","Piano"]],"nylon");
 window._chroma=(function(){
   const $=id=>document.getElementById(id), S=$("accChroma"), corps=$("crCorps"); if(!S||!corps) return {};
   const MODES=[["ionien",[0,2,4,5,7,9,11],"R 2 3 4 5 6 7"],["dorien",[0,2,3,5,7,9,10],"R 2 b3 4 5 6 b7"],["phrygien",[0,1,3,5,7,8,10],"R b2 b3 4 5 b6 b7"],["lydien",[0,2,4,6,7,9,11],"R 2 3 #4 5 6 7"],["mixolydien",[0,2,4,5,7,9,10],"R 2 3 4 5 6 b7"],["éolien",[0,2,3,5,7,8,10],"R 2 b3 4 5 b6 b7"],["locrien",[0,1,3,5,6,8,10],"R b2 b3 4 b5 b6 b7"]];
@@ -46,7 +46,7 @@ window._chroma=(function(){
   // ———— le son : l'électrique claire, l'accord du mode en nappe dessous
   const note=(i,rel,d)=>_crSon.note(L[i].midi,rel,d,L[i].chroma?-32:-30);
   function lache(){ if(!nappe) return; const p=nappe, t=audioCtx.currentTime; nappe=null; p.gain.cancelScheduledValues(t); p.gain.setValueAtTime(p.gain.value,t); p.gain.linearRampToValueAtTime(0,t+.4); setTimeout(()=>{ try{ p.disconnect(); }catch(e){} },600); }
-  function tient(){ lache(); if(!M.accord||!joue) return; const F=MODES[M.mode][1], r=45+dec(), A=_amBus(), g=A.guitar, p=audioCtx.createGain(); p.connect(g); nappe=p; A.guitar=p; try{ [r,r+F[4],r+12+F[2],r+F[6]].forEach(m=>playChordKitNote(m,3600,.02,.2,"warm_pad")); }finally{ A.guitar=g; } }
+  function tient(){ lache(); if(!M.accord||!joue) return; const F=MODES[M.mode][1], r=45+dec(), A=_amBus(), g=A.guitar, p=audioCtx.createGain(); p.connect(g); nappe=p; A.guitar=p; try{ [r,r+F[4],r+12+F[2],r+F[6]].forEach(m=>playChordKitNote(m,3600,.02,.41,"warm_pad")); }finally{ A.guitar=g; } }
   function motif(){ const g=M.geste*2; return M.etape===1?{long:12,ev:[0,2,4,6,8,10,12,14].map(i=>[i,i/2,i===14?2.4:1.1])}:M.etape===2?{long:4,ev:[[g,0,.58],[g+1,.5,.58],[g+2,1,2.2]]}:{long:12,ev:L.map((n,i)=>[i,i/2,i===14?2.4:.58])}; }
   const montre=()=>document.body.classList.contains("in-app")&&P.getClientRects().length>0;
   function prevoir(){ if(!montre()){ arreter(); return; } const T=60/M.bpm, now=audioCtx.currentTime; if(suite<now-.3){ file=[]; suite=now+.05; }
