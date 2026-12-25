@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette Chromatismes</title>
+<meta name="claude:search" content="Maquette d'un écran d'entraînement pour guitare : descendre une gamme en ajoutant des notes chromatiques, en trois étapes. Manche noir fixe, gamme en bleu, chromatiques en orange, accord tenu, tempo et lecture en boucle.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:#fff;color-scheme:dark}
+body{font:15px/1.35 system-ui,Roboto,sans-serif;overflow:hidden}
+#app{height:100dvh;max-width:1100px;margin:auto;display:grid;gap:10px;padding:10px 12px;grid-template:"tete" auto "ong" auto "dit" auto "manche" minmax(0,1fr) "ruban" auto "bas" auto/minmax(0,1fr)}
+button,select{font:600 14px/1.15 system-ui,Roboto,sans-serif;min-height:44px;padding:0 8px;border:1px solid #2a3040;border-radius:11px;background:#12151d;color:#d5d9e4;cursor:pointer}
+button[aria-pressed=true]{background:#234a9c;border-color:#3f78e8;color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#tete{grid-area:tete;display:flex;gap:8px;align-items:center}h1{flex:1;margin:0;font-size:18px}h1 small{display:block;font-size:13px;font-weight:400;color:#a9b0c0}
+#ong{grid-area:ong;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#dit{grid-area:dit;text-align:center;min-height:70px}#dit b{display:block;font-size:20px}#dit span{color:#c9cedb}#dit .o{color:#ff9f43}#dit .t{color:#ffd24a}
+#manche{grid-area:manche;margin:0 -12px;display:grid;place-items:center}#manche svg{display:block;width:100%;height:100%}
+#ruban{grid-area:ruban;display:grid;grid-template-columns:repeat(7,1.35fr 1fr) 1.35fr;align-items:center;justify-items:center}
+#ruban button{display:grid;place-items:center;width:100%;min-height:48px;padding:0;border:0;background:none;border-radius:8px}
+#ruban i{display:grid;place-items:center;font-style:normal;border-radius:50%;width:30px;height:30px;background:#2f6fed;color:#fff;font-size:12px;font-weight:700;letter-spacing:-.3px}
+#ruban .c i{width:22px;height:22px;background:#ff9f43;color:#1c0f00;font-size:9.5px}
+#ruban .v i{width:5px;height:5px;background:#3a4050;font-size:0}#ruban .p{opacity:.28}#ruban .r i{box-shadow:0 0 0 2px #ffd24a}#ruban .on i{outline:3px solid #fff}
+#ruban small{font-size:11px;color:#8a90a0;font-weight:500;height:14px}
+#bas{grid-area:bas;display:grid;grid-template-columns:minmax(0,1.5fr) 44px 58px 44px minmax(0,1fr);gap:7px;align-items:center}
+#jouer{background:#1d2b6b;border-color:#3450b0;color:#fff}#jouer.s{background:#2ecc71;border-color:#27ae60;color:#06210f}#bpm{text-align:center;font-weight:700}
+@media(orientation:portrait){#ruban{padding-top:16px}#ruban .c:not(.v) i{transform:translateY(-19px);width:26px;height:26px;font-size:10.5px}}
+@media(max-height:600px){#ruban button{min-height:44px}#dit{min-height:58px}}
+@media(orientation:landscape) and (max-height:520px){#app{gap:5px 14px;padding:6px 12px;grid-template:"tete manche" auto "ong manche" auto "dit manche" minmax(0,1fr) "ruban ruban" auto "bas bas" auto/minmax(260px,38%) minmax(0,1fr)}#manche{margin:0}button,select{min-height:38px}#ruban button{min-height:38px}#ruban small{display:none}#dit{min-height:0}#dit b{font-size:17px}#dit>span{font-size:13px}h1{font-size:16px}h1 small{display:none}}
+</style></head><body><div id="app">
+<header id="tete"><h1>Chromatismes<small>Maquette · en descendant, sur La</small></h1><select id="mode" aria-label="Mode"></select></header>
+<nav id="ong"><button data-e="1">1 · Gamme</button><button data-e="2">2 · Une seule</button><button data-e="3">3 · Tout</button></nav>
+<div id="dit" aria-live="off"></div><div id="manche"></div><div id="ruban"></div>
+<div id="bas"><button id="jouer">▶ Jouer</button><button id="moins" aria-label="Plus lent">−</button><div id="bpm"></div><button id="plus" aria-label="Plus vite">+</button><button id="accord" aria-pressed="true">Accord</button></div>
+</div>
+<script>/*SONS*/</script>
+<script>{
+const $=i=>document.getElementById(i);
+const MODES={"dorien":["0 2 3 5 7 9 10","La Si Do Ré Mi Fa# Sol","R 2 b3 4 5 6 b7"],"ionien":["0 2 4 5 7 9 11","La Si Do# Ré Mi Fa# Sol#","R 2 3 4 5 6 7"],"mixolydien":["0 2 4 5 7 9 10","La Si Do# Ré Mi Fa# Sol","R 2 3 4 5 6 b7"],"lydien":["0 2 4 6 7 9 11","La Si Do# Ré# Mi Fa# Sol#","R 2 3 #4 5 6 7"],"éolien":["0 2 3 5 7 8 10","La Si Do Ré Mi Fa Sol","R 2 b3 4 5 b6 b7"],"phrygien":["0 1 3 5 7 8 10","La Si♭ Do Ré Mi Fa Sol","R b2 b3 4 5 b6 b7"],"locrien":["0 1 3 5 6 8 10","La Si♭ Do Ré Mi♭ Fa Sol","R b2 b3 4 b5 b6 b7"]};
+const PC=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"], OUV=[64,59,55,50,45,40];
+let mode="dorien",etape=1,geste=0,bpm=60,accord=true,joue=false,ligne=[];
+// Une ligne = 15 cases : gamme sur les temps (paires), chromatiques entre les temps (impaires)
+function place(m){return m>=67?1:m>=62?2:3}
+function calc(){
+  const [a,n,d]=MODES[mode].map(x=>x.split(" ")),g=[{m:69,nom:"La",deg:"R"}];
+  for(let i=6;i>=0;i--)g.push({m:57+ +a[i],nom:n[i],deg:d[i]});
+  const L=[];
+  g.forEach((x,i)=>{x.s=place(x.m);x.f=x.m-OUV[x.s];
+    if(i){const p=g[i-1],ton=p.m-x.m===2,c={c:1,ton,m:ton?x.m+1:x.m-1};c.nom=PC[c.m%12];c.s=x.s;c.f=c.m-OUV[c.s];
+      if(c.f>11||c.f<6){c.s=p.s;c.f=c.m-OUV[c.s]}L.push(c)}
+    L.push(x)});
+  return L}
+const visible=i=>etape===3||(etape===1?i%2===0:i>=geste*2&&i<=geste*2+2);
+function dessine(){
+  const A=5,B=12,W=62,H=44,X=8,Y=24,w=(B-A+1)*W,cx=f=>X+(f-A+.5)*W,cy=s=>Y+s*H;let s=`<svg viewBox="0 0 ${w+16} ${Y+5*H+48}" role="img" aria-label="Manche, cases 5 à 12"><rect x="${X}" y="${Y-8}" width="${w}" height="${5*H+16}" fill="#0c0d11"/>`;
+  for(let f=A;f<=B+1;f++)s+=`<path d="M${X+(f-A)*W} ${Y-8}v${5*H+16}" stroke="#4a4f5c" stroke-width="2"/>`;
+  for(const f of[5,7,9])s+=`<circle cx="${cx(f)}" cy="${Y+2.5*H}" r="6" fill="#2b2f3a"/>`;s+=`<circle cx="${cx(12)}" cy="${Y+1.5*H}" r="6" fill="#2b2f3a"/><circle cx="${cx(12)}" cy="${Y+3.5*H}" r="6" fill="#2b2f3a"/>`;
+  for(let c=0;c<6;c++)s+=`<path d="M${X} ${cy(c)}h${w}" stroke="#c4c8d2" stroke-width="${1.1+c*.55}"/>`;
+  for(let f=A;f<=B;f++)s+=`<text x="${cx(f)}" y="${Y+5*H+36}" text-anchor="middle" font-size="19" font-weight="${[5,7,9,12].includes(f)?700:400}" fill="${[5,7,9,12].includes(f)?"#fff":"#7d8495"}">${f}</text>`;
+  const P={};ligne.forEach((n,i)=>{const k=n.s+"-"+n.f,v=visible(i);if(n.c&&!v)return;const p=P[k]=P[k]||{n,ids:[],v:false,fl:new Set};p.ids.push(i);p.v=p.v||v;if(n.c)p.fl.add(n.ton?"↘":"↗")});
+  for(const k in P){const {n,ids,v,fl}=P[k],R=n.c?14:17,t=n.c?(fl.size>1?"↕":[...fl][0]):n.deg;
+    s+=`<g data-i=" ${ids.join(" ")} " opacity="${v?1:.25}"><circle class="h" cx="${cx(n.f)}" cy="${cy(n.s)}" r="${R+5}" fill="none"/><circle cx="${cx(n.f)}" cy="${cy(n.s)}" r="${R}" fill="${n.c?"#ff9f43":"#2f6fed"}" ${n.deg==="R"?'stroke="#ffd24a" stroke-width="3.5"':""}/><text x="${cx(n.f)}" y="${cy(n.s)+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${n.c?"#1c0f00":"#fff"}">${t}</text></g>`}
+  $("manche").innerHTML=s+"</svg>";
+  $("ruban").innerHTML=ligne.map((n,i)=>`<button data-r="${i}" class="${n.c?"c":""} ${n.c&&etape===1?"v":visible(i)?"":n.c?"v":"p"} ${n.deg==="R"?"r":""}" aria-label="${n.nom}"><i>${n.nom}</i><small>${n.c||etape===2?"":i/2%4+1}</small></button>`).join("");
+  document.querySelectorAll("#ong button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.e===etape));
+  const a=ligne[geste*2],c=ligne[geste*2+1],b=ligne[geste*2+2];
+  $("dit").innerHTML=etape===1?`<b>${"<span class=t>La</span> "+mode}, vers le grave</b><span>Une note par temps. Tape du pied dessus.</span>`:
+   etape===2?`<b>${a.nom} → <span class="o">${c.nom}</span> → ${b.nom}</b><span>${c.ton?"Un ton : le doigt passe par la case du milieu.":"Un demi-ton : une case sous la cible, puis tu remontes."} Touche une autre note en bas.</span>`:
+   `<b>La gamme <span class="o">+ les chromatiques</span></b><span>Le bleu reste sous le pied, l'orange passe entre.</span>`;
+  $("bpm").textContent="♩ "+bpm;$("jouer").textContent=joue?"■ Arrêter":"▶ Jouer";$("jouer").classList.toggle("s",joue);$("accord").setAttribute("aria-pressed",accord)}
+function allume(i){document.querySelectorAll("#ruban .on").forEach(e=>e.classList.remove("on"));document.querySelectorAll("#manche .h").forEach(e=>e.removeAttribute("stroke"));
+  if(i==null)return;const r=document.querySelector(`[data-r="${i}"]`),g=document.querySelector(`#manche g[data-i*=" ${i} "]`);r&&r.classList.add("on");if(g){const h=g.querySelector(".h");h.setAttribute("stroke","#fff");h.setAttribute("stroke-width","4")}}
+// Son : guitare électrique claire et nappe enregistrées de l'app
+let ac,sortie,busG,busN,buf={},pret,voix=[],nappe=[],minut=[],boucle,suite=0,tour=0;
+const bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+function init(){if(ac)return pret;ac=new(window.AudioContext||window.webkitAudioContext)();sortie=ac.createDynamicsCompressor();sortie.connect(ac.destination);busG=ac.createGain();busN=ac.createGain();busG.connect(sortie);busN.connect(sortie);busN.gain.value=.5;
+  const charge=(S,p)=>Object.keys(S).map(async k=>{const b=await ac.decodeAudioData(bin(S[k])),d=b.getChannelData(0);let e=0,a=p==="g"?0:3*b.sampleRate|0,z=Math.min(d.length,a+.5*b.sampleRate|0);for(let i=a;i<z;i++)e+=d[i]*d[i];buf[p+k]={b,r:1,g:.11/Math.sqrt(e/(z-a)||1)}});
+  return pret=Promise.allSettled([...charge(window.S_G,"g"),...charge(window.S_N,"n")]).then(()=>{for(let m=56;m<=70;m++)if(!buf["g"+m])for(const d of[-1,1,-2,2])if(buf["g"+(m+d)]){buf["g"+m]={...buf["g"+(m+d)],r:2**(-d/12)};break}})}
+function note(m,t,d,f){const x=buf["g"+m],s=ac.createBufferSource(),g=ac.createGain();s.buffer=x.b;s.playbackRate.value=x.r;s.connect(g).connect(busG);const v=x.g*f;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d);g.gain.linearRampToValueAtTime(0,t+d+.06);s.start(t);s.stop(t+d+.1);voix.push(s);s.onended=()=>voix.splice(voix.indexOf(s),1)}
+function tient(){lache();if(!accord||!joue)return;const a=MODES[mode][0].split(" ").map(Number);[45,45+a[4],57+a[2],45+a[6]].forEach(m=>{const k=[43,50,57,64].reduce((p,q)=>Math.abs(q-m)<Math.abs(p-m)?q:p),x=buf["n"+k],s=ac.createBufferSource(),g=ac.createGain();s.buffer=x.b;s.playbackRate.value=2**((m-k)/12);s.loop=true;s.loopStart=2.6;s.loopEnd=4.6;s.connect(g).connect(busN);g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(x.g*.62,ac.currentTime+.4);s.start();nappe.push([s,g])})}
+function lache(){nappe.forEach(([s,g])=>{g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.08);s.stop(ac.currentTime+.6)});nappe=[]}
+function prevoit(){while(suite<ac.currentTime+.15){const T=60/bpm;let ev,long;
+    if(etape===1){ev=ligne.map((n,i)=>[i,i/2,i===14?2.5:.95]).filter(e=>e[0]%2===0);long=12}
+    else if(etape===2){const g=geste*2;ev=[[g,0,.48],[g+1,.5,.48],[g+2,1,2.2]];long=4}
+    else{ev=ligne.map((n,i)=>[i,i/2,i===14?2.5:.48]);long=12}
+    for(const [i,b,d] of ev){const t=suite+b*T;file.push([i,t,d*T])}suite+=long*T}
+  while(file.length&&file[0][1]<ac.currentTime+.15){const [i,t,d]=file.shift();note(ligne[i].m,t,d,ligne[i].c?.75:1);minut.push(setTimeout(()=>allume(i),Math.max(0,(t-ac.currentTime)*1000)))}}
+let file=[];
+function coupe(){clearInterval(boucle);minut.forEach(clearTimeout);minut=[];file=[];voix.slice().forEach(s=>{try{s.stop()}catch(e){}});allume()}
+function relance(){if(!joue)return;coupe();suite=ac.currentTime+.1;prevoit();boucle=setInterval(prevoit,40)}
+async function bascule(){if(joue){joue=false;coupe();lache();dessine();return}
+  joue=true;$("jouer").textContent="…";const p=init();ac.resume();await p;if(!joue)return;dessine();tient();relance()}
+$("mode").innerHTML=Object.keys(MODES).map(m=>`<option>${m}</option>`).join("");
+$("mode").onchange=e=>{mode=e.target.value;ligne=calc();dessine();if(joue){tient();relance()}};
+$("ong").onclick=e=>{const b=e.target.closest("button");if(b){etape=+b.dataset.e;dessine();relance()}};
+$("ruban").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.r;
+  if(etape===2){geste=Math.min(6,Math.max(0,Math.ceil(i/2)-1));dessine();relance();if(joue)return;await init();ac.resume();const T=60/bpm,t=ac.currentTime+.05;[0,1,2].forEach(k=>{note(ligne[geste*2+k].m,t+k*T/2,k===2?1.2:T*.48,k===1?.75:1);minut.push(setTimeout(()=>allume(geste*2+k),50+k*T*500))})}
+  else if(!joue&&visible(i)){await init();ac.resume();allume(i);note(ligne[i].m,ac.currentTime+.02,1,1)}};
+$("jouer").onclick=bascule;const tempo=d=>{bpm=Math.min(160,Math.max(40,bpm+d));dessine();relance()};$("moins").onclick=()=>tempo(-5);$("plus").onclick=()=>tempo(5);
+$("accord").onclick=()=>{accord=!accord;dessine();if(joue)tient()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&joue)bascule()});
+ligne=calc();dessine();window._t={MODES,calc,set:m=>{mode=m;return calc()},ac:()=>ac,sortie:()=>sortie,busG:()=>busG,busN:()=>busN};
+}</script></body></html>
