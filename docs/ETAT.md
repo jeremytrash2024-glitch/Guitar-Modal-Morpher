@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1885 · 25/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1894 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1896 · 25/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1885 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- 25/12 — v1896 (essai), nouvelle grille Progressif : « Le Sib chante en haut » (prog-sib-en-haut), Ré mixolydien b6, ♩ 108. C'est l'idée C, style choisi par Jérémy (rock progressif, « n'hésite pas à ajouter des accords »). Sept croches tant que le Sib est en haut (Mi aigu, case 6) : Ré 7b13 x-x-4-5-3-6 · Sol m6 x-x-5-7-5-6 · Sib maj7#5 x-x-7-7-7-6 · Do 7 x-x-5-5-5-6. Puis ce doigt recule sur le La (case 5) et la mesure s'ouvre à quatre temps, mêmes formes : Do 6 x-x-5-5-5-5 · La 7sus4 x-x-5-7-5-5 · Ré x-x-7-7-7-5 · Ré 7 x-x-4-5-3-5. Nouveau groove rock7 = rock sans sa dernière croche, même batterie (menu Prog). Un tour de rythmique seule (33 s), synthé lead et guitare saturée un accord chacun, motif de trois notes qui grimpe au Sib, doubles croches au 2e tour, sommet Fa#6 sur le Ré. Basse écrite. Niveaux : rythmique −15,7, basse −15,5, Solo −27, synthé −28,2. Script outils/patch1896.py, test sibhaut1896-test.js. À écouter par lui.
+- 25/12 — v1895 (essai), « Le Ré dans l'ombre » et « Le Ré au soleil » : synthé et Solo +2 dB (« monter un poil synthé et solo ») : Solo −27,4, synthé −28,8. Script outils/patch1895.py, test niveau1895-test.js (compare à la v1894).
 - 25/12 — v1894 (essai), deux nouvelles grilles Rock, jumelles : « Le Ré dans l'ombre » (rock-re-ombre, Ré mixolydien b6) et « Le Ré au soleil » (rock-re-soleil, Ré mixolydien, Sib → Si). Choix de Jérémy sur trois idées en diagrammes : A, Rock ♩ 100 sur le modèle de « Lumière en La », jumelle en mixolydien. Ré 7 x-5-4-5-3-x · Sol m6 3-x-2-3-3-x · La m11 5-x-5-5-3-x · Do 9 x-3-2-3-3-x (soleil : Sol 6 3-x-2-4-3-x, Do maj9 x-3-2-4-3-x), 8 temps chacun. Le Ré, corde de Si case 3, ne bouge pas ; corde de Sol, Do Sib Do Sib. Un tour de rythmique seule ; synthé lead et guitare saturée un accord chacun ; croches au 1er tour, doubles au 2e, sommet Ré6 au 3e accord ; deux glissés par tour. Niveaux calés sur « Un seul doigt bouge » (validée) : rythmique −15,2, basse −15,5 (plus forte que la référence, −21,5), Solo −29,3, synthé −30,7. Script outils/patch1894.py, test reombre1894-test.js. À écouter par lui.
 - **Idée gardée, elle lui plaît aussi (25/12) : « Le Sib chante en haut »**, Ré mixolydien b6, la b6 case 6 du Mi aigu en haut des quatre accords : Ré 7b13 x-x-4-5-3-6 · Sol m6 x-x-5-7-5-6 · Sib maj7#5 x-x-7-7-7-6 · Do 7 x-x-5-5-5-6 ; basse Ré Sol Sib Do. Style à lui demander.
 
