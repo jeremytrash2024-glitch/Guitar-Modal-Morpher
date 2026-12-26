@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1907 · 26/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1908 · 26/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -6859,10 +6859,10 @@ chords:[{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:5",basseLigne:[[0,0,0
       // v1032 — Échelle majeure harmonique 4/7 : La mixolydien b2. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"rock-echhmaj-mixo-b2", soloDb:10, phraseDb:2.5, basseSortieDb:8.5,   /* v1904 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:4", voix:"guitar",
         name:"Échelle majeure harm. 4/7 · La mixolydien b2 — Sib, la seconde mineure sur un accord de septième", tempo:100, groove:"rock",
-        desc:"Échelle majeure harmonique 4/7 : les sept modes de la majeure harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le mixolydien (Échelle des modes 3/7), dont la seconde Si descend à Sib. Basse La, Sol, Fa#, Mi. Le A7 et le F#m7 ne bougent pas ; le Gmaj7 devient Gm(maj7) (corde de Sol, case 4 → 3) ; l'Em7 devient Em7b5 (corde de Ré, case 9 → 8). À écouter : le mixolydien du rock avec un Sib qui frotte contre la fondamentale, un parfum de raga. Pour improviser : Sib → La sur le A7, le demi-ton qui retombe.",
-        chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:harmonicMajor:4"},
-                {name:"Gm(maj7)",beats:8,voicing:"3-x-4-3-3-x",scale:"A:harmonicMajor:4"},
-                {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMajor:4"},
+        desc:"Le geste : la basse descend, La, Sol, Fa#, Mi. Deux accords s'ouvrent sur le La à vide, La 7 et Fa# m7 ; entre les deux, Sol m(maj7) fait entendre le Sib. Pour improviser : La mixolydien b2 partout (La Sib Do# Ré Mi Fa# Sol). Pose le Sib et laisse-le retomber sur le La.",
+        chords:[{name:"A7",beats:8,voicing:"x-0-x-0-2-x",scale:"A:harmonicMajor:4"},
+                {name:"Gm(maj7)",beats:8,voicing:"3-5-4-3-3-3",scale:"A:harmonicMajor:4"},
+                {name:"F#m7",beats:8,voicing:"x-0-2-2-2-2",scale:"A:harmonicMajor:4"},
                 {name:"Em7b5",beats:8,voicing:"x-7-8-7-8-x",scale:"A:harmonicMajor:4"}]},
       // v1316 — Sous le nuage : la sœur posée du « Nuage » (v1315). Mi kumoijoshi, le vrai accord de koto (1 b2 4 5 b6 : Mi Fa La Si Do),
 //         « sur des accords mineurs et des basses tenues, dans un arrangement clairsemé ». Nylon en arpège, basse fretless tenue, Solo clair tiré au demi-ton
@@ -24207,7 +24207,7 @@ const NOUVEAUTES=[
 const REFAITES="rock-echhmaj-mixo-b2 cin-echharm-ultralocrien cin-echharm-lydien-2 cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2 cin-echhong-lydien-2-6 cin-echhong-locrien-bb3-bb7 man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
-REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=id==="rock-echhmaj-mixo-b2"?"v1904 : Solo, Phrase et basse plus forts":f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
+REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=id==="rock-echhmaj-mixo-b2"?"v1908 : trois doigtés de Jérémy":f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
 return grids.length ? {label:"🔁 Refaites", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }
 function _groupeNouveautes(){
