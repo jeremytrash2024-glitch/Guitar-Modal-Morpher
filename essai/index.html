@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1902 · 26/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1903 · 26/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24198,6 +24198,13 @@ const NOUVEAUTES=[
 ["prog-marche-harmonique-la","v817"],
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
+// v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
+const REFAITES="rock-un-doigt-re rock-timmons-lumiere-la rock-cinq-boites-la rock-tierce-hesite-la rock-sans-quinte-la rock-trois-boites-la rock-timmons-triade-glisse rock-timmons-mi-pedale rock-carlton-ii-v-devie rock-loureiro-tierce-qui-bouge rock-thammarat-soulevement rock-thammarat-dernier-refrain rock-fadiese-en-haut rock-echhong-double-harm rock-re-ombre rock-re-soleil prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+function _groupeRefaites(){
+const famDe={}, versions={}, grids=[];
+REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]="v1902 : Solo plus fort"; });
+return grids.length ? {label:"🔁 Refaites", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
+}
 function _groupeNouveautes(){
 const famDe={}, versions={}, grids=[];
 A_ECOUTER.map(id=>NOUVEAUTES.find(e=>e[0]===id)).filter(Boolean).concat(NOUVEAUTES).forEach(([id,v])=>{
@@ -24229,7 +24236,7 @@ grids:toutes.filter(g=>g.lecons && g.lecons[l.id])
 })).filter(g=>g.grids.length>0);
 }
 const nv=_groupeNouveautes(), sh=_groupeShuffle();   // v1388 : la liste éphémère ; v1515 : AVANT les Nouveautés, le temps que Jérémy trie (garder / remettre droit)
-return [nv, sh].filter(Boolean).concat(base);   // v1522 : tri fini, les Nouveautés repassent en tête
+return [nv, _groupeRefaites(), sh].filter(Boolean).concat(base);   // v1522 : tri fini, les Nouveautés repassent en tête
 }
 function _nonClassees(){
 const toutes=STYLE_FAMILIES.flatMap(f=>f.grids);
