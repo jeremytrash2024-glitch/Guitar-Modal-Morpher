@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1900 · 26/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1901 · 26/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -23758,6 +23758,10 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["rock-un-doigt-re","v1900 : aigus réparés — Un seul doigt bouge : les notes hautes du Solo tiennent (Rock)"],   // v1901
+["metal-grieg-roi","v1900 : aigus réparés — Grieg en galop : les aigus de la reprise à deux guitares (Metal)"],   // v1901
+["metal-malmsteen-sensible","v1900 : aigus réparés — Malmsteen, le diminué qui grimpe : le haut des montées (Metal)"],   // v1901
+["metal-haendel-ballade","v1900 : aigus réparés — Haendel en ballade : le haut des arpèges (Metal)"],   // v1901
 ["prog-sib-en-haut","v1896 : nouvelle : le Sib chante en haut — Ré mixolydien b6, sept croches puis quatre temps (Progressif)"],   // v1896
 ["rock-re-ombre","v1894 : nouvelle : le Ré dans l'ombre — Ré mixolydien b6, guitare saturée et synthé lead (Rock)"],   // v1894
 ["rock-re-soleil","v1894 : nouvelle : le Ré au soleil — sa jumelle en mixolydien, le Sib devient Si (Rock)"],   // v1894
