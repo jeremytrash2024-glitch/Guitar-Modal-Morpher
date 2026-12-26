@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1903 · 26/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1904 · 26/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -6839,7 +6839,7 @@ chords:[{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:5",basseLigne:[[0,0,0
 {name:"Fmaj7",beats:8,voicing:"1-x-2-2-1-x",scale:"A:5",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,9,0.5],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1.0,"E5",0.5],[1.5,"G5",0.5],[2.0,"A5",1.0],[3.0,"G5",0.5],[3.5,"F5",0.75],[4.25,"E5",1.25,"vib"],[5.5,"D5",0.5],[6.0,"C5",1.5]]},
 {name:"Em7",beats:8,voicing:"x-7-9-7-8-0",scale:"A:5",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[[0.5,"B4",0.5],[1.0,"E5",0.5],[1.5,"G5",0.5],[2.0,"F5",0.75],[2.75,"E5",1.5,"vib"],[4.5,"D5",0.5],[5.0,"B4",2.5,"vib"]],soloEcrit2:[]}]},
       // v1032 — Échelle majeure harmonique 4/7 : La mixolydien b2. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"rock-echhmaj-mixo-b2", lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:4", voix:"guitar",
+      {id:"rock-echhmaj-mixo-b2", soloDb:10, phraseDb:2.5, basseSortieDb:8.5,   /* v1904 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:4", voix:"guitar",
         name:"Échelle majeure harm. 4/7 · La mixolydien b2 — Sib, la seconde mineure sur un accord de septième", tempo:100, groove:"rock",
         desc:"Échelle majeure harmonique 4/7 : les sept modes de la majeure harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le mixolydien (Échelle des modes 3/7), dont la seconde Si descend à Sib. Basse La, Sol, Fa#, Mi. Le A7 et le F#m7 ne bougent pas ; le Gmaj7 devient Gm(maj7) (corde de Sol, case 4 → 3) ; l'Em7 devient Em7b5 (corde de Ré, case 9 → 8). À écouter : le mixolydien du rock avec un Sib qui frotte contre la fondamentale, un parfum de raga. Pour improviser : Sib → La sur le A7, le demi-ton qui retombe.",
         chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:harmonicMajor:4"},
@@ -24199,10 +24199,10 @@ const NOUVEAUTES=[
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="rock-un-doigt-re rock-timmons-lumiere-la rock-cinq-boites-la rock-tierce-hesite-la rock-sans-quinte-la rock-trois-boites-la rock-timmons-triade-glisse rock-timmons-mi-pedale rock-carlton-ii-v-devie rock-loureiro-tierce-qui-bouge rock-thammarat-soulevement rock-thammarat-dernier-refrain rock-fadiese-en-haut rock-echhong-double-harm rock-re-ombre rock-re-soleil prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="rock-echhmaj-mixo-b2 rock-echhong-double-harm prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
-REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]="v1902 : Solo plus fort"; });
+REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=id==="rock-echhmaj-mixo-b2"?"v1904 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
 return grids.length ? {label:"🔁 Refaites", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }
 function _groupeNouveautes(){
