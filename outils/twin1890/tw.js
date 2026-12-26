@@ -37,7 +37,7 @@ window._twin=(function(){
   function redessiner(){ if(typeof renderChords==="function") renderChords(); _gridCartesRelire(); if(typeof renderFretboard==="function") renderFretboard(); if(window._ue) _ue.maj(true); maj(); }
   /* les sons de la jumelle se préparent pendant que l'accord en cours finit */
   function preparer(t){ try{ const f=famille(t), B=!_bassTimbreManuel && (t.basseSon || (f && FAMILLE_BASSE_DEFAUT[f.id])); if(B && BASS_ECH[B]) _bassEchPrepare(B);
-    const G=new Set(); if(t.voix==="nylon" || (!t.voix && f && _rhythmVoiceForFamily(f.id)==="nylon")) G.add("nylon"); else G.add("acier"); if(t.soloGuitare==="electric" || t.guitare==="electric") G.add("claire"); if(t.son==="crunch" || (t.chords||[]).some(c=>c.son==="crunch") || Array.isArray(t.riff)) G.add("saturee"); if(t.phraseSon==="sax" || (f && PHRASE_SON_FAMILLE[f.id]==="sax")) G.add("saxAlto"); G.forEach(id=>_guitEchPrepare(id)); }catch(e){} }
+    const G=new Set(); if(t.voix==="nylon" || (!t.voix && f && _rhythmVoiceForFamily(f.id)==="nylon")) G.add("nylon"); else G.add("acier"); if(t.soloGuitare==="electric" || t.guitare==="electric") G.add("claire"); if(t.son==="crunch" || t.soloSon==="saturee" || t.soloSon==="legere" || (t.chords||[]).some(c=>c.son==="crunch") || Array.isArray(t.riff)) G.add("saturee"); if(t.phraseSon==="sax" || (f && PHRASE_SON_FAMILLE[f.id]==="sax")) G.add("saxAlto"); G.forEach(id=>_guitEchPrepare(id)); }catch(e){} }
 
   function aller(t){ fermer(); const de=actuelle(); if(!de || !t) return;
     if(_gridPlayOn){ preparer(t); _twinAttend={de:_gridJoue||de, gr:t, n:0}; maj(); return; }
