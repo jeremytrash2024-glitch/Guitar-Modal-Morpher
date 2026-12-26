@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1905 · 26/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1906 · 26/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5468,7 +5468,7 @@ const KIT_LIBELLES={acoustic:"Acoustique", rock:"Rock", metal:"Metal", ringo:"Ri
 // v1673 — un kit par style, choisi groove par groove (tableau validé par Jérémy).
 const BATT_KITS={"std": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "room": {"kick": "f8_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "power": {"kick": "f16_36", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "metal": {"kick": "f16_35", "snare": "f16_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f16_43", "tomH": "f16_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "jazz": {"kick": "f32_36", "snare": "f32_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "brush": {"kick": "f32_36", "snare": "f40_38", "rim": "f0_37", "clap": "f40_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}, "cajon": {"kick": "cjb", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "cjb", "tek": "cjs", "palmas": "f0_39", "krakeb": "f0_85"}, "darbouka": {"kick": "f0_36", "snare": "f0_38", "rim": "f0_37", "clap": "f0_39", "hihat": "f0_42", "hihatO": "f0_46", "tomL": "f0_43", "tomH": "f0_50", "ride": "f0_51", "woodblock": "f0_76", "tamb": "f0_54", "doum": "dbd", "tek": "dbt", "palmas": "f0_39", "krakeb": "f0_85"}};
 const BATT_KIT_GROOVE={};
-[["power","rock rock7 punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
+[["power","rock rock7 rockPose punk ballade80 funkrock ska psychobilly boogieShuffle shuffleHalf"],
  ["metal","metal gallop doom blast djent16 breakdown"],
  ["std","funk funkJB funkFusion disco fusionDroit fusionEgrene lentPose progCycle3 progGhost progDemi ringo ringo7 shuffleBlues shuffleStudio rockabilly funk7 reggaeOneDrop reggaeSteppers dub perso"],
  ["room","ballad cinema cinema68 cinema5 cinema7 cinemaOst atmos atmosPose atmos3 prog7 progArp7 progArp4 prog5 prog9 prog9b prog6 prog3"],
@@ -5682,6 +5682,9 @@ drum:{kick:[[0,1],[.75,.55],[2,.9],[2.5,.6]],
 snare:[[1,1],[1.75,.22],[2.25,.2],[3,.85]],clap:[[1,0.45],[3,0.38]],
 hihat:[[0,.55],[.25,.3],[.5,.46],[.75,.3],[1,.55],[1.25,.3],[1.5,.46],[1.75,.3],[2,.55],[2.25,.3],[2.5,.46],[2.75,.3],[3,.5],[3.25,.3]]},
 guitar:{mode:"scratch", hits:[[0,1],[.25,0],[.5,0],[.75,1],[1,0],[1.5,1],[1.75,0],[2,1],[2.5,0],[2.75,1],[3.25,0]]}},
+rockPose:{label:"🎸 Rock, accords posés et relances", kit:"rock",   // v1906
+drum:{kick:[[0,1],[2.5,.75]],snare:[[1,.85],[3,.9]],hihat:[[0,.5],[.5,.35],[1,.5],[1.5,.35],[2,.5],[2.5,.35],[3,.5],[3.5,.35]]},
+guitar:{mode:"strum",hits:[[0,2.4],[2.5,.9],[3.5,.4,"u"]]}},
 rock7: {label:"🌀 Rock 7/8 (une croche en moins)", kit:"rock", mesure:3.5,   // v1896 : le groove rock, sans sa dernière croche
 drum:{kick:[[0,1],[2,.9]],snare:[[1,1],[3,1]],hihat:[[0,.6],[.5,.45],[1,.6],[1.5,.45],[2,.6],[2.5,.45],[3,.6]]},
 guitar:{mode:"strum",hits:[[0,.9],[1,.5],[1.5,.5],[2,.9],[3,.5]]}},
@@ -6654,7 +6657,16 @@ phrase2:[["D5",9.0,0.25],["E5",9.25,0.25],["G5",9.5,0.25],["A5",9.75,0.25],["B5"
 chords:[{name:"D7",beats:8,voicing:"x-5-4-5-3-x",scale:"D:4",basseLigne:[[0,0,1.5],[1.5,0,0.5],[2,7,1],[3,10,0.5],[3.5,7,0.5],[4,0,1.5],[5.5,0,0.5],[6,-2,1],[7,-5,0.5],[7.5,-8,0.5]],basseLigne2:[[0,0,0.5],[0.5,0,0.5],[1,7,0.5],[1.5,0,0.5],[2,10,1],[3,7,0.5],[3.5,4,0.5],[4,0,1],[5,0,0.5],[5.5,7,0.5],[6,-2,0.5],[6.5,-2,0.5],[7,-5,0.5],[7.5,-8,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"A5",1.5,"tiré vib"],[1.5,"F#5",0.25],[1.75,"E5",0.25],[2.0,"D5",0.25],[2.25,"E5",0.25],[2.5,"F#5",0.25],[2.75,"A5",0.25],[3.0,"C6",1.0,"vib"],[4.0,"A5",0.5],[4.5,"F#5",0.5],[5.0,"D5",2.5,"glissé vib"]]},
 {name:"G6",beats:8,voicing:"3-x-2-4-3-x",scale:"D:4",basseLigne:[[0,0,1],[1,0,0.5],[1.5,7,0.5],[2,9,1],[3,7,0.5],[3.5,4,0.5],[4,0,1.5],[5.5,0,0.5],[6,7,1],[7,0,0.5],[7.5,4,0.5]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,9,0.5],[2,12,1],[3,9,0.5],[3.5,7,0.5],[4,4,1],[5,0,0.5],[5.5,4,0.5],[6,7,0.5],[6.5,9,0.5],[7,0,0.5],[7.5,4,0.5]],soloEcrit:[[0.0,"D5",1.0,"glissé"],[1.0,"G5",0.5],[1.5,"F#5",0.5],[2.0,"G5",0.5],[2.5,"A5",0.5],[3.0,"B5",3.0,"tiré vib"]],soloEcrit2:[]},
 {name:"Am11",beats:8,voicing:"5-x-5-5-3-x",scale:"D:4",basseLigne:[[0,0,0.5],[0.5,0,0.5],[1,7,1],[2,0,1.5],[3.5,10,0.5],[4,7,1],[5,5,0.5],[5.5,3,0.5],[6,0,1],[7,0,0.5],[7.5,5,0.5]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2,12,1],[3,10,0.5],[3.5,7,0.5],[4,3,0.5],[4.5,5,0.5],[5,7,1],[6,0,0.5],[6.5,-2,0.5],[7,0,0.5],[7.5,5,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"A4",0.25],[0.25,"C5",0.25],[0.5,"D5",0.25],[0.75,"E5",0.25],[1.0,"G5",0.25],[1.25,"E5",0.25],[1.5,"D5",0.25],[1.75,"E5",0.25],[2.0,"G5",0.25],[2.25,"A5",0.25],[2.5,"C6",0.25],[2.75,"A5",0.25],[3.0,"G5",0.25],[3.25,"A5",0.25],[3.5,"C6",0.5],[4.0,"D6",3.0,"tiré vib"]]},
-{name:"Cmaj9",beats:8,voicing:"x-3-2-4-3-x",scale:"D:4",basseLigne:[[0,0,1.5],[1.5,0,0.5],[2,7,1],[3,4,0.5],[3.5,7,0.5],[4,0,1.5],[5.5,0,0.5],[6,-1,1],[7,0,1]],basseLigne2:[[0,0,1],[1,4,0.5],[1.5,7,0.5],[2,11,1],[3,7,0.5],[3.5,4,0.5],[4,0,1],[5,7,0.5],[5.5,4,0.5],[6,-1,0.5],[6.5,-1,0.5],[7,0,0.5],[7.5,0,0.5]],soloEcrit:[[0.0,"D5",0.5],[0.5,"E5",0.5],[1.0,"G5",0.5],[1.5,"A5",0.5],[2.0,"B5",1.0,"tiré"],[3.0,"A5",0.5],[3.5,"G5",0.5],[4.0,"E5",0.5],[4.5,"C5",0.5],[5.0,"D5",2.5,"glissé vib"]],soloEcrit2:[]}]},   // v871 remix : ballade → rock → ballade
+{name:"Cmaj9",beats:8,voicing:"x-3-2-4-3-x",scale:"D:4",basseLigne:[[0,0,1.5],[1.5,0,0.5],[2,7,1],[3,4,0.5],[3.5,7,0.5],[4,0,1.5],[5.5,0,0.5],[6,-1,1],[7,0,1]],basseLigne2:[[0,0,1],[1,4,0.5],[1.5,7,0.5],[2,11,1],[3,7,0.5],[3.5,4,0.5],[4,0,1],[5,7,0.5],[5.5,4,0.5],[6,-1,0.5],[6.5,-1,0.5],[7,0,0.5],[7.5,0,0.5]],soloEcrit:[[0.0,"D5",0.5],[0.5,"E5",0.5],[1.0,"G5",0.5],[1.5,"A5",0.5],[2.0,"B5",1.0,"tiré"],[3.0,"A5",0.5],[3.5,"G5",0.5],[4.0,"E5",0.5],[4.5,"C5",0.5],[5.0,"D5",2.5,"glissé vib"]],soloEcrit2:[]}]},
+{id:"rock-mi-double-harm", lecons:{immobile:2, harmonique:2, melodique:3, voicings:1}, root:"E", scale:"E:hungarianMinor:4", fondamentale:"nom", feel:"droit", intro:1, batterieDes:2, voix:"guitar", guitare:"electric", echo:true, nappeAccord:true, soloGuitare:"electric", soloSon:"saturee", soloAigu:true, phraseSon:"rudess", phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:12, basseDb:-4.5, basseHarmoniques:-12, soloDb:-3, phraseDb:11.5,   /* v1906 : la double harmonique réécrite, idée A de Jérémy */
+name:"Trois doigts montent, le Mi reste — Mi double harmonique", tempo:92, groove:"rockPose",
+desc:"Le geste : de Mi à Fa maj7, toute la main monte d'une case, sauf le Mi, corde de Si, case 5. Il ne descend qu'au dernier accord, sur le Ré#, et il revient. Pour improviser : Mi double harmonique partout (Mi Fa Sol# La Si Do Ré#). Pars du Mi, frôle le Fa, saute au Sol#. Fa et Ré# tirent vers le Mi, Do tire vers le Si.",
+phrase:[["E5",0.0,0.5],["F5",0.5,0.5],["G#5",1.0,2.0,"vib"],["A5",3.0,0.5],["G#5",3.5,0.5],["B5",4.0,2.5,"vib"],["A5",6.5,0.5],["G#5",7.0,1.0],["G#5",16.0,0.5],["A5",16.5,0.5],["C6",17.0,2.0,"vib"],["B5",19.0,0.5],["A5",19.5,0.5],["G#5",20.0,2.5,"vib"],["F5",22.5,0.5],["E5",23.0,1.0]],
+phrase2:[["C6",8.0,1.5,"vib"],["B5",9.5,0.5],["A5",10.0,0.5],["G#5",10.5,0.5],["A5",11.0,0.25],["B5",11.25,0.25],["C6",11.5,0.25],["B5",11.75,0.25],["A5",12.0,0.5],["G#5",12.5,0.5],["F5",13.0,0.5],["G#5",13.5,0.5],["A5",14.0,0.25],["B5",14.25,0.25],["C6",14.5,0.25],["B5",14.75,0.25],["C6",15.0,1.0,"vib"],["D#6",24.0,1.5,"vib"],["C6",25.5,0.5],["B5",26.0,0.5],["A5",26.5,0.5],["G#5",27.0,0.5],["F5",27.5,0.5],["D#5",28.0,3.5,"vib"]],
+chords:[{name:"E",beats:8,voicing:"x-7-6-4-5-x",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2],[2.5,7,1.5],[4,0,2],[6.5,7,0.5],[7,4,0.5],[7.5,0,0.5]],basseLigne2:[[0,0,1],[1,0,0.5],[1.5,7,0.5],[2.5,7,0.5],[3,8,0.5],[3.5,7,0.5],[4,0,1],[5,12,0.5],[5.5,7,0.5],[6.5,7,0.5],[7,4,0.5],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"E5",1.0,"glissé"],[1.0,"F5",0.5],[1.5,"G#5",0.5],[2.0,"B5",1.5,"vib"],[3.5,"A5",0.25],[3.75,"G#5",0.25],[4.0,"F5",0.5],[4.5,"E5",0.5],[5.0,"F5",0.5],[5.5,"G#5",0.5],[6.0,"B5",2.0,"vib"]]},
+{name:"Fmaj7",beats:8,voicing:"x-8-7-5-5-x",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2],[2.5,7,1.5],[4,0,2],[6.5,4,0.5],[7,7,0.5],[7.5,3,0.5]],basseLigne2:[[0,0,1],[1,0,0.5],[1.5,7,0.5],[2.5,7,0.5],[3,6,0.5],[3.5,4,0.5],[4,0,1],[5,12,0.5],[5.5,7,0.5],[6.5,4,0.5],[7,7,0.5],[7.5,3,0.5]],soloEcrit:[[0.0,"F5",0.5],[0.5,"G#5",0.5],[1.0,"A5",2.0,"vib"],[3.0,"B5",0.5],[3.5,"A5",0.5],[4.0,"C6",2.5,"tiré½ vib"],[6.5,"B5",0.5],[7.0,"A5",1.0]],soloEcrit2:[]},
+{name:"Am(maj7)",beats:8,voicing:"5-x-6-5-5-x",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2],[2.5,7,1.5],[4,0,2],[6.5,7,0.5],[7,3,0.5],[7.5,3,0.5]],basseLigne2:[[0,0,1],[1,0,0.5],[1.5,7,0.5],[2.5,7,0.5],[3,8,0.5],[3.5,7,0.5],[4,0,1],[5,12,0.5],[5.5,7,0.5],[6.5,7,0.5],[7,3,0.5],[7.5,3,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"E5",0.25],[0.25,"F5",0.25],[0.5,"G#5",0.25],[0.75,"A5",0.25],[1.0,"B5",0.25],[1.25,"A5",0.25],[1.5,"G#5",0.25],[1.75,"A5",0.25],[2.0,"C6",1.5,"tiré½ vib"],[3.5,"B5",0.5],[4.0,"C6",0.25],[4.25,"B5",0.25],[4.5,"A5",0.25],[4.75,"G#5",0.25],[5.0,"F5",0.25],[5.25,"G#5",0.25],[5.5,"A5",0.25],[5.75,"B5",0.25],[6.0,"E6",2.0,"tiré½ vib"]]},
+{name:"B7b5",beats:8,voicing:"x-2-3-2-4-x",scale:"E:hungarianMinor:4",basseLigne:[[0,0,2],[2.5,4,1.5],[4,0,2],[6.5,-2,0.5],[7,-3,0.5],[7.5,-6,0.5]],basseLigne2:[[0,0,1],[1,0,0.5],[1.5,4,0.5],[2.5,4,0.5],[3,6,0.5],[3.5,4,0.5],[4,0,1],[5,10,0.5],[5.5,4,0.5],[6.5,-2,0.5],[7,-3,0.5],[7.5,-6,0.5]],soloEcrit:[[0.0,"F5",0.5],[0.5,"G#5",0.5],[1.0,"A5",1.5,"glissé"],[2.5,"G#5",0.5],[3.0,"F5",1.0],[4.0,"D#5",3.5,"vib"]],soloEcrit2:[]}]},   // v871 remix : ballade → rock → ballade
 // v1258 — basse aux doigts qui descend avec des notes de passage (écrite à l'octave du dessus), Phrase en courtes réponses sous les notes tenues du Solo
 {id:"rock-timmons-mi-pedale", phraseDb:11, rythmeDb:-1, soloDb:9.5, intro:1, phraseSon:"rudess", phraseAuto:true, soloAuto:true, soloGuitare:"electric", guitare:"electric", echo:true,   /* v1486 — recette de « Lumière en La » : un tour de rythmique seule, Solo électrique et synthé qui dialoguent (rôles inversés au 2e tour), vitesse qui monte jusqu'au sommet puis se pose */ basseSon:"fingerReel", preset:"ballade", lecons:{immobile:2, "cordes-vides":2, couleurs:2}, root:"D", scale:"D:0",
 name:"Le Mi qui ne bouge pas — dans la langue d'Andy Timmons", tempo:72, groove:"ballad",
@@ -6852,15 +6864,6 @@ chords:[{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:5",basseLigne:[[0,0,0
                 {name:"Gm(maj7)",beats:8,voicing:"3-x-4-3-3-x",scale:"A:harmonicMajor:4"},
                 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMajor:4"},
                 {name:"Em7b5",beats:8,voicing:"x-7-8-7-8-x",scale:"A:harmonicMajor:4"}]},
-      // v1033 — Échelle hongroise 4/7 : La double harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"rock-echhong-double-harm", nappeAccord:true, accordsSecs:true, intro:1, soloSon:"saturee", soloDb:1.5, phraseDb:10.5, phraseSon:"rudess", phraseAuto:true, soloAuto:true, soloGuitare:"electric", echo:true,   /* v1506 — sur le modèle « Cinq boîtes » (Jérémy) : basse écrite qui marche, voix tenue sur la note qui fait le mode, Solo en petite phrase qui retombe sur elle */ rythmeDb:12.5, basseDb:-5.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:4", voix:"guitar",
-        name:"Échelle hongroise 4/7 · La double harmonique — Sib, la seconde mineure avec la septième majeure", tempo:96, groove:"rock",
-        desc:"Échelle hongroise 4/7 : les sept modes du mineur hongrois et de la double harmonique (c'est la même famille), tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case, ou la basse seule. Ici : le majeur harmonique (Échelle majeure harmonique 3/7), dont la seconde Si descend à Sib. Basse La, Sol#, Fa, Mi. L'Amaj7 et le Fmaj7#5 ne bougent pas ; le G#dim7 devient Bb7/G# (corde de Sol, case 4 → 3) ; le E7 devient E7b5 (corde de Ré, case 9 → 8). À écouter : la gamme « arabe » du surf rock et des musiques du Moyen-Orient : deux tons et demi symétriques (Sib–Do# et Fa–Sol#) autour de la quinte. Pour improviser : Sib → La puis Sol# → La, le mode s'enroule autour de la fondamentale. Un tour de rythmique seule ; puis la basse marche, le synthé tient la note qui fait le mode : La sur La maj7 et Fa maj7#5, Sib sur Sib7/Sol# et Mi7b5 — le demi-ton qui s'enroule autour de la fondamentale. La guitare saturée joue en surf, façon Misirlou : trémolo rapide sur une note qui change lentement, La, Sib, puis descente chromatique et plongeon glissé sur le Mi. Au tour suivant, le même trémolo une octave plus haut.",
-        phrase:[["A4",0,7],["A#4",8,7],["A4",16,7],["A#4",24,7]],
-        chords:[{name:"Amaj7",beats:8,basseLigne:[[0,12,3],[3,16,1],[4,19,2],[6,23,1],[7,12,1]],voicing:"5-x-6-6-5-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"E4",2,"trémolo"],[2,"G#4",1,"trémolo"],[3,"A4",2,"trémolo"],[5,"G#4",1,"trémolo"],[6,"E4",1.5,"trémolo"]],soloEcrit2:[[0,"A4",1,"trémolo"],[1,"C#5",1,"trémolo"],[2,"E5",2,"trémolo"],[4,"G#5",1,"trémolo"],[5,"A5",2.5,"trémolo"]]},
-                {name:"Bb7/G#",beats:8,basseLigne:[[0,12,3],[3,14,1],[4,18,1],[5,14,1],[6,18,1],[7,21,1]],voicing:"4-x-3-3-3-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"D4",2,"trémolo"],[2,"F4",1,"trémolo"],[3,"G#4",1,"trémolo"],[4,"A#4",2,"trémolo"],[6,"G#4",1.5,"trémolo"]],soloEcrit2:[[0,"A#5",2,"trémolo"],[2,"G#5",1,"trémolo"],[3,"F5",1,"trémolo"],[4,"D5",2,"trémolo"],[6,"F5",1.5,"trémolo"]]},
-                {name:"Fmaj7#5",beats:8,basseLigne:[[0,12,3],[3,16,1],[4,20,2],[6,23,1],[7,11,1]],voicing:"1-x-2-2-2-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"A4",2,"trémolo"],[2,"C#5",1,"trémolo"],[3,"E5",2,"trémolo"],[5,"C#5",1,"trémolo"],[6,"A4",1.5,"trémolo"]],soloEcrit2:[[0,"E5",1,"trémolo"],[1,"F5",1,"trémolo"],[2,"A5",2,"trémolo"],[4,"C#6",2,"trémolo"],[6,"A5",1.5,"trémolo"]]},
-                {name:"E7b5",beats:8,basseLigne:[[0,12,3],[3,16,1],[4,18,2],[6,22,1],[7,17,1]],voicing:"x-7-8-7-9-x",scale:"A:hungarianMinor:4",soloEcrit:[[0,"D5",1,"trémolo"],[1,"C#5",0.5,"trémolo"],[1.5,"A#4",1.5,"trémolo"],[3,"G#4",1,"trémolo"],[4,"E4",2,"trémolo"],[6,"E4",1.5,"glissé↓ vib"]],soloEcrit2:[[0.0,"D6",0.25],[0.25,"C#6",0.25],[0.5,"A#5",0.25],[0.75,"G#5",0.25],[1.0,"F5",0.25],[1.25,"E5",0.25],[1.5,"D5",0.25],[1.75,"C#5",0.25],[2.0,"A#4",0.25],[2.25,"G#4",0.25],[3,"E4",3,"trémolo"],[6,"E4",1.5,"glissé↓ vib"]]}]},
       // v1316 — Sous le nuage : la sœur posée du « Nuage » (v1315). Mi kumoijoshi, le vrai accord de koto (1 b2 4 5 b6 : Mi Fa La Si Do),
 //         « sur des accords mineurs et des basses tenues, dans un arrangement clairsemé ». Nylon en arpège, basse fretless tenue, Solo clair tiré au demi-ton
       {id:"rock-friedman-sous-nuage", nappe:"sho",   // v1335 : nappe allumée, au shō
@@ -10503,7 +10506,6 @@ const EQUILIBRE_RB={
 "rock-echelle-eolien":12.5,
 "rock-echelle-mixolydien":17.5,
 "rock-echhmaj-mixo-b2":18,
-"rock-echhong-double-harm":1.5,
 "rock-friedman-cordes-koto":8.5,
 "rock-friedman-sous-nuage":7.5,
 "rock-loureiro-tierce-qui-bouge":4,
@@ -10860,7 +10862,6 @@ const EQUILIBRE_MIX={
 "rock-echelle-eolien":10,
 "rock-echelle-mixolydien":10.5,
 "rock-echhmaj-mixo-b2":10.5,
-"rock-echhong-double-harm":9,
 "rock-fadiese-en-haut":6.5,
 "rock-friedman-cordes-koto":7.5,
 "rock-friedman-sous-nuage":8,
@@ -16817,7 +16818,7 @@ const m=(g && g.guitar) ? g.guitar.mode : "strum";
 return _PERCUSSIVE_MODES.includes(m);
 }
 const GROOVE_CHORD_VOICE={
-rock:"guitar", rock7:"guitar", progArp7:"guitar", progArp4:"guitar", none:"guitar", perso:"guitar",
+rock:"guitar", rock7:"guitar", rockPose:"guitar", progArp7:"guitar", progArp4:"guitar", none:"guitar", perso:"guitar",
 metal:"guitar", gallop:"guitar", doom:"guitar", blast:"guitar", punk:"guitar",
 djent16:"guitar", breakdown:"guitar",
 funk:"guitar", funkJB:"guitar", funkFusion:"guitar", funkrock:"guitar", disco:"guitar",
@@ -23764,6 +23765,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["rock-mi-double-harm","v1906 : la double harmonique réécrite — trois doigts montent, le Mi reste (Rock)"],   // v1906
 ["rock-un-doigt-re","v1900 : aigus réparés — Un seul doigt bouge : les notes hautes du Solo tiennent (Rock)"],   // v1901
 ["metal-grieg-roi","v1900 : aigus réparés — Grieg en galop : les aigus de la reprise à deux guitares (Metal)"],   // v1901
 ["metal-malmsteen-sensible","v1900 : aigus réparés — Malmsteen, le diminué qui grimpe : le haut des montées (Metal)"],   // v1901
@@ -23889,12 +23891,10 @@ const NOUVEAUTES=[
 ["jz-bird-blues","v1517 (Charleston, nylon, sax plus fort)"],   // v1517 — Jazz en nylon ; v1516 — tri du shuffle : 3 premières gardées et figées, Bird blues : comping Charleston
 ["prog-echhong-ionien-5-2","v1514 (nappe et chœur ne s'effacent plus)"],   // v1514 — Échelle hongroise 2 à 5 : plus d'effacement (nappe et chœur restaient baissés 92 à 98 % du temps)
 ["cla-echhong-hongrois","v1514 (nappe et chœur ne s'effacent plus)"],
-["rock-echhong-double-harm","v1514 (trémolo surf, nappe, chœur et synthé audibles)"],
 ["fus-echhong-oriental","v1514 (nappe et chœur ne s'effacent plus)"],
 ["cin-echhong-lydien-2-6","v1502 (nappe corrigée)"],   // v1502 — Échelle hongroise : la nappe joue les notes du doigté (nappeAccord) ; la 4/7 est revenue
 ["prog-echhong-ionien-5-2","v1502 (nappe corrigée)"],
 ["cla-echhong-hongrois","v1502 (nappe corrigée)"],
-["rock-echhong-double-harm","v1502 (nappe corrigée)"],
 ["fus-echhong-oriental","v1502 (nappe corrigée)"],
 ["metal-echhong-ultraphrygien","v1502 (nappe corrigée)"],
 ["cin-echhong-locrien-bb3-bb7","v1502 (nappe corrigée)"],
@@ -24028,7 +24028,6 @@ const NOUVEAUTES=[
 ["cin-echhong-lydien-2-6","v1033"],
 ["prog-echhong-ionien-5-2","v1033"],
 ["cla-echhong-hongrois","v1033"],
-["rock-echhong-double-harm","v1033"],
 ["fus-echhong-oriental","v1033"],
 ["metal-echhong-ultraphrygien","v1033"],
 ["cin-echhong-locrien-bb3-bb7","v1033"],
@@ -24205,7 +24204,7 @@ const NOUVEAUTES=[
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="rock-echhmaj-mixo-b2 cin-echharm-ultralocrien cin-echharm-lydien-2 cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2 cin-echhong-lydien-2-6 cin-echhong-locrien-bb3-bb7 man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur rock-echhong-double-harm prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="rock-echhmaj-mixo-b2 cin-echharm-ultralocrien cin-echharm-lydien-2 cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2 cin-echhong-lydien-2-6 cin-echhong-locrien-bb3-bb7 man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
 REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=id==="rock-echhmaj-mixo-b2"?"v1904 : Solo, Phrase et basse plus forts":f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
@@ -31776,7 +31775,7 @@ window._rythme=(function(){
   const V=[["choisir","🥁","Rythmes",DR],["dessiner","🎛️","Ma batterie",DR],["guitare","🎸","Guitare",GU]];
   // [clé, nom, précision] ; un groove absent d'ici tombe dans « Autres » avec son nom d'origine
   const FAM=[
-    ["Rock",[["rock","Rock","en croches"],["ballad","Ballade",""],["ringo","Beatles","Ringo"],["ringo7","Beatles 7/8","Ringo"],["punk","Punk","d-beat"],["rockabilly","Rockabilly","train beat"],["psychobilly","Psychobilly","slap"]]],
+    ["Rock",[["rock","Rock","en croches"],["rockPose","Rock","accords posés"],["ballad","Ballade",""],["ringo","Beatles","Ringo"],["ringo7","Beatles 7/8","Ringo"],["punk","Punk","d-beat"],["rockabilly","Rockabilly","train beat"],["psychobilly","Psychobilly","slap"]]],
     ["Funk",[["funk","Funk","doubles croches"],["funkJB","The One","le 1 d'abord"],["funkFusion","The One","kit fusion"],["funkrock","Funk-rock",""],["disco","Disco","octaves"],["funk7","Funk 7/8","2 + 2 + 3"]]],
     ["Jazz",[["jazz","Jazz swing",""],["swingLent","Swing lent",""],["bossa","Bossa",""],["pompe","Pompe","traditionnelle"],["pompeSeche","Pompe","sèche"],["pompeSwing","Pompe swing","à trois"],["pompeModerne","Pompe","moderne"],["valse","Valse musette",""]]],
     ["Blues",[["shuffleBlues","Blues shuffle",""],["shuffleStudio","Shuffle de studio","guitare nette"],["boogieShuffle","Boogie shuffle",""],["shuffleHalf","Half-time shuffle",""]]],
