@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1917 · 27/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1918 · 27/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -15870,6 +15870,10 @@ peindre();
 btns.push(b); etoiles.appendChild(b);
 }
 peindre();
+const coeur=document.createElement("button");   // v1918
+coeur.className="grid-toggle"; coeur.style.cssText="padding:6px 12px;min-width:44px;font-size:1.25rem;line-height:1;flex:0 0 auto;"; _prefPeindre(coeur,gr.id);
+coeur.addEventListener("click",()=>{ _prefBasculer(gr.id); _prefPeindre(coeur,gr.id); });
+avis.appendChild(coeur);
 avis.appendChild(etoiles);
 const com=document.createElement("input");
 com.type="text"; com.className="grid-toggle";
@@ -24274,6 +24278,19 @@ const NOUVEAUTES=[
 ["prog-marche-harmonique-la","v817"],
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
+// v1918 — « Préférées » : la sélection de Jérémy, tous styles mélangés, livrée à tout le monde ; le ♡ ajoute (en tête) ou retire. Le téléphone ne garde que l'écart : {plus:[…], moins:[…]}.
+const PREFEREES="cin-berceuse-chateau fus-carlton-sans-fondamentale cin-rondo-dorien-si rock-echhmaj-mixo-b2 fus-quartes-sowhat cin-echharm-lydien-2 fus-carlton-seule-dominante cin-japon-cinq-gammes rock-timmons-lumiere-la jz-sol-change-de-role cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2".split(" "), PREF_CLE="gmmPreferees";
+let _prefs=null;
+function _prefLire(){ if(_prefs) return _prefs; let o=null; try{ o=JSON.parse(localStorage.getItem(PREF_CLE)||"null"); }catch(e){} const L=x=>Array.isArray(x)?x.filter(i=>typeof i==="string"):[]; return _prefs={plus:L(o&&o.plus),moins:L(o&&o.moins)}; }
+function _prefListe(){ const p=_prefLire(); return [...new Set(p.plus.concat(PREFEREES.filter(id=>!p.moins.includes(id))))]; }
+function _estPreferee(id){ return _prefListe().includes(id); }
+function _prefBasculer(id){ const p=_prefLire(), oui=!_estPreferee(id), sans=L=>L.filter(x=>x!==id); p.plus=sans(p.plus); p.moins=sans(p.moins); if(oui){ if(!PREFEREES.includes(id)) p.plus.unshift(id); } else if(PREFEREES.includes(id)) p.moins.push(id); try{ localStorage.setItem(PREF_CLE,JSON.stringify(p)); }catch(e){} return oui; }
+function _prefPeindre(b,id){ const o=_estPreferee(id); b.textContent=o?"♥":"♡"; b.classList.toggle("aime",o); b.setAttribute("aria-pressed",String(o)); b.setAttribute("aria-label",o?"Retirer des Préférées":"Ajouter aux Préférées"); }
+function _groupePreferees(){
+const famDe={}, grids=[];
+_prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; });
+return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
+}
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
 const REFAITES="man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
@@ -24312,7 +24329,7 @@ grids:toutes.filter(g=>g.lecons && g.lecons[l.id])
 })).filter(g=>g.grids.length>0);
 }
 const nv=_groupeNouveautes(), sh=_groupeShuffle();   // v1388 : la liste éphémère ; v1515 : AVANT les Nouveautés, le temps que Jérémy trie (garder / remettre droit)
-return [nv, _groupeRefaites(), sh].filter(Boolean).concat(base);   // v1522 : tri fini, les Nouveautés repassent en tête
+return [_groupePreferees(), nv, _groupeRefaites(), sh].filter(Boolean).concat(base);   // v1522 : tri fini, les Nouveautés repassent en tête
 }
 function _nonClassees(){
 const toutes=STYLE_FAMILIES.flatMap(f=>f.grids);
@@ -31178,7 +31195,7 @@ body.in-app.grid-mode.gm-grille.ue #tabBar,body.in-app.grid-mode.gm-grille.ue #a
 #ueVue button{font-family:inherit;margin:0;-webkit-tap-highlight-color:transparent;cursor:pointer;}
 #ueVue .ue-tete{display:flex;align-items:center;gap:8px;height:44px;flex:none;}
 #ueVue .ue-rond{width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:#17191f;color:#f2f4f8;font-size:22px;display:flex;align-items:center;justify-content:center;}
-#ueVue .ue-bleu{color:#7aa5ff;}
+#ueVue .ue-bleu{color:#7aa5ff;} #ueVue #ueCoeur{color:#9aa3b5;} #ueVue #ueCoeur.aime,.grid-toggle.aime{color:#ff5c7a;}
 #ueVue .ue-titre{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:6px;}
 #ueVue .ue-titre span{min-width:0;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #ueVue .ue-tt{min-width:0;display:flex;flex-direction:column;} #ueVue .ue-tt small{font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap;}
@@ -31302,7 +31319,7 @@ window._ue=(function(){
     ["À toi",()=>_gridAToi && window._aToi.moi(),v=>{ if(v && !_gridAToi) window._aToi.regler(true); window._aToi.moi(v); },1]];
   function construire(){
     E=document.createElement("div"); E.id="ueVue"; E.setAttribute("role","group"); E.setAttribute("aria-label","La grille en un écran");
-    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><div class="ue-tt"><span></span><small></small></div><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
+    E.innerHTML='<div class="ue-tete"><button type="button" class="ue-rond" id="ueRetour" aria-label="Retour">←</button><div class="ue-titre"><div class="ue-tt"><span></span><small></small></div><i>▾</i><select id="ueGrilles" aria-label="Choisir une autre grille"></select></div><button type="button" class="ue-rond" id="ueCoeur"></button><button type="button" class="ue-rond ue-bleu" id="ueSortir" aria-label="Voir la page complète">'+IC.sortir+'</button></div>'
      +'<div class="ue-place"></div><div class="ue-rubplace"></div><div class="ue-mode"><button type="button" class="ue-fl" id="uePrec" aria-label="Accords précédents">‹</button><div class="ue-lib"><b><i></i> <span></span></b><em></em></div><button type="button" class="ue-fl" id="ueSuiv" aria-label="Accords suivants">›</button><button type="button" class="ue-bascule" id="ueBascule"></button></div>'
      +'<div class="ue-accords"></div><button type="button" class="ue-noms" id="ueNoms" aria-label="Voir tous les diagrammes"></button>'
      +'<div class="ue-tempo-pop"><button type="button" data-d="-2" aria-label="Moins vite">−</button><input type="range" min="40" max="220" aria-label="Tempo"><button type="button" data-d="2" aria-label="Plus vite">+</button><button type="button" class="ue-t0" data-d="0"></button></div>'
@@ -31310,6 +31327,8 @@ window._ue=(function(){
     document.body.appendChild(E);
     { const v=document.getElementById("versionBadge"), t=E.querySelector(".ue-tt small"); if(v){ t.textContent=v.textContent.trim(); t.style.color=getComputedStyle(v).color; } }   // la version, comme sur la page complète
     const q=s=>E.querySelector(s);
+    q("#ueCoeur").addEventListener("click",e=>{ const g=G(); if(!g) return; _prefBasculer(g.id); _prefPeindre(e.currentTarget,g.id); });
+    if(typeof ResizeObserver==="function") new ResizeObserver(nomEntier).observe(q(".ue-titre"));
     q("#ueRetour").addEventListener("click",()=>document.getElementById("appBackBtn").click());
     q("#ueSortir").addEventListener("click",()=>{ retenir("page"); fermer(); });
     q("#ueBascule").addEventListener("click",()=>{ const T=tailles(); choisir(T[(T.indexOf(par())+1)%T.length]); });
@@ -31410,7 +31429,8 @@ window._ue=(function(){
       for(const t of [17,16,15,14]){ x.style.fontSize=t+"px"; if(x.querySelector("b").scrollWidth<=x.querySelector("b").clientWidth) break; } }
   }
   const L1=()=>G().chords.length<2;
-  function titre(g){ E.querySelector(".ue-titre span").textContent=String(g.name||"").split(" — ")[0]; const s=E.querySelector("#ueGrilles"), L=(typeof _currentFamily!=="undefined" && _currentFamily && _currentFamily.grids)||[];
+  function nomEntier(){ const t=E.querySelector(".ue-titre span"); t.style.fontSize=""; const l=t.clientWidth, w=t.scrollWidth; if(l&&w>l) t.style.fontSize=Math.max(13,Math.floor(parseFloat(getComputedStyle(t).fontSize)*l/w*10-1)/10)+"px"; }   // v1918 : le nom rétrécit un peu au lieu d'être coupé par le ♡ ; refait dès que l'écran reparaît ou change de largeur
+  function titre(g){ _prefPeindre(E.querySelector("#ueCoeur"),g.id); E.querySelector(".ue-titre span").textContent=String(g.name||"").split(" — ")[0]; nomEntier(); const s=E.querySelector("#ueGrilles"), L=(typeof _currentFamily!=="undefined" && _currentFamily && _currentFamily.grids)||[];
     s.innerHTML=""; L.forEach((x,j)=>{ const o=new Option(x.name,j); if(x===g) o.selected=true; s.appendChild(o); }); s.disabled=L.length<2; E.querySelector(".ue-titre i").style.display=L.length<2?"none":""; }
   function ouvrir(){ if(!G() || magic()) return; if(!E) construire(); on=true; vis=null;
     const t=document.querySelector('#tabBar .tab-btn[data-target="manche"]'); if(t && !t.classList.contains("active")) t.click();
@@ -32597,6 +32617,7 @@ window._mt=(function(){
 .cg-d{padding:2px 11px 11px;} .cg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;} .cg-g div{min-width:0;padding:3px 1px;border:1px solid transparent;border-radius:9px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.25;color:#fff;} .cg-g div.joue{border-color:#ffd24a;background:#1d2030;} .cg-g svg{max-height:128px;margin:2px auto 0;}
 .cg-q{margin:6px 0 0;font-size:13.5px;line-height:1.42;color:#c9cedb;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;} .cg-q.tout{display:block;} .cg-o{margin:6px 0 0;font-size:12.5px;color:#9fb0d0;}
 .cg-a{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:9px;} #cgListe .cg-a button{width:100% !important;max-width:none !important;min-height:44px;margin:0 !important;padding:0 8px !important;border:1px solid #2a3040;border-radius:11px;background:#12151d;color:#fff;font-size:15px !important;font-weight:600;} #cgListe #enterPlayBtn{border-color:#3f78e8;background:#234a9c;} #cgListe .cg-e.joue{border-color:#27ae60;background:#2ecc71;color:#06210f;}
+.cg-r{position:relative;} .cg-r>button{padding-right:50px !important;} .cg-ai{position:absolute;top:0;right:0;width:48px;height:100%;max-height:56px;} #cgListe .cg-aime{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;border-radius:12px;background:none;color:#7d869b;font-size:22px;line-height:1;} #cgListe .cg-aime.aime{color:#ff5c7a;}
 #cgNombre{margin:0 0 8px;font-size:13.5px;color:#a9b0c0;}
 @media (orientation:landscape) and (max-height:600px){
   #homeScreen #playPanel:not(.hidden){padding:5px max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:36px minmax(0,1fr);gap:6px 7px;}
@@ -32628,6 +32649,9 @@ window._choix=(function(){
   function changerAxe(k){ taire(); if(k===_axe){ if(!pays()&&!menu){ menu=true; parBouton=true; rendre(true); } return; } _axe=k; try{ localStorage.setItem("guitarModalMorpher.axe",k); }catch(e){} ouvert=null; _remplirAxe(); }
   // la grille touchée devient celle des anciens menus (les flèches du paysage continuent à partir d'elle)
   function choisir(g){ let k=_currentFamily?_currentFamily.grids.indexOf(g):-1; if(k<0||cherche!==null){ let G=_groupesAxe(), i=G.findIndex(x=>!x.nouveautes&&x.grids.includes(g)); if(i<0&&_axe!=="style"){ _axe="style"; G=_groupesAxe(); fs.innerHTML=""; G.forEach((x,j)=>fs.append(new Option(x.label,j))); _syncAxeUI(); i=G.findIndex(x=>!x.nouveautes&&x.grids.includes(g)); } if(i>=0){ aller(i); k=_currentFamily.grids.indexOf(g); } } if(k>=0){ ps.value=String(k); showSelectedGrid(); } _selectedGrid=g; }
+  // v1918 — ♡ : la ligne reste sous le doigt (on peut se raviser) ; les menus cachés suivent, car le dossier Préférées peut apparaître ou disparaître
+  function aimer(g,b){ _prefBasculer(g.id); _prefPeindre(b,g.id); const l=_currentFamily.label, G=_groupesAxe(), i=G.findIndex(x=>x.label===l); fs.innerHTML=""; G.forEach((x,j)=>fs.append(new Option(x.label,j)));
+    if(i<0){ taire(); ouvert=null; if(memo[_axe]===l){ delete memo[_axe]; garder(); } aller(0); if(cherche===null){ menu=true; parBouton=false; } rendre(true); return; } fs.value=String(i); entete(); }
   // écouter : les premiers accords, à leur tempo, avec la guitare de l'outil Arpèges
   function taire(){ if(!jeu) return; jeu.forEach(clearTimeout); jeu=null; liste.querySelectorAll(".joue").forEach(e=>e.classList.remove("joue")); const b=liste.querySelector(".cg-e"); if(b) b.textContent="▶ Écouter"; }
   function ecouter(g,b,noms){ if(jeu){ taire(); return; } initAudio(); try{ if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){} jeu=[]; b.textContent="■ Arrêter"; b.classList.add("joue"); let t=60;
@@ -32636,7 +32660,7 @@ window._choix=(function(){
   function ligne(g,f){ const r=E("div",null,"cg-r"), b=E("button"), [n,s]=nomme(g.name), o=g===ouvert, et=_noteDe(g.id).n||0, em=X("em",null,""); r.dataset.id=g.id; b.setAttribute("aria-expanded",String(o)); if(et){ em.append(X("b",null,"★"+et)," · "); } em.append((f?coupe(f.label)[0]+" ":"")+"♩ "+g.tempo);
     b.append(X("strong",null,fr(n)),em); if(o&&s) b.append(X("p","cg-s",fr(s)));
     const noms=[]; let k=-1, av=null; const p=E("p",null,"cg-c"); g.chords.forEach(c=>{ if(c.name!==av){ k++; av=c.name; if(k) p.append(" · "); p.append(X("span",null,_accFr(c.name))); } noms.push(k); }); b.append(p);
-    b.addEventListener("click",()=>{ taire(); if(ouvert===g) ouvert=null; else { ouvert=g; choisir(g); } remplir(); const x=liste.querySelector(".cg-r.ouvert"); if(x) x.scrollIntoView({block:"nearest"}); }); r.append(b);
+    b.addEventListener("click",()=>{ taire(); if(ouvert===g) ouvert=null; else { ouvert=g; choisir(g); } remplir(); const x=liste.querySelector(".cg-r.ouvert"); if(x) x.scrollIntoView({block:"nearest"}); }); r.append(b); const co=E("button",null,"cg-aime"); _prefPeindre(co,g.id); co.addEventListener("click",()=>aimer(g,co)); const ca=E("span",null,"cg-ai"); ca.append(co); r.append(ca);
     if(o){ r.classList.add("ouvert"); const d=E("div",null,"cg-d"), V=[], z=E("div",null,"cg-g"); g.chords.forEach(c=>{ if(c.voicing&&V.length<4&&!V.includes(c.voicing)){ V.push(c.voicing); const v=_parseVoicing(c.voicing), i=X("div",null,_accFr(c.name)); i.dataset.v=c.voicing; i.append(buildChordDiagramSVG(v,{rootString:v.findIndex(x=>x&&x.fret!==null)})); const t=i.querySelector("svg text[text-anchor=end]"), w=i.querySelector("svg").getAttribute("viewBox").split(" "); if(t){ t.setAttribute("x",16); i.querySelector("svg").setAttribute("viewBox",`-8 ${w[1]} 128 ${w[3]}`); } z.append(i); } });
       const q=X("p","cg-q",fr(g.desc||"")); q.addEventListener("click",()=>q.classList.toggle("tout")); const vit=f||(_currentFamily&&_currentFamily.famDe&&_currentFamily.famDe[g.id]), mot=[vit?"Rangée dans "+vit.label:"",_gmmAMelodie(g)?"♪ mélodie écrite, à lire dans le Solfège":""].filter(Boolean).join(" · "), a=E("div",null,"cg-a"), e=X("button","cg-e","▶ Écouter"); e.type="button"; e.addEventListener("click",()=>ecouter(g,e,noms)); a.append(e,ouvrir); d.append(z,q); if(mot) d.append(X("p","cg-o",mot)); d.append(a); r.append(d); }
     return r; }
@@ -32645,11 +32669,12 @@ window._choix=(function(){
   function trouver(t){ if(!table) table=STYLE_FAMILIES.flatMap(f=>f.grids.map(g=>({g,f,n:N(fr(g.name)+" "+g.name),l:N(f.label),c:new Set(g.chords.flatMap(c=>[C(c.name),C(_accFr(c.name))])),d:N(fr(g.desc||""))}))); const q=N(t).trim(), qc=C(t), M=q.split(/\s+/), R=[[],[],[],[]]; if(q.length<2) return null;
     table.forEach(x=>{ const k=M.every(m=>x.n.includes(m))?0:M.every(m=>(x.n+" "+x.l).includes(m))?1:x.c.has(qc)?2:x.d.includes(q)?3:-1; if(k>=0) R[k].push(x); }); return R.flat(); }
   function remplir(){ const y=liste.scrollTop; vieux.append(ouvrir); liste.innerHTML=""; const box=E("div",null,"cg-l"); if(cherche!==null){ const R=trouver(cherche); liste.append(X("p",null,!R?"Écris au moins deux lettres : un nom, un artiste, un accord (Ré m11).":R.length?R.length+(R.length>1?" grilles":" grille"):"Rien trouvé. Essaie un seul mot, ou un accord comme Mi 7#9.")); liste.firstChild.id="cgNombre"; (R||[]).forEach(x=>box.append(ligne(x.g,x.f))); }
-    else [...ps.options].forEach(o=>{ const g=_currentFamily.grids[+o.value]; if(g) box.append(ligne(g)); }); liste.append(box); liste.scrollTop=y; }
-  function rendre(haut){ if(P.classList.contains("hidden")||!_currentFamily) return; const G=_groupesAxe(), i=+fs.value, [e,n]=coupe(G[i].label), c=cherche!==null; P.classList.toggle("menu",menu); P.classList.toggle("cherche",c); lo.textContent=c?"✕":"🔍"; lo.setAttribute("aria-label",c?"Fermer la recherche":"Chercher"); axes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===_axe)));
+    else [...ps.options].forEach(o=>{ const g=_currentFamily.grids[+o.value]; if(g) box.append(ligne(g,_currentFamily.preferees?_currentFamily.famDe[g.id]:null)); }); liste.append(box); liste.scrollTop=y; }
+  function rendre(haut){ if(!entete()) return; remplir(); if(haut){ const T=tuiles.firstChild; liste.scrollTop=0; const o=liste.querySelector(".cg-r.ouvert"); if(o) o.scrollIntoView({block:"center"}); const t=T.querySelector("[aria-pressed=true]"); if(t&&pays()) t.scrollIntoView({block:"nearest"}); } }
+  function entete(){ if(P.classList.contains("hidden")||!_currentFamily) return false; const G=_groupesAxe(), i=+fs.value, [e,n]=coupe(G[i].label), c=cherche!==null; P.classList.toggle("menu",menu); P.classList.toggle("cherche",c); lo.textContent=c?"✕":"🔍"; lo.setAttribute("aria-label",c?"Fermer la recherche":"Chercher"); axes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===_axe)));
     fam.innerHTML=""; const s=X("span",null,e+" "+n+" "); s.append(X("small",null,"· "+G[i].grids.length)); fam.append(s,X("span",null,"▾")); fam.setAttribute("aria-label","Changer : "+n);
     const T=tuiles.firstChild; T.innerHTML=""; G.forEach((g,k)=>{ const [u,m]=coupe(g.label), b=E("button"), q=X("span",null,m), z=X("small",null,String(g.grids.length)); z.append(X("i",null,g.grids.length>1?" grilles":" grille")); z.lastChild.style.fontStyle="normal"; q.append(z); b.append(X("u",null,u),q); b.setAttribute("aria-pressed",String(k===i&&(!menu||parBouton||pays()))); b.addEventListener("click",()=>{ taire(); memo[_axe]=g.label; garder(); ouvert=null; aller(k); menu=false; parBouton=false; rendre(true); }); T.append(b); });
-    remplir(); if(haut){ liste.scrollTop=0; const o=liste.querySelector(".cg-r.ouvert"); if(o) o.scrollIntoView({block:"center"}); const t=T.querySelector("[aria-pressed=true]"); if(t&&pays()) t.scrollIntoView({block:"nearest"}); } }
+    return true; }
   fam.addEventListener("click",()=>{ taire(); menu=true; parBouton=true; rendre(true); });
   const fermer=()=>{ taire(); cherche=null; ch.value=""; ouvert=null; ch.blur(); rendre(true); };
   lo.addEventListener("click",()=>{ if(cherche!==null){ fermer(); return; } taire(); cherche=""; ouvert=null; rendre(true); ch.focus(); });
