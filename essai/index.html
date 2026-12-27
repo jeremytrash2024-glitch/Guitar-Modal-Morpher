@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1918 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1919 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -11384,20 +11384,22 @@ const _ao=(Array.isArray(g.arpOrdre2) && _barDansAccord%2===1) ? g.arpOrdre2 : g
 playGuitarMidi(m, g.arpTient ? Math.min(g.arpTient, _barBeats-beat)*beatSec/_tenueGuitare() : 1.0, rel(beat), vel(g.vel||0.5,beat));   // v1009 : un groove peut fixer sa vélocité d'arpège
 });
 } else if(g.mode==="pompe"){
-const ps=(typeof _pompeStyle!=="undefined" && POMPE_STYLES && POMPE_STYLES[_pompeStyle])
+const ps=(g.pompe && g.pompe.net) ? g.pompe : (typeof _pompeStyle!=="undefined" && POMPE_STYLES && POMPE_STYLES[_pompeStyle])
 || g.pompe || {boum:0.70,tchik:0.08,grace:false};
 g.hits.forEach(([beat,kind])=>{
-const t0=rel(beat);
+if(beat>=_barBeats-1e-6) return;
+const t0=rel(beat); _coupNet=true;   // v1919 : le boum et le tchik durent ce qui est écrit (avant : plancher, puis × 1,8 ; le tchik traînait et le boum couvrait son silence)
+try{
 if(kind==="boum"){
 if(ps.grace && beat>0){ // coup de grâce : notes aiguës, très bref, juste avant le boum
-voicingMidi.slice(2).forEach((m,i)=>playGuitarMidi(m,0.05,t0-0.065+0.004*i,vel(0.40,beat)));
+_coupNetRel=0.015; voicingMidi.slice(-3).reverse().forEach((m,i)=>playGuitarMidi(m,0.04,t0-0.075+0.004*i,vel(0.32,beat)));
 }
-const v=vel(0.68,beat);
-voicingMidi.forEach((m,i)=>playGuitarMidi(m,ps.boum*beatSec,t0+0.012*i,v));
-} else { // tchik : accord étouffé, très court
-const v=vel(0.58,beat);
-voicingMidi.forEach((m,i)=>playGuitarMidi(m,ps.tchik,t0+0.003*i,v));
-}
+const v=vel(0.68,beat), n=ps.net; _coupNetRel=0.045;   // net : la corde grave devant, le reste plus léger et plus court
+voicingMidi.forEach((m,i)=>playGuitarMidi(m,Math.max(0.04,(n&&i?0.6:1)*ps.boum*beatSec-(n?0:0.045)-0.012*i),t0+(n?0.009:0.012)*i,v*(n?(i?0.6:1.15):1)));
+} else { // tchik : toutes les cordes d'un coup, main gauche relevée aussitôt
+_coupNetRel=0.022; const v=vel(ps.net?0.66:0.62,beat);
+voicingMidi.forEach((m,i)=>playGuitarMidi(m,ps.tchik,t0+0.0025*i,v*(ps.net&&!i?0.7:1)));
+} } finally{ _coupNet=false; _coupNetRel=0.06; }
 });
 } else if(g.mode==="bossa"){
 const motif=_bossaMotifForBar(g, barIdx);
@@ -13948,10 +13950,10 @@ document.getElementById("analysisText").innerHTML=html;
 }
 let _activeGrid=null;
 const POMPE_STYLES={
-trad:    {label:"Trad",    boum:0.70, tchik:0.065, grace:false, tip:"la référence : boum qui sonne, tchik sec"},
-seche:   {label:"Sèche",   boum:0.28, tchik:0.05, grace:false, tip:"tout étouffé — percussif, idéal tempo rapide"},
-swing:   {label:"Swing",   boum:0.62, tchik:0.09, grace:true,  tip:"pompe à trois : petit coup de grâce avant le boum"},
-moderne: {label:"Moderne", boum:0.45, tchik:0.12, grace:false, tip:"plus égale, plus ronde — style Rosenberg"}
+trad:    {label:"Trad",    boum:0.70, tchik:0.05, grace:false, tip:"la référence : boum qui sonne, tchik sec"},
+seche:   {label:"Sèche",   boum:0.28, tchik:0.04, grace:false, tip:"tout étouffé — percussif, idéal tempo rapide"},
+swing:   {label:"Swing",   boum:0.62, tchik:0.06, grace:true,  tip:"pompe à trois : petit coup de grâce avant le boum"},
+moderne: {label:"Moderne", boum:0.45, tchik:0.09, grace:false, tip:"plus égale, plus ronde — style Rosenberg"}
 };
 let _pompeStyle="trad";   // style de pompe actif (Trad par défaut)
 const _DEG_MIN=/^(m(?!aj)|min|-)/;
