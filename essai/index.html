@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1922 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1923 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4367,15 +4367,18 @@ return masterLimiter;
 //     Mesuré : 24 sons, 139 ms sur PC, plusieurs fois plus sur tablette.
 //  3. Désormais : le contexte naît au premier toucher de l'écran, puis tout se
 //     prépare par petites tranches pendant qu'on choisit sa grille.
-// v1922 — SON ALLÉGÉ (bouton de l'accueil, retenu pour cet appareil) : le son est calculé à 32 000 points par seconde au lieu de 48 000 (rien au-dessus de 16 kHz), avec deux fois plus de réserve,
-// et les limiteurs qui tournent tout le temps ne calculent plus double. Les saturations de guitare gardent leur double calcul : sans lui, elles grésillent.
+// v1922 — SON ALLÉGÉ (bouton de l'accueil, retenu pour cet appareil). v1923 — le moteur de son s'ouvre comme en normal (32 000 points par seconde et une réserve plus longue ont rendu la tablette de Jérémy muette) ;
+// ce qui s'allège : vibratos et filtres recalculés tous les 128 points (3 ms) au lieu de chaque point, limiteurs et saturations sans double calcul, salle du shō courte. Les saturations aussi : mesuré, le repliement reste à plus de 50 dB sous la note (passe-bas à 3,7 kHz derrière).
 const _sonLeger=(()=>{ try{ return localStorage.getItem("gmmSonLeger")==="1"; }catch(e){ return false; } })(), _surech=_sonLeger?"none":"2x";
+function _allegerMoteur(ctx){ try{ const o=ctx.createOscillator, f=ctx.createBiquadFilter, lent=(n,L)=>{ L.forEach(k=>{ try{ n[k].automationRate="k-rate"; }catch(e){} }); return n; };
+  ctx.createOscillator=function(){ return lent(o.call(ctx),["frequency","detune"]); }; ctx.createBiquadFilter=function(){ return lent(f.call(ctx),["frequency","detune","Q","gain"]); }; }catch(e){} }
 function initAudio(){
     if(!audioCtx){
         const _AC=window.AudioContext||window.webkitAudioContext;
-        try{ audioCtx=new _AC(_sonLeger?{latencyHint:0.3,sampleRate:32000}:{latencyHint:0.15}); }catch(e){ try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e2){ audioCtx=new _AC(); } }   // v1511 : réserve de son de 150 ms (Jérémy : « toutes craquent quand on navigue dans l'interface ») ; le téléphone tient pendant qu'il dessine l'écran
+        try{ audioCtx=new _AC({latencyHint:0.15}); }catch(e){ try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e2){ audioCtx=new _AC(); } }   // v1511 : réserve de son de 150 ms (Jérémy : « toutes craquent quand on navigue dans l'interface ») ; le téléphone tient pendant qu'il dessine l'écran
                 setTimeout(_audioPrechauffe, 0);
         _installerHorlogeFigeable(audioCtx);   // v857
+        if(_sonLeger) _allegerMoteur(audioCtx);   // v1923
     }
     if(audioCtx.state==='suspended') audioCtx.resume();
 }
@@ -5099,7 +5102,7 @@ g.gain.linearRampToValueAtTime(0.0001,t+playSec);
 let outNode=g;
 if(drive){
 const pre=audioCtx.createGain(); pre.gain.value=_gridCrunch?3:7;        // plus de gain / grain (v910 : crunch plus léger)
-const shaper=audioCtx.createWaveShaper(); shaper.curve=_driveCurve; shaper.oversample="2x";   // v1511 : 2x au lieu de 4x, moitié moins de calcul
+const shaper=audioCtx.createWaveShaper(); shaper.curve=_driveCurve; shaper.oversample=_surech;   // v1511 : 2x au lieu de 4x, moitié moins de calcul
 const post=audioCtx.createBiquadFilter(); post.type="lowpass"; post.frequency.value=3200;
 const outG=audioCtx.createGain(); outG.gain.value=_gridCrunch?0.5:0.36;   // volume final maîtrisé
 g.connect(pre); pre.connect(shaper); shaper.connect(post); post.connect(outG);
@@ -11071,7 +11074,7 @@ function _driveEntree(dest){
   let ch=m.get(cle); if(ch) return ch.entree;
   const ctx=audioCtx, entree=ctx.createGain(), hp=ctx.createBiquadFilter(), bosse=ctx.createBiquadFilter(), sh=ctx.createWaveShaper(), lp=ctx.createBiquadFilter(), post=ctx.createGain();
   hp.type="highpass"; hp.frequency.value=140; bosse.type="peaking"; bosse.frequency.value=750; bosse.Q.value=0.8; bosse.gain.value=4;
-  sh.oversample="2x"; lp.type="lowpass"; lp.frequency.value=3700;   // v1511 : 2x (le passe-bas à 3,7 kHz derrière couvre le repliement)
+  sh.oversample=_surech; lp.type="lowpass"; lp.frequency.value=3700;   // v1511 : 2x (le passe-bas à 3,7 kHz derrière couvre le repliement)
   entree.gain.value=DRIVE_PRE.solo; entree.connect(hp); hp.connect(bosse); bosse.connect(sh); sh.connect(lp); lp.connect(post); post.connect(dest);
   ch={entree, sh, lp, post, cle}; m.set(cle, ch); _driveRegler(ch); return entree;
 }
@@ -11134,7 +11137,7 @@ function _plancheRegler(P, net){
   const w=WAH_NIV[_wahNiv]||WAH_NIV[2]; P.wf.Q.value=w.q; P.wf.gain.value=w.g; P.wPost.gain.value=Math.pow(10,w.post/20);
   mettre(P.wBy.gain, A.wah?0:1); mettre(P.wWet.gain, A.wah?1:0);
   const niv=(_driveNiv>=1 && _driveNiv<=4) ? _driveNiv : 2, d=DRIVE_AMP[P.src][niv], post=(P.src==="rythme" ? DRIVE_POST.rythme : (P.ton==="A" ? DRIVE_POST.soloA : DRIVE_POST.soloE))[niv];
-  if(A.drive){ const k=d.k1+"/"+d.k2; if(P.kCourbe!==k){ P.sh.curve=_driveCourbe(d.k1); P.sh2.curve=_driveCourbe(d.k2); P.kCourbe=k; } P.sh.oversample="2x"; P.sh2.oversample="2x"; }   /* v1511 : 2x, le téléphone respire */
+  if(A.drive){ const k=d.k1+"/"+d.k2; if(P.kCourbe!==k){ P.sh.curve=_driveCourbe(d.k1); P.sh2.curve=_driveCourbe(d.k2); P.kCourbe=k; } P.sh.oversample=_surech; P.sh2.oversample=_surech; }   /* v1511 : 2x, le téléphone respire */
   else { P.sh.oversample="none"; P.sh2.oversample="none"; }   /* coupé : pas de suréchantillonnage, le téléphone respire */
   const gDb=_driveGainGrilleDb(P.src);   /* v1566 : le gain de la grille passe après l'ampli (sinon la saturation l'écrase) */
   P.dPre.gain.value=d.pre*Math.pow(10,-gDb/20); P.dPost.gain.value=Math.pow(10,(post+gDb)/20);
@@ -12511,8 +12514,8 @@ let _shoBruitBuf=null, _shoSalleIn=null, _shoSalleSortie=null, _shoFluteSilence=
 // v1341 — réverbération propre au shō : réponse impulsionnelle synthétique (bruit stéréo, décroissance ~3 s, aigus amortis), envoyée sur la même sortie que le son sec
 function _shoSalle(sortie){
   if(!_shoSalleIn || _shoSalleIn.context!==audioCtx || _shoSalleSortie!==sortie){
-    const sr=audioCtx.sampleRate, n=Math.round(sr*3.2), ir=audioCtx.createBuffer(2,n,sr);
-    for(let c=0;c<2;c++){ const d=ir.getChannelData(c); let lp=0;
+    const sr=audioCtx.sampleRate, voies=_sonLeger?1:2, n=Math.round(sr*(_sonLeger?0.9:3.2)), ir=audioCtx.createBuffer(voies,n,sr);   // v1923 : allégé, salle courte et mono
+    for(let c=0;c<voies;c++){ const d=ir.getChannelData(c); let lp=0;
       for(let i=0;i<n;i++){ const t=i/sr, a=0.9-0.75*Math.min(1,t/1.5);   // filtre qui se ferme : les aigus s'éteignent plus vite que les graves
         lp=lp+a*((Math.random()*2-1)-lp); d[i]=lp*Math.exp(-t*2.1)*(t<0.012?t/0.012:1); } }
     const conv=audioCtx.createConvolver(); conv.normalize=true; conv.buffer=ir;
@@ -12661,7 +12664,7 @@ vibG.gain.setValueAtTime(freq*0.004,now);
 vib.connect(vibG); vibG.connect(o1.frequency); vibG.connect(o2.frequency);
 const shaper=audioCtx.createWaveShaper();
 const drive=1.0+leadDrive*1.6;                            // 1.0 → 2.6 : reste rond
-shaper.curve=_tanhCurve(drive); shaper.oversample="2x";   // mémoïsée : plus rien à calculer ici
+shaper.curve=_tanhCurve(drive); shaper.oversample=_surech;   // mémoïsée : plus rien à calculer ici
 const lp=audioCtx.createBiquadFilter(); lp.type="lowpass";
 const cut=Math.min(3200, freq*(2.4+leadDrive*1.6)+500);   // aigus roulés
 lp.frequency.setValueAtTime(cut,now);
