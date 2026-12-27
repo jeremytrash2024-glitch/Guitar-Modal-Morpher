@@ -49,7 +49,7 @@ async function jouer(o,grille){   // lance, attend le vrai départ ; renvoie ce 
   ok(rates.length===0,'légère : aucune banque oubliée pendant les 5 premières secondes ('+rates+')');
   await a.p.waitForTimeout(22000);
   const tous=await a.p.evaluate(()=>Object.keys(window._SONS).filter(n=>window[n]).length);
-  ok(tous===18,'préchargement : les 18 banques arrivent en arrière-plan ('+tous+'/18)');
+  ok(tous<=9,'v1926 : pendant la lecture, seules les banques des grilles jouées sont en mémoire ('+tous+'/18)');
   const r2=await jouer(a,'jz-tierce-dessous').catch(e=>({}));
   ok(a.err.length===0,'légère : aucune erreur JS '+a.err.slice(0,2));
   // 4. Grille suivante après préchargement : départ sans attente réseau

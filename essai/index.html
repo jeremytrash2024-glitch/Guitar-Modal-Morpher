@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1925 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1926 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -5005,12 +5005,7 @@ let _sonsSilence=false;     // _prechaufferVoix : ne rien télécharger pendant 
 function _sonsBanque(nom, apres){ const D=window[nom]; if(D || typeof window._sonsCharger!=="function" || _sonsSilence) return D||null;
   if(!_sonsVol.has(nom)){ const p=window._sonsCharger(nom).then(ok=>(ok && apres) ? apres() : null).catch(()=>{}).then(()=>{ _sonsVol.delete(nom); }); _sonsVol.set(nom,p); }
   return null; }
-// Après la 1re grille lancée : les autres banques arrivent une par une en arrière-plan (choix de Jérémy), sans décodage.
-let _sonsPrechargeLance=false;
-function _sonsPrecharger(){ if(_sonsPrechargeLance || typeof window._sonsCharger!=="function" || !window._SONS) return; _sonsPrechargeLance=true;
-  const noms=Object.keys(window._SONS); let i=0;
-  const suivant=()=>{ while(i<noms.length && window[noms[i]]) i++; if(i>=noms.length) return; window._sonsCharger(noms[i++]).then(()=>setTimeout(suivant,1500)); };
-  setTimeout(suivant,6000); }
+// v1926 — plus de préchargement des autres banques pendant la lecture (v1646) : 12 Mo en mémoire, puis un grand ménage de Chrome qui trouait le son vers une minute sur une tablette modeste. sw.js les garde dans l'appareil (v1872).
 // Le message d'attente au ▶, visible en portrait comme en paysage.
 function _sonsMessage(on){ let el=document.getElementById("sonsAttente");
   if(!on){ if(el) el.remove(); return; }
@@ -18645,7 +18640,6 @@ if(typeof _traceGroove==="function") _traceGroove("lancement grille");
 // que les sons enregistrés soient prêts (2 s au plus) avant de lancer la première mesure.
 const _jeton=++_gridLanceJeton;
 const _lancer=()=>{ _sonsMessage(false); if(!_gridPlayOn || _jeton!==_gridLanceJeton) return;
-  try{ _sonsPrecharger(); }catch(e){}   // v1646
   _gridNextTime=audioCtx.currentTime+0.10;
   if(_gridTaikoOn && _depuisDebut && _gridCursor===0){ try{ _gridNextTime+=_taikoOroshi(gr, _gridNextTime); }catch(e){} }   // v1459 : l'oroshi, puis la grille
   _gridJoue=gr; _twinAttend=null; _gridScheduler(gr);
@@ -33405,7 +33399,7 @@ window._hors=(function(){
   async function garder(){ if(court) return; court=true; try{
       const c=await caches.open("gmm-sons:"+BASE), L=Object.values(window._SONS).map(u=>new URL(u,location.href).href); tout=L.length; fait=0; const manque=[]; for(const u of L){ if(await c.match(u)) fait++; else manque.push(u); }
       const eco=navigator.connection&&navigator.connection.saveData; if(manque.length&&eco){ dire(""); return; }
-      for(const u of manque){ if(!navigator.onLine){ dire(""); return; } while(typeof _sonsVol!=="undefined"&&_sonsVol.size) await dors(400); dire("⬇ "+fait+"/"+tout); const r=await fetch(u); if(!r.ok) throw new Error(r.status); await c.put(u,r); fait++; await dors(250); }
+      for(const u of manque){ if(!navigator.onLine){ dire(""); return; } while((typeof _sonsVol!=="undefined"&&_sonsVol.size)||(typeof _gridPlayOn!=="undefined"&&_gridPlayOn)) await dors(400);   /* v1926 : jamais pendant qu'une grille joue */  dire("⬇ "+fait+"/"+tout); const r=await fetch(u); if(!r.ok) throw new Error(r.status); await c.put(u,r); fait++; await dors(250); }
       const p=typeof FICHE_JSPDF==="string"?FICHE_JSPDF:""; if(p&&!(await c.match(p))&&navigator.onLine) try{ const r=await fetch(p,{mode:"cors"}); if(r.ok) await c.put(p,r); }catch(x){}   // pour 📄 PDF
       for(const k of await c.keys()) if(k.url.startsWith(BASE)&&!L.includes(k.url)) await c.delete(k);   // les anciens sons, une fois les nouveaux là
       const la=await (await caches.open("gmm-page:"+BASE)).match(BASE); dire(la?"✓ sans réseau":""); if(la&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
