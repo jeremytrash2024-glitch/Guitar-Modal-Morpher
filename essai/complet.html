@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1921 · 27/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1922 · 27/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4308,7 +4308,7 @@ function _courbeSecurite(){ const N=2048, c=new Float32Array(N); for(let i=0;i<N
 function _sortieFinale(){ if(!_sfMix || _sfMix.context!==audioCtx){
     _sfMix=audioCtx.createGain(); _sfMix.gain.value=0.63;   // v991 : −2 dB de marge (crête mesurée à −1,3 dB sur le téléphone) ; v1344 : −2 dB de plus — avec le shō, le shamisen et le taiko, l'écrêteur de sortie travaillait trop (craquements, mesuré sur Le nuage : 4 à 6 fois moins d'échantillons écrêtés)
     _sfLim=audioCtx.createDynamicsCompressor(); _sfLim.threshold.value=-1.5; _sfLim.knee.value=0; _sfLim.ratio.value=20; _sfLim.attack.value=0.001; _sfLim.release.value=0.08;
-    const ws=audioCtx.createWaveShaper(); ws.curve=_courbeSecurite(); ws.oversample="2x";
+    const ws=audioCtx.createWaveShaper(); ws.curve=_courbeSecurite(); ws.oversample=_surech;
     _sfMix.connect(_sfLim); _sfLim.connect(ws); ws.connect(audioCtx.destination); }
   return _sfMix; }
 function _sortieFinaleInfo(){ _sortieFinale(); return {seuil:_sfLim.threshold.value, ratio:_sfLim.ratio.value, attaque:_sfLim.attack.value}; }
@@ -4379,10 +4379,13 @@ return masterLimiter;
 //     Mesuré : 24 sons, 139 ms sur PC, plusieurs fois plus sur tablette.
 //  3. Désormais : le contexte naît au premier toucher de l'écran, puis tout se
 //     prépare par petites tranches pendant qu'on choisit sa grille.
+// v1922 — SON ALLÉGÉ (bouton de l'accueil, retenu pour cet appareil) : le son est calculé à 32 000 points par seconde au lieu de 48 000 (rien au-dessus de 16 kHz), avec deux fois plus de réserve,
+// et les limiteurs qui tournent tout le temps ne calculent plus double. Les saturations de guitare gardent leur double calcul : sans lui, elles grésillent.
+const _sonLeger=(()=>{ try{ return localStorage.getItem("gmmSonLeger")==="1"; }catch(e){ return false; } })(), _surech=_sonLeger?"none":"2x";
 function initAudio(){
     if(!audioCtx){
         const _AC=window.AudioContext||window.webkitAudioContext;
-        try{ audioCtx=new _AC({latencyHint:0.15}); }catch(e){ try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e2){ audioCtx=new _AC(); } }   // v1511 : réserve de son de 150 ms (Jérémy : « toutes craquent quand on navigue dans l'interface ») ; le téléphone tient pendant qu'il dessine l'écran
+        try{ audioCtx=new _AC(_sonLeger?{latencyHint:0.3,sampleRate:32000}:{latencyHint:0.15}); }catch(e){ try{ audioCtx=new _AC({latencyHint:"playback"}); }catch(e2){ audioCtx=new _AC(); } }   // v1511 : réserve de son de 150 ms (Jérémy : « toutes craquent quand on navigue dans l'interface ») ; le téléphone tient pendant qu'il dessine l'écran
                 setTimeout(_audioPrechauffe, 0);
         _installerHorlogeFigeable(audioCtx);   // v857
     }
@@ -5161,7 +5164,7 @@ _nuanceDrums=audioCtx.createGain(); _nuanceDrums.gain.value=1;   // v917 : nuanc
 // v1040 — LIMITEUR DE BATTERIE. Une courbe (pas un compresseur : celui du navigateur ajoute un gain de rattrapage qui aurait monté
 // toute la batterie) : transparente jusqu'à −3 dB, puis elle arrondit les crêtes et ne dépasse jamais −1 dB. En jeu normal la batterie
 // culmine entre −12 et −5 dB, la courbe n'agit donc pas ; elle ne touche que les pointes qui faisaient saturer le mélange chez Jérémy.
-_limBatterie=audioCtx.createWaveShaper(); _limBatterie.curve=_courbeLimBatterie(); _limBatterie.oversample="2x";
+_limBatterie=audioCtx.createWaveShaper(); _limBatterie.curve=_courbeLimBatterie(); _limBatterie.oversample=_surech;
 // v1256 — BATTERIE +4 dB (Jérémy : « faible »). Mesuré, pondéré oreille : 11 à 16 dB sous la basse. Le gain est placé APRÈS le
 // compresseur (avant, il l'aurait simplement fait travailler plus fort), et la courbe du limiteur couvre maintenant ±2 au lieu de ±1 :
 // au-delà de sa plage, un WaveShaper bloque net (le même écrêtage dur que la basse avait en v1239).
@@ -14211,7 +14214,7 @@ let _taikoSatNode=null;
 function _taikoSat(){   // une légère saturation de la peau : elle donne au grave des harmoniques que le haut-parleur d'un téléphone sait rendre
   if(_taikoSatNode && _taikoSatNode.context===audioCtx) return _taikoSatNode;
   const w=audioCtx.createWaveShaper(), n=2048, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(5*x)/Math.tanh(5); }
-  w.curve=c; w.oversample="2x"; const g=audioCtx.createGain(); g.gain.value=0.5; w.connect(g); g.connect(_taikoBus()); return _taikoSatNode=w;
+  w.curve=c; w.oversample=_surech; const g=audioCtx.createGain(); g.gain.value=0.5; w.connect(g); g.connect(_taikoBus()); return _taikoSatNode=w;
 }
 // v1345 — TAIKO PRÉ-ENREGISTRÉ : le diagnostic du téléphone de Jérémy montrait des craquements sur Le nuage. Chaque coup de taiko
 // construisait une douzaine de modules audio (oscillateurs, bruits, filtres, saturation) : trop pour le processeur d'un téléphone
@@ -17270,7 +17273,7 @@ c[i]= a<=k ? x : s*(k+(1-k)*Math.tanh((a-k)/(1-k)));
 window._bassLimiterCurve2=c;
 }
 const _limIn=ctx.createGain(); _limIn.gain.value=1/_BASS_LIM_PLAGE;
-_lim.curve=window._bassLimiterCurve2; _lim.oversample='2x';   // v1511 : 2x, il tourne en permanence
+_lim.curve=window._bassLimiterCurve2; _lim.oversample=_surech;   // v1511 : 2x, il tourne en permanence
 mk.connect(_limIn); _limIn.connect(_lim);
 window._bassSortie=ctx.createGain(); _lim.connect(window._bassSortie); window._bassSortie.connect(_amBus().bass);   // v1777
 }
@@ -18076,7 +18079,7 @@ function _rudessNote(midi, t, dur, vel, G){
   if(legato){ lp.frequency.setValueAtTime(fb*1.3,t); lp.frequency.setTargetAtTime(fb*1.15,t+0.004,0.05); }   // v1484 : note liée = le filtre ne se rouvre pas
   else { lp.frequency.setValueAtTime(fh,t); lp.frequency.setTargetAtTime(fb*1.15,t+0.004,0.07); }   // v1483 : le filtre est ouvert dès l'attaque et se referme vite (claque, pas de « wouah »)
   if(!_rudessCourbe || _rudessCourbe.ctx!==ctx){ const n=1024, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(2.6*x)/Math.tanh(2.6); } _rudessCourbe={c:c,ctx:ctx}; }
-  const sat=ctx.createWaveShaper(); sat.curve=_rudessCourbe.c; sat.oversample="2x";   // un peu de saturation : le mordant du lead
+  const sat=ctx.createWaveShaper(); sat.curve=_rudessCourbe.c; sat.oversample=_surech;   // un peu de saturation : le mordant du lead
   const pres=ctx.createBiquadFilter(); pres.type="peaking"; pres.frequency.value=2600; pres.Q.value=0.9; pres.gain.value=4;   // présence
   const g=ctx.createGain(), v=vel*0.42, rel=Math.min(0.12,dur*0.3);
   if(legato){ g.gain.setValueAtTime(v*0.25,t); g.gain.linearRampToValueAtTime(v*0.82,t+0.025); }   // v1484 (Jérémy : « le son se coupe à chaque note ») : note liée = fondu enchaîné avec la précédente, sans nouvelle attaque
@@ -31591,7 +31594,17 @@ window._rang=(function(){
 })();
 </script>
 <style>/* v1833 — ACCUEIL EN TUILES, tout en un écran (maquette B, choix de Jérémy). .ac = l'accueil lui-même ; un outil ouvert garde son écran d'avant, sans le mot d'accueil. */
-#homeScreen .ac-tete,#homeScreen .ac-court,#acReprendre{display:none;}
+#homeScreen .ac-tete,#homeScreen .ac-court,#acReprendre,#acLeger{display:none;}
+/* v1922 — Son allégé : dans la barre du titre (les 15 outils tiennent toujours en un écran) */
+#homeScreen.ac #acLeger{display:flex;flex:none;align-items:center;gap:7px;height:44px;padding:0 9px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#c9cedb;font-family:inherit;text-align:left;cursor:pointer;}
+#acLeger b{font-size:min(.8rem,13.5px);font-weight:600;line-height:1.15;}
+#acLeger>i{flex:none;position:relative;width:32px;height:20px;border-radius:10px;background:#3a4256;}
+#acLeger>i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#c9cedb;}
+#acLeger[aria-checked=true]{background:#234a9c;border-color:#3f78e8;color:#fff;}
+#acLeger[aria-checked=true]>i{background:#7aa5ff;}
+#acLeger[aria-checked=true]>i::after{left:15px;background:#fff;}
+@media (max-width:480px){#homeScreen .ac-nom{font-size:min(.98rem,15.5px);line-height:1.05;}#homeScreen .ac-nom small{font-size:min(.7rem,11px);margin-top:0;}#acLeger br{display:inline;}}
+@media (min-width:481px){#acLeger br{display:none;}}
 #homeScreen:not(.ac)>.home-title,#homeScreen:not(.ac)>.home-sub{display:none;}
 #homeScreen.ac{padding:0 2px 24px;gap:0;background:#000;align-items:stretch;text-align:left;}
 #homeScreen.ac>*{width:100%;max-width:420px;margin-left:auto;margin-right:auto;}
@@ -31644,6 +31657,11 @@ window._accueil=(function(){
   function noter(gr){ if(gr && gr.id && trouver(gr.id)) try{ localStorage.setItem(CLE,gr.id); }catch(e){} }
   const T=document.createElement("div"); T.className="ac-tete"; T.innerHTML='<div class="ac-nom">Guitar Modal Morpher<small id="acVersion"></small></div><button type="button" id="acAide" aria-pressed="false" aria-label="Expliquer chaque outil">?</button>';
   hs.prepend(T);
+  // v1922 — l'app repart d'elle-même : le son ne change de réglage qu'à sa naissance
+  const A=document.createElement("button"); A.type="button"; A.id="acLeger"; A.setAttribute("role","switch"); A.setAttribute("aria-checked",_sonLeger?"true":"false"); A.setAttribute("aria-label","Son allégé, à activer si le son hache");
+  A.innerHTML=(_sonLeger?"<b>Son <br>allégé</b>":"<b>Le son <br>hache ?</b>")+"<i></i>"; T.querySelector("#acAide").before(A);
+  A.addEventListener("click",()=>{ const dire=x=>{ A.querySelector("b").innerHTML=x; }; try{ if(_sonLeger) localStorage.removeItem("gmmSonLeger"); else localStorage.setItem("gmmSonLeger","1"); }catch(e){ dire("Réglage <br>refusé"); return; }
+    A.setAttribute("aria-checked",_sonLeger?"false":"true"); dire("Un <br>instant…"); setTimeout(()=>location.reload(),250); });
   const R=document.createElement("button"); R.type="button"; R.id="acReprendre"; R.innerHTML='<span class="hc-emoji">▶</span><span class="hc-title">Reprendre</span><span class="ac-court"></span>';
   const c=document.createElement("span"); c.className="ac-court"; c.textContent="Choisir une grille et improviser"; document.querySelector("#homeStyle .hc-title").after(c);
   T.querySelector("#acAide").addEventListener("click",()=>{ const v=hs.classList.toggle("aide"); document.getElementById("acAide").setAttribute("aria-pressed",v?"true":"false"); });
@@ -33413,7 +33431,7 @@ window._hors=(function(){
 <script>
 // v1873 — 💾 Enregistrer mes données dans un fichier, ↩ Remettre (premortem du 25/12, point 2). Tout ce que l'app garde vit dans localStorage ; d'autres apps du même site aussi : on ne touche qu'à nos clés.
 window._sauve=(function(){
-  const NOUS=/^(gmm|guitarModalMorpher\.|solfege\.|qc-(arm|enh|key|ton)$|(lecture-portee|intervalles|accords|lecture-vue|gammes|modes|clefa|rythme|parcours)-v\d+$)/, AVANT="gmmAvantRemise", DATE="gmmSauveLe", sauf=k=>k===AVANT||k===DATE;
+  const NOUS=/^(gmm|guitarModalMorpher\.|solfege\.|qc-(arm|enh|key|ton)$|(lecture-portee|intervalles|accords|lecture-vue|gammes|modes|clefa|rythme|parcours)-v\d+$)/, AVANT="gmmAvantRemise", DATE="gmmSauveLe", sauf=k=>k===AVANT||k===DATE||k==="gmmSonLeger";
   const S=localStorage, E=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }, bouton=(x,f,c)=>{ const b=E("button",c,x); b.type="button"; b.addEventListener("click",f); return b; };
   const version=()=>{ const v=document.getElementById("versionBadge"); return v?v.textContent.trim():""; }, jour=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" à "+new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   function lire(){ const D={}; for(let i=0;i<S.length;i++){ const k=S.key(i); if(NOUS.test(k)&&!sauf(k)) D[k]=S.getItem(k); } return D; }
