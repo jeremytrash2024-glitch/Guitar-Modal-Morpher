@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1910 · 27/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1911 · 27/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -6169,13 +6169,15 @@ chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:3",basseLigne:[[0,0
                 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:harmonicMinor:5"},
                 {name:"Eaug",beats:8,voicing:"x-7-10-9-9-x",scale:"A:harmonicMinor:5"}]},
       // v1030 — Échelle harmonique 7/7 : La ultralocrien. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"cin-echharm-ultralocrien", rythmeDb:8, basseSortieDb:4, soloDb:6, phraseDb:-1,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:6", voix:"guitar",
-        name:"Échelle harmonique 7/7 · La ultralocrien — Solb, la septième diminuée", tempo:64, groove:"atmos",
-        desc:"Échelle harmonique 7/7 : les sept modes du mineur harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est le plus souvent un doigt qui bouge d'une case, ou la basse seule. Ici : l'altéré (Échelle mélodique 7/7), dont la septième Sol descend à Solb. Basse La, Solb, Fa, Mib. L'accord de La perd sa septième et devient Adim7 (5-x-4-5-4-x) ; le Gm7b5 devient Gbmaj7 en ne bougeant QUE la basse (case 3 → 2) ; le F7 ne bouge pas ; le Eb7 devient Ebm7 (corde de Si, case 8 → 7). À écouter : le mode le plus sombre de tous, un diminué au centre, les autres accords y passent comme des ombres. Le son des films noirs. Pour improviser : les quatre notes de l'Adim7 (La, Do, Mib, Solb), puis une note de la gamme juste au-dessus de chacune.",
-        chords:[{name:"Adim7",beats:8,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:6"},
-                {name:"Gbmaj7",beats:8,voicing:"2-x-3-3-2-x",scale:"A:harmonicMinor:6"},
-                {name:"F7",beats:8,voicing:"x-x-3-5-4-5",scale:"A:harmonicMinor:6"},
-                {name:"Ebm7",beats:8,voicing:"x-6-8-6-7-x",scale:"A:harmonicMinor:6"}]},
+      {id:"cin-echharm-ultralocrien", rythmeDb:8, basseSortieDb:7, soloDb:8, phraseDb:5.5,   /* v1911 : écrite */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:6", voix:"guitar", nappeAccord:true, phraseSon:"shakuhachi", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"uprightReel", basseHauteurReelle:true, basseHarmoniques:-12,
+name:"La ultralocrien — le soupir d'un demi-ton (Échelle harmonique 7/7)", tempo:64, groove:"atmos",
+desc:"Le geste : la basse descend La, Solb, Fa, Mib, et la main la suit. Le La dim7 est le centre, le plus sombre. Pour improviser : La ultralocrien partout (La Sib Do Réb Mib Fa Solb). Trois soupirs à placer : Sib tombe sur La, Réb sur Do, Solb sur Fa. Sur Mib m7, fais l'inverse : La remonte à Sib, Do à Réb.",
+phrase:[["A#4",2.0,0.5],["A4",2.5,1.5,"vib"],["C#5",4.0,0.5],["C5",4.5,0.5],["D#5",5.0,2.5,"vib"],["F#5",17.0,0.5],["F5",17.5,1.5,"vib"],["D#5",19.0,0.5],["C#5",19.5,0.5],["C5",20.0,3.0,"vib"]],
+phrase2:[["C#5",9.0,0.5],["F5",9.5,0.5],["A#5",10.0,1.5,"vib"],["F#5",11.5,0.5],["F5",12.0,3.0,"vib"],["A5",25.0,0.5],["A#5",25.5,1.5,"vib"],["F#5",27.0,0.5],["F5",27.5,0.5],["D#5",28.0,1.0],["C5",29.0,0.5],["C#5",29.5,2.0,"vib"]],
+chords:[{name:"Adim7",beats:8,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:6",basseLigne:[[0,12,2],[2.5,6,1],[4,12,1.5],[5.5,9,0.5],[6,6,1],[7,8,1]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,15,0.5],[2.5,12,1],[3.5,9,0.5],[4,6,1],[5,9,0.5],[5.5,12,0.5],[6,0,0.5],[6.5,6,0.5],[7,8,1]],soloEcrit:[],soloEcrit2:[[0.0,"A4",0.5],[0.5,"C5",0.5],[1.0,"D#5",0.5],[1.5,"F#5",1.5,"vib"],[3.5,"A5",0.5],[4.0,"A#5",0.5],[4.5,"A5",0.5],[5.0,"F#5",0.5],[5.5,"D#5",2.0,"vib"]]},
+{name:"Gbmaj7",beats:8,voicing:"2-x-3-3-2-x",scale:"A:harmonicMinor:6",basseLigne:[[0,12,2],[2.5,7,1],[4,12,1.5],[5.5,16,0.5],[6,7,1],[7,12,1]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,16,0.5],[2.5,12,1],[3.5,11,0.5],[4,7,1],[5,12,0.5],[5.5,16,0.5],[6,0,0.5],[6.5,7,0.5],[7,12,1]],soloEcrit:[[1.0,"F#5",0.5],[1.5,"F5",2.0,"vib"],[4.0,"D#5",0.5],[4.5,"C#5",0.5],[5.0,"A#4",2.5,"vib"]],soloEcrit2:[]},
+{name:"F7",beats:8,voicing:"x-x-3-5-4-5",scale:"A:harmonicMinor:6",basseLigne:[[0,12,2],[2.5,7,1],[4,12,1.5],[5.5,16,0.5],[6,7,1],[7,12,0.5],[7.5,9,0.5]],basseLigne2:[[0,0,1],[1,12,0.5],[1.5,16,0.5],[2.5,12,1],[3.5,10,0.5],[4,7,1],[5,10,0.5],[5.5,12,0.5],[6,0,0.5],[6.5,7,0.5],[7,12,0.5],[7.5,9,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1.0,"D#5",0.5],[1.5,"F5",0.5],[2.0,"A5",0.5],[2.5,"C6",1.5,"vib"],[4.0,"C#6",0.5],[4.5,"C6",0.5],[5.0,"A#5",0.5],[5.5,"A5",2.0,"vib"]]},
+{name:"Ebm7",beats:8,voicing:"x-6-8-6-7-x",scale:"A:harmonicMinor:6",basseLigne:[[0,0,2],[2.5,-5,1],[4,0,1.5],[5.5,3,0.5],[6,7,1],[7,7,1]],basseLigne2:[[0,0,1],[1,7,0.5],[1.5,10,0.5],[2.5,7,1],[3.5,3,0.5],[4,0,1],[5,-5,0.5],[5.5,-2,0.5],[6,0,0.5],[6.5,3,0.5],[7,7,1]],soloEcrit:[[1.0,"A4",0.5],[1.5,"A#4",1.5,"vib"],[3.5,"C5",0.5],[4.0,"C#5",1.0],[5.0,"D#5",0.5],[5.5,"F#5",2.0,"vib"]],soloEcrit2:[]}]},
       // v1032 — Échelle majeure harmonique 1/7 : La lydien augmenté #2. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"cin-echhmaj-lydien-aug-2", rythmeDb:7.5, basseSortieDb:4, soloDb:6, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:5", voix:"guitar",
         name:"Échelle majeure harm. 1/7 · La lydien augmenté #2 — Si#, la seconde augmentée avec la quinte augmentée", tempo:66, groove:"atmos",
@@ -23775,6 +23777,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["cin-echharm-ultralocrien","v1911 : La ultralocrien, mélodie et basse écrites — le soupir d'un demi-ton (Cinéma)"],   // v1911
 ["rock-echhmaj-mixo-b2","v1910 : La mixolydien b2 réécrite — le grave, puis le reste (Rock)"],   // v1910
 ["rock-mi-double-harm","v1906 : la double harmonique réécrite — trois doigts montent, le Mi reste (Rock)"],   // v1906
 ["rock-un-doigt-re","v1900 : aigus réparés — Un seul doigt bouge : les notes hautes du Solo tiennent (Rock)"],   // v1901
@@ -24054,7 +24057,6 @@ const NOUVEAUTES=[
 ["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
 ["prog-echharm-locrien-6","v1030"],
-["cin-echharm-ultralocrien","v1030"],
 ["cin-echmel-lydien-aug","v1027"],
 ["fus-echmel-lydien-dom","v1027"],
 ["jz-echmel-melodique","v1027"],
@@ -24214,7 +24216,7 @@ const NOUVEAUTES=[
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="cin-echharm-ultralocrien cin-echharm-lydien-2 cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2 cin-echhong-lydien-2-6 cin-echhong-locrien-bb3-bb7 man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="cin-echharm-lydien-2 cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2 cin-echhong-lydien-2-6 cin-echhong-locrien-bb3-bb7 man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
 REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
