@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1919 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1920 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2615,7 +2615,7 @@ window._arpOutilEtat=()=>({note,type,vue,pos,dep,depMode,depart:depart(),ivAff:i
     <div id="magicOverviewChords" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;"></div>
 </div>
 <script>/* v1646 — sons à la demande, fabriqué par outils/build-sons-separes.py */
-window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_KITS":"sons/BATT_ECH_KITS.js?v=ee9f79fdb7","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=cecf057e09","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=71ce9906de","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=1f8d5bc1d4","NAPP_ECH_CHAUDE":"sons/NAPP_ECH_CHAUDE.js?v=56b3021cac","NAPP_ECH_CORDES":"sons/NAPP_ECH_CORDES.js?v=399464e16a","NAPP_ECH_ORGUE":"sons/NAPP_ECH_ORGUE.js?v=cabe7df3f0","NAPP_ECH_RHODES":"sons/NAPP_ECH_RHODES.js?v=01424eaeea"};
+window._SONS={"BASS_ECH_PICK":"sons/BASS_ECH_PICK.js?v=25ec922f82","BATT_ECH_KITS":"sons/BATT_ECH_KITS.js?v=ee9f79fdb7","BASS_ECH_FINGER":"sons/BASS_ECH_FINGER.js?v=75a8afc47a","BASS_ECH_FRETLESS":"sons/BASS_ECH_FRETLESS.js?v=82295eb3b4","BASS_ECH_UPRIGHT":"sons/BASS_ECH_UPRIGHT.js?v=6ee444b8f5","GUIT_ECH_ACIER":"sons/GUIT_ECH_ACIER.js?v=b9d351698c","GUIT_ECH_CLAIRE":"sons/GUIT_ECH_CLAIRE.js?v=cecf057e09","GUIT_ECH_SATUREE":"sons/GUIT_ECH_SATUREE.js?v=d94deead5a","GUIT_ECH_NYLON":"sons/GUIT_ECH_NYLON.js?v=71ce9906de","CLAV_ECH_PIANO":"sons/CLAV_ECH_PIANO.js?v=9f40ef9cf1","SOUF_ECH_SAX":"sons/SOUF_ECH_SAX.js?v=1f8d5bc1d4","SOUF_ECH_VIOLON":"sons/SOUF_ECH_VIOLON.js?v=aebf3cab50","SOUF_ECH_CLARINETTE":"sons/SOUF_ECH_CLARINETTE.js?v=a0599bea79","SOUF_ECH_ACCORDEON":"sons/SOUF_ECH_ACCORDEON.js?v=d522ac4c72","NAPP_ECH_CHAUDE":"sons/NAPP_ECH_CHAUDE.js?v=56b3021cac","NAPP_ECH_CORDES":"sons/NAPP_ECH_CORDES.js?v=399464e16a","NAPP_ECH_ORGUE":"sons/NAPP_ECH_ORGUE.js?v=cabe7df3f0","NAPP_ECH_RHODES":"sons/NAPP_ECH_RHODES.js?v=01424eaeea"};
 window._sonsCharger=(function(){ var vol={}; return function(nom){
   if(window[nom]) return Promise.resolve(true); var url=window._SONS[nom]; if(!url) return Promise.resolve(false); if(vol[nom]) return vol[nom];
   return vol[nom]=new Promise(function(res){ var s=document.createElement("script"); s.src=url; s.async=true;
@@ -2632,6 +2632,9 @@ window._sonsCharger=(function(){ var vol={}; return function(nom){
 <!--son:GUIT_ECH_NYLON-->
 <!--son:CLAV_ECH_PIANO-->
 <!--son:SOUF_ECH_SAX-->
+<!--son:SOUF_ECH_VIOLON-->
+<!--son:SOUF_ECH_CLARINETTE-->
+<!--son:SOUF_ECH_ACCORDEON-->
 <!--son:NAPP_ECH_CHAUDE-->
 <!--son:NAPP_ECH_CORDES-->
 <!--son:NAPP_ECH_ORGUE-->
@@ -5011,9 +5014,10 @@ function _sonsMessage(on){ let el=document.getElementById("sonsAttente");
   else if(document.fullscreenElement && el.parentElement!==document.fullscreenElement) document.fullscreenElement.appendChild(el); }
 const GUIT_ECH={acier:()=>_sonsBanque("GUIT_ECH_ACIER",()=>_guitEchPrepare("acier")), claire:()=>_sonsBanque("GUIT_ECH_CLAIRE",()=>_guitEchPrepare("claire")), saturee:()=>_sonsBanque("GUIT_ECH_SATUREE",()=>_guitEchPrepare("saturee")), nylon:()=>_sonsBanque("GUIT_ECH_NYLON",()=>_guitEchPrepare("nylon")),
   piano:()=>_sonsBanque("CLAV_ECH_PIANO",()=>_guitEchPrepare("piano")),   // v1562 : Rhodes et clavecin enregistrés retirés (−1,5 Mo) ; _guitEchJouer rend false, le synthé joue
+  violon:()=>_sonsBanque("SOUF_ECH_VIOLON",()=>_guitEchPrepare("violon")), clarinette:()=>_sonsBanque("SOUF_ECH_CLARINETTE",()=>_guitEchPrepare("clarinette")), accordeon:()=>_sonsBanque("SOUF_ECH_ACCORDEON",()=>_guitEchPrepare("accordeon")),   // v1920
   saxAlto:()=>_sonsBanque("SOUF_ECH_SAX",()=>_guitEchPrepare("saxAlto"))};   // v1282 : le sax alto de la Phrase, même mécanique   // v1248 : claviers enregistrés, même mécanique
 let _clavierEnregistre=true;
-const GUIT_ECH_DB={piano:18.5, rhodes:16, clavecin:12, acier:-2, claire:4.9, saturee:13.3, nylon:3.8, saxAlto:SAX_DB_MESURE};   // calés à la mesure sur l'ancien synthé (voir v1244)
+const GUIT_ECH_DB={piano:18.5, rhodes:16, clavecin:12, acier:-2, claire:4.9, saturee:13.3, nylon:3.8, saxAlto:SAX_DB_MESURE, violon:SAX_DB_MESURE, clarinette:SAX_DB_MESURE, accordeon:SAX_DB_MESURE};   // calés à la mesure sur l'ancien synthé (voir v1244)
 let _guitareEnregistree=true;
 // v1245 — ÉGALISATION de la folk enregistrée. Jérémy : « je ne l'entends plus ». Même volume que l'ancien synthé, mais mesurée par bandes
 // (accords grattés) : +8 dB dans le grave 80-300 Hz (là où joue la basse, qui la masquait), −7,5 dB à 1-2,5 kHz et −10 dB à 2,5-6 kHz,
@@ -5618,6 +5622,15 @@ guitar:{mode:"pompe",pompe:{boum:0.62,tchik:0.09,grace:true},hits:[[0,"boum"],[1
 pompeModerne:{label:"🎻 Pompe moderne", kit:"jazz",
 drum:{kick:[[0,.5],[2,.45]],snare:[[1,.22],[3,.22]],hihat:[[0,.3],[1,.3],[2,.3],[3,.3]]},
 guitar:{mode:"pompe",pompe:{boum:0.45,tchik:0.12,grace:false},hits:[[0,"boum"],[1,"tchik"],[2,"boum"],[3,"tchik"]]}},
+pompeGrace:{label:"🎻 Pompe, coup de grâce", kit:"jazz",   // v1920
+drum:{kick:[[0,.3],[2,.26]],snare:[[1,.3],[3,.3]],hihat:[]},
+guitar:{mode:"pompe",pompe:{net:true,boum:0.62,tchik:0.05,grace:true},hits:[[0,"boum"],[1,"tchik"],[2,"boum"],[3,"tchik"]]}},
+pompeVive:{label:"🎻 Pompe vive", kit:"jazz",   // v1920
+drum:{kick:[[0,.35],[2,.3]],snare:[[1,.34],[3,.34]],hihat:[]},
+guitar:{mode:"pompe",pompe:{net:true,boum:0.50,tchik:0.045,grace:false},hits:[[0,"boum"],[1,"tchik"],[2,"boum"],[3,"tchik"]]}},
+pompeValse:{label:"🎻 Valse manouche", kit:"jazz", mesure:3,   // v1920
+drum:{kick:[[0,.4]],snare:[[1,.22],[2,.26]],hihat:[]},
+guitar:{mode:"pompe",pompe:{net:true,boum:0.80,tchik:0.055,grace:false},hits:[[0,"boum"],[1,"tchik"],[2,"tchik"]]}},
 valse: {label:"🪗 Valse musette", kit:"jazz",
 drum:{kick:[[0,.55],[2,.5]],snare:[[0.66,.16],[1.33,.16],[2.66,.16],[3.33,.16]],
 hihat:[[0,.28],[0.66,.22],[1.33,.22],[2,.28],[2.66,.22],[3.33,.22]]},
@@ -6603,13 +6616,44 @@ chords:[{name:"G6",beats:16,voicing:"3-x-2-4-3-x",scale:"G:4"},{name:"C9",beats:
 desc:"Le geste : Sol 6, La mineur 6, Ré 7 et retour ; au milieu, un Mi 7 ouvert relance vers le La mineur. À écouter : chaque dominante apporte sa note étrangère : le Sol# du Mi 7 tire vers le La, le Mib de la gamme du Ré 7 retombe sur le Ré. Pour improviser : Sol majeur sur le Sol 6, La mineur mélodique sur le La mineur 6, la gamme affichée sur chaque septième.",
 chords:[{name:"G6",beats:8,voicing:"3-x-2-4-3-x",scale:"G:0"},{name:"Am6",beats:4,voicing:"5-x-4-5-5-x",scale:"A:melodicMinor:0"},{name:"D7",beats:4,voicing:"x-5-4-5-3-x",scale:"D:harmonicMinor:4"},{name:"G6",beats:8,voicing:"3-x-2-4-3-x",scale:"G:0"},{name:"E7",beats:4,voicing:"0-2-0-1-0-x",scale:"E:harmonicMinor:4"},{name:"Am6",beats:4,voicing:"5-x-4-5-5-x",scale:"A:melodicMinor:0"},{name:"D7",beats:4,voicing:"x-5-4-5-3-x",scale:"D:harmonicMinor:4"},{name:"G6",beats:4,voicing:"3-x-2-4-3-x",scale:"G:0"}]},
       // v1030 — Échelle harmonique 3/7 : La dorien #4. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"man-echharm-dorien-4", basseSortieDb:8, soloDb:6, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:3", voix:"guitar",
-        name:"Échelle harmonique 3/7 · La dorien #4 — Ré#, la quarte augmentée sur un accord mineur", tempo:130, groove:"pompe",
-        desc:"Échelle harmonique 3/7 : les sept modes du mineur harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est le plus souvent un doigt qui bouge d'une case, ou la basse seule. Ici : le dorien (Échelle des modes 4/7), dont la quarte Ré monte à Ré#. Basse La, Sol, Fa#, Mi. L'Am7 et le F#m7b5 ne bougent pas ; le Gmaj7 devient Gmaj7#5 (corde de Si, case 3 → 4) et l'Em7 devient Em(maj7) (corde de Sol, case 7 → 8). À écouter : le mineur des musiques klezmer et tziganes, le Ré# frotte contre le Mi et lui donne un parfum d'Europe de l'Est. C'est la même gamme que « La ukrainien » du cinéma, ici en pompe. Pour improviser : Do, Ré#, Mi sur l'Am7, le ton et demi qui pleure.",
-        chords:[{name:"Am7",beats:8,voicing:"5-x-5-5-5-x",scale:"A:harmonicMinor:3"},
-                {name:"Gmaj7#5",beats:8,voicing:"3-x-4-4-4-x",scale:"A:harmonicMinor:3"},
-                {name:"F#m7b5",beats:8,voicing:"2-x-2-2-1-x",scale:"A:harmonicMinor:3"},
-                {name:"Em(maj7)",beats:8,voicing:"x-7-9-8-8-x",scale:"A:harmonicMinor:3"}]}
+      {id:"man-echharm-dorien-4", lecons:{harmonique:3, diminue:1, modal:2, voicings:1}, feel:"shuffle", phraseSon:"violon", rythmeDb:16.5, basseDb:6, soloDb:9.5, phraseDb:11.8,   /* v1920 : réécrite, mesurés */ root:"A", scale:"A:harmonicMinor:3", fondamentale:"nom", intro:1, voix:"guitar", nappeAccord:true, phraseAuto:true, soloAuto:true, soloAigu:true, basseSon:"uprightReel", basseHarmoniques:-12,
+name:"La dorien #4 — un doigt pleure (Échelle harmonique 3/7)", tempo:126, groove:"pompeGrace",
+desc:"Le geste : un seul doigt à la fois. La m6 → La dim7, celui de la corde de Si recule d'une case ; Do maj7 → Do 6, celui de la corde de Ré ; Si 7 → Si 7♭9, le petit doigt s'ajoute en haut. Pour improviser : La dorien #4 partout (La Si Do Ré# Mi Fa# Sol). Sur La m6, tiens le Mi ; quand le doigt recule, laisse-le tomber sur le Ré#.",
+phrase:[["E5",0.0,1.5,"vib"],["D#5",1.5,0.5],["E5",2.0,0.5],["A5",2.5,1.5,"vib"],["D#5",4.0,2.5,"vib"],["C5",6.5,0.5],["A4",7.0,0.5],["C5",7.5,0.5],["E5",8.0,0.5],["F#5",8.5,0.5],["A5",9.0,1.0],["C6",10.0,1.5,"vib"],["B5",11.5,0.5],["A5",12.0,0.5],["F#5",12.5,0.5],["D#5",13.0,3.0,"vib"]],
+phrase2:[["G5",16.0,1.0],["E5",17.0,0.5],["G5",17.5,0.5],["C6",18.0,0.5],["B5",18.5,1.5,"vib"],["A5",20.0,1.5,"vib"],["G5",21.5,0.5],["E5",22.0,1.0],["G5",23.0,0.5],["A5",23.5,0.5],["B5",24.0,0.5],["C6",24.5,0.5],["B5",25.0,0.5],["A5",25.5,0.5],["D#6",26.0,2.0,"vib"],["C6",28.0,1.5,"vib"],["B5",29.5,0.5],["A5",30.0,0.5],["F#5",30.5,0.5],["D#5",31.0,1.0]],
+chords:[{name:"Am6",beats:4,voicing:"5-x-4-5-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,7,0.9],[3,9,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"A4",0.5],[0.5,"C5",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"E5",1.5,"vib"],[3.5,"C5",0.5]]},
+{name:"Adim7",beats:4,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,6,0.9]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,6,0.9],[3,3,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"D#5",0.5],[0.5,"E5",0.5],[1.0,"D#5",1.0,"vib"],[2.0,"C5",0.5],[2.5,"A4",0.5],[3.0,"F#4",0.5],[3.5,"A4",0.5]]},
+{name:"Am6",beats:4,voicing:"5-x-4-5-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9],[3,9,0.8]],basseLigne2:[[0,0,0.9],[1,7,0.9],[2,9,0.9],[3,3,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"C5",1.0],[1.0,"B4",0.5],[1.5,"C5",0.5],[2.0,"E5",0.5],[2.5,"A5",1.5,"vib"]]},
+{name:"Adim7",beats:4,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,6,0.9],[3,2,0.8]],basseLigne2:[[0,0,0.9],[1,6,0.9],[2,3,0.9],[3,2,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"F#5",0.5],[0.5,"A5",0.5],[1.0,"C6",1.0,"vib"],[2.0,"A5",0.5],[2.5,"F#5",0.5],[3.0,"D#5",1.0]]},
+{name:"Cmaj7",beats:4,voicing:"8-x-9-9-8-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,4,0.9]],soloEcrit:[[0.0,"E5",0.5],[0.5,"G5",0.5],[1.0,"B5",1.5,"vib"],[2.5,"A5",0.5],[3.0,"G5",0.5],[3.5,"E5",0.5]],soloEcrit2:[]},
+{name:"C6",beats:4,voicing:"8-x-7-9-8-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,4,0.9],[3,0,0.8]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,9,0.9],[3,0,0.9]],soloEcrit:[[0.0,"G5",1.0],[1.0,"E5",0.5],[1.5,"C5",0.5],[2.0,"A4",0.5],[2.5,"C5",0.5],[3.0,"E5",1.0]],soloEcrit2:[]},
+{name:"B7",beats:4,voicing:"7-x-7-8-7-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,10,0.9]],soloEcrit:[[0.0,"D#5",1.0],[1.0,"F#5",0.5],[1.5,"A5",0.5],[2.0,"B5",1.5,"vib"],[3.5,"A5",0.5]],soloEcrit2:[]},
+{name:"B7b9",beats:4,voicing:"7-x-7-8-7-8",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,10,0.9]],basseLigne2:[[0,0,0.9],[1,10,0.9],[2,7,0.9],[3,1,0.9]],soloEcrit:[[0.0,"C6",1.0],[1.0,"B5",0.5],[1.5,"A5",0.5],[2.0,"F#5",0.5],[2.5,"D#5",0.5],[3.0,"B4",0.5],[3.5,"D#5",0.5]],soloEcrit2:[]}]},
+{id:"man-diminue-grimpe", lecons:{diminue:3, harmonique:3, voicings:1}, feel:"shuffle", phraseSon:"clarinette", rythmeDb:15.5, basseDb:4.5, soloDb:9, phraseDb:4,   /* v1920 : nouvelle, mesurés */ root:"A", scale:"A:harmonicMinor:3", fondamentale:"nom", intro:1, voix:"guitar", nappeAccord:true, phraseAuto:true, soloAuto:true, soloAigu:true, basseSon:"uprightReel", basseHarmoniques:-12,
+name:"Le diminué grimpe — La dorien #4, vif", tempo:168, groove:"pompeVive",
+desc:"Le geste : la forme du diminué monte de trois cases en trois cases, 5, 8, 11. Tout en haut, la basse seule avance d'une case et c'est encore La m6. Pour improviser : La dorien #4 partout (La Si Do Ré# Mi Fa# Sol). Sur les diminués, monte La Do Ré# Fa# avec la main, et pose-toi sur le Mi tout en haut.",
+phrase:[["A4",0.0,0.5],["C5",0.5,0.5],["E5",1.0,0.5],["F#5",1.5,0.5],["A5",2.0,1.5,"vib"],["F#5",3.5,0.5],["E5",4.0,0.5],["C5",4.5,0.5],["A4",5.0,0.5],["C5",5.5,0.5],["E5",6.0,2.0,"vib"],["D#5",8.0,0.5],["F#5",8.5,0.5],["A5",9.0,0.5],["F#5",9.5,0.5],["D#5",10.0,1.0],["C5",11.0,0.5],["D#5",11.5,0.5],["F#5",12.0,0.5],["A5",12.5,0.5],["C6",13.0,0.5],["A5",13.5,0.5],["F#5",14.0,1.0],["D#5",15.0,0.5],["F#5",15.5,0.5],["A5",16.0,0.5],["C6",16.5,0.5],["D#6",17.0,0.5],["C6",17.5,0.5],["A5",18.0,1.0],["F#5",19.0,0.5],["A5",19.5,0.5],["C6",20.0,0.5],["D#6",20.5,0.5],["E6",21.0,3.0,"vib"]],
+phrase2:[["E5",24.0,0.5],["G5",24.5,0.5],["B5",25.0,1.0,"vib"],["C6",26.0,0.5],["B5",26.5,0.5],["G5",27.0,1.0],["A5",28.0,0.5],["B5",28.5,0.5],["D#6",29.0,0.5],["F#6",29.5,1.5,"vib"],["D#6",31.0,0.5],["B5",31.5,0.5]],
+chords:[{name:"Am6",beats:8,voicing:"5-x-4-5-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9],[4,0,0.9],[6,7,0.9]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,7,0.9],[3,9,0.9],[4,12,0.9],[5,9,0.9],[6,7,0.9],[7,3,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"E5",1.0],[1.0,"F#5",0.5],[1.5,"E5",0.5],[2.0,"C5",1.0],[3.0,"A4",1.0],[4.0,"C5",0.5],[4.5,"E5",0.5],[5.0,"A5",0.5],[5.5,"C6",0.5],[6.0,"A5",2.0,"vib"]]},
+{name:"Adim7",beats:4,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,6,0.9],[3,2,0.8]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,6,0.9],[3,2,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"F#5",0.5],[0.5,"D#5",0.5],[1.0,"C5",0.5],[1.5,"A4",0.5],[2.0,"D#5",1.5,"vib"],[3.5,"F#5",0.5]]},
+{name:"Cdim7",beats:4,voicing:"8-x-7-8-7-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,6,0.9],[3,4,0.8]],basseLigne2:[[0,0,0.9],[1,6,0.9],[2,9,0.9],[3,4,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"A5",0.5],[0.5,"F#5",0.5],[1.0,"D#5",0.5],[1.5,"C5",0.5],[2.0,"F#5",1.5,"vib"],[3.5,"A5",0.5]]},
+{name:"D#dim7",beats:4,voicing:"11-x-10-11-10-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,6,0.9],[3,0,0.8]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,6,0.9],[3,0,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"C6",0.5],[0.5,"A5",0.5],[1.0,"F#5",0.5],[1.5,"D#5",0.5],[2.0,"A5",1.5,"vib"],[3.5,"C6",0.5]]},
+{name:"Am6/E",beats:4,voicing:"12-x-10-11-10-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,5,0.9],[3,7,0.8]],basseLigne2:[[0,0,0.9],[1,5,0.9],[2,8,0.9],[3,7,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"D#6",0.5],[0.5,"C6",0.5],[1.0,"A5",0.5],[1.5,"F#5",0.5],[2.0,"E5",2.0,"vib"]]},
+{name:"Cmaj7",beats:4,voicing:"8-x-9-9-8-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9],[3,0,0.8]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,0,0.9]],soloEcrit:[[0.0,"G5",0.5],[0.5,"E5",0.5],[1.0,"C5",0.5],[1.5,"E5",0.5],[2.0,"B4",1.0],[3.0,"C5",0.5],[3.5,"E5",0.5]],soloEcrit2:[]},
+{name:"B7",beats:4,voicing:"7-x-7-8-7-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,0.9],[2,7,0.9],[3,10,0.9]],basseLigne2:[[0,0,0.9],[1,7,0.9],[2,4,0.9],[3,1,0.9]],soloEcrit:[[0.0,"D#5",0.5],[0.5,"F#5",0.5],[1.0,"A5",0.5],[1.5,"C6",0.5],[2.0,"B5",1.0],[3.0,"F#5",0.5],[3.5,"D#5",0.5]],soloEcrit2:[]}]},
+{id:"man-valse-roulotte", lecons:{harmonique:3, basses:2, diminue:1, voicings:1}, sig:3, feel:"droit", phraseSon:"accordeon", rythmeDb:15, basseDb:5.5, soloDb:10, phraseDb:9.5,   /* v1920 : nouvelle, mesurés */ root:"A", scale:"A:harmonicMinor:3", fondamentale:"nom", intro:1, voix:"guitar", nappeAccord:true, phraseAuto:true, soloAuto:true, soloAigu:true, basseSon:"uprightReel", basseHarmoniques:-12,
+name:"La valse de la roulotte — La dorien #4", tempo:180, groove:"pompeValse",
+desc:"Le geste : boum, tchik, tchik. La basse descend La, Sol, Fa#, puis remonte par Do et Si. De La m6 à Si 7/La, deux doigts descendent ensemble d'une case. Pour improviser : La dorien #4 partout (La Si Do Ré# Mi Fa# Sol). Une note par temps suffit ; sur Si 7♭9, vise le Do et laisse-le tomber sur le Si.",
+phrase:[["E5",0.0,2.0,"vib"],["F#5",2.0,1.0],["A5",3.0,2.0,"vib"],["E5",5.0,1.0],["D#5",6.0,2.0,"vib"],["E5",8.0,1.0],["F#5",9.0,1.0],["D#5",10.0,1.0],["B4",11.0,1.0],["G5",12.0,2.0,"vib"],["F#5",14.0,1.0],["E5",15.0,3.0,"vib"],["C6",18.0,1.0],["A5",19.0,1.0],["F#5",20.0,1.0],["E5",21.0,2.0,"vib"],["C5",23.0,1.0],["C6",36.0,2.0,"vib"],["B5",38.0,1.0],["A5",39.0,2.0,"vib"],["F#5",41.0,1.0],["D#5",42.0,3.0,"vib"],["F#5",45.0,1.0],["D#5",46.0,1.0],["C5",47.0,1.0]],
+phrase2:[["G5",24.0,2.0,"vib"],["C6",26.0,1.0],["B5",27.0,2.0,"vib"],["G5",29.0,1.0],["A5",30.0,1.0],["B5",31.0,1.0],["C6",32.0,1.0],["D#6",33.0,2.0,"vib"],["B5",35.0,1.0]],
+chords:[{name:"Am6",beats:6,voicing:"5-x-4-5-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,7,1.6]],basseLigne2:[[0,0,0.9],[1,7,0.9],[2,3,0.9],[3,0,0.9],[4,7,0.9],[5,9,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"A4",1.0],[1.0,"C5",1.0],[2.0,"E5",1.0],[3.0,"F#5",2.0,"vib"],[5.0,"E5",1.0]]},
+{name:"B7/A",beats:6,voicing:"5-x-4-4-4-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,6,1.6]],basseLigne2:[[0,0,0.9],[1,6,0.9],[2,9,0.9],[3,0,0.9],[4,2,0.9],[5,0,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"D#5",1.0],[1.0,"F#5",1.0],[2.0,"A5",1.0],[3.0,"B5",2.0,"vib"],[5.0,"A5",1.0]]},
+{name:"Em/G",beats:6,voicing:"3-x-5-4-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,4,1.6],[5,0,0.8]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,9,0.9],[3,0,0.9],[4,4,0.9],[5,0,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"G5",1.0],[1.0,"B5",1.0],[2.0,"G5",1.0],[3.0,"E5",2.0,"vib"],[5.0,"D#5",1.0]]},
+{name:"F#m7b5",beats:6,voicing:"2-x-2-2-1-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,3,1.6],[5,5,0.8]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,6,0.9],[3,0,0.9],[4,6,0.9],[5,5,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"E5",1.0],[1.0,"C5",1.0],[2.0,"A4",1.0],[3.0,"C5",2.0,"vib"],[5.0,"E5",1.0]]},
+{name:"Cmaj7",beats:6,voicing:"x-3-5-4-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,7,1.6],[5,0,0.8]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,0,0.9],[4,7,0.9],[5,0,0.9]],soloEcrit:[[0.0,"E5",1.0],[1.0,"G5",1.0],[2.0,"B5",1.0],[3.0,"G5",1.0],[4.0,"E5",1.0],[5.0,"C5",1.0]],soloEcrit2:[]},
+{name:"B7b9",beats:6,voicing:"x-2-1-2-1-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,4,1],[4,7,1],[5,10,0.8]],basseLigne2:[[0,0,0.9],[1,4,0.9],[2,7,0.9],[3,10,0.9],[4,7,0.9],[5,1,0.9]],soloEcrit:[[0.0,"D#5",1.0],[1.0,"F#5",1.0],[2.0,"A5",1.0],[3.0,"C6",1.5,"vib"],[4.5,"B5",0.5],[5.0,"A5",1.0]],soloEcrit2:[]},
+{name:"Am6",beats:6,voicing:"5-x-4-5-5-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,7,1.6]],basseLigne2:[[0,0,0.9],[1,3,0.9],[2,7,0.9],[3,12,0.9],[4,9,0.9],[5,7,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"E5",0.5],[0.5,"F#5",0.5],[1.0,"E5",1.0],[2.0,"C5",1.0],[3.0,"A4",2.0,"vib"],[5.0,"C5",1.0]]},
+{name:"Adim7",beats:6,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:3",basseLigne:[[0,0,1.6],[3,6,1],[4,9,1],[5,6,0.8]],basseLigne2:[[0,0,0.9],[1,6,0.9],[2,3,0.9],[3,0,0.9],[4,6,0.9],[5,9,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"F#5",1.0],[1.0,"A5",1.0],[2.0,"C6",1.0],[3.0,"A5",1.0],[4.0,"F#5",1.0],[5.0,"D#5",1.0]]}]}
 ]},
 { id:"rockabilly", label:"🕺 Rockabilly", groove:"rockabilly",
 grids:[
@@ -10515,7 +10559,6 @@ const EQUILIBRE_RB={
 "jz-tonalites-manquantes":9.5,
 "jz-trois-paliers":8,
 "jz-wes-quintes-fam":11.5,
-"man-echharm-dorien-4":7,
 "metal-friedman-nuage":9,
 "metal-haendel-ballade":4.5,
 "metal-heavy-phrygien":1.5,
@@ -10834,7 +10877,6 @@ const EQUILIBRE_MIX={
 "man-cycle-quintes":4,
 "man-dim-monte":4,
 "man-djangologie":4.5,
-"man-echharm-dorien-4":12,
 "man-minor-swing":4.5,
 "man-slow-sombre":2.5,
 "man-standard-c":4,
@@ -16145,7 +16187,7 @@ card.appendChild(instRow);
 }
 // Styles de pompe manouche (familles en pompe seulement)
 function _rgcPompe(gr,card){
-if(gr.groove==="pompe" || (_currentFamily && _currentFamily.groove==="pompe")){
+if((gr.groove||(_currentFamily && _currentFamily.groove))==="pompe"){   // v1920 : les pompes nettes ont leur propre réglage
 const pompeRow=document.createElement("div");
 pompeRow.className="pompe-styles";
 const tip=document.createElement("div"); tip.className="pompe-tip"; tip.textContent=POMPE_STYLES[_pompeStyle].tip;
@@ -16892,7 +16934,7 @@ rock:"guitar", rock7:"guitar", rockPose:"guitar", rockGrave:"guitar", progArp7:"
 metal:"guitar", gallop:"guitar", doom:"guitar", blast:"guitar", punk:"guitar",
 djent16:"guitar", breakdown:"guitar",
 funk:"guitar", funkJB:"guitar", funkFusion:"guitar", funkrock:"guitar", disco:"guitar",
-pompe:"guitar", pompeSeche:"guitar", pompeSwing:"guitar", pompeModerne:"guitar",
+pompe:"guitar", pompeSeche:"guitar", pompeSwing:"guitar", pompeModerne:"guitar", pompeGrace:"guitar", pompeVive:"guitar", pompeValse:"guitar",
 valse:"guitar", rockabilly:"guitar", psychobilly:"guitar",
 shuffleBlues:"guitar", lentPose:"guitar", shuffleStudio:"guitar", shuffleHalf:"guitar", boogieShuffle:"guitar", swingLent:"guitar",   // v1386
 ringo7:"piano",             // v925
@@ -17964,9 +18006,10 @@ _phraseMute.connect(lvl); _phraseMute.connect(d);
 _phraseOnde=ctx.createPeriodicWave(new Float32Array([0,0,0,0,0,0]), new Float32Array([0,1,0.42,0.22,0.12,0.06]));   // v1057 : un peu plus de présence
 return _phraseMute;
 }
+const PHRASE_ECH={sax:"saxAlto", violon:"violon", clarinette:"clarinette", accordeon:"accordeon"}, PHRASE_NOMS={rudess:["Synthé","🎹"], sax:["Sax","🎷"], shakuhachi:["Shakuhachi","🌬️"], violon:["Violon","🎻"], clarinette:["Clarinette","🎶"], accordeon:["Accordéon","🪗"]};   // v1920 : les voix enregistrées de la Phrase, et leur nom sur les boutons
 const PHRASE_SON_FAMILLE={jazz:"sax", funk:"sax", fusion:"sax"};   // v1297 : aussi en Fusion / Néo-Soul (Jérémy)
-function _phraseNom(){ return _phraseSonGrille==="rudess" ? "Synthé" : _phraseSonGrille==="sax" ? "Sax" : _phraseSonGrille==="shakuhachi" ? "Shakuhachi" : "Phrase"; }   // v1297 — le bouton dit « Sax » quand c'est le sax qui joue la Phrase
-function _phraseIco(){ return _phraseSonGrille==="rudess" ? "🎹" : _phraseSonGrille==="sax" ? "🎷" : _phraseSonGrille==="shakuhachi" ? "🌬️" : "🎵"; }   // v1283 — Jérémy : le sax à la place de la Phrase, par défaut en Jazz et en Funk
+function _phraseNom(){ return (PHRASE_NOMS[_phraseSonGrille]||["Phrase"])[0]; }   // v1297 — le bouton dit « Sax » quand c'est le sax qui joue la Phrase
+function _phraseIco(){ return (PHRASE_NOMS[_phraseSonGrille]||["","🎵"])[1]; }   // v1283 — Jérémy : le sax à la place de la Phrase, par défaut en Jazz et en Funk
 let _phraseSonGrille=null;   // v1282 : "sax" = sax alto enregistré
 // v1329 — SHAKUHACHI ÉMULÉ (Jérémy, pour les grilles japonaises) : flûte de bambou calculée, 0 octet. Un son creux (fondamentale forte,
 // quelques harmoniques), le souffle qui passe dans le bambou (bruit filtré autour de la note, fort à l'attaque), la note qui arrive par
@@ -18036,7 +18079,7 @@ try{ if(typeof _gridPlayOn!=="undefined" && _gridPlayOn){ const _m=midi; setTime
 try{ _phraseDiag.n++; if(t<audioCtx.currentTime-0.005) _phraseDiag.tard++; _effaceNote(t, t+dur); }catch(e){}   // v1351 : le diagnostic compte les notes de la Phrase
 if(_phraseSonGrille==="shakuhachi"){ try{ _shakuNote(midi, t, dur, vel); return; }catch(e){} }   // v1329
 if(_phraseSonGrille==="rudess"){ try{ _rudessNote(midi, t, dur, vel, _gesteDe(String(geste||"").split(/\s+/))); return; }catch(e){} }   // v1481
-if(_phraseSonGrille==="sax"){ try{ if(_guitEchJouer("saxAlto", midi, t, dur, vel, _phraseBus(), 0.03)) return; }catch(e){} }   // v1282
+if(PHRASE_ECH[_phraseSonGrille]){ try{ if(_guitEchJouer(PHRASE_ECH[_phraseSonGrille], midi, t, dur, vel, _phraseBus(), 0.03)) return; }catch(e){} }   // v1282
 const ctx=audioCtx, bus=_phraseBus(), f=440*Math.pow(2,(midi-69)/12);
 const o=ctx.createOscillator(); o.setPeriodicWave(_phraseOnde); o.frequency.setValueAtTime(f,t);
 const lfo=ctx.createOscillator(); lfo.frequency.value=5.2;
@@ -23835,6 +23878,9 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["man-echharm-dorien-4","v1920 : La dorien #4 réécrite — un doigt pleure, violon (Manouche)"],   // v1920
+["man-diminue-grimpe","v1920 : Le diminué grimpe, clarinette (Manouche)"],   // v1920
+["man-valse-roulotte","v1920 : La valse de la roulotte, accordéon (Manouche)"],   // v1920
 ["cin-berceuse-chateau","v1917 : La berceuse du château — Mi♭ mineur hongrois, nylon et sax (Cinéma)"],   // v1917
 ["cin-echhong-locrien-bb3-bb7","v1917 : La locrien ♭♭3 ♭♭7 réécrite — le compte à rebours (Cinéma)"],   // v1917
 ["cin-echhong-lydien-2-6","v1916 : La lydien #2 #6 réécrite — film d'espion (Cinéma)"],   // v1916
@@ -24113,7 +24159,6 @@ const NOUVEAUTES=[
 ["metal-echhmaj-phrygien-b4","v1032"],
 ["prog-echhmaj-locrien-bb7","v1032"],
 ["bea-echharm-ionien-5","v1030"],
-["man-echharm-dorien-4","v1030"],
 ["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
 ["prog-echharm-locrien-6","v1030"],
@@ -24288,7 +24333,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="man-echharm-dorien-4 prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
 REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
@@ -24538,9 +24583,9 @@ if(_guitareEnregistree){ try{   // v1244 : les guitares de la grille aussi, avan
 _phraseDbGrille=(typeof gr.phraseDb==="number")?gr.phraseDb:(gr.phrase ? 0 : PHRASE_AUTO_DB);   // v1266 : la Phrase inventée plus bas que les Phrases écrites _chorusGrille=(gr.chorus>=1&&gr.chorus<=4)?gr.chorus:0; try{ if(typeof _chorusAppliquer==="function") _chorusAppliquer(); }catch(e){}   // v1255
 _rythmeDbGrille=(typeof gr.rythmeDb==="number")?gr.rythmeDb:(RYTHME_DB_FAMILLE[(STYLE_FAMILIES.find(f=>!f.nouveautes && (f.grids||[]).indexOf(gr)>=0)||{}).id]||0); try{ _planchesAppliquer(); }catch(e){}   /* v1566 : le drive suit le gain de la nouvelle grille */   // v1250 ; v1253 : guitare funk −3 dB (Jérémy : trop forte)
  try{ _phraseAppliquerNiveau(); }catch(e){}   // v1246
-_phraseSonGrille=(gr.phraseSon==="shakuhachi"||gr.phraseSon==="rudess") ? gr.phraseSon : (gr.phraseSon==="sax"||gr.phraseSon==="synthe") ? (gr.phraseSon==="sax"?"sax":null)
+_phraseSonGrille=(gr.phraseSon==="shakuhachi"||gr.phraseSon==="rudess"||(gr.phraseSon!=="sax"&&PHRASE_ECH[gr.phraseSon])) ? gr.phraseSon : (gr.phraseSon==="sax"||gr.phraseSon==="synthe") ? (gr.phraseSon==="sax"?"sax":null)
   : (PHRASE_SON_FAMILLE[(STYLE_FAMILIES.find(f=>!f.nouveautes && (f.grids||[]).indexOf(gr)>=0)||{}).id]||null);   // v1283 : sax par défaut en Jazz et en Funk ; phraseSon:"synthe" garde l'ancienne voix
- if(_phraseSonGrille==="sax"){ try{ _guitEchPrepare("saxAlto"); }catch(e){} }   // v1282 (v1329 : pas pour le shakuhachi, calculé)
+ if(PHRASE_ECH[_phraseSonGrille]){ try{ _guitEchPrepare(PHRASE_ECH[_phraseSonGrille]); }catch(e){} }   // v1282 (v1329 : pas pour le shakuhachi, calculé)
 if(gr.phraseAuto){ if(!_gridPhraseOn){ _gridPhraseOn=true; _phraseAuto=true; } }   // v951 : la mélodie est la leçon, la grille allume la Phrase
 else if(_phraseAuto){ _gridPhraseOn=false; _phraseAuto=false; }
 if(gr.soloAuto){ if(!_gridSoloOn){ _gridSoloOn=true; _soloAutoAllume=true; try{ _soloReset(); }catch(e){} } }   // v1404 — Jérémy : le Solo allumé d'office sur les grilles où le sax est écrit
@@ -31508,7 +31553,7 @@ window._rang=(function(){
     ligne("Chœur","Chœur",[/^Chœur :/,/^Voyelle :/,/^Niveau chœur :/],premier);
     titre("Les solistes");
     ligne("Solo","Solo",[/^Solo :/,/^Niveau solo :/,/^Voix solo :/,/^(?:Registre|Solo libre|Position)/],D=>{ const e=D.find(x=>/^Solo :/.test(tx(x)) && x.style.display!=="none"); return e?court(tx(e)):"Improvisé"; });
-    ligne("Phrase","(?:Sax|Phrase|Synthé|Shakuhachi)",[/^Niveau (?:sax|phrase|synthé|shakuhachi) :/i,/^Phrase libre :/],premier);
+    ligne("Phrase","(?:Sax|Phrase|Synthé|Shakuhachi|Violon|Clarinette|Accordéon)",[/^Niveau (?:sax|phrase|synthé|shakuhachi|violon|clarinette|accordéon) :/i,/^Phrase libre :/],premier);
     ligne("Koto","Koto",[]);
     titre("Pour s'entraîner");
     const ent=document.createElement("div"); ent.className="rg-e"; R.appendChild(ent);
@@ -31864,7 +31909,7 @@ window._rythme=(function(){
   const FAM=[
     ["Rock",[["rock","Rock","en croches"],["rockPose","Rock","accords posés"],["rockGrave","Rock","3 + 3 + 2"],["ballad","Ballade",""],["ringo","Beatles","Ringo"],["ringo7","Beatles 7/8","Ringo"],["punk","Punk","d-beat"],["rockabilly","Rockabilly","train beat"],["psychobilly","Psychobilly","slap"]]],
     ["Funk",[["funk","Funk","doubles croches"],["funkJB","The One","le 1 d'abord"],["funkFusion","The One","kit fusion"],["funkrock","Funk-rock",""],["disco","Disco","octaves"],["funk7","Funk 7/8","2 + 2 + 3"]]],
-    ["Jazz",[["jazz","Jazz swing",""],["swingLent","Swing lent",""],["bossa","Bossa",""],["pompe","Pompe","traditionnelle"],["pompeSeche","Pompe","sèche"],["pompeSwing","Pompe swing","à trois"],["pompeModerne","Pompe","moderne"],["valse","Valse musette",""]]],
+    ["Jazz",[["jazz","Jazz swing",""],["swingLent","Swing lent",""],["bossa","Bossa",""],["pompe","Pompe","traditionnelle"],["pompeSeche","Pompe","sèche"],["pompeSwing","Pompe swing","à trois"],["pompeModerne","Pompe","moderne"],["pompeGrace","Pompe","coup de grâce"],["pompeVive","Pompe","vive"],["pompeValse","Valse manouche",""],["valse","Valse musette",""]]],
     ["Blues",[["shuffleBlues","Blues shuffle",""],["shuffleStudio","Shuffle de studio","guitare nette"],["boogieShuffle","Boogie shuffle",""],["shuffleHalf","Half-time shuffle",""]]],
     ["Fusion",[["fusionDroit","Fusion droite","feutrée"],["lentPose","Lent, posé","accords et relances"],["fusionEgrene","Fusion égrenée","guitare qui sonne"],["progCycle3","Prog-fusion","cycle de 3"],["progGhost","Prog-fusion","notes fantômes"],["progDemi","Prog-fusion","demi-temps aéré"]]],
     ["Metal",[["metal","Metal","en croches"],["gallop","Heavy","galop"],["djent16","Djent","syncopé"],["breakdown","Metalcore","breakdown"],["doom","Doom","lourd"],["blast","Black","blast"]]],
@@ -33635,7 +33680,7 @@ window._twin=(function(){
   function redessiner(){ if(typeof renderChords==="function") renderChords(); _gridCartesRelire(); if(typeof renderFretboard==="function") renderFretboard(); if(window._ue) _ue.maj(true); maj(); }
   /* les sons de la jumelle se préparent pendant que l'accord en cours finit */
   function preparer(t){ try{ const f=famille(t), B=!_bassTimbreManuel && (t.basseSon || (f && FAMILLE_BASSE_DEFAUT[f.id])); if(B && BASS_ECH[B]) _bassEchPrepare(B);
-    const G=new Set(); if(t.voix==="nylon" || (!t.voix && f && _rhythmVoiceForFamily(f.id)==="nylon") || t.soloGuitare==="nylon") G.add("nylon"); else G.add("acier"); if(t.soloGuitare==="electric" || t.guitare==="electric") G.add("claire"); if(t.son==="crunch" || t.soloSon==="saturee" || t.soloSon==="legere" || (t.chords||[]).some(c=>c.son==="crunch") || Array.isArray(t.riff)) G.add("saturee"); if(t.phraseSon==="sax" || (f && PHRASE_SON_FAMILLE[f.id]==="sax")) G.add("saxAlto"); G.forEach(id=>_guitEchPrepare(id)); }catch(e){} }
+    const G=new Set(); if(t.voix==="nylon" || (!t.voix && f && _rhythmVoiceForFamily(f.id)==="nylon") || t.soloGuitare==="nylon") G.add("nylon"); else G.add("acier"); if(t.soloGuitare==="electric" || t.guitare==="electric") G.add("claire"); if(t.son==="crunch" || t.soloSon==="saturee" || t.soloSon==="legere" || (t.chords||[]).some(c=>c.son==="crunch") || Array.isArray(t.riff)) G.add("saturee"); if(t.phraseSon==="sax" || (f && PHRASE_SON_FAMILLE[f.id]==="sax"&&!t.phraseSon)) G.add("saxAlto"); else if(PHRASE_ECH[t.phraseSon]) G.add(PHRASE_ECH[t.phraseSon]); G.forEach(id=>_guitEchPrepare(id)); }catch(e){} }
 
   function aller(t){ fermer(); const de=actuelle(); if(!de || !t) return;
     if(_gridPlayOn){ preparer(t); _twinAttend={de:_gridJoue||de, gr:t, n:0}; maj(); return; }
