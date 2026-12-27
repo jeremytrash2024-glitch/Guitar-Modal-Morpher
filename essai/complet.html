@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1914 · 27/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1915 · 27/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13053,6 +13053,7 @@ const x1=padSideLeft+sLo*colGap, x2=padSideLeft+sHi*colGap;
 svg.appendChild(el("line",{x1:x1,y1:y,x2:x2,y2:y,stroke:"#2d4a8a","stroke-width":15,"stroke-linecap":"round"}));
 })();
 const hlPc = (opts.highlightPc!==undefined && opts.highlightPc!==null) ? opts.highlightPc : null;
+const _S12=(colorTuning && opts.rolesRootPc!==undefined && opts.rolesRootPc!==null) ? new Set(voicing.map((v,s)=>(v.fret===null||v.fret===undefined)?null:((colorTuning[s]+v.fret-opts.rolesRootPc)%12+12)%12).filter(x=>x!==null)) : null;   // v1915 : les notes de l'accord, vues de sa fondamentale
 voicing.forEach((v,s)=>{
 const x=padSideLeft+s*colGap;
 if(v.fret===null){
@@ -13084,11 +13085,11 @@ if(tuning){ c.style.cursor="pointer"; c.addEventListener("click",()=>voiceFn(cho
 svg.appendChild(c);
 let lblTxt=String(v.fret);
 if(opts.cmLabelMode===1 && colorTuning && opts.rolesRootPc!==undefined && opts.rolesRootPc!==null){
-lblTxt=SEMITONE_DEGREE_LABELS[((notePc-opts.rolesRootPc)%12+12)%12];   // rôles chromatiques
+lblTxt=_degSur12(notePc-opts.rolesRootPc, _S12, opts.nomRole);   // rôles chromatiques
 } else if(opts.cmLabelMode===2 && colorTuning){
 lblTxt=NOTES[((notePc%12)+12)%12];                                     // noms de notes
 } else if(!opts.cmLabelMode && opts.showRoles && npsShowDegrees && colorTuning && opts.rolesRootPc!==undefined && opts.rolesRootPc!==null){
-lblTxt=SEMITONE_DEGREE_LABELS[((notePc-opts.rolesRootPc)%12+12)%12];
+lblTxt=_degSur12(notePc-opts.rolesRootPc, _S12, opts.nomRole);
 }
 if(opts.nomAccord && colorTuning){ const e=_etiquetteDansAccord(notePc, opts.nomAccord); if(e) lblTxt=e; }
 const fretLabel=el("text",{x:x,y:y+3,"font-size":lblTxt.length>1?8:9,fill:isHl?(opts.melodyOnTop?"#2a0016":"#0a2015"):isRoot?"#1a1400":"#0a1226","text-anchor":"middle","font-weight":"700"});
@@ -13101,6 +13102,10 @@ return svg;
 }
 let npsShowDegrees=false;
 const SEMITONE_DEGREE_LABELS=["R","b2","2","b3","3","4","b5","5","b6","6","b7","7"];
+function _degSur12(semi, S, nom){   // v1915 — le degré d'une note lue sur un accord : la quinte augmentée s'écrit #5, pas b6
+const d=((semi%12)+12)%12, n=String(nom||"");
+if(d===8 && (/aug|\+|#5/.test(n) || (!/alt|b13|b6/.test(n) && S && S.has(4) && !S.has(7) && !S.has(10)))) return "#5";
+return SEMITONE_DEGREE_LABELS[d]; }
 let _fbArpMode=0;
 let _fbArp=null;              // {pcs:Set, rootPc, nom} — l'accord courant de la grille
 // v1236 — REPÈRE en paysage (panneau 🎚) : la gamme reste entière, ce qui n'est pas dans le repère pâlit un peu.
@@ -13824,7 +13829,7 @@ const _inArp=_fbA.pcs.has(_pc);
 if(_fbArpMode===2 && !_inArp) continue;   // arpège seul : le reste disparaît
 if(_inArp){
 const _semi=((_pc-_fbA.rootPc)%12+12)%12;
-if(_labelMode==="deg") label=(_fbA.labels && _fbA.labels[_semi]) || (_fbA.gardiner && ({1:"b9",2:"9",5:"11",6:_fbA.b5?"b5":"#11",8:"b13",9:"13"})[_semi]) || ((_fbA.joue && _semi===2) ? "9" : (_fbA.joue && _semi===1) ? "b9" : SEMITONE_DEGREE_LABELS[_semi]);   // v1553 ; v1556 : b9 ; v1705 : 9 11 13
+if(_labelMode==="deg") label=(_fbA.labels && _fbA.labels[_semi]) || (_fbA.gardiner && ({1:"b9",2:"9",5:"11",6:_fbA.b5?"b5":"#11",8:"b13",9:"13"})[_semi]) || ((_fbA.joue && _semi===2) ? "9" : (_fbA.joue && _semi===1) ? "b9" : _degSur12(_semi, new Set([..._fbA.pcs].map(p=>((p-_fbA.rootPc)%12+12)%12)), _fbA.nom));   // v1553 ; v1556 : b9 ; v1705 : 9 11 13
 fill="#4d82e8"; stroke="#6f9cf0"; strokeW=2; dash=""; textOpacity=1;
 if(_semi===0){ stroke="#f5c518"; strokeW=3.5; }
 } else {
@@ -15038,6 +15043,7 @@ diagWrap.appendChild(buildChordDiagramSVG(voicing,{
 rootString,
 highlightTuning:_tuning,
 cmLabelMode:_diagLabelMode(),
+nomRole:c.name,   // v1915
 rolesRootPc:_cr?_cr.pc:null
 }));
 card.appendChild(diagWrap);
