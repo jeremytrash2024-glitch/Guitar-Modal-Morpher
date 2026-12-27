@@ -1,0 +1,12 @@
+/* v1924 — 🩺 Tester le son */
+#testSon{position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;overflow:auto;padding:22px 18px;font-size:16px;line-height:1.35;text-align:left;}
+#testSon>*{max-width:560px;margin-left:auto;margin-right:auto;}
+#testSon h3{margin-top:0;margin-bottom:8px;font-size:20px;}
+#testSon .ts-dit{margin-top:0;margin-bottom:14px;color:#c5d3f5;}
+#testSon .ts-b{display:block;width:100%;min-height:50px;margin-top:10px;border:1px solid #2a3040;border-radius:12px;background:#12151d;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;}
+#testSon .ts-go{background:#234a9c;border-color:#3f78e8;}
+#testSon .ts-l{padding:7px 0;border-bottom:1px solid #20242f;}
+#testSon .ts-l span{display:block;font-size:13.5px;color:#9aa2b5;}
+#testSon .ts-l b{font-size:15.5px;font-weight:600;}
+#testSon .ts-l.mal b{color:#ff9b7a;}
+#testSon .ts-l.bon b{color:#7fe0a0;}
