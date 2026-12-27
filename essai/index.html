@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1924 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1925 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -33462,6 +33462,16 @@ window._sauve=(function(){
 #testSon .ts-l b{font-size:15.5px;font-weight:600;}
 #testSon .ts-l.mal b{color:#ff9b7a;}
 #testSon .ts-l.bon b{color:#7fe0a0;}
+/* v1925 — pendant le test long, le manche reste visible : un bandeau en bas, on ne peut rien toucher */
+#testSon.bandeau{background:none;padding:0;}
+#testSon.bandeau>*{display:none;}
+#testSon.bandeau>.ts-dit{display:block;position:fixed;left:0;right:0;bottom:0;max-width:none;margin:0;padding:12px 16px;background:#234a9c;color:#fff;font-weight:600;text-align:center;}
+#testSon table{width:100%;border-collapse:collapse;font-size:14.5px;}
+#testSon th,#testSon td{padding:7px 4px;border-bottom:1px solid #20242f;text-align:right;white-space:nowrap;}
+#testSon th{color:#9aa2b5;font-weight:500;font-size:13px;}
+#testSon th:first-child,#testSon td:first-child{text-align:left;}
+#testSon tr.mal td{color:#ff9b7a;font-weight:600;}
+#testSon .ts-pied{margin:12px 0 0;color:#9aa2b5;font-size:13px;}
 </style>
 <script>
 // v1924 — 🩺 TESTER LE SON (Jérémy, tablette : « ça hache toujours », impossible à reproduire ici). Une minute : la puissance de l'appareil (sons de charge, muets), trois façons d'ouvrir le moteur de son,
@@ -33489,9 +33499,22 @@ window._testSon=(function(){
       toggleGridPlay(g,document.getElementById("gridPlayBtn")||document.createElement("button")); for(let k=0;k<40&&!_gridPlayOn;k++) await dors(250); await dors(3500); const an=audioCtx.createAnalyser(), x=new Float32Array(an.fftSize=16384); _sortieFinale().connect(an); let fort=0; const e=setInterval(()=>{ an.getFloatTimeDomainData(x); for(const v of x) fort=Math.max(fort,Math.abs(v)); },300);
       const m=await mesure(audioCtx,8000); clearInterval(e); try{ _sortieFinale().disconnect(an); }catch(z){} ligne(nom,(!_gridPlayOn||fort<0.01?"la grille n'a pas joué · ":"")+dire(m)+" · écran en retard de "+m.pire+" ms",m.pct>1||!_gridPlayOn||fort<0.01); stopGridPlay(true); await dors(1200); }
     fini=true; dit.textContent="Terminé. Fais une capture de cet écran et envoie-la-moi."; const b=E("button","ts-b","Fermer (l'app se relance)"); b.type="button"; b.addEventListener("click",()=>location.replace(location.pathname)); V.append(b); }
-  function ouvrir(){ if(V) return; V=E("div"); V.id="testSon"; V.setAttribute("data-nofr",""); dit=E("p","ts-dit","Dure une minute environ. Le son va s'arrêter et repartir. Garde l'écran allumé et ne touche à rien."); L=E("div","ts-liste"); L.hidden=true;
-    const go=E("button","ts-b ts-go","▶ Commencer"), non=E("button","ts-b","Annuler"); go.type=non.type="button"; non.addEventListener("click",()=>{ V.remove(); V=null; }); go.addEventListener("click",()=>{ go.remove(); non.remove(); lancer().catch(e=>{ dit.textContent="Le test s'est arrêté : "+e.message+". Fais quand même une capture."; }); });
-    V.append(E("h3",null,"🩺 Tester le son"),dit,go,non,L); document.body.append(V); }
+  // v1925 — TEST LONG (« ça met environ une minute avant de hacher ») : la grille joue 2 min 30, manche visible ; toutes les 15 s, la vitesse de l'appareil (un petit calcul toujours identique, chronométré) et le son perdu.
+  // Puis arrêt de 5 s et 15 s de plus : si ça hache dès la reprise, c'est l'appareil qui a ralenti ; si c'est reparti net, c'est l'app qui s'encombre.
+  function vitesse(){ let m=1e9; for(let k=0;k<4;k++){ const t=performance.now(); let x=1; for(let i=0;i<400000;i++) x=(x*16807)%2147483647; window.__ts=x; m=Math.min(m,performance.now()-t); } return m; }
+  async function long(){ const N=navigator, dit0=dit; L.textContent=""; let pire=await (async()=>{ let m=1e9; for(let i=0;i<8;i++){ m=Math.min(m,vitesse()); await dors(60); } return m; })(); const ref=pire;
+    V.classList.add("bandeau"); dit.textContent="Je prépare la grille…"; initAudio(); try{ await Promise.race([audioCtx.resume(),dors(1500)]); }catch(e){} applyHomeChoice("style"); const f=STYLE_FAMILIES.find(f=>!f.nouveautes&&f.grids.some(g=>g.id==="prog-echharm-locrien-6")); _currentFamily=f; _selectedGrid=f.grids.find(g=>g.id==="prog-echharm-locrien-6"); enterPlay(); await dors(6000);
+    const g=_activeGrid; g.intro=0; g.batterieDes=0; [_gridBassOn,_gridDrumsOn,_gridSoloOn,_gridPhraseOn,_gridNappeOn,_gridChoeurOn]=[1,1,1,1,1,1].map(Boolean); const joue=async()=>{ toggleGridPlay(g,document.getElementById("gridPlayBtn")||document.createElement("button")); for(let k=0;k<40&&!_gridPlayOn;k++) await dors(250); };
+    const R=[], tranche=async(nom)=>{ const a=lire(audioCtx); let vs=[], pr=0; for(let i=0;i<5;i++){ const m=await mesure(audioCtx,2800); pr=Math.max(pr,m.pire); vs.push(vitesse()); await dors(60); } const z=lire(audioCtx), du=(z.w-a.w)/1000, sur=z.d!==undefined, perdu=sur?z.d-a.d:Math.max(0,du-(z.t-a.t)-0.25); vs.sort((a,b)=>a-b);
+      R.push({nom,v:Math.min(100,Math.round(100*ref/vs[2])),pct:Math.round(100*perdu/du),n:sur?z.n-a.n:"?",pr,stop:!_gridPlayOn}); };
+    await joue(); for(let i=1;i<=10;i++){ dit.textContent="Test long : "+(i-1)*15+" s sur 150. Écoute, et note quand ça hache."; await tranche((i-1)*15+" à "+i*15+" s"); }
+    dit.textContent="Pause de 5 secondes…"; stopGridPlay(true); await dors(5000); dit.textContent="Ça repart : est-ce que ça hache tout de suite ?"; await joue(); await tranche("après la pause"); stopGridPlay(true);
+    V.classList.remove("bandeau"); L.hidden=false; const T=E("table"), tr=(c,...x)=>{ const l=E("tr"); x.forEach(y=>l.append(E(c,null,String(y)))); T.append(l); return l; }; tr("th","Moment","Vitesse","Perdu","Trous","Écran"); R.forEach(x=>{ const l=tr("td",x.nom,x.v+" %",x.stop?"arrêtée":x.pct+" %",x.n,x.pr+" ms"); if(x.pct>1||x.stop) l.className="mal"; }); L.append(T);
+    L.append(E("p","ts-pied",(N.hardwareConcurrency||"?")+" cœurs · "+Math.round(audioCtx.sampleRate/1000)+" kHz · calcul "+ref.toFixed(1)+" ms · "+((document.getElementById("versionBadge")||{}).textContent||"").trim().split(" ")[0]+" · allégé "+(_sonLeger?"oui":"non")));
+    fini=true; dit.textContent="Terminé. Fais une capture de cet écran et envoie-la-moi."; const b=E("button","ts-b","Fermer (l'app se relance)"); b.type="button"; b.addEventListener("click",()=>location.replace(location.pathname)); V.append(b); }
+  function ouvrir(){ if(V) return; V=E("div"); V.id="testSon"; V.setAttribute("data-nofr",""); dit=E("p","ts-dit","Test long : la grille joue un peu moins de 3 minutes, pour voir ce qui change avec le temps. Test court : une minute, instrument par instrument. Garde l'écran allumé et ne touche à rien."); L=E("div","ts-liste"); L.hidden=true;
+    const lg=E("button","ts-b ts-go ts-long","▶ Test long"), go=E("button","ts-b ts-court","▶ Test court"), non=E("button","ts-b","Annuler"); lg.type=go.type=non.type="button"; non.addEventListener("click",()=>{ V.remove(); V=null; }); const part=f=>()=>{ lg.remove(); go.remove(); non.remove(); f().catch(e=>{ V.classList.remove("bandeau"); dit.textContent="Le test s'est arrêté : "+e.message+". Fais quand même une capture."; }); }; go.addEventListener("click",part(lancer)); lg.addEventListener("click",part(long));
+    V.append(E("h3",null,"🩺 Tester le son"),dit,lg,go,non,L); document.body.append(V); }
   const R=document.querySelector("#homeSauve .sv-rang"); if(R){ const h=E("h4",null,"Le son hache ?"), r=E("div","sv-rang"), b=E("button",null,"🩺 Tester le son"); b.type="button"; b.id="tsOuvrir"; b.className=R.querySelector("button").className; b.addEventListener("click",ouvrir); r.append(b); const Z=document.getElementById("homeSauve"); Z.append(h,r); }
   if(/[?&]testson\b/.test(location.search)) setTimeout(ouvrir,600);
   return {ouvrir,mesure,puissance,fini:()=>fini};
