@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1920 · 27/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1921 · 27/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -7615,13 +7615,19 @@ chords:[{name:"Bm7(b9)",beats:8,nuance:"p",basseLigne:[[0,0,3],[3,7,1],[4,12,2],
                 {name:"Fmaj7#5",beats:8,voicing:"1-x-2-2-2-x",scale:"A:melodicMinor:4"},
                 {name:"Em7",beats:8,voicing:"x-7-9-7-8-x",scale:"A:melodicMinor:4"}]},
       // v1030 — Échelle harmonique 6/7 : La locrien #6. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"prog-echharm-locrien-6", soloDb:7.5, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:1", voix:"guitar",
-        name:"Échelle harmonique 6/7 · La locrien #6 — Fa#, la sixte majeure sur la quinte diminuée", tempo:72, groove:"atmos",
-        desc:"Échelle harmonique 6/7 : les sept modes du mineur harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est le plus souvent un doigt qui bouge d'une case, ou la basse seule. Ici : le locrien (Échelle des modes 7/7), dont la sixte Fa monte à Fa#. Basse La, Sol, Fa#, Mib. L'Am7b5 et l'Ebmaj7 ne bougent pas ; le Gm7 devient Gm(maj7) (corde de Ré, case 3 → 4) ; le F7 devient F#dim7 en ne bougeant QUE la basse (case 1 → 2). À écouter : le locrien, étouffé, avec une seule fenêtre : le Fa#, une sixte majeure qui sonne étrange au-dessus de la quinte diminuée. Pour improviser : Mib → Fa# sur l'Am7b5, le ton et demi qui ouvre l'ombre.",
-        chords:[{name:"Am7b5",beats:8,voicing:"5-x-5-5-4-x",scale:"A:harmonicMinor:1"},
-                {name:"Gm(maj7)",beats:8,voicing:"3-x-4-3-3-x",scale:"A:harmonicMinor:1"},
-                {name:"F#dim7",beats:8,voicing:"2-x-1-2-1-x",scale:"A:harmonicMinor:1"},
-                {name:"Ebmaj7",beats:8,voicing:"x-6-8-7-8-x",scale:"A:harmonicMinor:1"}]},
+      {id:"prog-echharm-locrien-6", lecons:{harmonique:3, basses:3, immobile:3, modal:2, voicings:1}, root:"A", scale:"A:harmonicMinor:1", fondamentale:"nom", feel:"droit", intro:1, batterieDes:4, voix:"guitar", guitare:"electric", echo:true, nappeAccord:true, soloGuitare:"electric", soloSon:"saturee", soloAigu:true, phraseSon:"rudess", phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:8.5, basseDb:-10.5, basseHarmoniques:-12, soloDb:-5.5, phraseDb:12.5,   /* v1921 : réécrite */
+name:"La locrien #6 — la basse saute (Échelle harmonique 6/7)", tempo:92, groove:"rockGrave",
+desc:"Le geste : trois doigts restent, seule la basse saute de La à Mi♭. Puis un doigt descend de Sol à Fa#, et la basse refait le même saut. La corde grave d'abord, puis le reste de l'accord. Pour improviser : La locrien #6 partout (La Si♭ Do Ré Mi♭ Fa# Sol). Tiens le Sol sur La m7♭5, puis laisse-le tomber sur le Fa# quand le doigt descend.",
+phrase:[["D#5",0.0,1.0,"vib"],["C5",1.0,0.5],["D5",1.5,0.5],["D#5",2.0,0.5],["G5",2.5,1.5,"vib"],["G5",4.0,0.5],["D#5",4.5,0.5],["C5",5.0,1.0],["D#5",6.0,0.5],["C6",6.5,1.5,"vib"],["D#5",8.0,1.0,"vib"],["C5",9.0,0.5],["D5",9.5,0.5],["D#5",10.0,0.5],["F#5",10.5,1.5,"vib"],["F#5",12.0,0.5],["D#5",12.5,0.5],["C5",13.0,1.0],["F#5",14.0,0.5],["A5",14.5,0.5],["C6",15.0,1.0,"vib"]],
+phrase2:[["A#5",16.0,0.5],["C6",16.5,0.5],["D6",17.0,1.0,"vib"],["C6",18.0,0.25],["A#5",18.25,0.25],["A5",18.5,0.25],["G5",18.75,0.25],["A#5",19.0,1.0],["A5",20.0,0.5],["F#5",20.5,0.5],["D5",21.0,0.5],["F#5",21.5,0.5],["A5",22.0,0.5],["D6",22.5,1.5,"vib"],["D#5",24.0,0.25],["G5",24.25,0.25],["A#5",24.5,0.25],["D6",24.75,0.25],["D#6",25.0,1.5,"vib"],["D6",26.5,0.5],["A#5",27.0,1.0],["C6",28.0,0.5],["D6",28.5,0.5],["F#6",29.0,1.5,"vib"],["D6",30.5,0.25],["C6",30.75,0.25],["A5",31.0,0.25],["F#5",31.25,0.25],["D5",31.5,0.5]],
+chords:[{name:"Am7b5",beats:4,voicing:"5-x-5-5-4-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"b",.5],[3.5,"h",.5]]],basseLigne:[[0,0,1],[1.5,0,1],[3,6,0.5],[3.5,5,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,0,0.5],[2,3,0.5],[2.5,6,0.5],[3,3,0.5],[3.5,5,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"A4",0.5],[0.5,"C5",0.5],[1.0,"D#5",1.5,"glissé vib"],[2.5,"D5",0.25],[2.75,"C5",0.25],[3.0,"D5",0.25],[3.25,"D#5",0.25],[3.5,"G5",0.5]]},
+{name:"Cm/Eb",beats:4,voicing:"x-6-5-5-4-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"n",1,1],[3.5,"n",.5,2]]],basseLigne:[[0,0,1],[1.5,0,1],[3,4,0.5],[3.5,-5,0.5]],basseLigne2:[[0,0,0.5],[0.75,4,0.25],[1.5,0,0.5],[2,9,0.5],[2.5,4,0.5],[3,0,0.5],[3.5,-5,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"C6",1.5,"vib"],[1.5,"A#5",0.25],[1.75,"A5",0.25],[2.0,"G5",0.5],[2.5,"D#5",0.5],[3.0,"G5",1.0]]},
+{name:"Adim7",beats:4,voicing:"5-x-4-5-4-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"b",.5],[3.5,"h",.5]]],basseLigne:[[0,0,1],[1.5,0,1],[3,6,0.5],[3.5,5,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,0,0.5],[2,9,0.5],[2.5,6,0.5],[3,3,0.5],[3.5,5,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"F#5",1.5,"vib"],[1.5,"G5",0.25],[1.75,"F#5",0.25],[2.0,"D#5",0.5],[2.5,"C5",0.5],[3.0,"A4",0.25],[3.25,"C5",0.25],[3.5,"D#5",0.25],[3.75,"F#5",0.25]]},
+{name:"D#dim",beats:4,voicing:"x-6-4-5-4-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"n",1,1],[3.5,"n",.5,2]]],basseLigne:[[0,0,1],[1.5,0,1],[3,3,0.5],[3.5,-9,0.5]],basseLigne2:[[0,0,0.5],[0.75,3,0.25],[1.5,0,0.5],[2,9,0.5],[2.5,6,0.5],[3,3,0.5],[3.5,-9,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"A5",0.25],[0.25,"C6",0.25],[0.5,"D#6",1.5,"vib"],[2.0,"C6",0.25],[2.25,"A5",0.25],[2.5,"F#5",0.25],[2.75,"A5",0.25],[3.0,"C6",1.0,"vib"]]},
+{name:"Gm",beats:4,voicing:"3-x-5-3-3-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"b",.5],[3.5,"h",.5]]],basseLigne:[[0,0,1],[1.5,0,1],[3,7,0.5],[3.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,0,0.5],[2,7,0.5],[2.5,3,0.5],[3,7,0.5],[3.5,0,0.5]],soloEcrit:[[0.0,"D5",0.25],[0.25,"G5",0.25],[0.5,"A#5",0.5],[1.0,"D6",1.5,"glissé vib"],[2.5,"C6",0.5],[3.0,"A#5",0.5],[3.5,"A5",0.5]],soloEcrit2:[]},
+{name:"D/F#",beats:4,voicing:"2-x-4-2-3-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"b",.5],[3.5,"h",.5]]],basseLigne:[[0,0,1],[1.5,0,1],[3,3,0.5],[3.5,8,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,0,0.5],[2,3,0.5],[2.5,8,0.5],[3,3,0.5],[3.5,8,0.5]],soloEcrit:[[0.0,"F#5",1.0],[1.0,"A5",0.5],[1.5,"D6",1.5,"vib"],[3.0,"C6",0.5],[3.5,"A5",0.5]],soloEcrit2:[]},
+{name:"Ebmaj7",beats:4,voicing:"x-6-5-3-3-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"b",.5],[3.5,"h",.5]]],basseLigne:[[0,0,1],[1.5,0,1],[3,7,0.5],[3.5,0,0.5]],basseLigne2:[[0,0,0.5],[0.75,4,0.25],[1.5,0,0.5],[2,7,0.5],[2.5,4,0.5],[3,7,0.5],[3.5,0,0.5]],soloEcrit:[[0.0,"A#5",1.0,"vib"],[1.0,"G5",0.5],[1.5,"D#5",0.5],[2.0,"G5",0.5],[2.5,"A#5",0.5],[3.0,"D#6",1.0,"vib"]],soloEcrit2:[]},
+{name:"D7",beats:4,voicing:"x-5-4-5-3-x",scale:"A:harmonicMinor:1",riff:[[[0,"b",.5],[.5,"h",1],[1.5,"b",.5],[2,"h",1],[3,"n",1,1],[3.5,"n",.5,2]]],basseLigne:[[0,0,1],[1.5,0,1],[3,7,0.5],[3.5,-4,0.5]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.5,0,0.5],[2,7,0.5],[2.5,10,0.5],[3,7,0.5],[3.5,-4,0.5]],soloEcrit:[[0.0,"D6",0.5],[0.5,"C6",0.5],[1.0,"A5",0.5],[1.5,"F#5",0.5],[2.0,"D#5",0.5],[2.5,"D5",1.5,"vib"]],soloEcrit2:[]}]},
       // v1032 — Échelle majeure harmonique 7/7 : La locrien bb7. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"prog-echhmaj-locrien-bb7", basseSortieDb:1, soloDb:8, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:6", voix:"guitar",
         name:"Échelle majeure harm. 7/7 · La locrien bb7 — Solb, la septième diminuée sur la quinte diminuée", tempo:70, groove:"atmos",
@@ -10570,7 +10576,6 @@ const EQUILIBRE_RB={
 "prog-brosh-sept-huit":13,
 "prog-devin-mur-mi":7.5,
 "prog-do-index-si":10.5,
-"prog-echharm-locrien-6":5,
 "prog-echhmaj-locrien-bb7":5,
 "prog-echmel-mixo-b6":8.5,
 "prog-eolien-7":10.5,
@@ -10910,7 +10915,6 @@ const EQUILIBRE_MIX={
 "prog-brosh-sept-huit":9.5,
 "prog-devin-mur-mi":8.5,
 "prog-do-index-si":8.5,
-"prog-echharm-locrien-6":9,
 "prog-echhmaj-locrien-bb7":9,
 "prog-echhong-ionien-5-2":8.5,
 "prog-echmel-mixo-b6":9.5,
@@ -23878,6 +23882,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["prog-echharm-locrien-6","v1921 : La locrien #6 réécrite — la basse saute (Progressif)"],   // v1921
 ["man-echharm-dorien-4","v1920 : La dorien #4 réécrite — un doigt pleure, violon (Manouche)"],   // v1920
 ["man-diminue-grimpe","v1920 : Le diminué grimpe, clarinette (Manouche)"],   // v1920
 ["man-valse-roulotte","v1920 : La valse de la roulotte, accordéon (Manouche)"],   // v1920
@@ -24161,7 +24166,6 @@ const NOUVEAUTES=[
 ["bea-echharm-ionien-5","v1030"],
 ["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
-["prog-echharm-locrien-6","v1030"],
 ["fus-echmel-lydien-dom","v1027"],
 ["jz-echmel-melodique","v1027"],
 ["prog-echmel-mixo-b6","v1027"],
@@ -24333,7 +24337,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="prog-echharm-locrien-6 prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="prog-echmel-mixo-b6 prog-echhmaj-locrien-bb7 jz-echmel-melodique jz-echmel-altere jz-echhmaj-dorien-b5 bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
 const famDe={}, versions={}, grids=[];
 REFAITES.forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>g.id===id)); if(!f||famDe[id]) return; grids.push(f.grids.find(g=>g.id===id)); famDe[id]=f; versions[id]=f.id!=="metal"&&f.id!=="rock"&&id!=="prog-echhong-ionien-5-2"?"v1905 : Solo, Phrase et basse plus forts":"v1902 : Solo plus fort"; });
