@@ -16,7 +16,7 @@ const {chromium}=require('/opt/npm-tools/node_modules/playwright'), path=require
  ok('aucun doublon, 5 grilles, vues Gamme et Gamme + arpège ('+r.cas+' cas, '+r.caches+' cachés)',!r.dbl.length&&r.caches>0,r.dbl); ok('aucune hauteur perdue',!r.perdu.length,r.perdu); ok('seule la corde de Si perd une pastille',!r.dessus.length,r.dessus);
  ok('l\'arpège seul garde toutes ses cases',r.arp>0&&r.arpCache===0,r.arpCache);
  const L=r.boite.lignes, si=L.filter(x=>x[0]===1).map(x=>x[1]).join(), sol=L.filter(x=>x[0]===2).map(x=>x[1]).join(); ok('la boîte à musique : corde de Si = 7 et 10, corde de Sol = 7, 8, 10',si==='7,10'&&sol==='7,8,10',[si,sol]);
- ok('La dim7 = x-0-4-5-4-x',r.dim.length>0&&r.dim.every(v=>v==='x-0-4-5-4-x'),r.dim); ok('les autres grilles gardent leur La dim7 ('+r.autres+')',r.autres>=1);
+ ok('La dim7 = x-0-4-5-4-x',r.dim.length>0&&r.dim.every(v=>v==='x-0-4-5-4-x'),r.dim); ok('aucune autre grille ne garde l\'ancien La dim7 5-x-4-5-4-x (v1935)',r.autres===0,r.autres);
  ok('le Fa du Solo s\'allume sur la pastille qui reste (corde de Sol, case 10)',r.fa&&r.fa.fret===10&&r.fa.string===2,r.fa);
  if(process.argv[3]){ await p.evaluate(()=>document.getElementById('board').scrollIntoView({block:'center'})); await p.waitForTimeout(500); await p.screenshot({path:process.argv[3]}); }
  await p.setViewportSize({width:851,height:393}); await p.waitForTimeout(700); ok('en paysage, rien n\'est caché',await p.evaluate(()=>{ renderFretboard(); return !document.querySelector('#board .bz-double'); }));

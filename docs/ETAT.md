@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1932 · 28/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1934 · 28/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1935 · 28/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1932 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1935 · 28/12 (essai)** — La dim7 en x-0-4-5-4-x partout (« Oui, mon doigté partout ») : 6 accords, 5 grilles (La ultralocrien, La dorien #4 — un doigt pleure, Le diminué grimpe, La valse de la roulotte, La locrien #6). Mêmes notes, même basse ; deux descriptions ajustées. Tests voisins verts (la règle « aucune corde à vide » de manouche1920 et bassesaute1921 accepte cette forme), pompe1919 vert.
 - **v1934 · 28/12 (essai)** — « La boîte à musique cassée », deux demandes de Jérémy : manche cadré, vue Gamme, une hauteur = une seule pastille (on cache la 1re case de la corde de Si quand la dernière de la corde de Sol donne la même note ; vaut pour toutes les grilles, pas pour l'arpège seul, la vue 3nps ni le paysage) ; La dim7 en x-0-4-5-4-x dans cette grille seulement (6 accords 5-x-4-5-4-x ailleurs, inchangés, à proposer). Test `doublon1934-test.js` vert, rouge avant, rouge sous sabotage.
 - **v1933 · 28/12 (essai)** — La altéré, « A et B » : l'ancienne « Échelle mélodique 7/7 » devient « La altéré — trois doigts, trois noms » (swing 112, sax, guitare claire, contrebasse : Si♭ m6 = Mi♭ 9 = La 7#5, mêmes trois notes aux mêmes cases, puis Ré m9) ; nouvelle « L'étau » (`jz-etau`, bossa 122, nylon, clarinette : sur La 7#5 le Ré s'ouvre en Do# et Mi♭, puis se referme). Résolution sur Ré mineur, tout écrit, deux tours, riff2. Crêtes 0,933 et 0,907. Test `altere1933-test.js` vert, rouge sur v1932, rouge sous sabotage. Reste 6 grilles sans mélodie écrite dans « Refaites » ; prochaine : `jz-echhmaj-dorien-b5`.
 - 28/12 — v1932 en stable (demandé par Jérémy : « Les deux sont très bien. Passe en stable et réécrire ») : v1900 à v1932 — aigus du Solo, volumes Rock, Metal et Échelles, grilles réécrites, ❤️ Préférées, autres positions d'un accord, pompe nette, trois Manouche, Son allégé, plus de chargement pendant la lecture, Tester le son. Le dossier provisoire « Refaites » ne se montre plus que dans l'essai (mon choix, dit à Jérémy : c'est son atelier). « Film noir » et « La valse de minuit » validées. Vérifié : index.html, complet.html et l'essai s'ouvrent sans erreur, 7 grilles jouées dans chacun, aucun son de secours. Script patch1932.py, test stable1932-test.js (à relancer à chaque passage en stable). En cours : La altéré, à réécrire.
