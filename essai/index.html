@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1936 · 28/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1937 · 28/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -10021,13 +10021,28 @@ chords:[{name:"Amaj7",beats:8,voicing:"5-x-6-6-5-x",scale:"A:0",basseLigne:[[0,0
 {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,-1,0.5]],soloEcrit:[],soloEcrit2:[[0.5,"A4",0.5],[1.0,"C#5",0.5],[1.5,"E5",0.5],[2.0,"F#5",1.0],[3.0,"A5",0.5],[3.5,"G#5",1.5,"vib"],[5.5,"E5",0.5],[6.0,"C#5",1.5]]},
 {name:"E7",beats:8,voicing:"x-7-9-7-9-x",scale:"A:0",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,10,0.5],[7.5,4,0.5]],soloEcrit:[[0.5,"B4",0.5],[1.0,"E5",0.5],[1.5,"F#5",0.5],[2.0,"D5",1.5,"vib"],[4.0,"E5",0.5],[4.5,"F#5",0.5],[5.0,"G#5",2.5,"vib"]],soloEcrit2:[]}]},
       // v1030 — Échelle harmonique 2/7 : La ionien #5. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"bea-echharm-ionien-5", basseSortieDb:16.5, soloDb:7.5, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:2", voix:"guitar",
-        name:"Échelle harmonique 2/7 · La ionien #5 — Mi#, la quinte augmentée sur un accord majeur", tempo:80, groove:"ringo",
-        desc:"Échelle harmonique 2/7 : les sept modes du mineur harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est le plus souvent un doigt qui bouge d'une case, ou la basse seule. Ici : l'ionien (Échelle des modes 2/7), dont la quinte Mi monte à Mi#, qu'on joue comme un Fa. Basse La, Sol#, Fa#, Fa. L'Amaj7 devient Amaj7#5 (corde de Si, case 5 → 6) ; le G#m7b5 ne bouge pas ; le F#m7 devient F#m(maj7) (corde de Ré, case 2 → 3) ; et le E7 devient Fdim7 en ne bougeant QUE la basse (corde de La, case 7 → 8). À écouter : le majeur avec une quinte qui a envie de monter, l'accord augmenté des ponts des Beatles. Le diminué de la fin est un E7 dont la basse a glissé : il ramène sur La par un demi-ton. Pour improviser : Fa → Fa# sur l'Amaj7#5, la quinte augmentée qui monte à la sixte.",
-        chords:[{name:"Amaj7#5",beats:8,voicing:"5-x-6-6-6-x",scale:"A:harmonicMinor:2"},
-                {name:"G#m7b5",beats:8,voicing:"4-x-4-4-3-x",scale:"A:harmonicMinor:2"},
-                {name:"F#m(maj7)",beats:8,voicing:"2-x-3-2-2-x",scale:"A:harmonicMinor:2"},
-                {name:"Fdim7",beats:8,voicing:"x-8-9-7-9-x",scale:"A:harmonicMinor:2"}]},
+      {id:"bea-echharm-ionien-5", lecons:{harmonique:3, cadences:2, voicings:2, modal:1}, root:"A", scale:"A:harmonicMinor:2", fondamentale:"nom", feel:"droit", intro:1, batterieDes:4, voix:"guitar", guitare:"acoustic", phraseSon:"clarinette", soloSon:"legere", echo:true, nappeAccord:true, soloGuitare:"electric", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:16.5, basseDb:3, basseHarmoniques:-12, soloDb:1.8, phraseDb:3.8,   /* v1937 */
+name:"La ionien #5 — le Fa# baisse la tête (Échelle harmonique 2/7)", tempo:84, groove:"ringo",
+desc:"Le geste : un seul doigt, corde de Si. Case 7, c'est Fa# ; case 6, c'est Fa. D'abord sur La, puis le même geste sur Ré, et Ré majeur devient mineur. Pour improviser : La ionien #5 partout (La Si Do# Ré Fa Fa# Sol#). Tiens le Fa#, puis laisse-le tomber sur le Fa en même temps que le doigt.",
+phrase:[["C#5",0.0,0.5],["D5",0.5,0.5],["F#5",1.0,2.5,"vib"],["F5",4.0,2.0,"vib"],["C#5",6.5,0.5],["B4",7.0,0.5],["A5",16.0,1.0],["G#5",17.0,0.5],["F#5",17.5,2.0,"vib"],["F5",20.0,0.5],["G#5",20.5,0.5],["A5",21.0,2.5,"vib"]],
+phrase2:[["F#5",8.0,1.0],["A5",9.0,0.5],["D6",9.5,2.0,"vib"],["F5",12.0,0.5],["A5",12.5,0.5],["D6",13.0,0.5],["F6",13.5,2.0,"vib"],["D6",15.5,0.5],["B5",24.0,0.5],["C#6",24.5,0.5],["D6",25.0,1.0,"vib"],["B5",26.0,0.5],["F#5",26.5,1.0,"vib"],["G#5",28.0,1.0],["F5",29.0,0.5],["C#5",29.5,2.0,"vib"]],
+chords:[{name:"F#m/A",beats:4,voicing:"5-x-7-6-7-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.4],[1.5,"h",0.9],[2.5,"h",0.4],[3,"h",0.9]]], riff2:[[[0,"b",1.4],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,-1,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,4,0.9],[3,-1,0.9]],soloEcrit:[],soloEcrit2:[[0.5,"C#5",0.5],[1.0,"F#5",0.5],[1.5,"A5",2.0,"vib"]]},
+{name:"Aaug",beats:4,voicing:"5-x-7-6-6-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.9],[2,"h",0.4],[2.5,"h",1.3]]], riff2:[[[0,"p",2.4],[2.5,"h",0.4],[3,"h",0.4],[3.5,"h",0.4]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,4,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,-4,0.9],[3,4,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"C#6",1.0,"vib"],[1.0,"A5",0.5],[1.5,"G#5",0.5],[2.0,"F5",1.5,"vib"]]},
+{name:"D",beats:4,voicing:"x-5-7-7-7-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.4],[1.5,"h",0.9],[2.5,"h",0.4],[3,"h",0.9]]], riff2:[[[0,"b",0.9],[0.5,"h",0.9],[1.5,"h",1.4],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,-5,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,4,0.9],[3,-5,0.9]],soloEcrit:[[0.5,"A4",0.5],[1.0,"D5",0.5],[1.5,"F#5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Dm",beats:4,voicing:"x-5-7-7-6-x",scale:"A:harmonicMinor:2",riff:[[[0,"b",0.9],[0.5,"h",0.9],[1.5,"h",1.4],[3,"h",0.9]]], riff2:[[[0,"p",1.9],[2,"h",0.4],[2.5,"h",1.3]]], basseLigne:[[0,0,1.9],[2.5,-5,0.4],[3,-6,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,3,0.9],[3,-6,0.9]],soloEcrit:[[0.0,"F5",2.5,"vib"],[3.0,"D5",0.5],[3.5,"C#5",0.5]],soloEcrit2:[]},
+{name:"F#m/A",beats:4,voicing:"5-x-7-6-7-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.4],[1.5,"h",0.9],[2.5,"h",0.4],[3,"h",0.9]]], riff2:[[[0,"p",2.4],[2.5,"h",0.4],[3,"h",0.4],[3.5,"h",0.4]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,-1,0.9]],basseLigne2:[[0,0,1.4],[1.5,4,0.4],[2,9,0.9],[3,-1,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"C#6",0.5],[0.5,"B5",0.5],[1.0,"A5",0.5],[1.5,"F#5",2.0,"vib"]]},
+{name:"Aaug",beats:4,voicing:"5-x-7-6-6-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.9],[2,"h",0.4],[2.5,"h",1.3]]], riff2:[[[0,"b",1.4],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2.5,-4,0.4],[3,4,0.9]],basseLigne2:[[0,0,1.4],[1.5,-1,0.4],[2,-4,0.9],[3,4,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"F5",1.0,"vib"],[1.0,"A5",0.5],[1.5,"C#6",2.0,"vib"]]},
+{name:"Bm",beats:4,voicing:"x-2-4-4-3-x",scale:"A:harmonicMinor:2",riff:[[[0,"b",0.9],[0.5,"h",0.9],[1.5,"h",1.4],[3,"h",0.9]]], riff2:[[[0,"p",1.4],[1.5,"h",0.9],[2.5,"h",0.4],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,3,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,7,0.9],[3,3,0.9]],soloEcrit:[[0.0,"D6",1.0],[1.0,"C#6",0.5],[1.5,"B5",2.0,"vib"]],soloEcrit2:[]},
+{name:"C#7",beats:4,voicing:"x-4-3-4-2-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",1.9],[2,"h",0.4],[2.5,"h",1.3]]], riff2:[[[0,"p",2.4],[2.5,"h",0.4],[3,"h",0.4],[3.5,"h",0.4]]], basseLigne:[[0,0,1.9],[2.5,0,0.4],[3,-5,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,4,0.9],[3,-5,0.9]],soloEcrit:[[0.0,"B5",0.5],[0.5,"G#5",0.5],[1.0,"F5",2.0,"vib"],[3.5,"G#5",0.5]],soloEcrit2:[]}]},
+{id:"bea-quatuor-pluie", lecons:{harmonique:3, cadences:2, voicings:2, modal:1}, root:"A", scale:"A:harmonicMinor:2", fondamentale:"nom", feel:"droit", intro:1, batterieDes:2, voix:"nylon", phraseSon:"violon", soloSon:"claire", echo:true, nappeAccord:true, soloGuitare:"electric", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:9.8, basseDb:1.6, basseHarmoniques:-12, soloDb:9, phraseDb:12.8,   /* v1937 */
+name:"Le quatuor sous la pluie — La ionien #5", tempo:132, groove:"ringo",
+desc:"Le geste : de Fa# m à La aug/Fa, le Fa# du bas et celui du haut glissent ensemble d'une case ; les deux doigts du milieu restent. Des coups secs, comme des archets. Pour improviser : La ionien #5 partout (La Si Do# Ré Fa Fa# Sol#). Sur Fa# m, tourne autour du Fa# ; sur La aug et Do# 7, pose-toi sur le Fa.",
+phrase:[["C#5",0.0,0.5],["F#5",0.5,0.5],["A5",1.0,1.5,"vib"],["G#5",3.0,0.5],["F#5",3.5,0.5],["C#5",4.0,2.5,"vib"],["F#5",16.0,0.5],["A5",16.5,0.5],["D6",17.0,2.0,"vib"],["C#6",19.5,0.5],["B5",20.0,1.0],["A5",21.0,2.5,"vib"]],
+phrase2:[["F5",8.0,0.5],["A5",8.5,0.5],["C#6",9.0,1.5,"vib"],["D6",11.0,0.5],["C#6",11.5,0.5],["F6",12.0,2.5,"vib"],["C#6",15.0,0.5],["B5",24.0,0.5],["C#6",24.5,0.5],["G#5",25.0,2.0,"vib"],["B5",27.5,0.5],["G#5",28.0,1.0],["F5",29.0,2.5,"vib"]],
+chords:[{name:"F#m",beats:8,voicing:"x-9-7-6-7-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[1,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]]], riff2:[[[0,"p",0.4],[0.5,"h",0.4],[1.5,"h",0.4],[2.5,"h",0.4]],[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[3,"h",0.4],[3.5,"h",0.4]]], basseLigne:[[0,0,0.9],[1,0,0.4],[2,7,0.9],[3,3,0.9],[4,0,0.9],[5,0,0.4],[6,3,0.9],[7,-1,0.9]],basseLigne2:[[0,0,0.9],[1,0,0.9],[2,7,0.9],[3,3,0.9],[4,12,0.9],[5,7,0.5],[5.5,5,0.4],[6,3,0.9],[7,-1,0.9]],soloEcrit:[],soloEcrit2:[[0.5,"F#5",0.5],[1.0,"G#5",0.5],[1.5,"A5",2.0,"vib"],[4.0,"F#5",0.5],[4.5,"C#5",0.5],[5.0,"F#5",2.5,"vib"]]},
+{name:"Aaug/F",beats:8,voicing:"x-8-7-6-6-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[1.5,"h",0.4],[3,"h",0.4]]], riff2:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[0.5,"h",0.4],[1.5,"h",0.4],[2.5,"h",0.4]]], basseLigne:[[0,0,0.9],[1,0,0.4],[2,4,0.9],[3,8,0.9],[4,0,0.9],[5,0,0.4],[6,4,0.9],[7,8,0.9]],basseLigne2:[[0,0,0.9],[1,0,0.9],[2,4,0.5],[2.5,6,0.4],[3,8,0.9],[4,12,0.9],[5,8,0.9],[6,4,0.9],[7,8,0.9]],soloEcrit:[[0.5,"F5",0.5],[1.0,"A5",0.5],[1.5,"C#6",2.0,"vib"],[4.0,"B5",0.5],[4.5,"A5",0.5],[5.0,"F5",2.5,"vib"]],soloEcrit2:[]},
+{name:"D",beats:8,voicing:"x-5-7-7-7-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[1,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]]], riff2:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[3,"h",0.4],[3.5,"h",0.4]]], basseLigne:[[0,0,0.9],[1,0,0.4],[2,-5,0.9],[3,4,0.9],[4,0,0.9],[5,0,0.4],[6,-5,0.9],[7,0,0.9]],basseLigne2:[[0,0,0.9],[1,0,0.9],[2,-5,0.9],[3,4,0.9],[4,0,0.5],[4.5,4,0.4],[5,-5,0.9],[6,-1,0.9],[7,0,0.9]],soloEcrit:[],soloEcrit2:[[0.5,"D5",0.5],[1.0,"F#5",0.5],[1.5,"A5",2.0,"vib"],[4.0,"C#6",0.5],[4.5,"D6",0.5],[5.0,"A5",2.5,"vib"]]},
+{name:"C#7",beats:8,voicing:"x-4-3-4-2-x",scale:"A:harmonicMinor:2",riff:[[[0,"p",0.4],[1,"h",0.4],[2,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[1.5,"h",0.4],[3,"h",0.4]]], riff2:[[[0,"p",0.4],[1,"h",0.4],[2.5,"h",0.4],[3,"h",0.4]],[[0,"p",0.4],[0.5,"h",0.4],[1.5,"h",0.4],[2.5,"h",0.4]]], basseLigne:[[0,0,0.9],[1,0,0.4],[2,-5,0.9],[3,4,0.9],[4,0,0.9],[5,0,0.4],[6,-5,0.9],[7,-8,0.9]],basseLigne2:[[0,0,0.9],[1,0,0.9],[2,-5,0.9],[3,4,0.9],[4,0,0.9],[5,-5,0.5],[5.5,-4,0.4],[6,-5,0.9],[7,-8,0.9]],soloEcrit:[[0.0,"G#5",0.5],[0.5,"B5",0.5],[1.0,"C#6",1.5,"vib"],[3.0,"B5",0.5],[3.5,"G#5",0.5],[4.0,"F5",2.5,"vib"],[7.0,"G#5",0.5],[7.5,"F5",0.5]],soloEcrit2:[]}]},
       // v1032 — Échelle majeure harmonique 3/7 : La majeur harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"bea-echhmaj-majeur-harm", basseSortieDb:17.5, soloDb:7.5, phraseDb:1.5,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMajor:0", voix:"guitar",
         name:"Échelle majeure harm. 3/7 · La majeur harmonique — Fa, la sixte mineure dans le majeur", tempo:84, groove:"ringo",
@@ -10433,7 +10448,6 @@ const EQUILIBRE_RB={
 "bea-deux-doigts-re":14.5,
 "bea-doigt-monte":15,
 "bea-echelle-ionien":14.5,
-"bea-echharm-ionien-5":14.5,
 "bea-echhmaj-majeur-harm":14,
 "bea-forme-glisse":13.5,
 "bea-mi-majeur-interdit":14,
@@ -10679,7 +10693,6 @@ const EQUILIBRE_MIX={
 "bea-deux-doigts-re":11.5,
 "bea-doigt-monte":11.5,
 "bea-echelle-ionien":11.5,
-"bea-echharm-ionien-5":11.5,
 "bea-echhmaj-majeur-harm":11.5,
 "bea-forme-glisse":10.5,
 "bea-mi-majeur-interdit":11.5,
@@ -23927,6 +23940,8 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["bea-echharm-ionien-5","v1937 : La ionien #5 réécrite — le Fa# baisse la tête, ballade (Beatles)"],   // v1937
+["bea-quatuor-pluie","v1937 : Le quatuor sous la pluie — La ionien #5, coups d'archet (Beatles)"],   // v1937
 ["jz-echhmaj-dorien-b5","v1936 : La dorien b5 réécrite — un chagrin en Sol majeur, swing, violon et guitare (Jazz)"],   // v1936
 ["jz-echmel-altere","v1933 : La altéré réécrite — trois doigts, trois noms (Jazz)"],   // v1933
 ["jz-etau","v1933 : L'étau — La altéré se referme sur Ré mineur, bossa (Jazz)"],   // v1933
@@ -24213,7 +24228,6 @@ const NOUVEAUTES=[
 ["fus-echhmaj-lydien-b3","v1032"],
 ["bea-echhmaj-majeur-harm","v1032"],
 ["metal-echhmaj-phrygien-b4","v1032"],
-["bea-echharm-ionien-5","v1030"],
 ["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
 ["fus-echmel-lydien-dom","v1027"],
@@ -24384,7 +24398,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="bea-echharm-ionien-5 bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="bea-echhmaj-majeur-harm fus-echhmaj-lydien-b3 fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
   if(!/\/essai\//.test(location.pathname)) return null;   // v1932 : l'atelier reste dans l'essai
 const famDe={}, versions={}, grids=[];
