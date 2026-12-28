@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1932 · 28/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1941 · 28/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1942 · 28/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1932 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1942 · 28/12 (essai)** — Étiquettes des accords (« Oui, corrige-les ») : 9, 11, 13, b9, #9, b13, bb7 au lieu de 2, 4, 6, b2, b3, b6, 6 (sus et m6 inchangés), cartes et arpège du manche, dans `_degSur12`. Pastille dorée = la fondamentale, plus la note la plus grave ; rien de doré quand le doigté ne l'a pas (Ré m9 x-8-7-5-5-x n'a pas de Ré : l'annonce de la v1941 était fausse). Test `etiquettes1942-test.js <fichier> <fichier v1941>`, toutes les cartes, sabotage rouge.
 - **v1941 · 28/12 (essai)** — La lydien dominant (« B ») : « le Ré# ne bouge pas » remplace l'ancienne « Échelle mélodique 2/7 » (`fus-echmel-lydien-dom`, Fusion ♩ 92, nylon, sax, guitare claire) : Mi maj7 x-7-6-4-4-x · La 7#11 5-x-5-6-4-x · Sol# m7 4-x-4-4-4-x · Do# m9 x-4-2-4-4-x · Mi maj7 · La 7#11 · Si 7 x-2-4-2-4-x (8 temps). Ré# corde de Si case 4 partout ; Mi majeur, sauf La 7#11 (Sol# → Sol, tenu par la mélodie aux deux tours). Test `rediese1941-test.js` vert, rouge avant, rouge sous sabotage. Idées gardées : A « Un La 7, trois lumières » (♩ 104 : La 13 5-x-5-6-7-x · La 7 5-x-5-6-5-x · La 7#11 5-x-5-6-4-x · Si/La 5-x-4-4-4-x ; proche de fus-govan-dominante-tiroirs et fus-melodique-quinte-dessous) ; C « Si sur quatre basses » (♩ 96, synthé lead : Si/La 5-x-4-4-4-x · Si/Sol 3-x-4-4-4-x · Si/Fa# 2-x-4-4-4-x · Si/Mi 0-x-4-4-4-x). Refaites : 21 restent, dont 1 sans mélodie écrite : `cla-echharm-mineur`.
 - **v1940 · 28/12 (essai)** — Accords #11 : la pastille dit #11, plus b5 (« Oui »). `_degSur12` (cartes et manche, par le nom) et `_ficheRole` (fiches à imprimer, encre comme les 9 et 13). 46 cartes changent sur 1271, rien d'autre. Test `onze1940-test.js <fichier> <fichier v1939>`. **Vu, pas touché : sur les 7alt la pastille dit b6 (b13 attendu), sur les m9 elle dit 2 (9 attendu), et sur Ré m9 x-8-7-5-5-x la pastille dorée est sur la b3 (note grave), pas sur la fondamentale.**
 - **28/12** — v1939 validée par Jérémy : « J'aime bien. C'est à la fois mineur et flottant. Le rythme est très bien. » (nylon sèche, riff n1 à n5 de patch1939 : à reprendre). Il se sert de La lydien dominant par moments.

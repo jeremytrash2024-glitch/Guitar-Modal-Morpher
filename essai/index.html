@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1941 · 28/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1942 · 28/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -13198,7 +13198,7 @@ svg.appendChild(c);
 } else {
 const relFret=v.fret-startFret;
 const y=padTop+(relFret-0.5)*rowH;
-const isRoot = (opts.nomAccord && colorTuning && opts.rolesRootPc!==undefined && opts.rolesRootPc!==null)
+const isRoot = (colorTuning && opts.rolesRootPc!==undefined && opts.rolesRootPc!==null)
 ? (((colorTuning[s]+v.fret)%12+12)%12===((opts.rolesRootPc%12)+12)%12)
 : opts.rootString===s;
 const notePc = colorTuning ? ((colorTuning[s]+v.fret)%12+12)%12 : null;
@@ -13233,6 +13233,11 @@ function _degSur12(semi, S, nom){   // v1915 — le degré d'une note lue sur un
 const d=((semi%12)+12)%12, n=String(nom||"");
 if(d===8 && (/aug|\+|#5/.test(n) || (!/alt|b13|b6/.test(n) && S && S.has(4) && !S.has(7) && !S.has(10)))) return "#5";
 if(d===6 && /#11/.test(n)) return "#11";   // v1940
+if(d===8 && /alt|b13/.test(n)) return "b13";   // v1942
+if(d===9 && /13/.test(n)) return "13";
+if(d===9 && /dim7/.test(n)) return "bb7";
+if(!/sus/.test(n) && (S && (S.has(3)||S.has(4)) || /9|11|13/.test(n))){ if(d===1) return "b9"; if(d===2) return "9"; if(d===5) return "11"; if(d===3 && S && S.has(4) && !/^[A-G][#b]?m(?!aj)/.test(n)) return "#9"; }
+if(d===2 && /sus/.test(n) && /9/.test(n)) return "9";
 return SEMITONE_DEGREE_LABELS[d]; }
 let _fbArpMode=0;
 let _fbArp=null;              // {pcs:Set, rootPc, nom} — l'accord courant de la grille
