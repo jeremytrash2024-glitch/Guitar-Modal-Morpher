@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1939 · 28/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1941 · 28/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -9710,13 +9710,18 @@ chords:[{name:"Amaj7",beats:4,voicing:"5-x-6-6-5-x",scale:"A:0",basseLigne:[[0,0
 {name:"E7",beats:4,voicing:"x-7-9-7-9-7",scale:"A:0",basseLigne:[[0,0],[0,16],[2.5,12],[3.5,4]]}]},
 
       // v1027 — Échelle mélodique 2/7 : La lydien dominant. Cousine d'une grille de l'Échelle des modes, une note changée
-      {id:"fus-echmel-lydien-dom", rythmeDb:6, basseSortieDb:5.5, soloDb:5, phraseDb:0,   /* v1905 : mesurés */ lecons:{melodique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:melodicMinor:3", voix:"guitar",
-        name:"Échelle mélodique 2/7 · La lydien dominant — Ré#, la quarte augmentée sur un accord de septième", tempo:100, groove:"fusionDroit",
-        desc:"Échelle mélodique 2/7 : les sept modes du mineur mélodique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille de la première Échelle des modes, avec UNE seule note changée ; sur le manche, c'est presque toujours un doigt qui bouge d'une case. Ici : le mixolydien (Échelle des modes 3/7), dont la quarte Ré monte à Ré#. Basse La, Sol, Fa#, Mi. Le A7 et le F#m7 ne bougent pas ; le Gmaj7 devient Gmaj7#5 (corde de Si, case 3 → 4) et l'Em7 devient Em(maj7) (corde de Sol, case 7 → 8). À écouter : le Ré# remplace le Ré deux fois et pousse vers le Mi. C'est la dominante qui sourit, le son du jazz-rock. Pour improviser : appuie Ré# sur le A7, c'est la #11.",
-        chords:[{name:"A7",beats:8,voicing:"5-x-5-6-5-x",scale:"A:melodicMinor:3"},
-                {name:"Gmaj7#5",beats:8,voicing:"3-x-4-4-4-x",scale:"A:melodicMinor:3"},
-                {name:"F#m7",beats:8,voicing:"2-x-2-2-2-x",scale:"A:melodicMinor:3"},
-                {name:"Em(maj7)",beats:8,voicing:"x-7-9-8-8-x",scale:"A:melodicMinor:3"}]},
+      {id:"fus-echmel-lydien-dom", lecons:{melodique:3, cadences:2, voicings:2, modal:1}, root:"E", scale:"E:major:0", fondamentale:"nom", feel:"droit", intro:1, batterieDes:4, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:11.5, basseDb:4.5, basseHarmoniques:-12, soloDb:10.5, phraseDb:7,   /* v1941 */
+name:"La lydien dominant — le Ré# ne bouge pas (Échelle mélodique 2/7)", tempo:92, groove:"funkFusion",
+desc:"Le geste : pose un doigt sur le Ré#, corde de Si case 4, et laisse-le là du début à la fin. Les autres bougent autour. Pour improviser : Mi majeur partout (Mi Fa# Sol# La Si Do# Ré#). Quand La 7#11 passe, une seule note change, Sol# devient Sol : c'est La lydien dominant. Tiens ce Sol, puis reviens au Sol#.",
+phrase:[["G#5",0.0,1.0,"vib"],["F#5",1.0,0.5],["D#5",1.5,2.0,"vib"],["E5",4.5,0.5],["G5",5.0,1.0,"vib"],["F#5",6.0,0.5],["D#5",6.5,1.0,"vib"],["B4",16.0,0.5],["D#5",16.5,0.5],["G#5",17.0,2.5,"vib"],["F#5",24.0,0.5],["A5",24.5,0.5],["D#5",25.0,2.5,"vib"],["F#5",28.0,0.5],["G#5",28.5,0.5],["A5",29.0,0.5],["F#5",29.5,2.0,"vib"]],
+phrase2:[["F#5",8.0,0.5],["D#5",8.5,0.5],["G#5",9.0,2.5,"vib"],["E5",12.0,1.0,"vib"],["D#5",13.0,0.5],["C#5",13.5,0.5],["G#5",14.0,1.5,"vib"],["G5",20.5,1.0,"vib"],["F#5",21.5,0.5],["E5",22.0,0.5],["D#5",22.5,1.0,"vib"]],
+chords:[{name:"Emaj7",beats:4,voicing:"x-7-6-4-4-x",scale:"E:major:0",riff:[[[0,"p",1.2],[1.5,"h",0.2],[2.5,"h",0.9]]], riff2:[[[0,"p",0.22],[1,"h",0.18],[1.75,"h",1.1],[3.25,"h",0.18]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.4],[3.5,4,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.4],[3,9,0.4],[3.5,4,0.4]],soloEcrit:[],soloEcrit2:[[0.5,"B5",0.5],[1.0,"G#5",0.5],[1.5,"D#6",2.0,"vib"]]},
+{name:"A7#11",beats:4,voicing:"5-x-5-6-4-x",scale:"A:melodicMinor:3",riff:[[[0,"p",0.3],[0.75,"h",0.2],[1.5,"h",1.6],[3.5,"h",0.25]]], riff2:[[[0,"p",0.9],[1.5,"h",0.18],[2.25,"h",0.18],[3,"h",0.8]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.4],[3.5,-2,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.4],[3,4,0.4],[3.5,-2,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"C#6",0.5],[0.5,"A5",0.5],[1.0,"G5",2.0,"vib"],[3.5,"F#5",0.5]]},
+{name:"G#m7",beats:4,voicing:"4-x-4-4-4-x",scale:"E:major:0",riff:[[[0,"p",1.2],[1.5,"h",0.2],[2.5,"h",0.9]]], riff2:[[[0.5,"h",0.8],[1.75,"h",0.2],[2.5,"h",1.1]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.4],[3.5,3,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.4],[3,10,0.4],[3.5,3,0.4]],soloEcrit:[[0.0,"B5",1.0],[1.0,"G#5",0.5],[1.5,"D#5",2.0,"vib"]],soloEcrit2:[]},
+{name:"C#m9",beats:4,voicing:"x-4-2-4-4-x",scale:"E:major:0",riff:[[[0.5,"h",0.8],[1.75,"h",0.2],[2.5,"h",1.1]]], riff2:[[[0,"p",0.22],[1,"h",0.18],[1.75,"h",1.1],[3.25,"h",0.18]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,-5,0.4],[3.5,-7,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,-5,0.4],[3,-2,0.4],[3.5,-7,0.4]],soloEcrit:[[0.5,"E5",0.5],[1.0,"G#5",0.5],[1.5,"B5",2.0,"vib"]],soloEcrit2:[]},
+{name:"Emaj7",beats:4,voicing:"x-7-6-4-4-x",scale:"E:major:0",riff:[[[0,"p",1.2],[1.5,"h",0.2],[2.5,"h",0.9]]], riff2:[[[0,"p",0.9],[1.5,"h",0.18],[2.25,"h",0.18],[3,"h",0.8]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.4],[3.5,4,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.4],[3,11,0.4],[3.5,4,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"G#5",0.5],[0.5,"B5",0.5],[1.0,"D#6",0.5],[1.5,"E6",1.5,"vib"],[3.5,"D#6",0.5]]},
+{name:"A7#11",beats:4,voicing:"5-x-5-6-4-x",scale:"A:melodicMinor:3",riff:[[[0,"p",0.3],[0.75,"h",0.2],[1.5,"h",1.6],[3.5,"h",0.25]]], riff2:[[[0,"p",0.22],[1,"h",0.18],[1.75,"h",1.1],[3.25,"h",0.18]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.4],[3.5,4,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.4],[3,6,0.4],[3.5,4,0.4]],soloEcrit:[[0.0,"G5",1.5,"vib"],[1.5,"A5",0.5],[2.0,"B5",0.5],[2.5,"C#6",1.0,"vib"]],soloEcrit2:[]},
+{name:"B7",beats:8,voicing:"x-2-4-2-4-x",scale:"E:major:0",riff:[[[0,"p",1.2],[1.5,"h",0.2],[2.5,"h",0.9]],[[0.5,"h",0.8],[1.75,"h",0.2],[2.5,"h",1.1]]], riff2:[[[0,"p",0.9],[1.5,"h",0.18],[2.25,"h",0.18],[3,"h",0.8]],[[0,"p",0.3],[0.75,"h",0.2],[1.5,"h",1.6],[3.5,"h",0.25]]], basseLigne:[[0,0,1.2],[1.75,0,0.25],[2.5,7,0.9],[4,0,1.2],[5.75,0,0.25],[6.5,4,0.4],[7.5,-5,0.4]],basseLigne2:[[0,0,0.7],[0.75,0,0.25],[1.75,0,0.25],[2.5,7,0.9],[4,0,0.7],[4.75,0,0.25],[5.75,-5,0.25],[6.5,4,0.4],[7.5,-5,0.4]],soloEcrit:[],soloEcrit2:[[0.0,"F#6",1.5,"vib"],[1.5,"D#6",0.5],[2.0,"C#6",0.5],[2.5,"B5",1.5,"vib"],[4.5,"A5",0.5],[5.0,"F#5",0.5],[5.5,"D#5",2.0,"vib"]]}]},
       // v1032 — Échelle majeure harmonique 2/7 : La lydien b3. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"fus-echhmaj-lydien-b3", lecons:{harmonique:3, voicings:3, modal:1}, root:"A", scale:"A:harmonicMajor:3", fondamentale:"nom", feel:"droit", intro:1, batterieDes:2, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, rythmeDb:12, basseDb:4, basseHarmoniques:-12, soloDb:8.8, phraseDb:7,   /* v1939 */
 name:"La lydien b3 — un doigt descend l'escalier (Échelle majeure harm. 2/7)", tempo:100, groove:"funkFusion",
@@ -10547,7 +10552,6 @@ const EQUILIBRE_RB={
 "fus-dorien-glisse-b5":14,
 "fus-dorien-lydien-b5":18.5,
 "fus-e-pedal-lydom":3,
-"fus-echmel-lydien-dom":4,
 "fus-gardiner-cm-tour":6,
 "fus-gardiner-neosoul-re":5.5,
 "fus-golden-hour":5.5,
@@ -10809,7 +10813,6 @@ const EQUILIBRE_MIX={
 "fus-dorien-lydien-b5":13,
 "fus-e-pedal-lydom":10,
 "fus-echhong-oriental":9,
-"fus-echmel-lydien-dom":11,
 "fus-gardiner-cm-tour":10,
 "fus-gardiner-neosoul-re":9.5,
 "fus-golden-hour":10,
@@ -13216,7 +13219,7 @@ lblTxt=NOTES[((notePc%12)+12)%12];                                     // noms d
 lblTxt=_degSur12(notePc-opts.rolesRootPc, _S12, opts.nomRole);
 }
 if(opts.nomAccord && colorTuning){ const e=_etiquetteDansAccord(notePc, opts.nomAccord); if(e) lblTxt=e; }
-const fretLabel=el("text",{x:x,y:y+3,"font-size":lblTxt.length>1?8:9,fill:isHl?(opts.melodyOnTop?"#2a0016":"#0a2015"):isRoot?"#1a1400":"#0a1226","text-anchor":"middle","font-weight":"700"});
+const fretLabel=el("text",{x:x,y:y+3,"font-size":lblTxt.length>2?7:lblTxt.length>1?8:9,fill:isHl?(opts.melodyOnTop?"#2a0016":"#0a2015"):isRoot?"#1a1400":"#0a1226","text-anchor":"middle","font-weight":"700"});
 fretLabel.textContent=lblTxt;
 fretLabel.style.pointerEvents="none";
 svg.appendChild(fretLabel);
@@ -13229,6 +13232,7 @@ const SEMITONE_DEGREE_LABELS=["R","b2","2","b3","3","4","b5","5","b6","6","b7","
 function _degSur12(semi, S, nom){   // v1915 — le degré d'une note lue sur un accord : la quinte augmentée s'écrit #5, pas b6
 const d=((semi%12)+12)%12, n=String(nom||"");
 if(d===8 && (/aug|\+|#5/.test(n) || (!/alt|b13|b6/.test(n) && S && S.has(4) && !S.has(7) && !S.has(10)))) return "#5";
+if(d===6 && /#11/.test(n)) return "#11";   // v1940
 return SEMITONE_DEGREE_LABELS[d]; }
 let _fbArpMode=0;
 let _fbArp=null;              // {pcs:Set, rootPc, nom} — l'accord courant de la grille
@@ -19896,8 +19900,9 @@ const FICHE_ROLES={un:"#c8960c", tierce:"#2f66d0", quinte:"#2e9a4a", sept:"#d039
 function _ficheRole(iv, semis){
 const S=(semis||[]).map(x=>((x-semis[0])%12+12)%12), dim7=S.includes(3)&&S.includes(6)&&S.includes(9);
 const a3=S.includes(3)||S.includes(4), a7=S.includes(10)||S.includes(11)||dim7;   // v1180 : 9, 11, 13 quand l'accord a sa tierce ou sa septième ; 2 et 4 pour les sus
-const lab={0:"1",1:"b9",2:(a3||a7)?"9":"2",3:"b3",4:"3",5:(a3||a7)?"11":"4",6:"b5",7:"5",8:"#5",9:dim7?"bb7":(a7?"13":"6"),10:"b7",11:"7"}[iv];
-const coul = iv===0 ? FICHE_ROLES.un : (iv===3||iv===4) ? FICHE_ROLES.tierce : (iv===6||iv===7||iv===8) ? FICHE_ROLES.quinte : (iv===10||iv===11||(iv===9&&dim7)) ? FICHE_ROLES.sept : FICHE_ENCRE;
+const onze=S.includes(4)&&S.includes(7);   // v1940 : la quinte juste est là, donc c'est une #11
+const lab={0:"1",1:"b9",2:(a3||a7)?"9":"2",3:"b3",4:"3",5:(a3||a7)?"11":"4",6:onze?"#11":"b5",7:"5",8:"#5",9:dim7?"bb7":(a7?"13":"6"),10:"b7",11:"7"}[iv];
+const coul = iv===0 ? FICHE_ROLES.un : (iv===3||iv===4) ? FICHE_ROLES.tierce : ((iv===6&&!onze)||iv===7||iv===8) ? FICHE_ROLES.quinte : (iv===10||iv===11||(iv===9&&dim7)) ? FICHE_ROLES.sept : FICHE_ENCRE;
 return {coul, lab}; }
 function _ficheLegende(parent, xDroite, y, avecB){   // « ● 1  ● 3  ● 5  ● 7 », calé à droite
 const g=_ficheEl("g",{class:"fiche-legende"}, parent), L=[["1",FICHE_ROLES.un],["3",FICHE_ROLES.tierce],["5",FICHE_ROLES.quinte],["7",FICHE_ROLES.sept]].concat(avecB ? [["B · basse ajoutée","#8a8f9c"]] : []);
@@ -23943,6 +23948,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-echmel-lydien-dom","v1941 : La lydien dominant réécrite — le Ré# ne bouge pas (Fusion)"],   // v1941
 ["fus-echhmaj-lydien-b3","v1939 : La lydien b3 réécrite — un doigt descend l'escalier, nylon sèche (Fusion)"],   // v1939
 ["bea-echhmaj-majeur-harm","v1938 : La majeur harmonique réécrite — le dernier slow, sax et guitare (Beatles)"],   // v1938
 ["bea-echharm-ionien-5","v1937 : La ionien #5 réécrite — le Fa# baisse la tête, ballade (Beatles)"],   // v1937
@@ -24233,7 +24239,6 @@ const NOUVEAUTES=[
 ["metal-echhmaj-phrygien-b4","v1032"],
 ["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
-["fus-echmel-lydien-dom","v1027"],
 ["metal-echmel-dorien-b2","v1027"],
 ["metal-echmel-locrien-2","v1027"],
 ["cin-echelle-lydien","v1024"],
@@ -24401,7 +24406,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="fus-echmel-lydien-dom cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
   if(!/\/essai\//.test(location.pathname)) return null;   // v1932 : l'atelier reste dans l'essai
 const famDe={}, versions={}, grids=[];
