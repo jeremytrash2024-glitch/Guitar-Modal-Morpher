@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1942 · 28/12</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1943 · 28/12</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -10234,13 +10234,18 @@ chords:[{name:"Eaug",beats:2,voicing:"x-7-6-5-5-x",scale:"C:symmetric:2",basseLi
 
 
       // v1030 — Échelle harmonique 4/7 : La mineur harmonique. Cousine d'une grille d'une Échelle précédente, une note changée
-      {id:"cla-echharm-mineur", rythmeDb:1.5, basseSortieDb:11.5, soloDb:6.5, phraseDb:0,   /* v1905 : mesurés */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:harmonicMinor:0", voix:"guitar",
-        name:"Échelle harmonique 4/7 · La mineur harmonique — Sol#, la sensible dans le mineur", tempo:66, groove:"classique",
-        desc:"Échelle harmonique 4/7 : les sept modes du mineur harmonique, tous sur La, du plus clair au plus sombre. Chacun est le cousin d'une grille d'une Échelle précédente, avec UNE seule note changée ; sur le manche, c'est le plus souvent un doigt qui bouge d'une case, ou la basse seule. Ici : l'éolien (Échelle des modes 5/7), dont la septième Sol monte à Sol#. Basse La, Sol#, Fa, Mi. L'Am7 devient Am(maj7) (corde de Ré, case 5 → 6) ; le G7 devient G#dim7 en ne bougeant QUE la basse (case 3 → 4) ; le Fmaj7 ne bouge pas ; l'Em7 devient E7 (corde de Si, case 8 → 9), la corde de Mi aiguë à vide sonne toujours. À écouter : le mineur de Bach et de Vivaldi. La sensible Sol# tire vers La, et entre Fa et Sol# il y a le ton et demi qui donne sa tension au mode. Pour improviser : Fa → Sol# → La sur le E7, la montée qui conclut.",
-        chords:[{name:"Am(maj7)",beats:8,voicing:"5-x-6-5-5-x",scale:"A:harmonicMinor:0"},
-                {name:"G#dim7",beats:8,voicing:"4-x-3-4-3-x",scale:"A:harmonicMinor:0"},
-                {name:"Fmaj7",beats:8,voicing:"1-x-2-2-1-x",scale:"A:harmonicMinor:0"},
-                {name:"E7",beats:8,voicing:"x-7-9-7-9-0",scale:"A:harmonicMinor:0"}]},
+      {id:"cla-echharm-mineur", lecons:{harmonique:2, cadences:2, voicings:2, modal:1}, root:"A", scale:"A:harmonicMinor:0", fondamentale:"nom", feel:"droit", intro:1, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"violon", soloGuitare:"nylon", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"uprightReel", basseHauteurReelle:true, rythmeDb:12, basseDb:14, basseHarmoniques:-12, soloDb:14, phraseDb:12,   /* v1943 */
+name:"La mineur harmonique — le Sol# veut rentrer chez lui (Échelle harmonique 4/7)", tempo:63, groove:"classique",
+desc:"Le geste : corde de Ré. Case 6, c'est Sol#, ça se retient ; case 7, c'est La, ça rentre. Le même doigt le fait trois fois, sur des accords différents. Pour improviser : La mineur harmonique partout (La Si Do Ré Mi Fa Sol#). Tiens le Sol# tant que le doigt est en case 6, puis pose le La en même temps que lui.",
+phrase:[["E5",0.0,1.0],["G#5",1.0,2.5,"vib"],["A5",4.0,2.5,"vib"],["B5",7.0,0.5],["C6",7.5,0.5],["F5",16.0,1.0],["A5",17.0,0.5],["D6",17.5,2.0,"vib"],["B5",20.0,1.0],["F5",21.0,0.5],["G#5",21.5,2.0,"vib"]],
+phrase2:[["E5",8.5,0.5],["B5",9.0,0.5],["G#5",9.5,2.0,"vib"],["A5",12.0,1.0],["C6",13.0,0.5],["E6",13.5,2.0,"vib"],["A5",24.0,3.0,"vib"],["C6",28.0,0.5],["B5",28.5,0.5],["A5",29.0,2.5,"vib"]],
+chords:[{name:"Am(maj7)",beats:4,voicing:"5-x-6-5-5-x",scale:"A:harmonicMinor:0",riff:[[[0,"b",3.6],[1,"h",0.9],[2,"h",1.7]]], riff2:[[[0,"b",3.6],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2,7,1.9]],basseLigne2:[[0,0,1.4],[1.5,7,0.4],[2,7,0.9],[3,0,0.9]],soloEcrit:[],soloEcrit2:[[0.5,"C5",0.5],[1.0,"E5",0.5],[1.5,"G#5",2.0,"vib"]]},
+{name:"Am",beats:4,voicing:"5-x-7-5-5-x",scale:"A:harmonicMinor:0",riff:[[[0,"p",2.4],[2.5,"h",0.5],[3,"h",0.9]]], riff2:[[[0,"b",3.6],[1.5,"h",1.4],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2,3,0.9],[3,-4,0.9]],basseLigne2:[[0,0,1.4],[1.5,3,0.4],[2,7,0.9],[3,-4,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"A5",1.5,"vib"],[1.5,"B5",0.5],[2.0,"C6",1.5,"vib"]]},
+{name:"E7",beats:4,voicing:"x-7-6-7-5-x",scale:"A:harmonicMinor:0",riff:[[[0,"b",3.6],[1,"h",0.9],[2,"h",1.7]]], riff2:[[[0,"p",2.4],[2.5,"h",0.5],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2,4,0.9],[3,7,0.9]],basseLigne2:[[0,0,1.4],[1.5,4,0.4],[2,7,0.9],[3,4,0.9]],soloEcrit:[[0.0,"B5",1.0],[1.0,"G#5",0.5],[1.5,"D5",0.5],[2.0,"E5",0.5],[2.5,"G#5",1.0,"vib"]],soloEcrit2:[]},
+{name:"Am/E",beats:4,voicing:"x-7-7-5-5-x",scale:"A:harmonicMinor:0",riff:[[[0,"b",3.6],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]]], riff2:[[[0,"b",3.6],[1,"h",0.9],[2,"h",1.7]]], basseLigne:[[0,0,1.9],[2,5,0.9],[3,8,0.9]],basseLigne2:[[0,0,1.4],[1.5,0,0.4],[2,5,0.9],[3,8,0.9]],soloEcrit:[[0.0,"A5",2.0,"vib"],[2.5,"E5",0.5],[3.0,"C5",0.5],[3.5,"E5",0.5]],soloEcrit2:[]},
+{name:"Dm",beats:4,voicing:"x-5-7-7-6-x",scale:"A:harmonicMinor:0",riff:[[[0,"b",3.6],[1,"h",0.9],[2,"h",1.7]]], riff2:[[[0,"b",3.6],[1.5,"h",1.4],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2,-5,0.9],[3,-9,0.9]],basseLigne2:[[0,0,1.4],[1.5,3,0.4],[2,-5,0.9],[3,-9,0.9]],soloEcrit:[],soloEcrit2:[[0.0,"D6",1.0],[1.0,"A5",0.5],[1.5,"F5",2.0,"vib"]]},
+{name:"E7b9",beats:4,voicing:"x-7-6-7-6-x",scale:"A:harmonicMinor:0",riff:[[[0,"p",2.4],[2.5,"h",0.5],[3,"h",0.9]]], riff2:[[[0,"b",3.6],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]]], basseLigne:[[0,0,1.9],[2,7,0.9],[3,4,0.9]],basseLigne2:[[0,0,1.4],[1.5,4,0.4],[2,7,0.9],[3,4,0.9]],soloEcrit:[],soloEcrit2:[[0.5,"D5",0.5],[1.0,"F5",0.5],[1.5,"B5",0.5],[2.0,"G#5",1.5,"vib"]]},
+{name:"Am",beats:8,voicing:"5-x-7-5-5-x",scale:"A:harmonicMinor:0",riff:[[[0,"b",3.6],[0.5,"h",1.4],[2,"h",0.9],[3,"h",0.9]],[[0,"p",2.4],[2.5,"h",0.5],[3,"h",0.9]]], riff2:[[[0,"b",3.6],[1.5,"h",1.4],[3,"h",0.9]],[[0,"b",3.6],[1,"h",0.9],[2,"h",1.7]]], basseLigne:[[0,0,1.9],[2,7,1.9],[4,3,1.9],[6,0,1.9]],basseLigne2:[[0,0,1.4],[1.5,3,0.4],[2,7,1.9],[4,3,1.9],[6,0,1.9]],soloEcrit:[[0.0,"A5",2.5,"vib"],[3.0,"E5",0.5],[3.5,"C5",0.5],[4.0,"A4",3.0,"vib"]],soloEcrit2:[]}]},
       // v1033 — Échelle hongroise 3/7 : La mineur hongrois. Cousine d'une grille d'une Échelle précédente, une note changée
       {id:"cla-echhong-hongrois", nappeAccord:true, accordsSecs:true, intro:1, soloSon:"claire", soloDb:2, phraseDb:-4.5, phraseSon:"shakuhachi", phraseAuto:true, soloAuto:true, soloGuitare:"electric", echo:true,   /* v1506 — sur le modèle « Cinq boîtes » (Jérémy) : basse écrite qui marche, voix tenue sur la note qui fait le mode, Solo en petite phrase qui retombe sur elle */ rythmeDb:15.5, basseDb:7.5,   /* v1504 : sur le téléphone, on n'entendait que les harmoniques de la basse (dont la 7e, basse d'un quart de ton, qui frotte contre l'accord) : basse plus bas, guitare devant */ lecons:{harmonique:3, modal:2, voicings:1}, fondamentale:"nom", root:"A", scale:"A:hungarianMinor:0", voix:"guitar",
         name:"Échelle hongroise 3/7 · La mineur hongrois — Ré#, la quarte augmentée dans le mineur harmonique", tempo:64, groove:"classique",
@@ -10528,7 +10533,6 @@ const EQUILIBRE_RB={
 "cla-bach-choral-picarde":5,
 "cla-bach-prelude-do":4,
 "cla-bach-toccata":4,
-"cla-echharm-mineur":8.5,
 "cla-haendel-quintes":6,
 "cla-purcell-ground":1.5,
 "cla-tarrega-lagrima":7,
@@ -10781,7 +10785,6 @@ const EQUILIBRE_MIX={
 "cla-beethoven-napolitaine":9,
 "cla-chopin-prelude4":5,
 "cla-debussy-voiles":7,
-"cla-echharm-mineur":14,
 "cla-echhong-hongrois":6,
 "cla-folia-corde-si":11.5,
 "cla-grieg-matin":5,
@@ -17859,6 +17862,7 @@ if(!_gridVivant) return 1;
 const phase=(idx%8)/8;
 return 0.92+0.08*Math.sin(phase*Math.PI*2);
 }
+function _grooveABatterie(n){ const g=DRUM_GROOVES[n]; return !g || !g.drum || [g.drum,g.drumB].some(d=>d && Object.values(d).some(l=>Array.isArray(l) && l.length)); }   // v1943
 function _fillNow(idx){ return _gridVivant && (idx%8===7); }  // fill à la 8e mesure du cycle
 let _gridGrooveLock=null;
 const _grooveTrace=[];
@@ -18023,7 +18027,7 @@ if(typeof _scheduleKotoBar==="function") _scheduleKotoBar(barStart, barBeats, be
 if(typeof _scheduleTaikoBar==="function") _scheduleTaikoBar(barStart, barBeats, beatSec, bar===nBars-1, chord, {barIdx:barIdx, finGrille:(chordIdx % gr.chords.length)===gr.chords.length-1 && bar===nBars-1});   // v1343 : taiko (grooves décalés aussi) ; v1447 : l'accord choisit le motif ; v1448 : appel, réponse, fin de phrase
 if(typeof _scheduleMetroBar==="function"){
 _scheduleMetroBar(barStart, gr, _gridGrooveName(chord, sig), beatSec, chord);
-if(_fillNow(chordIdx) && bar===nBars-1 && typeof playDrum==="function"){
+if(_fillNow(chordIdx) && _grooveABatterie(_gridGrooveName(chord, sig)) && bar===nBars-1 && typeof playDrum==="function"){
 const base=barStart+Math.max(0, barBeats-1)*beatSec;
 for(let k=0;k<4;k++){ try{ playDrum("snare", base+k*(beatSec/4), (0.22+k*0.08)*_humV()); }catch(e){} }
 }
@@ -18550,7 +18554,7 @@ _scheduleNappeBar(barStart, chord, voicingMidi, barBeats, beatSec,
 }
 if(typeof _scheduleMetroBar==="function"){
 _scheduleMetroBar(barStart, gr, _gridGrooveName(chord, sig), beatSec, chord);
-if(_fillNow(chordIdx) && bar===nBars-1 && typeof playDrum==="function"){
+if(_fillNow(chordIdx) && _grooveABatterie(_gridGrooveName(chord, sig)) && bar===nBars-1 && typeof playDrum==="function"){
 const base=barStart+Math.max(0, barBeats-1)*beatSec;
 // v1043 : le roulement saute les temps où le groove frappe déjà la caisse claire (sinon deux coups au même instant, +6 dB)
 const _rgN=_gridGrooveName(chord, sig), _rgV=(DRUM_GROOVES[_rgN] && DRUM_GROOVES[_rgN].roulement) || "snare";   // v1066 : la darbouka roule au tek, pas à la caisse claire
@@ -23965,6 +23969,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["cla-echharm-mineur","v1943 : La mineur harmonique réécrite — le Sol# veut rentrer chez lui, violon et nylon (Classique)"],   // v1943
 ["fus-echmel-lydien-dom","v1941 : La lydien dominant réécrite — le Ré# ne bouge pas (Fusion)"],   // v1941
 ["fus-echhmaj-lydien-b3","v1939 : La lydien b3 réécrite — un doigt descend l'escalier, nylon sèche (Fusion)"],   // v1939
 ["bea-echhmaj-majeur-harm","v1938 : La majeur harmonique réécrite — le dernier slow, sax et guitare (Beatles)"],   // v1938
@@ -24254,7 +24259,6 @@ const NOUVEAUTES=[
 ["fus-echhong-oriental","v1033"],
 ["metal-echhong-ultraphrygien","v1033"],
 ["metal-echhmaj-phrygien-b4","v1032"],
-["cla-echharm-mineur","v1030"],
 ["metal-echharm-phrygien-dom","v1030"],
 ["metal-echmel-dorien-b2","v1027"],
 ["metal-echmel-locrien-2","v1027"],
@@ -24423,7 +24427,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903 — PROVISOIRE : « Refaites », les grilles aux volumes refaits en v1902, à écouter (Jérémy). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="cla-echharm-mineur prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
+const REFAITES="prog-echhong-ionien-5-2 metal-grieg-roi metal-malmsteen-sensible metal-malmsteen-bach metal-haendel-ballade metal-megadeth-mi metal-megadeth-kiko metal-becker-sweep metal-becker-si-reste metal-croche-volee metal-heavy-phrygien metal-black-blast metal-djent-poly metal-djent-locrien metal-echelle-phrygien metal-echelle-locrien metal-echmel-dorien-b2 metal-echmel-locrien-2 metal-echharm-phrygien-dom metal-echhmaj-phrygien-b4".split(" ");
 function _groupeRefaites(){
   if(!/\/essai\//.test(location.pathname)) return null;   // v1932 : l'atelier reste dans l'essai
 const famDe={}, versions={}, grids=[];
