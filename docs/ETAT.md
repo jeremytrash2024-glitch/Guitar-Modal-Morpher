@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1950 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1954 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1955 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1950 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1955 · 30/12 (essai)** — La locrien #2 (`metal-echmel-locrien-2`, l'ancienne « Échelle mélodique 6/7 ») : la guitare folk réécrite mesure par mesure (Jérémy : « J'aime beaucoup celle-ci aussi mais la guitare rythmique peut être améliorée pour que ça sonne moins répétitif »). Elle rejouait la même mesure de huit croches du début à la fin ; maintenant trois tours différents (arpèges qui respirent ; roulés, notes pincées et doubles croches quand le Solo tient ; grandes résonances). **Accords, doigtés, Solo, basse, tempo et son inchangés : il l'aime, ne pas la réécrire.** Moteur : `riff3` (trois tours de guitare, comptés depuis le lancement), force du coup en 5e valeur d'un riff. Rythmique −17,2 (avant −16,2). Encore dans Refaites, à en sortir s'il valide. Test `folk1955-test.js`. À écouter par lui.
+- **À retenir, rythmique** : ne plus écrire une guitare de deux mesures répétées sous tous les accords (La dorien b2 a ce défaut ; une réécriture est prête, pas publiée, il ne l'a pas demandée). **À retenir, chemins (30/12, « indique mieux les chemins »)** : donner le chemin entier avec les mots de l'écran, par exemple « Accueil → 🎸 Jouer sur un style → 🆕 Nouveautés → 1re ligne », dire essai ou stable, et nommer la grille à chaque réponse.
 - **30/12 — Modèle pour les grilles Metal à réécrire : « Le mur qui monte en Mi »** (`prog-devin-mur-mi`). Jérémy : « Celle-ci est excellente, d'ailleurs pour t'en inspirer pour les autres grilles Metal je te conseille de regarder sa construction. » **On n'y touche pas, son saturé compris.** Ce qu'elle fait, lu dans le code et mesuré :
   1. *Durées inégales qui se resserrent, puis tout s'ouvre* : 8 8 8 4 4 temps, puis 16 sur l'accord d'arrivée (♩ 72, 40 s par tour).
   2. *Un seul trajet* : la main monte tout le long, la basse va en sens contraire, et on arrive quelque part.
