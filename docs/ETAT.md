@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1950 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1950 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1951 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1950 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1951 · 30/12 (essai)** — « Choisir une grille » : le surnom s'affiche dans la liste sous le nom du mode (« la ronde des six »), sur une ligne. Jérémy, deux fois : « Je ne la trouve pas » ; proposé, « Oui ». Une ligne de moins à l'écran. Test `surnom1951-test.js`.
 - **30/12 — v1950 en stable** (Jérémy : « pour la ronde des six : oui. Ensuite passe en stable ») : v1945 à v1950. Test `stable1944-test.js`, complété par la ronde et le serpent.
 - **v1950 · 30/12** — « La ronde des six » rallongée comme le serpent. Ronde et pont intacts ; partie nouvelle en accords posés (nouveau rythme `progPose`), 8 temps chacun : Fa# m x-x-4-6-7-5 · Ré x-5-7-7-7-x · Do# x-4-6-6-6-x (la même forme glisse d'une case), puis la même chose avec un doigt plus bas : Fa# m(maj7) x-x-4-6-6-5 · Ré m x-5-7-7-6-x · Do# maj7 x-4-6-5-6-x. 65 s par tour au lieu de 35 ; troisième mélodie ; la mélodie entre au 11e accord (melodieDes). Moteur : `db` dans la guitare d'un rythme. Niveaux −19,7 / −18 / −23 / −23 à −26. Test `ronde1950-test.js` (remplace ronde1947). À écouter par lui.
 - **v1949 · 30/12 (essai)** — « Le serpent à sept temps » validé et rallongé (Jérémy : « Celle-ci est très bien. Si tu peux ajouter de quoi la rallonger c'est bien parce que je m'habitue vite aux patterns »). Première partie intacte ; deuxième partie de six accords en 4/4, 8 temps chacun, arpèges (nouveau rythme `metalOuvert`) : Ré m x-5-7-7-6-x · Fa x-8-7-5-6-x · La m7 5-x-5-5-5-x · Si♭ maj7 6-x-7-7-6-x · Ré m · Mi m7♭5 x-7-8-7-8-x ; la main reste cases 5 à 8, la basse marche. 54 s par tour au lieu de 32. Troisième mélodie (phrase3 + **`soloEcrit3`**, nouveau) : clarinette et guitare dans le même accord. Trois mélodies × deux rythmiques et basses : six tours (plus de 5 minutes) avant une répétition exacte. **`melodieDes:10`** (nouveau) : au lancement, la mélodie entre au 11e accord, au lieu d'un tour entier de rythmique. **À retenir : il s'habitue vite aux motifs ; prévoir d'office deux parties qui s'opposent et trois mélodies. Et vérifier la hauteur jouée par la basse : sur la corde de La, au-dessus de la case 5, le moteur la joue une octave plus bas.** Test `serpent1949-test.js` (remplace serpent1948). À écouter par lui.

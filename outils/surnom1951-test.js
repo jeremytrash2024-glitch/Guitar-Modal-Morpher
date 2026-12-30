@@ -1,0 +1,12 @@
+// node outils/surnom1951-test.js <fichier> — « Choisir une grille » : le surnom d'une grille se lit dans la liste sans la toucher, sur une ligne, et la recherche le montre aussi
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),F=process.argv[2]||'essai/complet.html';
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let ko=0;const ok=(n,v,d)=>{if(!v)ko++;console.log((v?'ok    ':'ROUGE ')+n+(v||d===undefined?'':' → '+JSON.stringify(d)))};
+for(const [w,h] of [[360,740],[740,330]]){const p=await b.newPage({viewport:{width:w,height:h},isMobile:true,hasTouch:true}),err=[];p.on('pageerror',e=>err.push(e.message));await p.goto('http://127.0.0.1:8766/'+F,{waitUntil:'load',timeout:120000});await p.waitForTimeout(2500);
+const lire=()=>p.evaluate(()=>[...document.querySelectorAll('.cg-r')].map(r=>{const s=r.querySelector('.cg-s'),n=r.querySelector('strong');return {id:r.dataset.id,n:n.textContent,s:s?s.textContent:'',h:s?s.getBoundingClientRect().height:0,larg:r.scrollWidth<=r.clientWidth+1,haut:Math.round(r.getBoundingClientRect().height)}}));
+await p.evaluate(()=>applyHomeChoice('style'));await p.waitForTimeout(400);await p.locator('*:visible',{hasText:/Nouveautés/}).last().click();await p.waitForTimeout(500);const L=await lire(),r=L.find(x=>x.id==='prog-echhong-ionien-5-2'),v=L.find(x=>x.id==='metal-echelle-phrygien');
+ok(w+' : les surnoms se lisent sans toucher la ligne',!!r&&r.s==='la ronde des six'&&v.s==='le serpent à sept temps',[r,v]);
+ok(w+' : une seule ligne de surnom, rien ne déborde, pas de surnom vide',L.every(x=>x.h<26&&x.larg)&&L.filter(x=>x.s).length>5,L.filter(x=>x.h>=26||!x.larg).slice(0,3));
+await p.evaluate(()=>{document.querySelector('.cg-r[data-id="prog-echhong-ionien-5-2"]>button').click()});await p.waitForTimeout(400);const o=(await lire()).find(x=>x.id==='prog-echhong-ionien-5-2');ok(w+' : ligne ouverte, le sous-titre entier, une seule fois',o.s==='la ronde des six (Échelle hongroise 2/7)'&&await p.evaluate(()=>document.querySelectorAll('.cg-r.ouvert .cg-s').length===1),o);
+if(process.env.CAP&&w<h){await p.evaluate(()=>{document.querySelector('.cg-r.ouvert>button').click();document.querySelector('.cg-l').parentNode.scrollTop=0});await p.waitForTimeout(300);await p.screenshot({path:process.env.CAP});}
+ok(w+' : aucune erreur JS',!err.length,err.slice(0,2));await p.close();}
+console.log(ko?'ROUGE':'VERT');await b.close();process.exit(ko?1:0)})();
