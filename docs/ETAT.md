@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1950 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1951 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1952 · 30/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1950 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1952 · 30/12 (essai)** — Échelles 3/7, La locrien (« C ») : « La locrien — la porte murée » remplace l'ancienne « Échelle des modes 7/7 » (`metal-echelle-locrien`, Metal, ♩ 132, guitare claire, shakuhachi, saturée). Partie 1, valse en arpèges, 6 temps chacun : La m7♭5 5-x-5-5-4-x · Mi♭ maj7 x-6-8-7-8-x · Ré m7 x-5-7-5-6-x · Sol m7 3-x-3-3-3-x · La m7♭5 · Mi♭ maj7 · Do m7 x-3-5-3-4-x · Fa 7 x-8-7-8-6-x : le Fa 7 appelle Si♭ et tombe sur La m7♭5. Partie 2, ajoutée à la maquette, 4/4 posé, 8 temps chacun, la porte s'ouvre : Si♭ 6-x-8-7-6-x · Ré m/La 5-x-7-7-6-x · Sol m 3-x-5-3-3-x · Mi♭ x-6-5-3-4-x · Si♭ · Ré m/La · Do m x-3-5-5-4-x · Fa 7. 51 s par tour, trois mélodies, mélodie au 9e accord. Nouveaux rythmes `metalValse` et `metalPose`. Niveaux −19,6 / −17 / −23 / −22,6. Refaites : 17 restent ; échelle suivante `metal-echmel-dorien-b2`. Test `porte1952-test.js`. À écouter par lui.
+- **Idées gardées, La locrien (30/12)** : A « Le même doigt trahit », ♩ 84, arpèges clairs, violon : La m7 5-x-5-5-5-x · La m7♭5 5-x-5-5-4-x · Do x-3-5-5-5-x · Do m x-3-5-5-4-x · Sol m7 3-x-3-3-3-x · Si♭ 6-x-8-7-6-x (8 temps ; La m7 et Do en phrygien). B « L'escalier sans palier », ♩ 112, rythmique saturée, synthé lead : La m7♭5 (8) · Do m x-3-5-5-4-x · Ré m x-5-7-7-6-x · Mi♭ x-6-5-3-4-x · Fa x-8-7-5-6-x (4 chacun) · Sol m 3-x-5-3-3-x (8) · Si♭ 6-x-8-7-6-x (8).
 - **v1951 · 30/12 (essai)** — « Choisir une grille » : le surnom s'affiche dans la liste sous le nom du mode (« la ronde des six »), sur une ligne. Jérémy, deux fois : « Je ne la trouve pas » ; proposé, « Oui ». Une ligne de moins à l'écran. Test `surnom1951-test.js`.
 - **30/12 — v1950 en stable** (Jérémy : « pour la ronde des six : oui. Ensuite passe en stable ») : v1945 à v1950. Test `stable1944-test.js`, complété par la ronde et le serpent.
 - **v1950 · 30/12** — « La ronde des six » rallongée comme le serpent. Ronde et pont intacts ; partie nouvelle en accords posés (nouveau rythme `progPose`), 8 temps chacun : Fa# m x-x-4-6-7-5 · Ré x-5-7-7-7-x · Do# x-4-6-6-6-x (la même forme glisse d'une case), puis la même chose avec un doigt plus bas : Fa# m(maj7) x-x-4-6-6-5 · Ré m x-5-7-7-6-x · Do# maj7 x-4-6-5-6-x. 65 s par tour au lieu de 35 ; troisième mélodie ; la mélodie entre au 11e accord (melodieDes). Moteur : `db` dans la guitare d'un rythme. Niveaux −19,7 / −18 / −23 / −23 à −26. Test `ronde1950-test.js` (remplace ronde1947). À écouter par lui.
