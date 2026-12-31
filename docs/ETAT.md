@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1964 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1968 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1969 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1964 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1969 · 31/12 (essai)** — « La croche volée », basse réécrite (Jérémy : « C'est mieux mais la basse a trop de notes. À la place, plus de rythme serait mieux je pense »). Avant, elle doublait le riff de la guitare (9 ou 10 notes par mesure). Maintenant : fondamentale répétée avec la grosse caisse, octave en accent, silences, 4 à 6 coups par mesure ; elle se tait à la fin de la mesure de sept croches. La guitare garde le riff ; un charleston compte sous la basse seule. **À retenir : « un vrai rôle » pour la basse, c'est le rythme et un motif, pas doubler un riff rapide ; peu de hauteurs, des silences, calée sur la grosse caisse.** Test `miphrygien1966-test.js`.
 - **v1968 · 31/12 (essai)** — « La croche volée » ouvre doucement (Jérémy : « l'autre démarre trop vite »). Mesuré sur la v1966 : la basse partait tout de suite dans le riff, guitare et batterie pleines à 4 s, synthé à 8 s. Ajoutés devant : quatre accords de deux mesures (La m7, Do maj7, Sol, Fa maj7), la chanson à une note par temps, guitare claire et nappe, sans batterie, la basse au troisième ; puis le riff à la basse seule (16,5 s), la guitare avec une batterie légère (20 s), tout le groupe (24 s). La suite est intacte ; un tour dure 68 s. **À retenir (2e fois, après « Le Sib chante en haut ») : jamais un riff rapide dès la première seconde ; une ouverture calme, puis des paliers.** Piège : une mesure de basse sans note écrite fait rejouer la fondamentale par l'app. Tempo inchangé (116) : si c'est lui qui gêne, le baisser. Test `miphrygien1966-test.js`.
 - **v1967 · 31/12 (essai)** — « La basse mène la danse » dans ❤️ Préférées (17 grilles).
 - **v1966 · 30/12 (essai)** — nouvelle grille Fusion « La basse mène la danse » (`fus-basse-mene`), Mi phrygien, ♩ 104, 24 mesures, trois tours : la basse a le thème, trois chants différents quand elle est seule ; sax et guitare claire échangent leurs places au 2e tour, se partagent chaque mesure au 3e. La famille Fusion baisse la basse d'environ 5 dB par rapport à la maquette (faite en Metal) : remontée d'autant. Test `miphrygien1966-test.js` (les deux grilles).
