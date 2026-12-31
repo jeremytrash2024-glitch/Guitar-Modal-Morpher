@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1996 · 31/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1996 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1997 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1996 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,8 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **Chantier à part, demandé par Jérémy le 31/12 : le chug (cordes étouffées)**, dans une conversation dédiée : `docs/passation-chug.md`. Rien à remettre dans une grille avant qu'il ait validé un son.
+- **v1997 · 31/12 (essai)** — « Megadeth en duel — le Mi martèle, les accords montent » (`metal-megadeth-mi`, réécrite, sortie de Refaites, 4 restent) (Jérémy, sur la maquette : **« écris la comme ça c'est déjà pas mal du tout »**, avec une deuxième guitare plus sombre et plus légère). ♩ 160, 99 s par tour. **Moteur : phraseSon "guitare", une deuxième guitare solo** : la claire enregistrée, compressée, dans un ampli à peine saturé, coupée au-dessus de 1700 Hz, à droite ; le Solo saturé passe à gauche. Centre du timbre : 2850 Hz contre 1310. 2e tour : la guitare sombre mène ; 3e : elles se coupent la parole toutes les deux noires, puis jouent les traits ensemble. Script `outils/patch1997.py`, test `outils/duel1997-test.js` ; `arret1996-test.js` essaie maintenant neuf grilles. À écouter par lui. Hommage suivant : metal-megadeth-kiko.
 - **31/12 — Megadeth en Mi (`metal-megadeth-mi`), une maquette envoyée, avis attendu, rien dans l'app.** Son choix : deux guitares qui se répondent. `outils/maquettes/megadeth.py` (volumes `5.5,-4,-6.5,8.5,2`), ♩ 160, 99 s : galop de basse sur Mi, coups secs, deux guitares saturées (brillante à gauche, ronde à droite ; `guitare2`, phraseSon "guitare"), refrain ajouté Do Ré Mi m Sol Si, duel qui se resserre, unisson, fin chromatique.
 - **31/12 — v1996 en stable** (Jérémy : « je croyais que j'allais garder ce défaut pour toujours. Merci. Passe en stable ») : v1965 à v1996. Test `outils/stable1944-test.js`, dix-sept grilles, vert sur les trois pages ; `arret1996-test.js` vert sur la stable. En cours : metal-megadeth-mi.
 - **v1996 · 31/12 (essai)** — **À l'arrêt d'une grille, le son ne revient plus.** Vieux défaut de toute l'appli (la stable v1964 l'a aussi) : la mesure est préparée d'avance, la sortie se rouvrait 0,75 s après l'arrêt et les notes déjà en file repartaient (jusqu'à 1,5 s). Trouvé par le test de Haendel. `_fileNotes` note les sources lancées pendant une grille, `_fileCouper` (dans stopGridPlay) les coupe ; les oscillateurs permanents, sans fin prévue, ne sont pas touchés. Mesuré sur 6 grilles : 0,24 à 0,96 → 0,002 au plus. Script `outils/patch1996.py`, test `outils/arret1996-test.js`.
