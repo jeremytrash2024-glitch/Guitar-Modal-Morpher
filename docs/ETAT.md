@@ -6,9 +6,9 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 
 | | Version | Où |
 |---|---|---|
-| **Stable** (le lien partagé) | v1964 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
+| **Stable** (le lien partagé) | v1996 · 31/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
 | **Essai** (icône « Morpher essai » de Jérémy) | v1996 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
-| Hors ligne (fichier complet, stable) | v1964 | …/Guitar-Modal-Morpher/complet.html |
+| Hors ligne (fichier complet, stable) | v1996 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
 Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la seule ; c'est elle que sert GitHub Pages).
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **31/12 — v1996 en stable** (Jérémy : « je croyais que j'allais garder ce défaut pour toujours. Merci. Passe en stable ») : v1965 à v1996. Test `outils/stable1944-test.js`, dix-sept grilles, vert sur les trois pages ; `arret1996-test.js` vert sur la stable. En cours : metal-megadeth-mi.
 - **v1996 · 31/12 (essai)** — **À l'arrêt d'une grille, le son ne revient plus.** Vieux défaut de toute l'appli (la stable v1964 l'a aussi) : la mesure est préparée d'avance, la sortie se rouvrait 0,75 s après l'arrêt et les notes déjà en file repartaient (jusqu'à 1,5 s). Trouvé par le test de Haendel. `_fileNotes` note les sources lancées pendant une grille, `_fileCouper` (dans stopGridPlay) les coupe ; les oscillateurs permanents, sans fin prévue, ne sont pas touchés. Mesuré sur 6 grilles : 0,24 à 0,96 → 0,002 au plus. Script `outils/patch1996.py`, test `outils/arret1996-test.js`.
 - **v1995 · 31/12 (essai)** — « Haendel en sept temps — le cercle des quintes » (`metal-haendel-ballade`, réécrite, sortie de Refaites, 5 restent) (Jérémy, sur les maquettes : **« Moi aussi je préfère la B »**). 7/8 (3 + 2 + 2) ♩ 132, 120 s par tour, refrain droit en 4/4, passage à l'unisson ; synthé lead, guitare saturée, claire en arpèges. 2e tour : places échangées, unisson depuis le milieu de l'accord ; 3e : le thème change de main toutes les deux mesures, refrain presque vide, thème une octave plus haut à la fin. 11, 11 et 16 traits, tous différents. Twin avec la version Classique : texte « version Metal, en 7/8 ». Script `outils/patch1995.py`, test `outils/haendel1995-test.js`. À écouter par lui (2e et 3e tours) ; le Fa sans barré 1-x-3-2-1-x : question posée, pas de réponse. **Idée gardée : la A, « La passacaille qui accélère »** (1, 2, 3, 4, 6 notes par temps, violon). Hommage suivant : metal-megadeth-mi.
 - **31/12 — « Haendel » (`metal-haendel-ballade`), deux maquettes envoyées, avis attendu, rien dans l'app.** `outils/maquettes/haendel.py` (volumes A `19,-6.5,-8,8.5,2`, B `5,-6,-7.5,8,2`). A « La passacaille qui accélère » ♩ 96, 133 s, violon et saturée, folk : 1, 2, 3, 4 puis 6 notes par temps sur le même cercle. B prog 7/8 ♩ 132, 120 s, synthé lead et saturée, refrain droit, passage à l'unisson. Mêmes accords et mêmes endroits que l'ancienne, grands barrés allégés : 5-x-7-5-5-x · x-5-7-5-6-x · 3-x-5-4-3-x · x-3-5-4-5-x · 1-x-3-2-1-x · x-x-0-2-3-1 · 0-2-2-1-0-x · x-0-2-2-1-0.
