@@ -8,5 +8,5 @@ const { chromium } = require('/opt/npm-tools/node_modules/playwright'); const F=
  const pc=v=>[...new Set(v.split('-').map((x,z)=>x==='x'?null:(OPEN[z]+ +x)%12).filter(x=>x!==null))].sort((a,b)=>a-b).join();
  const B=G['cla-bach-toccata'].chords,Q=G['bea-quatuor-pluie'].chords;
  ok('Bach : mêmes accords, mêmes durées, Ré à la basse partout',B.map(c=>c.n+c.b).join()==='Dm4,Dm2,C#dim73,Dm3'&&B[1].v==='x-x-0-2-3-1'&&pc(B[1].v)==='2,5,9'&&JSON.stringify(B.map(c=>c.l))==='[[[0,0]],[[0,0]],[[0,1]],[[0,0]]]',B);
- ok('Le quatuor : mêmes notes d\'accord ; La aug/Fa comme avant (v1982)',pc(Q[0].v)==='1,6,9'&&pc(Q[1].v)==='1,5,9'&&Q[0].v==='2-x-4-2-2-x'&&Q[1].v==='x-8-7-6-6-x'&&Q.every(c=>c.lu),Q.map(c=>c.v));
+ ok('Le quatuor : mêmes notes d\'accord ; La aug/Fa comme avant (v1982)',pc(Q[0].v)==='1,6,9'&&pc(Q[1].v)==='1,5,9'&&Q[0].v==='x-x-4-6-7-5'&&Q[1].v==='x-8-7-6-6-x'&&Q.every(c=>c.lu),Q.map(c=>c.v));
  ok('aucune erreur JS',!err.length,err.slice(0,2)); console.log(ko?'ROUGE':'VERT'); await b.close(); process.exit(ko?1:0); })();

@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1964 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1982 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1983 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1964 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1983 · 31/12 (essai)** — Doigtés plus confortables, sans barré (Jérémy : « si tu trouves un autre doigté plus confortable je suis preneur »), forme x-x-N-(N+2)-(N+3)-(N+1) déjà validée dans « La ronde des six ». « Le quatuor sous la pluie » : Fa# m x-x-4-6-7-5 (le Do#, corde de Sol case 6, reste vers La aug/Fa). « Blast glacial » : Sol m x-x-5-7-8-6 (le Ré gelé revient corde de Sol case 7), coups × 1,35 pour garder le volume. Les autres grilles en 3-x-5-3-3-x et 2-x-4-2-2-x ne sont pas touchées, question posée. Script `outils/patch1983.py`, tests blast1977, ionien51937, vilain1981.
 - **v1982 · 31/12 (essai)** — « Le quatuor sous la pluie » : La aug/Fa revient à x-8-7-6-6-x (Jérémy : « non, je préfère largement celui d'avant »). Fa# m reste 2-x-4-2-2-x. **À retenir : quand il fait changer un accord, ne pas déplacer le voisin de sa propre initiative ; le lui proposer.**
 - **v1981 · 31/12 (essai)** — Plus aucun accord de la forme x-N-(N−2)-(N−3)-(N−2)-x dans l'app (Jérémy : « remplace aussi les autres »). « Le quatuor sous la pluie » : Fa# m 2-x-4-2-2-x, et La aug/Fa le suit en 1-x-3-2-2-x (les deux Fa# descendent d'une case, La et Do# restent). Bach, Toccata : 2e Ré m x-x-0-2-3-1. Mélodies, basses et volumes inchangés. Test `outils/vilain1981-test.js` (toutes les grilles). Mesuré au passage, déjà là avant : pics à 1,34 dans « Le quatuor », pas touché.
 - **v1980 · 31/12 (essai)** — « Blast glacial » : Sol m 3-x-5-3-3-x à la place de Sol m/Si♭ (Jérémy : « l'autre Sol m. Laisse les autres »). Le Ré garde la même hauteur (corde de Si, case 3).
