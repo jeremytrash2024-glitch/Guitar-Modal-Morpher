@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1969 · 31/12 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v1970 · 31/12 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -24635,7 +24635,7 @@ const NOUVEAUTES=[
 ["fus-melodique-demiton-dessus","v815"], ["fus-melodique-quinte-dessous","v815"]
 ];
 // v1918 — « Préférées » : la sélection de Jérémy, tous styles mélangés, livrée à tout le monde ; le ♡ ajoute (en tête) ou retire. Le téléphone ne garde que l'écart : {plus:[…], moins:[…]}.
-const PREFEREES="cin-berceuse-chateau fus-basse-mene metal-echhmaj-phrygien-b4 metal-main-lit-gamme prog-echmel-mixo-b6 cin-boite-musique-cassee fus-carlton-sans-fondamentale cin-rondo-dorien-si rock-echhmaj-mixo-b2 fus-quartes-sowhat cin-echharm-lydien-2 fus-carlton-seule-dominante cin-japon-cinq-gammes rock-timmons-lumiere-la jz-sol-change-de-role cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2".split(" "), PREF_CLE="gmmPreferees";
+const PREFEREES="cin-berceuse-chateau metal-croche-volee fus-basse-mene metal-echhmaj-phrygien-b4 metal-main-lit-gamme prog-echmel-mixo-b6 cin-boite-musique-cassee fus-carlton-sans-fondamentale cin-rondo-dorien-si rock-echhmaj-mixo-b2 fus-quartes-sowhat cin-echharm-lydien-2 fus-carlton-seule-dominante cin-japon-cinq-gammes rock-timmons-lumiere-la jz-sol-change-de-role cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2".split(" "), PREF_CLE="gmmPreferees";
 let _prefs=null;
 function _prefLire(){ if(_prefs) return _prefs; let o=null; try{ o=JSON.parse(localStorage.getItem(PREF_CLE)||"null"); }catch(e){} const L=x=>Array.isArray(x)?x.filter(i=>typeof i==="string"):[]; return _prefs={plus:L(o&&o.plus),moins:L(o&&o.moins)}; }
 function _prefListe(){ const p=_prefLire(); return [...new Set(p.plus.concat(PREFEREES.filter(id=>!p.moins.includes(id))))]; }
