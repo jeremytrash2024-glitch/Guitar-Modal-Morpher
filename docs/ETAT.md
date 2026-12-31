@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1964 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1993 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1994 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1964 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1994 · 31/12 (essai)** — « Ballade à l'orgue » dans ❤️ Préférées, 24 grilles (Jérémy : « Oui »). Script `outils/patch1994.py`. En cours : metal-haendel-ballade.
 - **v1993 · 31/12 (essai)** — « Ballade à l'orgue — la basse descend, le La reste (Malmsteen) » (`metal-malmsteen-bach`, réécrite, sortie de Refaites, 6 restent) (Jérémy, sur la maquette : **« J'aime beaucoup comme ça »**). ♩ 72, 103 s par tour. Accords et doigtés gardés ; ajoutés : un milieu en majeur, x-3-5-5-5-x · x-2-5-4-3-x · 5-x-7-5-5-x · 3-x-2-4-5-x · x-8-7-5-6-x · x-7-5-5-5-x · x-5-7-7-6-x, et un dernier La 5-x-7-6-5-x. 1er tour : l'orgue ouvre seul ; 2e : la guitare ouvre à l'octave grave, l'orgue joue des doubles croches dans le solo ; 3e : question-réponse, à deux dans le milieu, les deux thèmes ensemble sous le La de l'orgue. Trois traits rapides au 1er tour, six et sept aux suivants. **Moteur : phraseSon "orgue" (plein jeu calculé) ; dans un riff « o » = orgue doux, « q » = plein jeu (orgueGain) ; les tuyaux tenus se coupent à l'arrêt (_orguesCouper).** Silence : 16, 11 et 12 %, moins que la règle, il aime ainsi. Script `outils/patch1993.py`, test `outils/lamento1993-test.js`. À écouter par lui (2e et 3e tours). Hommage suivant : metal-haendel-ballade.
 - **v1992 · 31/12 (essai)** — Le nom coupé par le ♡ dans la liste : « Baroque and roll — le diminué qui grimpe sur le Mi (Malmsteen) ». La partie avant le tiret doit rester courte (environ 24 caractères).
 - **v1991 · 31/12 (essai)** — « Malmsteen, Baroque and roll — le diminué qui grimpe sur le Mi » (`metal-malmsteen-sensible`, réécrite, sortie de Refaites, 7 restent), dans ❤️ Préférées (23 grilles) (Jérémy, sur la 3e maquette : **« Bien mieux. Elle va dans les préférées du coup »**). ♩ 120, 110 s par tour, clavecin, violon, guitare saturée au chant ; folk en arpèges, basse continue, batterie droite. 2e tour : thèmes échangés, le violon ouvre le duel ; 3e : thèmes partagés accord par accord, duel à deux temps. 14 à 17 traits rapides par tour, jamais deux fois la même figure. **Moteur : « v » dans un riff = une note de clavecin (clavecinGain) ; rythme metalBaroque.** Script `outils/patch1991.py`, test `outils/baroque1991-test.js`. **Modèle pour le néoclassique.** Hommage suivant : `metal-malmsteen-bach`.
