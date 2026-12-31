@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v1964 · 30/12 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v1981 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v1982 · 31/12 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v1964 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -57,6 +57,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 - Outils : outils/recette.py, exemple outils/patch1789.py ; test commun outils/recette-test.js. Mettre en tête des Nouveautés, deux grilles à la fois, écoute, puis la suite.
 
 ## Journal (le plus récent en haut)
+- **v1982 · 31/12 (essai)** — « Le quatuor sous la pluie » : La aug/Fa revient à x-8-7-6-6-x (Jérémy : « non, je préfère largement celui d'avant »). Fa# m reste 2-x-4-2-2-x. **À retenir : quand il fait changer un accord, ne pas déplacer le voisin de sa propre initiative ; le lui proposer.**
 - **v1981 · 31/12 (essai)** — Plus aucun accord de la forme x-N-(N−2)-(N−3)-(N−2)-x dans l'app (Jérémy : « remplace aussi les autres »). « Le quatuor sous la pluie » : Fa# m 2-x-4-2-2-x, et La aug/Fa le suit en 1-x-3-2-2-x (les deux Fa# descendent d'une case, La et Do# restent). Bach, Toccata : 2e Ré m x-x-0-2-3-1. Mélodies, basses et volumes inchangés. Test `outils/vilain1981-test.js` (toutes les grilles). Mesuré au passage, déjà là avant : pics à 1,34 dans « Le quatuor », pas touché.
 - **v1980 · 31/12 (essai)** — « Blast glacial » : Sol m 3-x-5-3-3-x à la place de Sol m/Si♭ (Jérémy : « l'autre Sol m. Laisse les autres »). Le Ré garde la même hauteur (corde de Si, case 3).
 - **v1979 · 31/12 (essai)** — « Blast glacial » : Sol m x-10-8-7-8-x supprimé (Jérémy : **« ce doigté je le déteste »**), remplacé par Sol m/Si♭ 6-x-8-7-8-x (la main du Si♭, un doigt avance ; le Ré gelé reste ; la basse joue Sol). **À retenir : ne plus jamais proposer la forme mineure x-N-(N−2)-(N−3)-(N−2)-x ; il avait déjà fait changer le même dessin en Fa# m (x-9-7-6-7-x) dans « la ronde des six » le 29/12.** Les deux derniers ont été remplacés en v1981 : Fa# m x-9-7-6-7-x (« Le quatuor sous la pluie ») et Ré m x-5-3-2-3-x (Bach, Toccata).
