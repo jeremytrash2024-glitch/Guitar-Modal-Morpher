@@ -1,11 +1,15 @@
 # controle(LV, V) : notes tenues à un demi-ton de l'accord, chevauchements, secondes entre les deux voix (outil commun aux patchs à trois tours)
 import sys; sys.path.insert(0,'outils')
 NO_=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
-def controle(LV,V,P,haut=90):
+def controle(LV,V,P,haut=90,RB=None):   # RB : {accord: note MIDI de la basse} — vérifie que chaque note de basse est dans l'accord (01/01, maquettes Becker)
     mi=lambda x:NO_.index(x[:-1])+12*int(x[-1])+12; O=[40,45,50,55,59,64]; n=0
     for i,x in enumerate(LV):
         pcs={(O[k]+int(y))%12 for k,y in enumerate(V[x[0]].split('-')) if y!='x'}
         for t in range(3):
+            if RB:
+                for e in str(x[5][t]).split():
+                    q=e.split(',')
+                    if q[1].lstrip('-').isdigit() and q[2]!='x' and (RB[x[0]]+int(q[1]))%12 not in pcs: print('BASSE hors accord',i,x[0],'tour',t+1,'temps',q[0],NO_[(RB[x[0]]+int(q[1]))%12]); n+=1
             p,q=P(x[6][t][0]),P(x[6][t][1])
             for w,z in [('p',z) for z in p]+[('g',z) for z in q]:
                 if z[2]>=1.4 and mi(z[1])%12 not in pcs and any((mi(z[1])-c)%12 in(1,11) for c in pcs): print(i,x[0],'tour',t+1,w,z,'FROTTE'); n+=1

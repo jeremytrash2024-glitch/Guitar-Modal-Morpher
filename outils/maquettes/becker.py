@@ -9,10 +9,13 @@ RB={"Am":33,"Am^":33,"Dm7":38,"G#dim7":32,"E":28,"G":31,"F":29,"C":36}
 x8=lambda t,a: serie(t,a,8)
 def ff(o,d,f=1): return '/'.join(' '.join('%gf%g@%d*%g'%(i*.5,min(1.9,3.98-i*.5),x,round(f*(1.15 if i%4==0 else .88),2)) for i,x in enumerate(o)) for m in range(d//4))
 OB=[[0,1,2,3,2,1,2,3],[0,2,1,3,2,3,1,2],[0,1,3,2,3,1,2,1],[0,2,3,1,3,2,1,2]]
-def vers(n,m): d=RB[m]-RB[n]; return d-1 if d>0 else d+1 if d<0 else 7   # un demi-ton avant l'accord suivant
-def b_pose(n,m): return "0,0,2.9 3,%d,.9"%(7 if RB[n]+7<=43 else -5)
-def b_marche(n,m,k=0): q=7 if RB[n]+7<=43 else -5; return ("0,0,1.4 1.5,0,.4 2,%d,.9 3,0,.4 3.5,%d,.4"%(q,vers(n,m)),"0,0,1.4 1.5,%d,.4 2,0,1.4 3.5,%d,.4"%(q,vers(n,m)))[k%2]
-def b_cont(n,m,k=0): q=7 if RB[n]+7<=43 else -5; return ' '.join('%g,%d,.42'%(i*.5,x) for i,x in enumerate(((0,0,q,0,0,q,0,vers(n,m)),(0,q,0,0,q,0,q,vers(n,m)))[k%2]))
+# La basse, écrite à la main en vraies notes (MIDI) : fondamentale, note du milieu, note qui mène à l'accord suivant — toutes dans l'accord.
+# 01/01, Jérémy : « la basse est fausse » — l'ancienne jouait la quinte juste sous Sol# dim7 (Ré# contre Ré) et des approches chromatiques (Do# sous La m, Fa# sous Ré m7).
+LI={("Am","Dm7"):(36,40),("Dm7","G#dim7"):(36,33),("G#dim7","E"):(35,29),("E","Am"):(35,32),("Am","G"):(36,33),("G","F"):(35,31),("F","E"):(33,29),("F","G"):(36,33),("G","C"):(38,35),("C","Am^"):(31,36),("Am^","Dm7"):(36,40),("Dm7","F"):(36,33),("F","G#dim7"):(36,33),("E","F"):(35,32)}
+def li(n,m): a,b=LI[n,m]; return a-RB[n],b-RB[n]
+def b_pose(n,m): return "0,0,2.9 3,%d,.9"%li(n,m)[1]
+def b_marche(n,m,k=0): a,b=li(n,m); return ("0,0,1.4 1.5,0,.4 2,%d,.9 3,%d,.9"%(a,b),"0,0,1.9 2,%d,.9 3,%d,.9"%(a,b))[k%2]
+def b_cont(n,m,k=0): a,b=li(n,m); return ' '.join('%g,%d,.42'%(i*.5,x) for i,x in enumerate(((0,0,0,0,a,a,b,b),(0,0,a,0,a,a,b,b))[k%2]))
 T8=["Am","Dm7","G#dim7","E","Am","G","F","E"]; suiv=lambda L,i:L[(i+1)%len(L)]
 # --- A
 TH=["0 E5 1.9 v|2 C5 .9|3 A4 .8","0 D5 2.4 v|2.5 E5 .4|3 F5 .9","0 D5 1.4|1.5 B4 .4|2 G#4 1.8 v","0 B4 1.4|1.5 G#4 .4|2 E4 1.8 v","0 A4 .9|1 C5 .9|2 E5 1.8 v","0 D5 1.9 v|2 B4 1.8 v","0 C5 1.4|1.5 A4 .4|2 F4 1.8 v","0 G#4 .9|1 B4 .9|2 G#4 1.8 v"]
@@ -53,7 +56,7 @@ if __name__=='__main__':
     s=lire(sys.argv[1]); i=s.index('{id:"metal-heavy-phrygien"'); T=''
     for ID,L,bpm,son,a in (("maq-a",LA,80,"shakuhachi",sys.argv[3]),("maq-b",LB,96,"guitare",sys.argv[4])):
         p_,c_,t_=ecrire4(L,VBK,gBK); print(ID,t_,'temps',round(t_*60/bpm,1),'s')
-        controle([(n,d,g,z,[r]*3,[b]*3,((p,q),)*3) for n,d,g,z,r,b,p,q in L],VBK,P)
+        controle([(n,d,g,z,[r]*3,[b]*3,((p,q),)*3) for n,d,g,z,r,b,p,q in L],VBK,P,RB=RB)
         o='voix:"guitar", nappe:"cordesE", phraseSon:"%s", soloGuitare:"electric", soloSon:"saturee", rythmeDb:%s, basseDb:%s, basseHarmoniques:-8, soloDb:%s, phraseDb:%s, nappeDb:%s'%((son,)+tuple(a.split(',')))
         T+=tete(ID,ID[-1].upper(),bpm,DE2 if ID[-1]=='a' else MB,"A:harmonicMinor:0","A",o,p_,c_)+',\n'
     open(sys.argv[2],'w',encoding='utf-8').write(s[:i]+T+s[i:])
