@@ -399,6 +399,7 @@ border: 1px solid var(--panel-line); background: var(--ctrl-bg); color: var(--te
 .board-scale-now:empty { display:none; }
 .chord-card .deg { font-size: .7rem; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 4px; }
 .chord-card .sym { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+#chordGrid > .chord-card .sym { overflow-wrap: normal; word-break: keep-all; }   /* v2017 : « La » puis « m(maj7) », jamais coupé au milieu ; _symTient le rapetisse s'il déborde */
 .chord-card .fn { font-size: .68rem; color: var(--text-dim); margin-top: 4px; overflow-wrap: anywhere; line-height: 1.25; }
 .chord-card.magic-added { border-color: #e0b0ff; background: rgba(232,160,255,.12); box-shadow: 0 0 0 2px rgba(224,176,255,.5); }
 .chord-card .magic-add-tag { margin-top: 6px; font-size: .68rem; font-weight: 700; color: #e0b0ff; transition: opacity .25s; }
@@ -1893,7 +1894,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2016 · 01/01</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2017 · 01/01</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -2256,8 +2257,11 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
 <script>/* v1592 — noms de notes en français À L'AFFICHAGE seulement (les données restent en lettres anglaises) */
 var _FR_NOTE={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
 function _noteFr(n){ n=String(n||""); const m=n.match(/^([A-G])([#b♯♭]?)$/); if(!m) return n; return _FR_NOTE[m[1]]+(m[2]==="#"||m[2]==="♯"?"#":m[2]?"♭":""); }
+function _accUni(q){   // v2017 : une seule écriture par accord (Jérémy : « les différentes orthographes »)
+  return String(q||"").trim().replace(/^m[Mm]aj(7|9)/,"m(maj$1)").replace(/^mM(7|9)/,"m(maj$1)").replace(/^m(?:add9|\(9\))(?=$|\/)/,"m(add9)").replace(/^m\(11\)$/,"m(add11)").replace(/^\((add\d+)\)/,"$1").replace(/^ø7?$/,"m7b5").replace(/^alt/,"7alt")
+    .replace(/^(7|maj7|maj9|maj13)\(([b♭#♯](?:5|9|11|13))\)$/,"$1$2").replace(/^m7\(add11\)$/,"m7(11)"); }
 function _accFr(nom){ nom=String(nom||""); const m=nom.match(/^([A-G])([#b]?)(.*?)(?:\/([A-G][#b]?))?$/); if(!m) return nom;
-  let q=m[3].replace(/b(5|9|13|6)/g,"♭$1"); const r=_noteFr(m[1]+m[2]);
+  let q=_accUni(m[3]).replace(/b(5|9|13|6)/g,"♭$1"); const r=_noteFr(m[1]+m[2]);
   return r+(q?(" "+q):"")+(m[4]?("/"+_noteFr(m[4])):""); }
 </script>
 <script>
@@ -14772,12 +14776,14 @@ function _boardZoomFenetreDoigte(){
  let a=lo-Math.floor((n-(hi-lo+1))/2); const max=(typeof _gridNtOn!=="undefined" && _gridNtOn)?15:12; a=Math.max(1, Math.min(a, max-n+1));
  return {a, n};
 }
-function _boardDoublons(svg, w){   // v1934 (Jérémy : « la 5 corde de Si fait doublon ») : vue Gamme cadrée, une hauteur = une seule pastille ; on cache la case la plus basse
+function _boardDoublons(svg, w){   // v1934 (Jérémy : « la 5 corde de Si fait doublon ») : vue Gamme cadrée, une hauteur = une seule pastille ; on cache la case la plus basse ; v2017 : près du sillet, on garde au contraire celle que l'accord joue, sinon celle du bas
  svg.querySelectorAll("g.note-hit.bz-double").forEach(g=>{ g.classList.remove("bz-double"); g.style.display=""; });
  if(!w || _fbArpMode===2 || _epDebout()) return; const vu={};
+ let V=[]; try{ const g=_activeGrid, i=(typeof _gridAudibleIdx==="number")?_gridAudibleIdx:0; if(g && g.chords && g.chords.length) V=_parseVoicing(g.chords[((i%g.chords.length)+g.chords.length)%g.chords.length].voicing||"").map(v=>v.fret).reverse(); }catch(e){ V=[]; }   // de la corde de Mi aigu au Mi grave, comme le dessin
+ const joue=(g,f)=>{ const c=g.querySelector("circle"); return V[Math.round((+c.getAttribute("cy")-26)/54)]===f; };
  svg.querySelectorAll("g.note-hit").forEach(g=>{ const c=g.querySelector("circle"); if(!c) return; const f=Math.round((+c.getAttribute("cx")-46)/(window._FW||50)+0.5); if(f<w.a || f>w.a+w.n-1 || +c.getAttribute("cx")<46) return;
    const m=g.getAttribute("data-midi"), a=vu[m]; if(!a){ vu[m]={g,f}; return; }
-   const bas=f<a.f?{g,f}:a; if(bas===a) vu[m]={g,f}; bas.g.classList.add("bz-double"); bas.g.style.display="none"; });
+   const ja=joue(a.g,a.f), jb=joue(g,f), garde=w.a>1 ? (f<a.f?a:{g,f}) : (ja!==jb) ? (jb?{g,f}:a) : (f<a.f?{g,f}:a), bas=garde===a?{g,f}:a; if(bas===a) vu[m]={g,f}; bas.g.classList.add("bz-double"); bas.g.style.display="none"; });
 }
 function _boardZoom(){
  const svg=document.getElementById("board"); if(!svg) return; _boardDoublons(svg,null);
@@ -30699,13 +30705,13 @@ const FR={C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
 const note=(l,a)=>FR[l]+(a==="#"||a==="♯"?"#":(a==="b"||a==="♭")?"♭":"");
 // un accord : lettre, altération, qualité (sans lettre minuscule autre que celles des qualités), basse éventuelle ;
 // jamais collé à une lettre avant ou après, ni suivi d'une apostrophe (C'est, D'abord)
-const QUAL="(?:maj|Maj|min|dim|aug|sus|add|alt|no|M(?=7|9|aj)|m|°|ø|\\+|\\d|#|b|♭|♯|\\/(?=\\d)|\\([A-Za-z0-9#b♭♯]+\\))*";
+const QUAL="(?:maj|Maj|min|dim|aug|sus|add|alt|no|M(?=7|9|aj)|m|°|ø|\\+|\\d|#|b|♭|♯|\\/(?=\\d)|\\([A-Za-z0-9#b♭♯,]+\\))*";
 const RX=new RegExp("(^|[^A-Za-zÀ-ÿ'’])([A-G])([#b♯♭]?)("+QUAL+")(?:\\/([A-G])([#b♯♭]?))?(?=$|[^A-Za-zÀ-ÿ0-9'’#♯♭])","g");
 function accords(s){
   return s.replace(RX,(tout,av,l,a,q,bl,ba)=>{
-    let qq=q.replace(/b(?=\d)/g,"♭").replace(/^Maj/,"maj").replace(/^M(?=7|9)/,"maj");
+    let qq=_accUni(q).replace(/b(?=\d)/g,"♭").replace(/^Maj/,"maj").replace(/^M(?=7|9)/,"maj");
     if(/^m(?!aj)/.test(qq)) qq=qq; // m7, m7♭5, m(maj7)
-    const r=note(l,a), sep=(qq && !/^[\(\/]/.test(qq)) ? " " : "";
+    const r=note(l,a), sep=(qq && !/^\//.test(qq)) ? " " : "";   /* v2017 : « Mi (♭13) », comme sur les cartes */
     return av+r+sep+qq+(bl?("/"+note(bl,ba)):"");
   });
 }
@@ -30716,7 +30722,7 @@ const MOTS=[[/^▶ Play$/,"▶ Lecture"],[/^■ Play$/,"■ Lecture"],[/^▶ Bac
   [/ : ON$/," : oui"],[/ : OFF$/," : non"],[/ : on$/," : oui"],[/ : off$/," : non"]];
 function traduire(s){
   let r=s; for(const [a,b] of MOTS) r=r.replace(a,b);
-  return accords(r);
+  return accords(r).replace(/((?:Do|Ré|Mi|Fa|Sol|La|Si)[#♭]?) alt(?![\wÀ-ÿ])/g,"$1 7alt");   // v2017
 }
 const SAUTE=new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CODE","PRE"]);
 function texte(n){
@@ -30730,6 +30736,13 @@ function parcourir(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) texte(n);
 }
 window._frTraduire=traduire;   // pour les tests
+(function(){   // v2017 — le nom de l'accord tient dans sa carte
+  let prevu=false; const G=document.getElementById("chordGrid"); if(!G) return;
+  function tient(){ prevu=false; G.querySelectorAll(":scope > .chord-card .sym").forEach(e=>{ e.style.fontSize=""; if(!e.clientWidth || e.scrollWidth<=e.clientWidth) return; const px=()=>parseFloat(getComputedStyle(e).fontSize), a=px(); e.style.fontSize="10px"; let t=a/(px()/10);   // Android agrandit aussi la taille qu'on pose : on compte dans la taille d'avant l'agrandissement
+    for(let k=0;k<6;k++){ e.style.fontSize=t.toFixed(1)+"px"; if(e.scrollWidth<=e.clientWidth) break; t*=Math.min(.97, e.clientWidth/e.scrollWidth*.99); } }); }
+  const plus=()=>{ if(!prevu){ prevu=true; requestAnimationFrame(tient); } };
+  new MutationObserver(plus).observe(G,{childList:true}); if(window.ResizeObserver) new ResizeObserver(plus).observe(G); if(document.fonts && document.fonts.ready) document.fonts.ready.then(plus); window._symTient=tient;
+})();
 function demarrer(){
   parcourir(document.body);
   new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") texte(m.target); else m.addedNodes.forEach(parcourir); } })
