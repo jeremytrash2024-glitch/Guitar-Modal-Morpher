@@ -1893,7 +1893,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2007 · 01/01</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#4d82e8;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2008 · 01/01</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -4890,7 +4890,8 @@ const beats=(o.barBeats===undefined)?4:o.barBeats;
 // v927 — LIGNE DE BASSE ÉCRITE PAR ACCORD : [[temps, demi-tons depuis la basse], …]. Elle passe avant tout palier et tout motif,
 // pour UN accord choisi à l'oreille (le Ré/Do du « Pouce descend » : Do puis Si au lieu du Fa#).
 if(chord && Array.isArray(chord.basseLigne) && chord.basseLigne.length){
-const longue=chord.basseLigne.some(x=>x[0]>=beats), off=longue ? (o.barIdx||0)*beats : 0;   // v994 : une ligne écrite peut couvrir plusieurs mesures
+const lue=(typeof o.barStart==="number"), pleine=(lue && o.barIdx>0) ? o.barStart/o.barIdx : beats;   // v2008 : la vraie place de la mesure dans l'accord, même si elle est plus courte
+const longue=chord.basseLigne.some(x=>x[0]>=pleine), off=longue ? (lue ? o.barStart : (o.barIdx||0)*beats) : 0;   // v994 : une ligne écrite peut couvrir plusieurs mesures
 const evl=chord.basseLigne.filter(x=>x[0]>=off && x[0]<off+beats).map(x=>[x[0]-off].concat(x.slice(1))).map((x,k)=>{ const fant=(x[2]==="x");   // v961 : "x" = note étouffée (fantôme) : très courte, presque muette
 return {beat:x[0], rel:x[1], dur:fant?0.12:((typeof x[2]==="number")?x[2]:beats), lie:(typeof x[2]==="number"), fantome:fant, vel:(fant?0.2:(k?0.64:0.72))*(typeof x[3]==="number"?x[3]:1), role:fant?"fantome":(k?"approche":"fondamentale")}; });   // v956 : 3ᵉ valeur = durée écrite, la note peut se lier par-dessus la barre
 if(evl.length) return _gbSansRecouvrement(evl, beats);
@@ -10285,7 +10286,7 @@ chords:[{name:"Cm(add9)",beats:8,voicing:"x-3-1-0-3-x",scale:"C:5",basseLigne:[[
 {name:"Eb7",beats:4,voicing:"x-6-5-6-4-x",scale:"D#:4",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,10,0.5],[3.5,-1,0.5]],soloEcrit:[[0.0,"G5",0.5],[0.5,"F5",0.5],[1.0,"C#5",1.0],[2.0,"D#5",0.5],[2.5,"F5",1.25,"vib"]],soloEcrit2:[]},
 {name:"Dbmaj7#11",beats:8,voicing:"x-4-5-5-6-x",scale:"C#:3",basseLigne:[[0,0,0.75],[1.75,0,0.5],[2.5,7,1.25],[4,0,0.75],[5.75,0,0.5],[6.5,7,1.25]],basseLigne2:[[0,0,0.5],[0.75,12,0.25],[1.75,0,0.5],[2.5,7,0.5],[3,9,0.5],[4,0,0.5],[4.75,12,0.25],[5.75,0,0.5],[6.5,7,0.5],[7,9,0.5],[7.5,0,0.5]],soloEcrit:[],soloEcrit2:[[0.0,"F5",0.5],[0.5,"G5",0.5],[1.0,"G#5",0.5],[1.5,"C6",0.5],[2.0,"G5",2.0,"vib"],[4.5,"F5",0.5],[5.0,"D#5",0.5],[5.5,"F5",0.5],[6.0,"C5",1.5]]}]},
 // v1249 — basse funk écrite (octaves, notes mortes, coups devant le temps), au slap enregistré ; écrite à l'octave du dessus : le slap joue une octave plus bas
-{id:"fus-howe-vamp-lam", basseSon:"slap", basseDbSynth:5.2,   /* v1562 : slap calculé, remonté à la mesure du slap enregistré retiré */ guitare:"electric", rythmeDb:1,   /* v1250 : guitare remontée face au slap (Jérémy : surtout le vamp) */ lecons:{immobile:2, modal:1, "cordes-vides":2}, root:"A", scale:"A:1",
+{id:"fus-howe-vamp-lam", basseLue:true, basseSon:"slap", basseDbSynth:5.2,   /* v1562 : slap calculé, remonté à la mesure du slap enregistré retiré */ guitare:"electric", rythmeDb:1,   /* v1250 : guitare remontée face au slap (Jérémy : surtout le vamp) */ lecons:{immobile:2, modal:1, "cordes-vides":2}, root:"A", scale:"A:1",
 name:"Vamp funk en La — le lit de Greg Howe", tempo:100, groove:"funkJB",
 desc:"Le geste : La mineur 9 et La mineur 7 sur la corde de La à vide, puis Ré 9, dans la même zone, cases 4 et 5. À écouter : presque pas de changement, tout le travail est pour le soliste ; le Ré 9 apporte le Fa#, la sixte dorienne. En funk sur le premier temps, le La mineur 9 tient six temps et le La mineur 7 n'en dure que deux ; le Ré 9 aussi, et il tombe une croche en avance, comme un coup de relance vers le La. Pour improviser : La dorien du début à la fin. Basse écrite, au slap : octaves qui claquent, notes mortes, et le Ré 9 relancé devant le temps.",
 phrase:[["E4",4,0.5],["G4",4.5,0.25],["A4",4.75,0.25],["D4",7.25,0.25],["E4",7.5,0.5],["A3",10.25,0.25],["C4",10.5,0.25],["D4",10.75,0.25],["E4",11,0.5],["G4",13.25,0.25],["F#4",13.5,0.5]],   // v1257 — Phrase écrite : quatre petites réponses, glissées sous les notes tenues du Solo et dans ses deux silences
@@ -15805,7 +15806,7 @@ const bas=vm.length ? _basseRegistre(Math.min(...vm)-12) : 40;   // v1107
 const bassMidi=(gr.fondamentale==="nom") ? _bassDepuisNom(chord, bas) : bas;
 const sig=_chordSig(gr, chord), beats=(typeof chord.beats==="number" && chord.beats>0) ? chord.beats : sig;
 _gridBarPlan(beats, sig).forEach((p,bar)=>{
-_gridBassEventsForBar(chord, {tour:tour|0, barIdx:bar, barBeats:p.beats}).forEach((e,k)=>{   // v1732 : la ligne du tour montré
+_gridBassEventsForBar(chord, {tour:tour|0, barIdx:bar, barBeats:p.beats, barStart:gr.basseLue ? p.start : undefined}).forEach((e,k)=>{   // v1732 : la ligne du tour montré
 out.push({ci, bar, k, temps:debut+p.start+e.beat, midi:bassMidi+e.rel, dur:e.dur, nom:chord.name, fantome:!!e.fantome});
 });
 });
@@ -19045,7 +19046,7 @@ const t=startTime+g.start*beatSec, barIdx=idx[g.bar], derniere=(k===seg.length-1
         if(_gridGuitarOn) _scheduleGuitarBar(t+_humT(), null, null, _ntMesure(gr, chord, barIdx, voicingMidi, t), _gridGrooveName(chord, sig), barIdx, _riffDuTour(gr,chord,chordIdx), g.beats, beatSec, g.bar, chordBeats);
 if(_gridBassOn && !(typeof seqBassOn!=="undefined" && seqBassOn && DRUM_GROOVES.perso.bass && DRUM_GROOVES.perso.bass.hits.length)){
 const rel1=(t-audioCtx.currentTime);
-const evs=_gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:g.bar, barBeats:g.beats, fifthUp:fifthUp,
+const evs=_gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:g.bar, barBeats:g.beats, barStart:(gr && gr.basseLue) ? plan[g.bar].start : undefined, fifthUp:fifthUp,
 guides:!!(gr && gr.basseGuides) && !_basseMotifChoisi, motif:(gr && gr.basseGuides && !_basseMotifChoisi) ? null : undefined,   // v1135 : un motif choisi au panneau passe devant les notes guides
 derniere:derniere, prochainePc:_gbProchainePc(gr, chordIdx)});
             evs.filter(e=>e.beat < g.beats-1e-6).forEach(e=>{   // v862 : rien après la fin du segment
@@ -19527,7 +19528,7 @@ _playGridBass(mp, (fin-t)*beatSec*0.96, rel1+t*beatSec+_feelLagFor("bass", t, be
 pedaleJouee=true;
 }
 }
-const evs=pedaleJouee ? [] : _gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:bar, barBeats:barBeats, fifthUp:fifthUp,
+const evs=pedaleJouee ? [] : _gridBassEventsForBar(chord, {tour:(gr && gr.chords && gr.chords.length) ? Math.floor(chordIdx/gr.chords.length)-(gr.intro|0) : 0, barIdx:bar, barBeats:barBeats, barStart:(gr && gr.basseLue) ? plan[bar].start : undefined, fifthUp:fifthUp,
 guides:!!(gr && gr.basseGuides) && !_basseMotifChoisi, motif:(gr && gr.basseGuides && !_basseMotifChoisi) ? null : undefined,   // v1135 : un motif choisi au panneau passe devant les notes guides
 derniere:(bar===nBars-1), prochainePc:_gbProchainePc(gr, chordIdx)});
 evs.forEach(e=>{
@@ -24975,6 +24976,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-howe-vamp-lam","v2008 : Vamp funk en La, le lit de Greg Howe — la basse slap jouée comme elle est écrite (Fusion)"],   // v2008
 ["metal-echmel-locrien-2","v2007 : La locrien #2, la maison cachée — clarinette et guitare, la basse chante (Metal)"],   // v2005
 ["metal-becker-hymne","v2004 : Becker, l'hymne — le violon tient le Si pendant que la guitare chante (Metal)"],   // v2004
 ["metal-becker-si-reste","v2003 : Becker en pleine lumière — un Si qui ne bouge jamais, synthé lead et guitare (Metal)"],   // v2003
@@ -25223,7 +25225,6 @@ const NOUVEAUTES=[
 ["rock-carlton-ii-v-devie","v1269"],   // v1269 — Le ii-V qui n'arrive pas : Solo, basse et Phrase écrits
 ["rock-timmons-triade-glisse","v1259"],   // v1259 — La triade qui glisse : basse et Phrase écrites
 ["rock-timmons-mi-pedale","v1258"],   // v1258 — Le Mi qui ne bouge pas : basse et Phrase écrites
-["fus-howe-vamp-lam","v1249"],   // v1249 — basse funk écrite, slap enregistré
 ["fus-howe-majeur-mineur-mi","v1249"],   // v1249 — basse funk écrite, slap enregistré
 ["rock-timmons-lumiere-la","v1238"],   // v1238 — Lumière en La : Phrase et basse écrites
 ["rock-un-doigt-re","v1237"],   // v1237 — Un seul doigt bouge : Phrase, Solo et basse écrits
@@ -25254,7 +25255,6 @@ const NOUVEAUTES=[
 ["rock-timmons-lumiere-la","v1039"],
 ["rock-timmons-mi-pedale","v1039"],
 ["rock-timmons-triade-glisse","v1039"],
-["fus-howe-vamp-lam","v1039"],
 ["fus-howe-majeur-mineur-mi","v1039"],
 ["cin-la-oriental","v1039"],
 ["cin-la-ukrainien","v1039"],
