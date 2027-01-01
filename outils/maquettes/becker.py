@@ -11,7 +11,7 @@ def ff(o,d,f=1): return '/'.join(' '.join('%gf%g@%d*%g'%(i*.5,min(1.9,3.98-i*.5)
 OB=[[0,1,2,3,2,1,2,3],[0,2,1,3,2,3,1,2],[0,1,3,2,3,1,2,1],[0,2,3,1,3,2,1,2]]
 # La basse, écrite à la main en vraies notes (MIDI) : fondamentale, note du milieu, note qui mène à l'accord suivant — toutes dans l'accord.
 # 01/01, Jérémy : « la basse est fausse » — l'ancienne jouait la quinte juste sous Sol# dim7 (Ré# contre Ré) et des approches chromatiques (Do# sous La m, Fa# sous Ré m7).
-LI={("Am","Dm7"):(36,40),("Dm7","G#dim7"):(36,33),("G#dim7","E"):(35,29),("E","Am"):(35,32),("Am","G"):(36,33),("G","F"):(35,31),("F","E"):(33,29),("F","G"):(36,33),("G","C"):(38,35),("C","Am^"):(31,36),("Am^","Dm7"):(36,40),("Dm7","F"):(36,33),("F","G#dim7"):(36,33),("E","F"):(35,32)}
+LI={("Am","Dm7"):(36,40),("Dm7","G#dim7"):(36,33),("G#dim7","E"):(35,29),("E","Am"):(35,32),("Am","G"):(36,33),("G","F"):(35,31),("F","E"):(33,29),("F","G"):(36,33),("G","C"):(38,35),("C","Am^"):(31,36),("Am^","Dm7"):(36,40),("Dm7","F"):(36,33),("F","G#dim7"):(36,33),("E","F"):(35,32),("E","Am^"):(35,32)}
 def li(n,m): a,b=LI[n,m]; return a-RB[n],b-RB[n]
 def b_pose(n,m): return "0,0,2.9 3,%d,.9"%li(n,m)[1]
 def b_marche(n,m,k=0): a,b=li(n,m); return ("0,0,1.4 1.5,0,.4 2,%d,.9 3,%d,.9"%(a,b),"0,0,1.9 2,%d,.9 3,%d,.9"%(a,b))[k%2]
