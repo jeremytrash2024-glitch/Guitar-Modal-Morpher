@@ -1894,7 +1894,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2026 · 02/01 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2027 · 02/01 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -10571,7 +10571,7 @@ chords:[{name:"Dm9",beats:8,voicing:"x-5-3-5-5-x",scale:"D:1"},
       // v840 — TROIS GUITARISTES JTC PAS ENCORE ÉTUDIÉS. Pas des relevés : des gestes de main
       // qui évoquent ce qu'on entend chez eux, un mécanisme vérifiable par grille.
       // Mateus Asato : la dominante gospel du néo-soul. Le dessus descend Sol#, Sol, Fa#.
-      {id:"fus-asato-soupir", lecons:{dominantes:2, couleurs:2, voicings:1}, root:"E", scale:"E:0", fondamentale:"nom", feel:"droit", intro:1, batterieDes:2, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, rythmeDb:13, basseDbSynth:12.6, basseSortieDb:6.3, soloDb:11.5, phraseDb:5.5,   /* v2020 : réécrite */
+      {id:"fus-asato-soupir", lecons:{dominantes:2, couleurs:2, voicings:1}, root:"E", scale:"E:0", fondamentale:"nom", feel:"droit", intro:1, batterieDes:2, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"hofner", coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, rythmeDb:13, basseDbSynth:12.6, basseSortieDb:3.9, soloDb:11.5, phraseDb:5.5,   /* v2020 : réécrite */
 name:"Le 13 qui soupire — dans la langue de Mateus Asato", tempo:76, groove:"lentPose",
 desc:"Le geste : regarde la corde de Si. Un doigt y recule deux fois : Si 13 case 9, Si 7♭13 case 8, Mi maj9 case 7. La dominante soupire, Sol# Sol Fa#. Au milieu, un deuxième soupir : La maj7, puis La m6, le Do# devient Do. Pour improviser : Mi majeur, avec le Sol sur Si 7♭13 et le Do sur La m6. Joue peu, laisse tomber la note avec le doigt.",
 phrase:[["B4",0.5,0.5],["D#5",1.0,0.5],["E5",1.5,0.5],["F#5",2.0,2.0,"vib"],["G#5",4.5,0.5],["F#5",5.0,0.5],["D#5",5.5,2.0,"vib"],["C#5",16.5,0.5],["E5",17.0,0.5],["F#5",17.5,0.5],["G#5",18.0,2.0,"vib"],["A5",20.5,0.5],["G#5",21.0,0.5],["E5",21.5,2.0,"vib"],["F#5",32.0,2.0,"vib"],["E5",34.5,0.5],["D#5",35.0,0.5],["B4",35.5,0.5],["C#5",36.0,0.5],["E5",36.5,0.5],["G#4",37.0,2.5,"vib"],["D#5",48.0,0.5],["C#5",48.5,0.5],["B4",49.0,0.5],["G#4",49.5,2.0,"vib"],["D#5",52.0,0.5],["C#5",52.5,0.5],["B4",53.0,0.5],["G4",53.5,2.0,"vib"]],
@@ -25042,6 +25042,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
+["fus-asato-soupir","v2027 : la basse de Stern, plus forte"],   // v2027
 ["fus-two-of-us","v2025 : Two of Us, néo-soul, la basse de Stern, plus forte"],   // v2022
 ["fus-shell-corde-vide-mi","v2020 : Le Sol immobile — tout glisse dessous (réécrite)"],   // v2020
 ["fus-melodique-quinte-dessous","v2020 : Le lydien dominant — un doigt, ou tous les autres (réécrite)"],   // v2020
@@ -25504,7 +25505,7 @@ _prefListe().forEach(id=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).some(g=>
 return grids.length ? {label:"❤️ Préférées", nouveautes:true, preferees:true, id:null, groove:null, grids, famDe} : null;
 }
 // v1903, v2009 — PROVISOIRE : « À écouter », les grilles retouchées que Jérémy doit entendre (essai seulement). Retirer un nom pour sortir une grille ; liste vide = plus de dossier.
-const REFAITES="".split(" ");
+const REFAITES="fus-asato-soupir".split(" ");
 function _groupeRefaites(){
   if(!/\/essai\//.test(location.pathname)) return null;   // v1932 : l'atelier reste dans l'essai
 const famDe={}, versions={}, grids=[];

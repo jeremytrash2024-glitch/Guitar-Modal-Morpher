@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v2026 · 02/01 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v2026 · 02/01 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v2027 · 02/01 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v2026 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -58,6 +58,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 - **Chantier à part, demandé par Jérémy le 31/12 : le chug (cordes étouffées)**, dans une conversation dédiée : `docs/passation-chug.md`. Rien à remettre dans une grille avant qu'il ait validé un son.
+- **v2027 · 02/01 (essai)** — « Le 13 qui soupire » : la basse de Stern à la place de la basse aux doigts (Jérémy : « Le 13 qui soupire pour voir »), 3 dB au-dessus de la rythmique comme « Two of Us, néo-soul » (−19,7 → environ −17), mêmes notes ; dans « À écouter ». outils/patch2027.py, lot2020-test.js. À écouter par lui ; s'il aime, fu-backdoor-do et fu-neosoul-sib ensuite.
 - **v2026 en stable (02/01)** — Jérémy : « Passe en stable » : v2022 à v2026. « Two of Us, néo-soul » et sa basse de Stern (−16,2, 3 dB au-dessus de la rythmique) validées, dans ❤️ Préférées ; « À écouter » vide. outils/patch2026.py. Proposé, pas encore répondu : Stern sur les trois lentes de la v2020 (fus-asato-soupir, fu-backdoor-do, fu-neosoul-sib).
 - **v2025 · 02/01 (essai)** — « Two of Us, néo-soul » : la basse de Stern à la place de la basse aux doigts, et encore plus forte (Jérémy : « Mets la basse encore un peu plus forte. J'essaierai bien la basse "Stern" pour voir »). −18 → −16,2 en 300-3000 Hz, rythmique −19,3 ; mêmes notes. Un essai : s'il préfère les doigts, remettre basseSon fingerReel + basseHauteurReelle, basseSortieDb ~10,8. outils/patch2025.py, deux2022-test.js. S'il aime, lui proposer Stern sur les trois lentes de la v2020.
 - **v2024 · 02/01 (essai)** — titre coupé par le ♡ sur l'écran d'une grille : « Just The Two Of Us (néo-soul) » s'appelle « Two of Us, néo-soul », le nom entier dans le sous-titre. outils/patch2024.py, preferees1918-test.js.
