@@ -1894,7 +1894,7 @@ body.home-open .wrap{position:fixed !important;inset:0;visibility:hidden;pointer
     <header class="app-header">
         <div class="app-titlewrap">
             <h1 class="app-title-compact">GMM</h1>
-            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2022 · 02/01 · ESSAI</div>
+            <div id="panneBox" style="display:none;font-size:.6rem;color:#ff9b9b;background:#2a1414;border:1px solid #6b2b2b;border-radius:6px;padding:4px 6px;margin:4px 0;max-width:100%;word-break:break-word;line-height:1.25;" onclick="this.style.display='none'"></div><div id="versionBadge" title="Tape pour vérifier la version / anti-cache" style="font-size:.62rem;color:#ff9800;font-weight:700;cursor:pointer;user-select:none;line-height:1.1;">v2023 · 02/01 · ESSAI</div>
         </div>
         <div class="header-actions">
             <button id="backToMagicBtn" class="hidden" title="Revenir à Magic (l'accompagnement continue)">&#10024;</button>
@@ -10276,7 +10276,7 @@ chords:[
 {name:"E7",beats:8,voicing:"0-2-0-1-0-0",scale:"E:4"}
 ]},
 
-{id:"fus-two-of-us", lecons:{cadences:3, voicings:2}, root:"C", scale:"C:0", fondamentale:"nom", feel:"droit", intro:1, batterieDes:3, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, rythmeDb:13, basseDbSynth:12.6, basseSortieDb:6, soloDb:11.5, phraseDb:5.7,   /* v2022 : remise et réécrite */
+{id:"fus-two-of-us", lecons:{cadences:3, voicings:2}, root:"C", scale:"C:0", fondamentale:"nom", feel:"droit", intro:1, batterieDes:3, voix:"nylon", echo:true, nappeAccord:true, phraseSon:"sax", soloGuitare:"electric", soloSon:"claire", soloAigu:true, phraseAuto:true, soloAuto:true, basseSon:"fingerReel", basseHauteurReelle:true, coupsNets:{sec:0.15, balai:0.016, frappes:[[[0,2.35],[2.75,0],[3.5,0,"u"]],[[0,1.5],[1.75,0.85],[3,0],[3.5,0,"u"]]]}, rythmeDb:13, basseDbSynth:12.6, basseSortieDb:9, soloDb:11.5, phraseDb:5.7,   /* v2022 : remise et réécrite */
 name:"Just The Two Of Us (néo-soul) — le même geste, deux cases plus bas", tempo:84, groove:"lentPose",
 desc:"Le geste : Si 7#5 vers Mi m9. Sur les cordes de Sol et de Si, deux doigts reculent ensemble d'une case, 8 puis 7. Au deuxième passage, La 7#5 vers Ré m9 : exactement le même geste, deux cases plus bas. Pour improviser : Do majeur partout, avec le Ré# sur Si 7#5 et le Do# sur La 7#5. Invente une phrase sur le premier geste, puis rejoue-la deux cases plus bas sur le second.",
 phrase:[["E5",0.5,0.5],["G5",1.0,0.5],["B4",1.5,2.0,"vib"],["B4",4.0,0.5],["C5",4.5,0.5],["D#5",5.0,0.5],["G5",5.5,2.0,"vib"],["A5",16.0,0.5],["G5",16.5,0.5],["F5",17.0,0.5],["E5",17.5,2.0,"vib"],["G5",28.0,0.5],["F#5",28.5,0.5],["E5",29.0,0.5],["D#5",29.5,2.0,"vib"],["F5",36.0,0.5],["E5",36.5,0.5],["D5",37.0,0.5],["C#5",37.5,2.0,"vib"],["D5",44.0,0.5],["F5",44.5,0.5],["D5",45.0,0.5],["B4",45.5,2.0,"vib"]],
@@ -25042,7 +25042,7 @@ SHUFFLE_ESSAI.forEach(([id])=>{ const f=STYLE_FAMILIES.find(x=>(x.grids||[]).som
 return grids.length ? {label:"🎷 Passées en shuffle — à trier", nouveautes:true, id:null, groove:null, grids, famDe, versions} : null;
 }   // v949 : vidée à la demande de Jérémy, les Nouveautés repartent de la plus récente
 const NOUVEAUTES=[
-["fus-two-of-us","v2022 : Just The Two Of Us (néo-soul) — le même geste, deux cases plus bas (remise et réécrite)"],   // v2022
+["fus-two-of-us","v2023 : Just The Two Of Us (néo-soul), basse plus forte"],   // v2022
 ["fus-shell-corde-vide-mi","v2020 : Le Sol immobile — tout glisse dessous (réécrite)"],   // v2020
 ["fus-melodique-quinte-dessous","v2020 : Le lydien dominant — un doigt, ou tous les autres (réécrite)"],   // v2020
 ["fus-neosoul-long","v2020 : Néo-soul long — trois maisons, une seule route (réécrite)"],   // v2020
@@ -25491,7 +25491,7 @@ const NOUVEAUTES=[
 ["fus-melodique-demiton-dessus","v815"], 
 ];
 // v1918 — « Préférées » : la sélection de Jérémy, tous styles mélangés, livrée à tout le monde ; le ♡ ajoute (en tête) ou retire. Le téléphone ne garde que l'écart : {plus:[…], moins:[…]}.
-const PREFEREES="cin-berceuse-chateau rock-thammarat-soulevement fus-stern-sans-tierce-mi metal-megadeth-mi metal-malmsteen-bach metal-malmsteen-sensible metal-djent-poly metal-horloge-coeur metal-heavy-phrygien metal-ceux-qui-se-croisent metal-croche-volee fus-basse-mene metal-echhmaj-phrygien-b4 metal-main-lit-gamme prog-echmel-mixo-b6 cin-boite-musique-cassee fus-carlton-sans-fondamentale cin-rondo-dorien-si rock-echhmaj-mixo-b2 fus-quartes-sowhat cin-echharm-lydien-2 fus-carlton-seule-dominante cin-japon-cinq-gammes rock-timmons-lumiere-la jz-sol-change-de-role cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2".split(" "), PREF_CLE="gmmPreferees";
+const PREFEREES="cin-berceuse-chateau fus-two-of-us rock-thammarat-soulevement fus-stern-sans-tierce-mi metal-megadeth-mi metal-malmsteen-bach metal-malmsteen-sensible metal-djent-poly metal-horloge-coeur metal-heavy-phrygien metal-ceux-qui-se-croisent metal-croche-volee fus-basse-mene metal-echhmaj-phrygien-b4 metal-main-lit-gamme prog-echmel-mixo-b6 cin-boite-musique-cassee fus-carlton-sans-fondamentale cin-rondo-dorien-si rock-echhmaj-mixo-b2 fus-quartes-sowhat cin-echharm-lydien-2 fus-carlton-seule-dominante cin-japon-cinq-gammes rock-timmons-lumiere-la jz-sol-change-de-role cin-echmel-lydien-aug cin-echhmaj-lydien-aug-2".split(" "), PREF_CLE="gmmPreferees";
 let _prefs=null;
 function _prefLire(){ if(_prefs) return _prefs; let o=null; try{ o=JSON.parse(localStorage.getItem(PREF_CLE)||"null"); }catch(e){} const L=x=>Array.isArray(x)?x.filter(i=>typeof i==="string"):[]; return _prefs={plus:L(o&&o.plus),moins:L(o&&o.moins)}; }
 function _prefListe(){ const p=_prefLire(); return [...new Set(p.plus.concat(PREFEREES.filter(id=>!p.moins.includes(id))))]; }
