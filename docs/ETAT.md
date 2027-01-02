@@ -7,7 +7,7 @@ Cette fiche dit où en est l'app **aujourd'hui**. On la met à jour à chaque li
 | | Version | Où |
 |---|---|---|
 | **Stable** (le lien partagé) | v2021 · 02/01 | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/ |
-| **Essai** (icône « Morpher essai » de Jérémy) | v2024 · 02/01 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
+| **Essai** (icône « Morpher essai » de Jérémy) | v2025 · 02/01 · ESSAI | https://jeremytrash2024-glitch.github.io/Guitar-Modal-Morpher/essai/ |
 | Hors ligne (fichier complet, stable) | v2021 | …/Guitar-Modal-Morpher/complet.html |
 | Fenêtre Claude (artefact, = essai) | v1653 (pas mise à jour depuis) | https://claude.ai/artifact/BxQFAdNEXNLyPzQoihGfhR — ne se partage pas |
 
@@ -58,6 +58,7 @@ Dépôt : `jeremytrash2024-glitch/Guitar-Modal-Morpher`, branche **Guitar** (la 
 
 ## Journal (le plus récent en haut)
 - **Chantier à part, demandé par Jérémy le 31/12 : le chug (cordes étouffées)**, dans une conversation dédiée : `docs/passation-chug.md`. Rien à remettre dans une grille avant qu'il ait validé un son.
+- **v2025 · 02/01 (essai)** — « Two of Us, néo-soul » : la basse de Stern à la place de la basse aux doigts, et encore plus forte (Jérémy : « Mets la basse encore un peu plus forte. J'essaierai bien la basse "Stern" pour voir »). −18 → −16,2 en 300-3000 Hz, rythmique −19,3 ; mêmes notes. Un essai : s'il préfère les doigts, remettre basseSon fingerReel + basseHauteurReelle, basseSortieDb ~10,8. outils/patch2025.py, deux2022-test.js. S'il aime, lui proposer Stern sur les trois lentes de la v2020.
 - **v2024 · 02/01 (essai)** — titre coupé par le ♡ sur l'écran d'une grille : « Just The Two Of Us (néo-soul) » s'appelle « Two of Us, néo-soul », le nom entier dans le sous-titre. outils/patch2024.py, preferees1918-test.js.
 - **v2023 · 02/01 (essai)** — « Just The Two Of Us (néo-soul) » **validée par Jérémy** (« Elle est très bien et elle va aller dans mes préférées mais avant monte un peu la basse que ça groove ») : basse +3 dB (−20,3 → −17,9 en 300-3000 Hz, rythmique −20,2 ; notes et son inchangés), et dans ❤️ Préférées (28). **À retenir, lentes : basse 2 dB au-dessus de la rythmique d'office.** outils/patch2023.py. Le volume, à confirmer par lui, puis stable.
 - **v2022 · 02/01 (essai)** — « Just The Two Of Us (néo-soul) » (fus-two-of-us) **remise**. Jérémy : **« j'ai pas compris pourquoi il fallait en supprimer une. J'ai donc choisi celle-ci par dépit. »** **À retenir : ne jamais poser une question qui oblige à supprimer ou à sacrifier ; toujours une option « aucune / tout garder ».** Enchaînement gardé, réécrite sur la recette des lentes v2020 : Si 7#5 → Mi m9 (deux doigts reculent d'une case), puis La 7#5 → Ré m9, le même geste deux cases plus bas ; 48 temps. « À écouter » affiche maintenant ce qui a changé pour chaque grille. outils/patch2022.py, deux2022-test.js. À écouter par lui. La stable v2021 ne l'a pas encore.
